@@ -1,0 +1,51 @@
+{
+ "statutes": 962,
+ "byExtractionStatus": {
+  "native_text": 956,
+  "scanned_or_empty": 2,
+  "upstream_404": 4
+ },
+ "byActType": {
+  "Act": 656,
+  "Code": 4,
+  "Order": 9,
+  "Ordinance": 290,
+  "Rules": 1,
+  "unknown": 2
+ },
+ "sections": {
+  "total": 39354,
+  "active": 38456,
+  "omitted": 898
+ },
+ "subdivisions": 117913,
+ "defs": 9157,
+ "internalRefs": 12294,
+ "externalRefs": {
+  "total": 7309,
+  "resolved": 4756,
+  "unresolved": 2553,
+  "resolvedFlagButNotInIndex": 0
+ },
+ "defRefs": 41,
+ "kernelFaults": {
+  "internal": 22,
+  "omittedRefs": 49,
+  "external": 2553,
+  "defRefs": 0
+ },
+ "executableChecks": {
+  "duplicates": 1018,
+  "crossStatuteSectionFaults": 25,
+  "crossStatuteSectionBreakdown": {
+   "checked": 1019,
+   "missing_section": 16,
+   "omitted_section": 9
+  },
+  "contentsAudited": 937,
+  "contentsExactMatches": 816,
+  "contentsChecksumMatchRate": 0.8709,
+  "contentsMeanRecall": 0.9959
+ },
+ "shards": 22
+}

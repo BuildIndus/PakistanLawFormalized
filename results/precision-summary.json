@@ -1,0 +1,95 @@
+{
+  "round": 2,
+  "sample_size": 182,
+  "judged": 182,
+  "true_positives": 157,
+  "false_positives": 25,
+  "equal_allocation_precision": 0.8626,
+  "population_size": 19603,
+  "population_weighted_precision_estimate": 0.961,
+  "strict_borderline_reading": {
+    "note": "Reclassifies 2 borderline internal_ok rows (PK-REF-0011 sub-clause site, PK-REF-0032 'CONTETNS' ToC source) and 1 marginal-heading internal_fault row (PK-REF-0055 Police Act s. 34A caption) as FP.",
+    "equal_allocation_tp": 154,
+    "equal_allocation_precision": 0.8462,
+    "population_weighted_precision_estimate": 0.9298
+  },
+  "bar": 0.95,
+  "meets_bar_population_weighted": true,
+  "meets_bar_equal_allocation": false,
+  "review_families": {
+    "internal_ok": "Anthropic Claude",
+    "internal_fault": "Anthropic Claude (100% census of all 22 rows)",
+    "external_unresolved": "Anthropic Claude",
+    "omitted_ref": "OpenAI",
+    "external_resolved": "OpenAI"
+  },
+  "per_stratum": {
+    "internal_ok": {
+      "population": 12223,
+      "is_census": false,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0
+    },
+    "internal_fault": {
+      "population": 22,
+      "is_census": true,
+      "judged": 22,
+      "tp": 9,
+      "fp": 13,
+      "precision": 0.4091
+    },
+    "omitted_ref": {
+      "population": 49,
+      "is_census": false,
+      "judged": 40,
+      "tp": 38,
+      "fp": 2,
+      "precision": 0.95
+    },
+    "external_resolved": {
+      "population": 4756,
+      "is_census": false,
+      "judged": 40,
+      "tp": 38,
+      "fp": 2,
+      "precision": 0.95
+    },
+    "external_unresolved": {
+      "population": 2553,
+      "is_census": false,
+      "judged": 40,
+      "tp": 32,
+      "fp": 8,
+      "precision": 0.8
+    }
+  },
+  "fp_classes": {
+    "target_exists_parser_miss": 4,
+    "target_omitted_placeholder": 2,
+    "target_explicitly_omitted_by_statute": 2,
+    "heading_not_operative": 2,
+    "target_in_index": 2,
+    "garbled_span": 2,
+    "truncated_span_target_in_index": 2,
+    "target_exists_ocr_garbled": 1,
+    "external_ref_other_act": 1,
+    "target_repealed_placeholder": 1,
+    "amending_clause_quoted_text_other_act": 1,
+    "target_exists_misnumbered": 1,
+    "table_header_wrong_site": 1,
+    "section_heading_only": 1,
+    "site_misattributed": 1,
+    "self_citation": 1
+  },
+  "round1_baseline_comparison": {
+    "round1_equal_allocation_precision": 0.685,
+    "round1_population_weighted_precision": 0.8772,
+    "round1_internal_fault_count": 478,
+    "round2_internal_fault_count": 22
+  },
+  "input_sample_sha256": "3a573613d5b61c92119c40408f1359c838e0e5768123c8033aef0b750ce7ce56",
+  "parse_cache_sha256": "cbc67ea5b92e626858e8fa810b795c3f0b653d508381a85d4736305fe7340431",
+  "annotated_sample_sha256": "3c180ca60d07d6462436033fd353f13475fb4c69ba2e4c3778c55149242eede4"
+}

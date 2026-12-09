@@ -1,0 +1,1002 @@
+{
+  "PK-REF-0001": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 8, s. 19(h), penalizes failure to exhibit what a rule under s. 17(e) requires. Section 17 grants the licensing rule power on p. 7."
+  },
+  "PK-REF-0002": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 23, s. 49(3), dispenses with fresh proceedings under “Sections 6 to 10, both inclusive.” Section 6 governs the declaration on p. 9."
+  },
+  "PK-REF-0003": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 9, ties the exchange rate to when tax is paid under s. 8; s. 8, “Payment of tax,” is on the same page."
+  },
+  "PK-REF-0004": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 23, s. 31(2), expressly lists s. 28 among the recognition provisions. Section 28 governs recognition of hospitals or institutions on p. 20."
+  },
+  "PK-REF-0005": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 57, s. 42E, applies the reverse order of liquidation claims “as provided in section 58.” Section 58 prescribes priority payments on p. 77."
+  },
+  "PK-REF-0006": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, s. 2(ja), defines the Policy Board by reference to s. 6; s. 6 provides for its establishment on p. 8."
+  },
+  "PK-REF-0007": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 13, s. 34, treats an order under s. 5 as a decree. Section 5 sets out the registration procedure on p. 6."
+  },
+  "PK-REF-0008": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 28, s. 70-E(1)(a), prescribes signatures on documents admitted under s. 35 or s. 41. Section 41 addresses registration of wills and authorities to adopt on p. 19."
+  },
+  "PK-REF-0009": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 2(t), defines the Review Panel by reference to the Chancellor's powers under s. 8. Section 8, “Chancellor,” starts on p. 9."
+  },
+  "PK-REF-0010": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 10, s. 21(d), authorizes rules on the account referred to in s. 20(1); s. 20 requires a separate account on p. 9."
+  },
+  "PK-REF-0011": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 694 (printed p. 675) places the Sarmaya-e-Pakistan exemption in Second Schedule, Part IV, clause (36D), not at sch2:107. The reference to active s. 151 (p. 335) is real but the recorded site is wrong."
+  },
+  "PK-REF-0012": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 3, deals with property subject to a final order under s. 2(3). Section 2, “Repeal of certain laws,” begins on p. 2."
+  },
+  "PK-REF-0013": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 36, s. 106, requires a proclamation after a postponement under s. 96. Section 96 grants the postponement power on p. 35."
+  },
+  "PK-REF-0014": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 9, refers to the objects and purposes in s. 7; s. 7 specifies uses of Society funds on p. 4."
+  },
+  "PK-REF-0015": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 32, continuing s. 64 from p. 31, provides for rules on insurance coverage under s. 41. Section 41 covers no-fault accident insurance on p. 26."
+  },
+  "PK-REF-0016": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 11, s. 6(2)(n), makes the power to regulate subject to s. 42; s. 42 authorizes regulations on p. 23."
+  },
+  "PK-REF-0017": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 34, s. 46, restricts exemption from s. 26. Section 26 prohibits employing children in mines on p. 20."
+  },
+  "PK-REF-0018": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 13, s. 26A, authorizes transactions notwithstanding ss. 25 and 26. Section 26 specifies prohibited banking business on that page."
+  },
+  "PK-REF-0019": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 124, s. 338H(1), excepts ss. 309, 310 and 338E from its saving rule. Section 338E governs waiver or compounding on p. 123."
+  },
+  "PK-REF-0020": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 12, s. 16, permits a single application under s. 15 for an unpaid group. Section 15 establishes the wages claims procedure on p. 10."
+  },
+  "PK-REF-0021": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 14, s. 22(b), bars a suit over a sum already the subject of a direction under s. 15. Section 15 governs claims and directions beginning on p. 10."
+  },
+  "PK-REF-0022": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 31, s. 57, authorizes enforcement under s. 58 or 59; s. 59 sets out other enforcement modes on the same page."
+  },
+  "PK-REF-0023": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 6(1), refers to a local area specified under s. 3. The substantive s. 3 governing asylum appointments appears on the same page."
+  },
+  "PK-REF-0024": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 4, refers to a worker in an establishment covered by s. 3. Section 3 levies the education cess on the same page."
+  },
+  "PK-REF-0025": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 88, s. 172(1), concerns a hospital or dispensary maintained or aided under s. 171. Section 171 confers that power on p. 87."
+  },
+  "PK-REF-0026": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 6, fills vacancies in accordance with s. 4; s. 4 constitutes the governing body on p. 4."
+  },
+  "PK-REF-0027": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 69, s. 33(2), sets the refund period for provisional payments under s. 81. Section 81 deals with provisional determination of liability on p. 100."
+  },
+  "PK-REF-0028": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 9, continuing s. 12 from p. 8, prescribes punishment for breach of an order under s. 8(3). Section 8 governs notified places on p. 7."
+  },
+  "PK-REF-0029": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 5, refers to a notification under s. 4(3). The substantive s. 4 on refusal to carry unlicensed cotton appears on that page."
+  },
+  "PK-REF-0030": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, s. 2, defines the Authority by reference to s. 3. Section 3 establishes that Authority on p. 6."
+  },
+  "PK-REF-0031": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 268, s. 436(d), refers to the principal officer in s. 435. Section 435 prescribes the documents and particulars foreign companies must deliver, starting on p. 266."
+  },
+  "PK-REF-0032": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, s. 2, defines the Director-General as appointed under s. 3; the appointment provision, s. 3, follows on the same page."
+  },
+  "PK-REF-0033": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 48, s. 84, provides for regulations on fees for extension of registration under s. 6. Section 6 provides for that extension on p. 16."
+  },
+  "PK-REF-0034": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 17, s. 22C(3), protects action taken under s. 22A. Section 22A empowers the State Bank to remove directors or managers on p. 15."
+  },
+  "PK-REF-0035": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 24, s. 23(1), applies rules to reviews under ss. 19, 20 and 21. Section 19 governs expiry reviews on p. 22."
+  },
+  "PK-REF-0036": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 2(d), defines the Fund by reference to s. 3; s. 3 establishes the Export Development Fund on p. 4."
+  },
+  "PK-REF-0037": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 17 places “the qualification for the purpose of sub-section (4) of section 5” in s. 34(2)(c), not s. 35. Section 35 only begins on p. 19; the cited s. 5 is active on p. 6."
+  },
+  "PK-REF-0038": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 39, continuing s. 65, authorizes a pay deduction for a fine imposed by a court martial exercising jurisdiction under s. 59. Section 59 covers civil offences on p. 33."
+  },
+  "PK-REF-0039": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 22, s. 3, lists “58 to 191” among provisions of “this Act” from which exemptions may be granted. Section 191 governs gifts in contemplation of death on p. 85."
+  },
+  "PK-REF-0040": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 17, s. 18(3), distinguishes pressing emergencies reported under s. 67. Section 67 deals with expenditure beyond an estimate on p. 52."
+  },
+  "PK-REF-0041": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 10, s. 9(2)(a) refers to s. 7(1); operative s. 7, Conditions of Registration, begins on p. 9 with no period after the section number."
+  },
+  "PK-REF-0042": {
+    "verdict": "FP",
+    "fp_class": "missed_omitted_section",
+    "note": "PDF p. 461, s. 214E(1), cites omitted s. 214D. Its deletion marker on p. 461 is expressly identified by note 3 as s. 214D, omitted by the Finance Act, 2018; the contents also list the omission on p. 12. This is an omitted target, not a missing one."
+  },
+  "PK-REF-0043": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 28, Schedule item 128 quotes proposed CrPC s. 382-A, which cites ss. 383 and 391 of that Code. The Schedule identifies the Code of Criminal Procedure, 1898, on p. 4."
+  },
+  "PK-REF-0044": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 13, First Schedule Part I, the Chapter XI row lists s. 225, Parts III, IV and V, under the Pakistan Penal Code, not this Ordinance."
+  },
+  "PK-REF-0045": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 6, Schedule item 9 amends s. 17 of the Code of Criminal Procedure, 1898, identified in the Schedule on p. 4."
+  },
+  "PK-REF-0046": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 21, Schedule item 94 quotes new CrPC s. 245-A, which cites CrPC s. 245(2); the Schedule identifies the amended Code on p. 4."
+  },
+  "PK-REF-0047": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 3, s. 1(3) refers to s. 15 among its commencement exceptions. Operative s. 15, Trial of offences, is printed as *15. on p. 10."
+  },
+  "PK-REF-0048": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 14, First Schedule Part I lists ss. 417–419 in the Pakistan Penal Code table, not as provisions of this Ordinance."
+  },
+  "PK-REF-0049": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 35, operative s. 43A expressly lists s. 21D. Neither the contents nor the operative offences chapter contains a s. 21D; the body runs from s. 21 to s. 22 on p. 22."
+  },
+  "PK-REF-0050": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 15, the quoted appeal clause is s. 20K(1), not s. 31; it cites extant s. 20D, Orders by the Council if member found guilty (p. 14)."
+  },
+  "PK-REF-0051": {
+    "verdict": "FP",
+    "fp_class": "missed_omitted_section",
+    "note": "PDF p. 379, s. 169(1)(b), cites s. 152A. Its deletion marker on p. 345 is expressly identified by note 3 as s. 152A, omitted by the Finance Act, 2021; the contents also list the omission on p. 9. This is an omitted target, not a missing one."
+  },
+  "PK-REF-0052": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "The quoted list is in s. 15 (PDF p. 8), not s. 17 (p. 9). Its closing words expressly attribute the listed offences, including s. 292-B, to the Pakistan Penal Code."
+  },
+  "PK-REF-0053": {
+    "verdict": "FP",
+    "fp_class": "anaphoric_ref",
+    "note": "PDF p. 16, art. 38(1) includes s. 114 in the list of sections of “the Act”; art. 2(a) (p. 4) defines that phrase as the Insurance Act, 1938, not this Order."
+  },
+  "PK-REF-0054": {
+    "verdict": "FP",
+    "fp_class": "anaphoric_ref",
+    "note": "PDF p. 16, art. 38(1) includes s. 113 in the list of sections of “the Act”; art. 2(a) (p. 4) defines that phrase as the Insurance Act, 1938, not this Order."
+  },
+  "PK-REF-0055": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 39, Schedule item 202 substitutes the marginal note of s. 355 of the Code of Criminal Procedure, 1898 (identified on p. 4)."
+  },
+  "PK-REF-0056": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 34, amendment item (7) substitutes s. 34A of the Sales Tax Act, 1990. The governing amendment heading is Finance Ordinance s. 6 on p. 31, not s. 7."
+  },
+  "PK-REF-0057": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 14, Schedule I item 1 identifies s. 292B as a Pakistan Penal Code, 1860, provision by name."
+  },
+  "PK-REF-0058": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 34, Schedule item 162 omits words from s. 494 of the Code of Criminal Procedure, 1898 (identified on p. 4)."
+  },
+  "PK-REF-0059": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 13, Schedule item 1 expressly introduces its list as Pakistan Penal Code provisions; subitem (c) includes s. 304."
+  },
+  "PK-REF-0060": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 36 reproduces the s. 121 reference in the description of Pakistan Penal Code s. 121A. It belongs to Schedule I’s Pakistan Penal Code list (heading on p. 35), not AML Act s. 46."
+  },
+  "PK-REF-0061": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 19, bracketed operative Schedule item 85B inserts words into s. 232(1) of the Code of Criminal Procedure, 1898; the bottom footnote separately records insertion of item 85B."
+  },
+  "PK-REF-0062": {
+    "verdict": "FP",
+    "fp_class": "missed_omitted_section",
+    "note": "PDF p. 462, Explanation to s. 214E(1), cites omitted s. 214D. Its deletion marker on p. 461 is expressly identified by note 3 as s. 214D, omitted by the Finance Act, 2018; the contents also list the omission on p. 12. This is an omitted target, not a missing one."
+  },
+  "PK-REF-0063": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 14, the quoted clause is s. 20E, not s. 31; it cites extant s. 20B, Enquiry by the Investigation Committee (p. 13)."
+  },
+  "PK-REF-0064": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 36, Schedule item 174 omits ss. 532 and 536 from the Code of Criminal Procedure, 1898 (identified on p. 4), not from the Ordinance."
+  },
+  "PK-REF-0065": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 15, Schedule item 54 amends s. 133 of the Code of Criminal Procedure, 1898 (identified on p. 4)."
+  },
+  "PK-REF-0066": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 14, First Schedule Part I lists s. 344 in the Pakistan Penal Code column under Chapter XVI; the associated penalty adds to the Code’s punishment."
+  },
+  "PK-REF-0067": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 14, First Schedule, the row listing ss. 45, 45-A and 46 is under the Sind Abkari Act, 1878, not this Ordinance."
+  },
+  "PK-REF-0068": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 13, Schedule item 37 changes wording in CrPC s. 99A. The Press and Registration of Books Act is wording within the amended text, not the statute whose s. 99A is being amended (see Schedule heading on p. 4)."
+  },
+  "PK-REF-0069": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 27, quoted new clause (33A) cites s. 50(4) of the Income Tax Ordinance, 1979; p. 7 introduces the block of amendments to that Ordinance."
+  },
+  "PK-REF-0070": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 25, Second Schedule Part I item 1(7) changes wording across a list including s. 136. Part I item 1 names the amended statute as the Railways Act, 1890, on p. 22."
+  },
+  "PK-REF-0071": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 25, Second Schedule Part I item 1(10) amends Railways Act, 1890, s. 71(1). It is a separate amendment item, not part of the quoted new s. 14A in item (8)."
+  },
+  "PK-REF-0072": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 100, amended s. 81 refers to s. 25D. Operative s. 25D, Review of the value determined, is on p. 60 following multiple footnote markers."
+  },
+  "PK-REF-0073": {
+    "verdict": "FP",
+    "fp_class": "missed_existing_section",
+    "note": "PDF p. 3, s. 2(b) cites s. 4; operative s. 4, Establishment of the Commission, is on p. 4, printed without a period after 4."
+  },
+  "PK-REF-0074": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 11, Schedule Part II, Section A item (4) expressly lists s. 403 as a Pakistan Penal Code offence."
+  },
+  "PK-REF-0075": {
+    "verdict": "FP",
+    "fp_class": "anaphoric_ref",
+    "note": "PDF p. 16, art. 38(1) includes s. 50A in the list of sections of “the Act”; art. 2(a) (p. 4) defines that phrase as the Insurance Act, 1938, not this Order."
+  },
+  "PK-REF-0076": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 28, Schedule item 121 amends s. 356(1) of the Code of Criminal Procedure, 1898 (identified on p. 4)."
+  },
+  "PK-REF-0077": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 14, First Schedule Part I lists s. 507 among the Pakistan Penal Code Chapter XXII offences."
+  },
+  "PK-REF-0078": {
+    "verdict": "FP",
+    "fp_class": "amending_clause_other_act",
+    "note": "PDF p. 27, quoted new clause (32G) cites s. 80D of the Income Tax Ordinance, 1979; p. 7 introduces the amendments to that Ordinance."
+  },
+  "PK-REF-0079": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 13, First Schedule Part I lists ss. 224 and 225 (Parts I and II) under Pakistan Penal Code Chapter XI."
+  },
+  "PK-REF-0080": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "PDF p. 36 lists ss. 162 and 163 in the description of Pakistan Penal Code s. 164. It belongs to Schedule I’s Pakistan Penal Code list (heading on p. 35), not AML Act s. 46."
+  },
+  "PK-REF-0081": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "CPC p. 13: s. 2(18) defines rules as including those made under s. 122 or s. 125. The body entry on p. 50 is ‘125. [Omitted]’."
+  },
+  "PK-REF-0082": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Arms Act p. 8: the heading of substantive s. 19 expressly lists ss. 5, 6, 10, 13 to 17. On p. 6 the whole s. 10 entry records omission by Ordinance XXVII of 1981."
+  },
+  "PK-REF-0083": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "State Bank Act s. 17(4D), p. 20, transfers balances held under the expressly named ‘omitted sections 17A, 17B, 17C, 17D and 17E’. On p. 22 all of s. 17D is starred; note 3 identifies its omission by Act VI of 2022."
+  },
+  "PK-REF-0084": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Copyright Ordinance s. 84(3)(b), p. 48, identifies the first owner under any Act repealed by this Ordinance’s s. 83. The p. 47 body entry is ‘83. [Omitted]’."
+  },
+  "PK-REF-0085": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Agriculturists’ Loans Act p. 2: s. 2(1) extends ‘This section and section 3’ to Pakistan. The next section, s. 3, is marked repealed by the Repealing Act, 1938."
+  },
+  "PK-REF-0086": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Anti-Money Laundering Act p. 30: s. 29(2) applies the arrest procedure under s. 16. On p. 24 the whole s. 16 is starred; note 2 explicitly says s. 16 was omitted by Act XXX of 2020, s. 11."
+  },
+  "PK-REF-0087": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "Railways Act s. 10, p. 12, expressly identifies the inclusive range ‘sections 18 to 34’ as provisions of the Land Acquisition Act, 1894. The Railways Act’s own s. 18 is omitted (p. 15) but is not cited."
+  },
+  "PK-REF-0088": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Child Marriage Restraint Act s. 12(1), p. 4, names persons mentioned in ‘section 3, 4, 5, and 6 of this Act’. The body on p. 2 prints ‘3. [Omitted.]’."
+  },
+  "PK-REF-0089": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "State Bank Act s. 17(4D), p. 20, transfers balances held under the expressly named ‘omitted sections 17A, 17B, 17C, 17D and 17E’. On p. 22 all of s. 17B is starred; note 3 identifies its omission by Act VI of 2022."
+  },
+  "PK-REF-0090": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Railways Act s. 143(1), p. 40, refers to a rule under s. 34. On p. 15 ‘26 to 40’ (Railway Commissions) are marked repealed by A.O., 1937."
+  },
+  "PK-REF-0091": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Copyright Ordinance s. 84(2), p. 47, refers to copyright under any Act repealed by s. 83; that is this Ordinance’s repealing provision. On the same page its entire entry is ‘83. [Omitted]’."
+  },
+  "PK-REF-0092": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Railways Act s. 148(2), p. 41, expressly includes s. 21 among provisions to which the employee definition applies. Page 15 marks ss. 16–25 omitted together."
+  },
+  "PK-REF-0093": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Practitioners Act s. 33(3), p. 15, applies privileges to a practitioner registered under s. 25. On p. 13 ss. 25–27 each consist entirely of stars, with note 1 documenting the 1978 amendment."
+  },
+  "PK-REF-0094": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Air Force Act s. 18’s second proviso, p. 20, makes the Chairman’s appointment and tenure subject to ss. 10D, 10E and 10F. On p. 18 s. 10E is entirely starred, with note 3 citing the 2025 amendment."
+  },
+  "PK-REF-0095": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Air Force Act s. 18’s second proviso, p. 20, makes the Chairman’s appointment and tenure subject to ss. 10D, 10E and 10F. On p. 18 s. 10F is entirely starred, with note 3 citing the 2025 amendment."
+  },
+  "PK-REF-0096": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "On p. 14 of the Dekkhan Agriculturists’ Relief Act, s. 20 concerns the portion directed under s. 19 to be paid. Immediately above it the whole s. 19 is marked repealed by Act VI of 1895, s. 3."
+  },
+  "PK-REF-0097": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Minimum Wages Ordinance s. 2(3), p. 2, defines the Council as constituted under s. 8. The p. 6 body entry is ‘8. [Omitted.]’."
+  },
+  "PK-REF-0098": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Child Marriage Restraint Act p. 3: s. 7 both names s. 3 in its heading and limits imprisonment for an offender sentenced under s. 3 in its text. Page 2 prints ‘3. [Omitted.]’."
+  },
+  "PK-REF-0099": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "State Bank Act s. 17(4D), p. 20, transfers balances held under the expressly named ‘omitted sections 17A, 17B, 17C, 17D and 17E’. On p. 22 all of s. 17A is starred; note 3 identifies its omission by Act VI of 2022."
+  },
+  "PK-REF-0100": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Air Force Act s. 18’s second proviso, p. 20, makes the Chairman’s appointment and tenure subject to ss. 10D, 10E and 10F. On p. 18 s. 10D is entirely starred, with note 3 citing the 2025 amendment."
+  },
+  "PK-REF-0101": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Arms Act p. 8: substantive s. 19 is headed ‘For breach of sections 5, 6, 10, 13 to 17’. On p. 7 the whole s. 13 is marked omitted by Ordinance XXVII of 1981."
+  },
+  "PK-REF-0102": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Navy Ordinance s. 15’s second proviso, p. 18, applies ss. 14D, 14E and 14F to the Chairman’s tenure. On p. 17 s. 14F is entirely starred, with note 2 citing the 2025 amendment."
+  },
+  "PK-REF-0103": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Practitioners Act s. 2(cc), p. 5, defines the list by reference to the former list prepared under s. 27. Page 13 prints ss. 25–27 as entirely starred entries with the 1978 amendment note."
+  },
+  "PK-REF-0104": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Riot and Civil Commotion Risks Insurance Ordinance s. 17(2)(a), p. 6, describes policies referred to in s. 6(2). Page 4 prints ‘6. [Repealed]’."
+  },
+  "PK-REF-0105": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Minimum Wages Ordinance p. 8: s. 17(1) makes rules subject to s. 16. Immediately above it appears ‘16. [Omitted.]’."
+  },
+  "PK-REF-0106": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Banking Companies Ordinance s. 70(3), p. 85, refers to a scheme sanctioned under s. 47. On p. 72 s. 47 consists entirely of stars, followed by s. 48; note 1 identifies the 2024 amendment."
+  },
+  "PK-REF-0107": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "State Bank Act s. 17(4D), p. 20, transfers balances held under the expressly named ‘omitted sections 17A, 17B, 17C, 17D and 17E’. On p. 22 all of s. 17E is starred; note 3 identifies its omission by Act VI of 2022."
+  },
+  "PK-REF-0108": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Banking Companies Ordinance s. 70(4), p. 86, refers to a scheme sanctioned under its s. 47, distinct from the following Companies Ordinance s. 235 reference. Page 72 marks the entire s. 47 with omission stars and note 1."
+  },
+  "PK-REF-0109": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "State Bank Act s. 17(4D), p. 20, transfers balances held under the expressly named ‘omitted sections 17A, 17B, 17C, 17D and 17E’. On p. 22 all of s. 17C is starred; note 3 identifies its omission by Act VI of 2022."
+  },
+  "PK-REF-0110": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Companies Act s. 228(6), p. 156, applies ss. 223, 233, 234, 235 and 236 to a holding company. On p. 158 the entire s. 234 is starred, with note 1: omitted by Act XXXVII of 2021, s. 20."
+  },
+  "PK-REF-0111": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Navy Ordinance s. 15’s second proviso, p. 18, applies ss. 14D, 14E and 14F to the Chairman’s tenure. On p. 17 s. 14E is entirely starred, with note 2 citing the 2025 amendment."
+  },
+  "PK-REF-0112": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Riot and Civil Commotion Risks Insurance Ordinance s. 15, p. 6, permits compounding an offence under s. 8(2). The entire p. 4 entry is ‘8. [Repealed]’."
+  },
+  "PK-REF-0113": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Railways Act s. 143(1), p. 40, refers to a rule under s. 22. Page 15 prints ‘16–25. [Omitted]’, with a note confirming all those sections were omitted."
+  },
+  "PK-REF-0114": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "CrPC p. 277: the words appear in the heading of Schedule III, part IV, immediately followed by ‘[Omitted]’; Schedule III starts on p. 274. They are not at Schedule II:143. Section 13 itself is wholly starred on p. 32."
+  },
+  "PK-REF-0115": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Banking Companies Ordinance s. 70(6)(a)(i), p. 86, quotes s. 70(3)’s reference to its own s. 47 as part of an operative substitution, not an editorial footnote. The entire s. 47 is starred on p. 72, note 1."
+  },
+  "PK-REF-0116": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "Railways Act s. 10, p. 12, identifies ‘sections 18 to 34’ as provisions of the Land Acquisition Act, 1894. The Railways Act’s own s. 34 was repealed (p. 15), but this is not a reference to it."
+  },
+  "PK-REF-0117": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Railways Act s. 143(1), p. 40, expressly includes rules under s. 47(4). On p. 16 the whole range ‘47–52’ is marked omitted."
+  },
+  "PK-REF-0118": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "Banking Companies Ordinance s. 91A, p. 98, includes s. 15B in its list of provisions overriding other law. Page 21 shows s. 15B wholly starred, with note 1 citing Act XXIX of 2024; the next entry is s. 15C."
+  },
+  "PK-REF-0119": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "Arms Act s. 17(b), p. 7, expressly says ‘section 32, clause 2, of Act No. XXXI of 1860’. It does not cite the Arms Act’s own omitted s. 32 (p. 10)."
+  },
+  "PK-REF-0120": {
+    "verdict": "FP",
+    "fp_class": "external_misattributed",
+    "note": "Sindh Revenue Jurisdiction Act s. 4, p. 4, expressly says ‘Bombay Act No. VII of 1863 section 2, clause first’. The host Act’s own s. 2 is repealed on p. 2 but is not cited here."
+  },
+  "PK-REF-0121": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 4(6), contains the procurement exception naming Public Procurement Regulatory Authority Ordinance, 2002 (XXII of 2002), matching ORD-XXII-2002."
+  },
+  "PK-REF-0122": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 2(c), includes the Protection Against Harassment of Women at the Workplace Act, 2010 (IV of 2010), in the definition of relevant legislation, matching ACT-IV-2010."
+  },
+  "PK-REF-0123": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 220, s. 185B, restricts proceedings under Chapters XXXI–XXXII of the Code of Criminal Procedure, 1898 (Act V of 1898), matching ACT-V-1898."
+  },
+  "PK-REF-0124": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 33, s. 46A(3), refers to the Pakistan Banking Council under s. 9 of the Banks (Nationalization) Act, 1974 (XIX of 1974), matching ACT-XIX-1974."
+  },
+  "PK-REF-0125": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 2(k), defines registrar by appointment under s. 3 of the Patents Ordinance, 2000, matching ORD-LXI-2000."
+  },
+  "PK-REF-0126": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 8, s. 20(3), directs the Court of Sessions to follow the Code of Criminal Procedure, 1898 (V of 1898), matching ACT-V-1898."
+  },
+  "PK-REF-0127": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 16, s. 23(2), cites ss. 193 and 228 of the Pakistan Penal Code (Act XLV of 1860), matching ACT-XLV-1860."
+  },
+  "PK-REF-0128": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 30, s. 30(a), lists offences under the Pakistan Penal Code 1860 (Act XLV of 1860), matching ACT-XLV-1860."
+  },
+  "PK-REF-0129": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 40, s. 141(c), prescribes registration under the Post Office Act, 1898 (VI of 1898), matching ACT-VI-1898."
+  },
+  "PK-REF-0130": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 8, s. 19(1), refers to a certificate granted under the Succession Act, 1925 (XXXIX of 1925), matching ACT-XXXIX-1925."
+  },
+  "PK-REF-0131": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 13, s. 15, saves the Pakistan Arms Ordinance, 1965 (W.P. Ordinance XX of 1965). The target PDF confirms the current national title and extent and notes the 1974 renaming; the cited instrument is ORD-XX-1965."
+  },
+  "PK-REF-0132": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 41, s. 8(1)(i), cites Chapter 87 of the First Schedule to the Customs Act, 1969 (IV of 1969), matching ACT-IV-1969."
+  },
+  "PK-REF-0133": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 19, Second Schedule, rule 15(3) proviso, cites s. 13 of the Negotiable Instruments Act, 1881 (XXVI of 1881), matching ACT-XXVI-1881."
+  },
+  "PK-REF-0134": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 34, proviso to s. 4, uses s. 131 of the Customs Act, 1969 (IV of 1969), for goods entered for export, matching ACT-IV-1969."
+  },
+  "PK-REF-0135": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 41 places the National Accountability Ordinance citation in Schedule I, Section X. The claimed s. 46 closes the Act's body on p. 35 and does not contain this citation."
+  },
+  "PK-REF-0136": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 17(3), makes the offence non-bailable notwithstanding the Code of Criminal Procedure, 1898 (V of 1898), matching ACT-V-1898."
+  },
+  "PK-REF-0137": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 82, s. 161A(1), lists s. 377B of the Pakistan Penal Code, 1860 (Act XLV of 1860), matching ACT-XLV-1860."
+  },
+  "PK-REF-0138": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 7(1) proviso (a), cites Article 17(1) on witnesses. The target PDF's Article 17(1), title and year confirm PO-X-1984 despite the source's mistaken parenthetical 'P.O. No. 1 of 1984'."
+  },
+  "PK-REF-0139": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 2, s. 2(d), adopts the meaning of lease from the Transfer of Property Act, 1882 (IV of 1882), matching ACT-IV-1882."
+  },
+  "PK-REF-0140": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 11, s. 28(b), makes contravention of the Poisons Act, 1919 (XII of 1919), a ground for revocation, matching ACT-XII-1919."
+  },
+  "PK-REF-0141": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 34, s. 30(2), cites the Negotiable Instruments Act, 1881 (XXVI of 1881), to identify a public holiday, matching ACT-XXVI-1881."
+  },
+  "PK-REF-0142": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 21, s. 33, specifies the effect of certification under the Land Acquisition Act, 1894 (I of 1894), matching ACT-I-1894."
+  },
+  "PK-REF-0143": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 38 places the sampled definition of 'modaraba' and its citation in s. 2(34). The claimed s. 148 is 'Imports' and starts on PDF p. 329."
+  },
+  "PK-REF-0144": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, s. 3, ties the Ombudsman's powers to the Protection Against Harassment of Women at the Workplace Act, 2010 (IV of 2010), matching ACT-IV-2010."
+  },
+  "PK-REF-0145": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 11 places the sampled citation in the Schedule, Part II, Section A, item (2), which starts 'Section 379, Pakistan Penal Code'. It is not at sch1:3; item (3) contains a separate Penal Code mention."
+  },
+  "PK-REF-0146": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 28, s. 31A(2), cites the Banking Companies Ordinance, 1962 by exact title and year. The target PDF confirms ORD-LVII-1962; the source parenthetical 'LXII of 1962' misnumbers the named ordinance."
+  },
+  "PK-REF-0147": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 15, s. 25E, applies Chapter XX of the Code of Criminal Procedure, 1898 (Act V of 1898), matching ACT-V-1898."
+  },
+  "PK-REF-0148": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, Schedule subdivision II (Ordinances), item 11, names the Defence Services (Inquiry) (Special Provisions) Ordinance, 1969 (XIX of 1969), matching ORD-XIX-1969. Section 2 gives the Schedule operative effect."
+  },
+  "PK-REF-0149": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, s. 5, excludes liability under the Railways Act, 1890 (IX of 1890), for compliance with directions, matching ACT-IX-1890."
+  },
+  "PK-REF-0150": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 30, s. 39(2), applies the Provident Funds Act, 1925 (XIX of 1925), matching ACT-XIX-1925."
+  },
+  "PK-REF-0151": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 8, s. 13, refers to prosecutions under s. 15 of the Customs Act, 1969 (IV of 1969), matching ACT-IV-1969."
+  },
+  "PK-REF-0152": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 14, s. 33, directs the Controller General of Accounts to act under the Controller General of Accounts (Appointment, Functions and Powers) Ordinance, 2001 (XXIV of 2001), matching ORD-XXIV-2001."
+  },
+  "PK-REF-0153": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 469 (printed p. 467) places the reference in Chapter 5, serial no. 1, in the enacting paragraph of the Revised Leave Rules, 1980. It is not in a schedule or item 13."
+  },
+  "PK-REF-0154": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 6, s. 6(1), assigns victim assistance to the authority established under the Legal Aid and Justice Authority Act, 2020 (XVI of 2020), matching ACT-XVI-2020."
+  },
+  "PK-REF-0155": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 21, operative explanation at the end of s. 14, cites s. 2(1)(7) of the Companies Act, 2017 (XIX of 2017), matching ACT-XIX-2017."
+  },
+  "PK-REF-0156": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 2(m), includes a Cantonment Board constituted under the Cantonments Act, 1924 (II of 1924), matching ACT-II-1924."
+  },
+  "PK-REF-0157": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 15 places the sampled Qanun-e-Shahadat Order citation in body s. 29. The actual Schedule starts on PDF p. 19; the body provision refers forward to it."
+  },
+  "PK-REF-0158": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 19, s. 22(2)(e), cites s. 20 of the Trusts Act, 1882 (Act II of 1882), matching ACT-II-1882. The target PDF uses 'Trusts Act' despite the cache title's singular spelling."
+  },
+  "PK-REF-0159": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, s. 20 heading and subsection (1), names the Code of Criminal Procedure, 1898 (Act V of 1898), matching ACT-V-1898. This instance is in the operative section, not the contents page."
+  },
+  "PK-REF-0160": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 11, s. 15(2), applies the Code of Civil Procedure, 1908 (Act V of 1908), to appeals, matching ACT-V-1908."
+  },
+  "PK-REF-0161": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 3, Schedule Part I item 8: Certificates A and B are issued under the Merchant Shipping Act, 1923. That Act was repealed by the Pakistan Merchant Shipping Ordinance, 2001 and is absent from the index."
+  },
+  "PK-REF-0162": {
+    "verdict": "FP",
+    "fp_class": "garbled_title_fragment",
+    "note": "PDF p. 7, §8(2): the raw span starts with '(Act XV of 1997)', the serial for the preceding Banking Companies recovery Act, and runs into the separate Companies Ordinance, 1984 (which is absent). The merged span is not one instrument title."
+  },
+  "PK-REF-0163": {
+    "verdict": "FP",
+    "fp_class": "nonoperative_editorial_annotation",
+    "note": "PDF p. 47: 'Rep. by the Repealing and Amending Act, 1930' is the editorial repeal notice for the Second Schedule, after the end of the First Schedule table. It is not operative text in First Schedule item 183."
+  },
+  "PK-REF-0164": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 47, §109(c): the appeal criterion concerns 'the interpretation of the Constitution.' The Constitution is in the manifest but deliberately excluded from the active index."
+  },
+  "PK-REF-0165": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF pp. 363–364, First Schedule cl. 65: the operative investment proviso expressly names the Real Estate Investment Trust Regulations, 2008, absent from the index."
+  },
+  "PK-REF-0166": {
+    "verdict": "FP",
+    "fp_class": "missed_active_federal_statute",
+    "note": "PDF p. 10, §19 proviso cites §73 of W.P. Ordinance X of 1965. The index has ORD-X-1965, Provincial Employees' Social Security Ordinance, 1965; its PDF p. 6, §1 n. 2 confirms 'Provincial' replaced 'West Pakistan.'"
+  },
+  "PK-REF-0167": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §3(3): the operative equality provision names 'the Constitution,' which is excluded from the active index."
+  },
+  "PK-REF-0168": {
+    "verdict": "FP",
+    "fp_class": "nonoperative_editorial_annotation",
+    "note": "PDF p. 20: the words occur in the bracketed heading of omitted §30, followed by the editorial omission notice. The claimed §31 is a separately omitted savings provision. Companies Act, 1913 is absent from the index."
+  },
+  "PK-REF-0169": {
+    "verdict": "FP",
+    "fp_class": "missed_active_federal_statute",
+    "note": "PDF p. 2, §2(d) prints 'Pakistan Arms Ordinance, 1985' but gives the unambiguous serial 'W. P. Ordinance XX of 1965.' Indexed ORD-XX-1965 and its own PDF p. 3 identify it as the Pakistan Arms Ordinance, 1965."
+  },
+  "PK-REF-0170": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 7, §9(1) expressly repeals the Admiralty Court Act, 1861 (24 Vict. c. 10), as applicable in Pakistan. That Act is absent from the index."
+  },
+  "PK-REF-0171": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 33, §33 transfers pending proceedings under the Ehtesab Act, 1997 (IX of 1997), which is absent from the index."
+  },
+  "PK-REF-0172": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 43, §8B names the Companies Ordinance, 1984 in an audit condition for registered persons. The 1984 ordinance is absent; the indexed Companies Act, 2017 is a different instrument."
+  },
+  "PK-REF-0173": {
+    "verdict": "FP",
+    "fp_class": "garbled_title_fragment",
+    "note": "PDF p. 84, §69(1) reads 'under this Ordinance or under the [Companies Ordinance, 1984 (XLVII of 1984)].' The raw span begins inside the self-reference and combines it with the separate, absent 1984 ordinance."
+  },
+  "PK-REF-0174": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 8, §16(3)(a) expressly refers to disloyalty to the Constitution of Pakistan, which is excluded from the active index."
+  },
+  "PK-REF-0175": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §8(1) names the Gas Infrastructure Development Cess Act, 2011 (XXI of 2011). PDF p. 5, §10 repeals it. Only the distinct 2015 Act is indexed."
+  },
+  "PK-REF-0176": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §2(i) defines the Federal Consolidated Fund by reference to Article 78 of the Constitution, excluded from the active index."
+  },
+  "PK-REF-0177": {
+    "verdict": "FP",
+    "fp_class": "footnote_leak",
+    "note": "PDF p. 21, amendment footnote 4 to §22 reads 'Subs. by the Karachi Port Trust (Amdt.) Ordinance, 1960, (11 of 1960).' The operative §22 contains the replacement wording, not this amendment citation; the amending ordinance is absent from the index."
+  },
+  "PK-REF-0178": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §1(2)(a) names the Indian Ports Act, 1889 (X of 1889) in its description of territorial extent. It is absent and distinct from the indexed source, Ports Act, 1908."
+  },
+  "PK-REF-0179": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 14, Second Schedule Part II item 5 names the Bahawalpur State Weights and Measures Act, 1946 in the statutory repeal list. It is absent from the index."
+  },
+  "PK-REF-0180": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 2, §2(a) defines 'Acts' in part by reference to the Displaced Persons (Land Settlement) Act, 1958 (XLVII of 1958), absent from the index."
+  },
+  "PK-REF-0181": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 232, Schedule Part I item 7 lists the Control of Shipping Ordinance, 1959 (XIII of 1959), expressly repealed by §610 and absent from the index."
+  },
+  "PK-REF-0182": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 535 (printed p. 516) contains this genuine, unindexed citation in First Schedule Part I Division III(c), the dividend tax provision. The sampled sch1:4 is a preceding income-tax table row, not the provision containing the reference."
+  },
+  "PK-REF-0183": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 41, §55 proviso names 'Ports Act, 1889'; §54 on p. 40 gives 'Indian Ports Act, 1889.' The 1889 enactment is absent and distinct from the indexed Ports Act, 1908."
+  },
+  "PK-REF-0184": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 12, §24(3) saves proceedings before courts constituted under the Suppression of the Terrorist Activities (Special Courts) Act, 1975 (XV of 1975), absent from the index."
+  },
+  "PK-REF-0185": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 5, §12 repeals the West Pakistan National Calamities (Prevention and Relief) Ordinance, 1956 (W.P. Ordinance XI of 1956). The repealed ordinance is absent, distinct from the indexed 1958 Act."
+  },
+  "PK-REF-0186": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §10 repeals the West Pakistan Essential Services (Maintenance) Ordinance, 1957 (VII of 1957). The 1957 ordinance is absent, distinct from the indexed 1958 Act."
+  },
+  "PK-REF-0187": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF pp. 11–12, §25(1)–(3) uses commencement of the Federal Board of Revenue (Amendment) Act, 2026 as a validation cutoff. The amendment act (XLIV of 2026) has no separate index entry."
+  },
+  "PK-REF-0188": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 201, §100D uses commencement of the Tax Laws (Amendment) Ordinance, 2020 (I of 2020) in the registration eligibility provisions. The amending ordinance is absent from the index."
+  },
+  "PK-REF-0189": {
+    "verdict": "FP",
+    "fp_class": "missed_active_federal_statute",
+    "note": "PDF p. 55, Second Schedule item 32 names the Federal Investigation Agency Act, 1974. The index has ACT-VIII-1975 as 'Federal Investigation Agency Act (FIA), 1974'; its PDF p. 2, §1 confirms the exact short title."
+  },
+  "PK-REF-0190": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 42, §48(a) requires incorporation under the Companies Ordinance, 1984 (XLVII of 1984), absent from the index."
+  },
+  "PK-REF-0191": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 30, §2(8) defines 'company' by reference to §2 of the Companies Ordinance, 1984 (XLVII of 1984), absent from the index."
+  },
+  "PK-REF-0192": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, §6 prescribes the oath pledging allegiance to 'the Constitution of Pakistan.' It is part of the operative oath; the Constitution is excluded from the active index."
+  },
+  "PK-REF-0193": {
+    "verdict": "FP",
+    "fp_class": "footnote_leak",
+    "note": "PDF p. 7, amendment footnote 2 to §2 attributes the replacement of subsection (7) to the Karachi Port Trust (Second Amdt.) Act, 1950. The citation is not in the operative definitions; the amending Act is absent from the index."
+  },
+  "PK-REF-0194": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 4, operative Schedule row 20 sets out the short title of Martial Law Regulation 116. This is the title-assignment schedule under §2, not a contents table. The regulation is absent from the index."
+  },
+  "PK-REF-0195": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 14, §39 expressly repeals the Pakistan Standards Institution (Certification Marks) Ordinance, 1961 (XLVIII of 1961), absent from the index."
+  },
+  "PK-REF-0196": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 65, §166 uses the Lunacy Act, 1912 (IV of 1912) in its operative rule for non-officers who are insane or missing. That Act is absent from the index."
+  },
+  "PK-REF-0197": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 2 puts the Article 90 reference in s. 2(1)(d), Definitions. Section 3, Inter-governmental framework agreement, begins below it. The Constitution is excluded from the index, but it is not cited at body:3 here."
+  },
+  "PK-REF-0198": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 7, §17 names the Sind Children Act, 1955 (Sind Act XII of 1955) in the non-derogation clause. The provincial act is absent from the index."
+  },
+  "PK-REF-0199": {
+    "verdict": "FP",
+    "fp_class": "wrong_site",
+    "note": "PDF p. 132 (printed p. 127) places the reference to Article 260(3)(b) in Estacode Chapter 3, instruction 4.6 on the minority employment quota, not Schedule 3 item 4. The Constitution is genuinely outside the statute index."
+  },
+  "PK-REF-0200": {
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p. 6, §6(2) uses commencement of the National Assembly Secretariat Employees (Amendment) Act, 2025 as the cutoff for the quota roster. That amendment act is separately cited in the operative text and is absent from the index."
+  }
+}

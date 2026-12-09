@@ -1,0 +1,963 @@
+code,title,contents_count,parsed_body_count,matched_count,missing_from_body,extra_in_body,recall
+ACT-XX-1975,"Abandoned Properties (Management) Act, 1975",31,31,31,,,1.0000
+ACT-XXI-2013,"Abolition of the Discretionary Quotas in Housing Schemes Act, 2013",4,4,4,,,1.0000
+ACT-VII-1996,"Abolition of the Punishment of Whipping Act, 1996",4,4,4,,,1.0000
+PO-12-1961,"Acceding State (Property) Order, 1961",0,7,0,,1;2;3;4;5;6;7,
+ACT-XL-2022,"Access to the Media (Deaf) Persons Act, 2022",19,19,19,,,1.0000
+ORD-L-1980,"Acting as Agents of Moallims (Prohibition) Ordinance, 1980",5,5,5,,,1.0000
+ACT-III-1913,"Administrator General's Act, 1913",60,61,60,,59A,1.0000
+ORD-XLII-1980,"Admiralty Jurisdiction of High Courts Ordinance, 1980",9,9,9,,,1.0000
+ORD-CXIV-2002,"Agha Khan University Examination Board Ordinance, 2002",10,10,10,,,1.0000
+ORD-LX-2002,"Agricultural Development Bank of Pakistan (Reorganization and Conversion) Ordinance, 2002",12,12,12,,,1.0000
+ORD-II-1971,"Agricultural Pesticides Ordinance, 1971",32,32,32,,,1.0000
+ACT-I-1937,"Agricultural Produce (Grading and Marketing) Act, 1937",6,6,6,,,1.0000
+ACT-XXVII-1940,"Agricultural Produce Cess Act, 1940",7,19,7,,5A;5B;5C;6;6A;6B;6C;6D;7;8;9;11,1.0000
+ACT-XII-1884,"Agriculturists Loans Act, 1884",7,6,6,7,,0.8571
+ORD-CVII-2002,"Air University Ordinance, 2002",47,47,47,,,1.0000
+ORD-XII-1965,"AirCraft (Removal of Danger to Safety) Ordinance, 1965",10,10,10,,,1.0000
+ACT-LXXVII-1975,"Airports Security Force Act, 1975",20,20,20,,,1.0000
+ACT-XVII-2026,"Akhuwat Institute Kasur Act, 2026",51,51,51,,,1.0000
+ACT-XLVIII-2021,"Al-Karam International Institute Act, 2021",42,43,42,,42,1.0000
+ACT-XXXIX-1974,"Allama Iqbal Open University Act, 1974",41,41,41,,,1.0000
+ACT-IX-2022,"Allied Health Professionals Council Act, 2022",41,41,41,,,1.0000
+ORD-LXV-1962,"Allopathic System (Prevention of Misuse) Ordinance, 1962",11,11,11,,,1.0000
+ACT-XX-2017,"Alternative Dispute Resolution Act, 2017",27,27,27,,,1.0000
+ACT-VII-1909,"Anand Marriage Act, 1909",5,5,5,,,1.0000
+ACT-III-1997,Anti Narcotics Force Act (ANF 1997),17,17,17,,,1.0000
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",96,96,96,,,1.0000
+ACT-XIV-2015,"Anti-Dumping Duties Act, 2015",80,80,80,,,1.0000
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",60,60,60,,,1.0000
+ACT-XXX-2021,"Anti-Rape (Investigation and Trial) Act, 2021",31,31,31,,,1.0000
+ACT-VII-1976,"Antiquities Act, 1975.",40,40,40,,,1.0000
+ACT-XXI-2024,"Apostille Act, 2024",8,8,8,,,1.0000
+ACT-I-2018,Apprenticeship Act 2018,18,18,18,,,1.0000
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",10,10,10,,,1.0000
+ACT-X-1940,"Arbitration Act, 1940",50,50,50,,,1.0000
+ACT-XLVI-1975,"Archival Material (Preservation and Export Control) Act, 1975",10,10,10,,,1.0000
+ACT-XLV-1975,"Area Study centres Act, 1975",12,11,11,9A,,0.9167
+ACT-XV-1947,"Armed Forces (Emergency Duties) Act, 1947",3,3,3,,,1.0000
+ORD-CXXII-2002,"Armed Forces Civil General Transport Companies and Requisition of Civil Transport Ordinance, 2002",5,5,5,,,1.0000
+ACT-XI-1878,"Arms Act, 1878",33,33,33,,,1.0000
+ACT-XIX-1937,"Arya Marriage Validation Act, 1937",2,2,2,,,1.0000
+ACT-XXXVIII-2025,"Asaan Karobar Act, 2025",25,25,25,,,1.0000
+ORD-IX-1971,"Asian Development Bank Ordinance, 1971",6,6,6,,,1.0000
+ACT-V-2019,"Assets Declaration Act, 2019",19,19,19,,,1.0000
+ACT-VII-1975,"Associated Cement (Vesting) Act, 1974",12,12,12,,,1.0000
+ORD-LXXX-2002,"Associated Press of Pakistan Corporation Ordinance, 2002",24,24,24,,,1.0000
+ORD-XXIII-2001,"Auditor General´s (Functions, Powers, Terms and Conditions of Service) Ordinance, 2001",23,24,23,,19A,1.0000
+ORD-XXII-1979,"Auqaf (Federal Control) (Repeal) Ordinance, 1979",4,4,4,,,1.0000
+ORD-V-2000,"Bahria University Ordinance, 2000",40,40,40,,,1.0000
+ACT-XVIII-1891,"Bankers' Books Evidence Act, 1891",7,7,7,,,1.0000
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",154,155,154,,43C,1.0000
+ACT-V-1994,"Banking Tribunals (Validation of Orders) Act, 1994",2,2,2,,,1.0000
+ACT-XIX-1974,"Banks (Nationalization) Act, 1974",28,28,28,,,1.0000
+ACT-XI-1974,"Banks (Transfer of Assets and Liabilities) Act, 1974",18,18,18,,,1.0000
+ACT-V-2017,"Benami Transactions (Prohibition) Act, 2017",62,62,62,,,1.0000
+ACT-XVIII-2010,"Benazir Income Support Programme Act, 2010",25,25,25,,,1.0000
+ACT-IX-1856,"Bills of Lading Act, 1856",3,3,3,,,1.0000
+ACT-II-2026,"Biological and Toxin Weapons Convention (Implementation) Act, 2026",15,15,15,,,1.0000
+ACT-VI-1886,"Births, Deaths and Marriages Registration Act, 1886",35,35,35,,,1.0000
+ORD-XV-2001,"Board of Investment Ordinance, 2001",35,35,35,,,1.0000
+ORD-CXXI-2002,"Boilers and Pressure Vessels Ordinance, 2002",17,38,17,,18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38,1.0000
+ACT-III-1992,"Bonded Labour System (Abolition) Act, 1992",21,21,21,,,1.0000
+ACT-VIII-1873,"Canal and Drainage Act,1873",75,75,75,,,1.0000
+ACT-XXIV-2024,"Cannabis Control and Regulatory Authority Act, 2024",35,35,35,,,1.0000
+ACT-VI-1923,"Cantonments (House-Accommodation) Act, 1923",33,33,33,,,1.0000
+ORD-IV-1948,"Cantonments (Requisitioning of Immoveable Property) Ordinance, 1948",9,10,9,,5A,1.0000
+ACT-II-1924,"Cantonments Act, 1924",337,336,336,185A,,0.9970
+ACT-XVI-1966,"Cantonments Pure Food Act, 1966",35,35,35,,,1.0000
+ACT-XI-1963,"Cantonments Rent Restriction Act, 1963",35,35,35,,,1.0000
+ACT-XXVII-1975,"Capital Development Authority (Abatement of Arbitration Proceedings) Act, 1975",4,4,4,,,1.0000
+ORD-XXIII-1960,"Capital Development Authority Ordinance (CDA), 1960",69,69,68,15A,49G,0.9855
+ORD-VI-1963,"Capital of the Republic (Determination of Area) Ordinance, 1963",2,2,2,,,1.0000
+ACT-XVI-2015,"Capital University of Science and Technology Act, 2015",43,43,43,,,1.0000
+ACT-IV-2012,"Carriage by Air Act, 2012",10,10,10,,,1.0000
+ACT-XXVI-1925,"Carriage of Goods by Sea Act, 1925",7,7,7,,,1.0000
+ACT-III-1865,"Carriers Act, 1865",11,11,11,,,1.0000
+ACT-XXI-1850,"Caste Disabilities Removal Act, 1850",1,1,1,,,1.0000
+ACT-I-1871,"Cattle-trespass Act, 1871",31,30,30,12,,0.9677
+ACT-XIX-1997,"Central Depositories Act, 1997",36,36,36,,,1.0000
+ORD-XXXIV-1979,"Central Excise Duty on Sugar (Validation) Ordinance, 1979",2,2,2,,,1.0000
+ACT-I-1944,"Central Excises And Salt Act,1944)",0,0,0,,,
+ORD-VII-1970,"Central Law Officers Ordinance, 1970",7,7,7,,,1.0000
+ACT-XXIV-1974,"Centres of Excellence Act, 1974",11,12,11,,9A,1.0000
+ORD-XXII-1981,"Chairman and Members of Federal Land Commission (Validation of Orders) Ordinance, 1981",2,2,2,,,1.0000
+ACT-LXXXII-1975,"Chairman and Speaker (Salaries, Allowances and Privileges) Act, 1975",25,25,25,,,1.0000
+ACT-XIV-1920,"Charitable and Religious Trusts Act, 1920",12,12,12,,,1.0000
+ACT-VI-1890,"Charitable Endowments Act, 1890",17,17,17,,,1.0000
+ACT-XXXI-1953,"Charitable Funds (Regulation of Collections) Act, 1953",19,19,19,,,1.0000
+ORD-X-1961,"Chartered Accountant Ordinance, 1961",31,41,30,25,20A;20B;20C;20D;20E;20F;20G;20H;20I;20J;20K,0.9677
+ACT-XLI-1973,"Chemical Fertilizers (Development Surcharge) Act, 1973",9,9,9,,,1.0000
+ORD-LIV-2000,"Chemical Weapons Convention Implementation Ordinance, 2000.",26,26,26,,,1.0000
+ACT-LV-1975,"Chief Election Commissioner (Salary, Allowances and Privileges) Act, 1975",6,6,6,,,1.0000
+ACT-XIX-1929,"Child Marriage Restraint Act, 1929",12,12,12,,,1.0000
+ACT-II-1933,"Children (Pledging of Labour) Act, 1933",6,6,6,,,1.0000
+ACT-V-2021,"China Pakistan Economic Corridor Authority Act, 2021",28,28,28,,,1.0000
+ACT-XV-1872,"Christian Marriage Act, 1872",88,88,88,,,1.0000
+ACT-XXIII-1899,"Church of Scotland Kirk Sessions Act, 1899",3,3,3,,,1.0000
+ORD-LXXIII-1979,"Cigarettes (Printing of Warning) Ordinance, 1979",8,8,8,,,1.0000
+ACT-XI-1972,"CiviI Commotion Compensation Fund (Repeal) Act, 1972",3,3,3,,,1.0000
+ORD-XXXII-1960,"Civil Aviation Ordinance, 1960",25,25,25,,,1.0000
+ACT-XXXI-1952,"Civil Defence Act, 1952",10,11,10,,1A,1.0000
+ORD-XXVII-1965,"Civil Pioneer Force Ordinance, 1965",26,26,26,,,1.0000
+ORD-II-2001,"Civil Servants (Validation of Rules) Ordinance, 2001",2,2,2,,,1.0000
+ACT-LXXI-1973,"Civil Servants Act, 1973",33,33,33,,,1.0000
+ACT-XXI-1965,"Civil Services (Qualification for appointment as High Court Judge) Act, 1965",2,2,2,,,1.0000
+ORD-L-1959,"Claims for Maintenance (Recovery Abroad) Ordinance, 1959",5,5,5,,,1.0000
+ACT-II-1912,"Co-operative Societies Act, 1912",50,50,50,,,1.0000
+ORD-XXXIX-1960,"Coal Mines (Fixation of Rates of Wages) Ordinance, 1960",6,6,6,,,1.0000
+ACT-X-1944,"Coconut Committee Act, 1944",21,21,21,,,1.0000
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",172,173,172,,27A,1.0000
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",603,533,532,266;267;268;269;270;271;272;273;274;275;276;277;278;279;280;281;282;283;284;285;286;287;288;289;290;291;292;293;294;295;296;297;298;299;300;301;302;303;304;305;306;307;308;309;310;311;312;313;314;315;316;317;318;319;320;321;322;323;324;325;326;327;328;329;330;331;332;333;334;335;336,528A,0.8823
+ACT-XXX-1939,"Commercial Documents Evidence Act, 1939",4,4,4,,,1.0000
+ACT-X-1974,"Companies (Appointment of Legal Advisers) Act, 1974",9,9,9,,,1.0000
+ACT-XV-1972,"Companies (Appointment of Trustees) Act, 1972",16,16,16,,,1.0000
+ACT-XIX-2017,"Companies Act, 2017",519,519,519,,,1.0000
+ACT-XII-1968,"Companies Profits (Workers Participation) Act, 1968",10,11,10,,8A,1.0000
+ACT-XIX-2010,"Competition Act, 2010",62,62,62,,,1.0000
+ORD-XXXI-1971,"Compulsory Service in the Armed Forces Ordinance, 1971",14,14,14,,,1.0000
+ACT-XXX-2017,"Compulsory Teaching of the Holy Quran Act, 2017",5,5,5,,,1.0000
+ORD-XXXVIII-2000,"COMSATS Institute of Information Technology Ordinance, 2000",27,27,27,,,1.0000
+ACT-XI-2018,"COMSATS University Islamabad Act, 2018",46,46,46,,,1.0000
+ORD-XLIV-1961,"Conciliation Courts Ordinance, 1961",21,21,21,,,1.0000
+ORD-V-2003,"Contempt of Court Ordinance, 2003",20,20,20,,,1.0000
+ACT-IX-1872,"Contract Act, 1872",271,195,195,76;77;78;79;80;81;82;83;84;85;86;87;88;89;90;91;92;93;94;95;96;97;98;99;100;101;102;103;104;105;106;107;108;109;110;111;112;113;114;115;116;117;118;119;120;121;122;123;239;240;241;242;243;244;245;246;247;248;249;250;251;252;253;254;255;256;257;258;259;260;261;262;263;264;265;266,,0.7196
+ORD-XXXII-1965,"Control of Employment Ordinance, 1965",17,17,17,,,1.0000
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",81,81,81,,,1.0000
+ORD-XXIV-2001,"Controller General of Accounts (Appointment Functions and Powers) Ordinance, 2001",13,13,13,,,1.0000
+ACT-LII-1976,"Cooperative Farming Act, 1976",57,57,57,,,1.0000
+ORD-XXXIV-1960,"Cooperative Societies (Repayment of Loans) Ordinance, 1960",8,8,8,,,1.0000
+ORD-XXXIV-1962,"Copyright Ordinance, 1962",99,99,99,,,1.0000
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",39,39,39,,,1.0000
+ACT-IX-2018,"Corporate Rehabilitation Act, 2018",43,43,43,,,1.0000
+ACT-XXXII-2016,"Corporate Restructuring Companies Act, 2016",18,25,18,,6A;6B;7A;7B;8A;8B;19,1.0000
+ORD-XIII-1978,"Corporation Employees (Special Powers) Ordinance, 1978",5,5,5,,,1.0000
+ACT-XIV-1966,"Cost and Management Accountants Act, 1966",35,35,35,,,1.0000
+ACT-XVII-2017,"Costs of Litigation Act, 2017",3,3,3,,,1.0000
+ACT-XXXVIII-1957,"Cotton Act, 1957",18,18,18,,,1.0000
+ACT-XIV-1923,"Cotton Cess Act, 1923",18,18,18,,,1.0000
+ACT-XXIII-1918,"Cotton Cloth Act, 1918",14,14,14,,,1.0000
+ORD-II-1944,"Cotton Cloth and Yarn (Contracts) Ordinance, 1944",2,2,2,,,1.0000
+ACT-XII-1925,"Cotton Ginning and Pressing Factories Act, 1925",16,16,16,,,1.0000
+ORD-XXXI-1977,"Cotton Ginning Control and Development (Repeal) Ordinance, 1977",14,14,14,,,1.0000
+ACT-XX-1926,"Cotton Industry (Statistics) Act, 1926",9,9,9,,,1.0000
+ORD-LXIV-2002,"Cotton Standardization Ordinance, 2002",21,21,21,,,1.0000
+ACT-III-1923,"Cotton Transport Act, 1923",9,9,9,,,1.0000
+ACT-XIII-2015,"Countervailing Duties Act, 2015",40,40,40,,,1.0000
+ACT-VII-1870,"Court-Fees Act, 1870",49,49,49,,,1.0000
+ACT-XLVI-2021,"COVID-19 (Prevention of Hoarding), 2021",17,16,16,17,,0.9412
+ACT-XI-2015,"Credit Bureaus Act, 2015",43,43,43,,,1.0000
+ACT-XVII-1976,"Criminal Law Amendment (Special Court) Act, 1976",14,14,14,,,1.0000
+ACT-XIV-1908,"Criminal Law Amendment Act, 1908",11,11,11,,,1.0000
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",321,324,317,3DD;5;18B;185D,19B;27A;32C;208;220;221;221A,0.9875
+ACT-X-1938,"Cutchi Memons Act, 1938",4,4,4,,,1.0000
+ACT-XVIII-1992,"Cutting of Trees (Prohibition) Act, 1992",11,11,11,,,1.0000
+ACT-VI-2026,"Daanish Schools Authority Act, 2026",22,22,22,,,1.0000
+ACT-XXII-2026,"Daanish University Islamabad Act, 2026",44,44,44,,,1.0000
+ACT-V-1953,"Dangerous Cargoes Act, 1953",12,12,12,,,1.0000
+ACT-V-2013,"Dar-ul-Madina International University Islamabad Act, 2013",39,39,39,,,1.0000
+ACT-XXVIII-2023,"Day Care Centres Act, 2023",8,8,8,,,1.0000
+ACT-XLIII-1975,"Decorations Act, 1975",7,7,7,,,1.0000
+ORD-LVI-2002,"Defamation Ordinance, 2002",16,16,16,,,1.0000
+ACT-XII-2013,"Defence Housing Authority Islamabad Act, 2013",25,25,25,,,1.0000
+ORD-IV-2026,"Defence Industrial Production and Regulatory Authority of Pakistan Ordinance, 2026",0,0,0,,,
+ORD-XIX-1969,"Defence Services (Inquiry) (Special Provisions) Ordinance, 1969",6,6,6,,,1.0000
+ACT-XLVII-2026,"Defense Forces of Pakistan Act, 2026",8,8,8,,,1.0000
+ACT-XXIII-2010,"Degree Awarding Status to Dawood College of Engineering and Technology, Karachi Act, 2010",45,45,45,,,1.0000
+ACT-XVII-1879,"Dekkhan Agriculturists Relief Act, 1879",90,90,90,,,1.0000
+ACT-XXXIV-1974,"Delimitation of Constituencies Act, 1974",11,15,11,,3A;10A;10B;12,1.0000
+ACT-XXXVII-2016,"Deposit Protection Corporation Act, 2016",44,44,44,,,1.0000
+ACT-LXXXIII-1975,"Deputy Chairman and Deputy Speaker (Salaries, Allowances and Privileges) Act, 1975",23,24,23,,19B,1.0000
+ACT-V-1917,"Destruction of Record Act, 1917",6,6,6,,,1.0000
+ORD-XXVI-1979,"Development of Industries (Federal Control) (Repeal) Ordinance, 1979",10,10,10,,,1.0000
+ACT-XIII-1949,"Development of Industries (Government Control) Act, 1949",6,6,6,,,1.0000
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",30,30,30,,,1.0000
+ACT-XIX-2025,"Digital Presence Proceeds Tax Act, 2025",15,15,15,,,1.0000
+ACT-XXI-1948,"Diplomatic and Consular Officers (Oaths and Fees) Act, 1948",9,9,9,,,1.0000
+ACT-IX-1972,"Diplomatic and Consular Privileges Act, 1972",6,6,6,,,1.0000
+ACT-XXIX-1957,"Diplomatic Immunities (Common wealth Countries Representatives), Act, 1957",8,8,8,,,1.0000
+ACT-II-1963,"Diplomatic Immunities (Conferences with Common wealth Countries) Act, 1963",6,6,6,,,1.0000
+ORD-XL-1981,"Disabled Persons (Employment and Rehabilitation) Ordinance, 1981",22,22,22,,,1.0000
+ACT-XXV-1972,"Discontinuance of Medical Reimbursement Act, 1972",4,4,4,,,1.0000
+ACT-VIII-1939,"Dissolution of Muslim Marriages Act, 1939",5,6,5,,6,1.0000
+ORD-LIV-1962,"Disturbed Areas (Special Powers) Ordinance, 1962",6,6,6,,,1.0000
+ACT-IV-1869,"Divorce Act,1869",63,63,63,,,1.0000
+ACT-XIX-1934,"Dock Labourers Act, 1934",12,12,12,,,1.0000
+ACT-IX-1974,"Dock Workers (Regulation of Employment) Act, 1974",9,9,9,,,1.0000
+ACT-X-2026,"Domestic Violence (Prevention and Protection) Act, 2026",25,25,25,,,1.0000
+ACT-XX-1966,"Dormant Funds (Administration) Act, 1966",2,2,2,,,1.0000
+ACT-V-1910,"Dourine Act, 1910",16,16,16,,,1.0000
+ACT-XLIII-1976,"Dowry and Bridal Gifts (Restriction) Act, 1976",12,12,12,,,1.0000
+ACT-XIX-1876,"Dramatic Performances Act, 1876",12,12,12,,,1.0000
+ACT-XXI-2012,"Drug Regulatory Authority Act, 2012",42,42,42,,,1.0000
+ACT-XXXI-1976,"Drugs Act, 1976",45,47,45,,9A;11A,1.0000
+ACT-XVII-1957,"Drugs and Medicines (lndemnity) Act, 1957",3,3,3,,,1.0000
+ACT-XXIV-2022,"Dyslexia Special Measures Act, 2022",11,11,11,,,1.0000
+ACT-V-2011,"Earthquake Reconstruction and Rehabilitation Authority Act, 2011",32,32,32,,,1.0000
+ACT-V-1882,"Easements Act, 1882",64,64,64,,,1.0000
+ORD-XXIII-1981,"Ehtram-e-Ramazan Ordinance, 1981",10,10,10,,,1.0000
+ACT-XXXIII-2017,"Elections Act, 2017",244,244,243,131,190A,0.9959
+ACT-IX-1910,"Electricity Act, 1910",67,67,67,,,1.0000
+ORD-XXVIII-1965,"Electricity Control Ordinance, 1965",9,9,9,,,1.0000
+ORD-LI-2002,"Electronic Transactions Ordinance, 2002",45,45,45,,,1.0000
+ACT-VI-1879,"Elephants' Preservation Act, 1879",0,10,0,,1;2;3;4;5;6;7;8;9;10,
+ORD-XVIII-1979,"Emigration Ordinance, 1979",30,31,30,,28,1.0000
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",12,12,12,,,1.0000
+ACT-XIV-1976,"Employees' Old-Age Benefits Act, 1976",55,55,55,,,1.0000
+ORD-XXII-1962,"Employees' Social Insurance Ordinance, 1962",81,81,81,,,1.0000
+ACT-XXIV-1938,"Employer's Liability Act, 1938",5,5,5,,,1.0000
+ACT-XIX-1951,"Employment (Record of Services) Act, 1951",12,12,12,,,1.0000
+ACT-V-1991,"Employment of Children Act, 1991",21,21,21,,,1.0000
+ORD-I-1943,"Enemy Agents Ordinance, 1943",18,18,18,,,1.0000
+ORD-I-1969,"Enemy Property (Continuance of Emergency Provisions) Ordinance, 1969",6,6,6,,,1.0000
+ORD-XXXIV-1977,"Enemy Property (Continuance of Emergency Provisions) Ordinance, 1977",6,3,3,2;4;6,,0.5000
+ACT-X-1991,"Enforcement of Shari'ah Act, 1991",22,22,22,,,1.0000
+ACT-XII-2020,"Enforcement of Women's Property Rights Act, 2020",12,12,12,,,1.0000
+ACT-XLIX-2026,"Environmentally Sound Management of Inventory of Hazardous Material on Ships Act, 2026",13,13,13,,,1.0000
+ACT-XXI-2016,"Equity Participation Fund (Repeal) Act, 2016",2,2,2,,,1.0000
+ORD-X-1948,"Essential Personnel (Registration) Ordinance, 1948",7,7,7,,,1.0000
+ACT-LXXIX-1976,"Esso Undertakings (Vesting) Act, 1976",21,21,21,,,1.0000
+ACT-XXVIII-2024,"Establishment of Special Court (Overseas Pakistanis Property) Act, 2024",23,23,23,,,1.0000
+ACT-XXVI-2018,"Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking (Repeal) Act, 2018 (Act No_XXVI of 2018)",2,2,2,,,1.0000
+ORD-XXXV-2000,"Establishment of the Office of Federal Tax Ombudsman Ordinance, 2000",38,38,38,,,1.0000
+PO-I-1983,"Establishment of the Office of Wafaqi Mohtasib (Ombudsman) Order, 1983",38,38,38,,,1.0000
+PK-UNDATED-ESTACODE,Estacode,0,0,0,,,
+ACT-XIV-1975,"Evacuee Property and Displaced Persons Laws (Repeal) Act, 1975",6,6,6,,,1.0000
+ACT-XIII-1975,"Evacuee Trust Properties (Management and Disposal) Act, 1975",33,33,33,,,1.0000
+ORD-XI-1983,"Ex-Employees of the Former Government of East Pakistan (Appointment to Federal Posts) Ordinance, 1983.",5,5,5,,,1.0000
+ACT-XII-1966,"Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966",4,4,4,,,1.0000
+ACT-XVI-1863,"Excise (Spirits) Act, 1863",9,9,9,,,1.0000
+ACT-VIII-1967,"Excise Duty on Minerals (Labour Welfare) Act, 1967",12,61,12,,13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51;52;53;54;55;56;57;58;59;60;61,1.0000
+ACT-XXXII-1975,"Exclusive Fishery Zone (Regulation of Fishing) Act, 1975",16,16,16,,,1.0000
+ORD-IX-1979,"Execution of the Punishment of Whipping Ordinance, 1979",7,7,7,,,1.0000
+ORD-XLVI-1981,"Exit from Pakistan (Control) Ordinance, 1981",5,5,5,,,1.0000
+ACT-VI-1908,"Explosive Substances Act,1908",8,8,8,,,1.0000
+ACT-IV-1884,"Explosives Act, 1884",27,27,27,,,1.0000
+ACT-V-2004,"Export Control on Goods, Technologies, Material and Equipment related to nuclear and Biological Weapons and their Delivery Systems Act, 2004",11,11,11,,,1.0000
+ACT-VI-1999,"Export Development Fund Act, 1999",26,26,26,,,1.0000
+ORD-IV-1980,"Export Processing Zones Authority Ordinance, 1980",28,28,28,,,1.0000
+ACT-XXII-2022,"Export-Import Bank of Pakistan Act, 2022",44,44,44,,,1.0000
+ACT-XXI-1972,"Extradition Act, 1972",24,24,24,,,1.0000
+ORD-LI-1960,"Eye Surgery (Restriction) ordinance, 1960",6,6,6,,,1.0000
+ACT-XXV-1934,"Factories Act, 1934",112,111,111,33H,,0.9911
+ACT-XIII-1855,"Fatal Accidents Act, 1855",4,4,4,,,1.0000
+ACT-LXVIII-1975,"Federal Board of Intermediate and Secondary Education Act, 1975",17,17,17,,,1.0000
+ACT-IV-2007,"Federal Board of Revenue Act, 2007",24,24,24,,,1.0000
+ACT-IV-2007-2,"Federal Board of Revenue Act, 2007 (extracted from Finance Act, 2007)",25,25,25,,,1.0000
+PO-3-2025,"Federal Constitutional Court Judges (Leave, Pension and Privileges) Order, 2025",27,27,27,,,1.0000
+ACT-II-2014,"Federal Court (Repeal) Act, 2014",2,2,2,,,1.0000
+ACT-II-1969,"Federal Employees Benevolent Fund and Group Insurance Act,1969",25,25,25,,,1.0000
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",57,71,56,45A,19A;32;33;33A;34;34A;34AA;34AB;35;36;37;38;39;40;41,0.9825
+ACT-IV-2020,"Federal Government Employees Housing Authority Act, 2020.",32,32,32,,,1.0000
+ORD-LIV-1965,"Federal Government Lands and Buildings (Recovery of Possession) Ordinance, 1965",13,13,13,,,1.0000
+ACT-VIII-1975,"Federal Investigation Agency Act (FIA), 1974",11,11,11,,,1.0000
+ACT-XXVIII-1997,"Federal Judicial Academy Act, 1997",15,15,15,,,1.0000
+ACT-LXII-1975,"Federal Ministers and Ministers of State (Salaries, Allowances and Privileges) Act, 1975",23,26,23,,10A;22A;22B,1.0000
+ACT-XIV-2013,"Federal Ombudsmen Institutional Reform Act, 2013",24,24,24,,,1.0000
+ACT-LXV-2023,"Federal Prosecution Service, Act, 2023",23,23,23,,,1.0000
+ACT-XXXIV-2021,"Federal Public Service Commission (Validation of Rules) Act, 2021",2,2,2,,,1.0000
+ORD-XLV-1977,"Federal Public Service Commission Ordinance (FPSC), 1977",11,14,11,,4A;5A;7A,1.0000
+ACT-X-1976,"Federal Supervision of Curricula Text-books and Maintenance of Standards of Education Act, 1976",7,7,7,,,1.0000
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",0,44,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44,
+ORD-CXIX-2002,"Federal Urdu University of Arts, Sciences and Technology, Islamabad Ordinance, 2002",44,44,44,,,1.0000
+ACT-IV-2024,"Federal Ziauddin University Act, 2024",38,38,38,,,1.0000
+ACT-LXXVII-1976,"Fee-Charging Employment Agencies (Regulation) Act, 1976",12,12,12,,,1.0000
+ACT-XVII-1878,"Ferries Act, 1878",38,38,38,,,1.0000
+ORD-XXV-2001,"Finance Ordinance, 2001",0,5,0,,1;2;3;4;7,
+ORD-XLVI-2001,"Financial Institutions (Recovery of Finances) Ordinance, 2001",30,30,30,,,1.0000
+ACT-XXXI-2016,"Financial Institutions (Secured Transactions) Act, 2016",73,76,73,,56A;56B;65A,1.0000
+ACT-VI-2005,"Fiscal Responsibility and Debt Limitation Act, 2005",19,19,19,,,1.0000
+ACT-IV-1897,"Fisheries Act, 1897",7,7,7,,,1.0000
+ORD-XXIX-1977,"Flour Milling Control and Development (Repeal) Ordinance, 1977",14,14,14,,,1.0000
+ORD-XXVII-1978,"Flying Clubs (Appointment of Administrators) Ordinance, 1978",9,9,9,,,1.0000
+ACT-XXX-2018,"Foreign Assets (Declaration and Repatriation) Act, 2018",16,16,16,,,1.0000
+ACT-LXXIX-1975,"Foreign Cultural Associations (Regulation of Functioning) Act, 1975",17,17,17,,,1.0000
+ORD-L-2001,"Foreign Currency Accounts (Protection) Ordinance, 2001",6,6,6,,,1.0000
+ACT-XXII-1972,"Foreign Exchange (Prevention of Payments) Act, 1972",8,8,8,,,1.0000
+ACT-IV-1998,"Foreign Exchange (Temporary Restrictions) Act, 1998",5,5,5,,,1.0000
+ACT-VII-1947,"Foreign Exchange Regulation Act, 1947",42,42,42,,,1.0000
+ACT-XXXV-2022,"Foreign Investment (Promotion and Protection) Act, 2022",16,16,16,,,1.0000
+ACT-XLII-1976,"Foreign Private Investment (Promotion and Protection) Act, 1976",12,12,12,,,1.0000
+ACT-XXXI-1946,"Foreigners Act, 1946",23,23,23,,,1.0000
+ACT-XVI-1927,"Forest Act, 1927",88,88,88,,,1.0000
+ORD-LXXXVIII-2002,"Foundation University Ordinance, 2002",30,30,30,,,1.0000
+ORD-XXVI-1959,"Frontier Corps Ordinance, 1959",27,27,27,,,1.0000
+ACT-LX-1973,"Funds Vesting in the President (Transfer) Act, 1973",2,2,2,,,1.0000
+ACT-XIV-2016,"Futures Market Act, 2016",124,124,124,,,1.0000
+ACT-XI-2016,Gas (Theft Control and Recovery) Act. 2016,31,31,31,,,1.0000
+ACT-IV-2015,"Gas Infrastructure Development Cess Act, 2015",10,10,10,,,1.0000
+ACT-X-1897,"General Clauses Act, 1897",37,37,37,,,1.0000
+ACT-XIV-2011,"General Statistics (Recorganization) Act, 2011",63,63,63,,,1.0000
+ACT-XIV-1936,"Geneva Convention Implementing Act, 1936",5,6,5,,6,1.0000
+ACT-XVIII-2020,"Geographical Indications (Registration and Protection) Act, 2020",58,58,58,,,1.0000
+ACT-XVI-2026,"Ghurki Institute of Science and Technology Act, 2026",45,45,45,,,1.0000
+ACT-XIII-1899,"Glanders and Farcy Act,1899",17,17,17,,,1.0000
+ACT-XVII-2013,"Global Climate-Change Impact Studies Centre Act, 2013",25,25,25,,,1.0000
+ACT-IV-1899,"Government Buildings Act,1899",4,4,4,,,1.0000
+ACT-XV-1895,"Government Grants Act, 1895",3,3,3,,,1.0000
+PK-1892-GOVERNMENT-MANAGEMENT-OF-PRIVATE-ESTATES-ACT-1892,"Government Management of Private Estates Act, 1892",0,0,0,,,
+ACT-X-1892,"Government Management of Private Estates Act, 1892",9,9,9,,,1.0000
+ACT-V-1873,"Government Savings Banks Act, 1873",14,14,14,,,1.0000
+ACT-III-1893,"Government Tenants (North-West Frontier) Act, 1893",9,9,9,,,1.0000
+ACT-III-1926,"Government Trading Taxation Act, 1926",2,2,2,,,1.0000
+ACT-VIII-1890,"Guardians and Wards Act, 1890",55,55,55,,,1.0000
+ACT-LI-2023,"Gun and Country Club Act, 2023",16,16,16,,,1.0000
+ORD-LXXVII-2002,"Gwadar Port Authority Ordinance, 2002",77,77,77,,,1.0000
+ORD-XXXVII-1960,"Gwadur (Application of Central Laws) Ordinance, 1960",3,3,3,,,1.0000
+ACT-XIV-1879,"Hackney-carriage Act, 1879",10,10,10,,,1.0000
+ACT-XVII-2024,"Hajj and Umrah (Regulation) Act, 2024",31,31,31,,,1.0000
+ACT-XXIV-2018,"Health Services Academy (Restructuring) Act, 2018",45,45,45,,,1.0000
+ORD-LXII-2002,"Health Services Academy Ordinance, 2002",0,20,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20,
+ACT-XII-1997,"Heavy Industries Taxila Board Act (HIT), 1997",15,15,15,,,1.0000
+ACT-LXVIII-1973,"High Treason (Punishment) Act, 1973",3,3,3,,,1.0000
+ORD-LIII-2002,"Higher Education Commission (HEC) Ordinance, 2002",22,22,22,,,1.0000
+ACT-XV-1916,"Hindu Disposition of Property Act, 1916",5,5,5,,,1.0000
+ACT-XXX-1930,"Hindu Gains of Learning Act, 1930",4,4,4,,,1.0000
+ACT-XII-1928,"Hindu Inheritance (Removal of Disabilities) Act, 1928",3,3,3,,,1.0000
+ACT-VII-2017,"Hindu Marriage Act, 2017",25,25,25,,,1.0000
+ACT-XXVIII-1946,"Hindu Marriage Disabilities Removal Act, 1946",2,2,2,,,1.0000
+ACT-XIX-1946,"Hindu Married Women's Right to Separate Residence and Maintenance Act, 1946",3,3,3,,,1.0000
+ACT-XV-1856,"Hindu Widows´ Re-marriage Act, 1856",7,7,7,,,1.0000
+ACT-XVIII-1937,"Hindu Women s Rights to Property Act, 1937",5,5,5,,,1.0000
+ACT-XXV-2018,"House Building Finance Corporation (Repeal) Act, 2018 (Act No_XXV of 2018)",2,2,2,,,1.0000
+ACT-XXXI-2021,"Hyderabad Institute for Technology and Management Sciences Act, 2021",38,40,38,,18;27,1.0000
+ACT-I-2006,"Hydrocarbon Development Institute of Pakistan Act,2006",24,24,24,,,1.0000
+ACT-LXV-1973,"Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973",36,36,36,,,1.0000
+ACT-XVIII-2021,"Ibadat International University, Islamabad Act, 2021",46,46,46,,,1.0000
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",3,60,3,,4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51;52;53;54;55;56;57;58;59;60,1.0000
+ACT-XXXV-2020,"ICT Rights of Persons with Disability Act, 2020",36,36,36,,,1.0000
+PK-2020-ICT-RIGHTS-OF-PERSONS-WITH-DISABILITY-ACT-2020,"ICT Rights of Persons with Disability Act, 2020.",0,36,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36,
+ACT-XXXIII-1920,"identification of Prisoners Act, 1920",9,9,9,,,1.0000
+ACT-XI-2005,"Illegal Dispossession Act, 2005",10,10,10,,,1.0000
+ORD-VII-1984,"Import of Goods (Development Surcharge) Ordinance, 1984.",3,3,3,,,1.0000
+ACT-III-1967,"Import of Goods (Price Equalization Surcharge) Act, 1967",9,9,9,,,1.0000
+ACT-XXXIX-1950,"Imports and Exports (Control) Act, 1950",14,14,14,,,1.0000
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",454,432,432,4A;17;59C;64A;64AB;65H;100F;113A;148A;156B;230E;232;234A;235B;236CA;236D;236E;236F;236J;236R;236U;236X,,0.9515
+ACT-XII-1963,"Indecent Advertisements prohibition Act, 1963",13,14,13,,14,1.0000
+ACT-XXII-1992,"Indus River System Authority Act, 1992",22,22,22,,,1.0000
+ORD-VI-1968,"Industrial and Commercial Employment (Standing Orders) Ordinance, 1968",11,11,11,,,1.0000
+ACT-XII-2011,"Industrial Development Bank of Pakistan (Reorganization and Conversion) Act, 2011",15,15,15,,,1.0000
+ACT-X-2012,"Industrial Relations Act, 2012",91,91,91,,,1.0000
+ACT-XIX-1942,"Industrial Statistics Act, 1942",12,12,12,,,1.0000
+ACT-XII-2004,"Injured Persons (Medical Aid) Act, 2004",14,14,14,,,1.0000
+ACT-I-1917,"Inland Mechanically Propelled Vessels Act, 1917",87,104,87,,19B;19C;19D;19E;19F;19G;19H;19I;19J;19K;19L;19M;19N;19O;19P;19Q;19R,1.0000
+ACT-III-1909,"Insolvancy (Karachi Division) Act,1909",128,128,128,,,1.0000
+ORD-XXXVII-1981,"Inspection Agencies (Registration and Regulation) Ordinance, 1981",10,10,10,,,1.0000
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",45,45,45,,,1.0000
+ACT-XV-2026,"Institute of Management, Sciences and Technology Act, 2026",43,43,43,,,1.0000
+ACT-XXIX-2018,"Institute Of Science And Technology Bahawalpur Act, 2018",40,40,40,,,1.0000
+ACT-XI-2010,"Institute of Space Technology Act, 2010",43,43,43,,,1.0000
+ACT-XXII-2012,"Intellectual Property Organization of Pakistan Act, 2012",39,39,39,,,1.0000
+ACT-XIII-2023,"Inter-Boards Coordination Commission Act, 2023",22,22,22,,,1.0000
+ACT-XXX-2022,"Inter-Governmental Commercial Transactions Act, 2022",10,10,10,,,1.0000
+ACT-XXXII-1839,Interest Act 1839,1,1,1,,,1.0000
+ACT-XXIV-2021,"International Court of Justice (Review and Re-consideration) Act, 2021",5,5,5,,,1.0000
+ORD-XX-1960,"International Development Association Ordinance, 1960",5,5,5,,,1.0000
+ACT-XXVIII-1956,"International Finance Corporation Act, 1956",5,5,5,,,1.0000
+ACT-XIV-2022,"International Institute of Science, Arts and Technology Act, 2022",46,46,46,,,1.0000
+ORD-XXX-1985,"International Islamic University Ordinance, 1985",51,51,51,,,1.0000
+ACT-XLIII-1950,"International Monetary Fund (IMF) and Bank Act , 1950",8,8,8,,,1.0000
+ACT-I-2013,"Investigation for fair Trial Act, 2013",39,39,39,,,1.0000
+ORD-IV-1966,"Investment Corporation of Pakistan Ordinance, 1966",36,36,36,,,1.0000
+ORD-XXVI-1962,"Iqbal Academy Ordinance, 1962",24,24,24,,,1.0000
+ORD-III-1966,"Islamabad (Preservation of Landscape) Ordinance, 1966",15,15,15,,,1.0000
+ACT-XXXV-2026,"Islamabad Capital Territory (Prohibition of Plastic Book Covers) Act, 2026",6,6,6,,,1.0000
+ORD-CXVIII-2002,"Islamabad Capital Territory Agricultural Produce Markets Ordinance, 2002",41,41,41,,,1.0000
+ACT-XXV-2021,"Islamabad Capital Territory Charities Registration, regulation and Facilitation Act, 2021",27,27,27,,,1.0000
+ACT-XI-2025,"Islamabad Capital Territory Child Marriage Restraint Act, 2025",13,13,13,,,1.0000
+ACT-XXI-2018,"Islamabad Capital Territory Child Protection Act, 2018",30,31,30,,1,1.0000
+ACT-XXV-2022,"Islamabad Capital Territory Domestic Workers Act, 2022",36,36,36,,,1.0000
+ACT-L-2021,"Islamabad Capital Territory Food Safety Act, 2021",47,47,47,,,1.0000
+ORD-II-2026,"Islamabad Capital Territory Local Government (Amendment) Ordinance, 2026",0,12,0,,1;2;3;4;5;6;7;8;10;12;15;16,
+ACT-X-2015,"Islamabad Capital Territory Local Government Act, 2015",134,134,134,,,1.0000
+ACT-XI-2013,"Islamabad Capital Territory Private Education Institution (Registration and Regulation) Act, 2013",24,24,24,,,1.0000
+ACT-XLIX-2021,"Islamabad Capital Territory Prohibition of Corporal Punishment Act, 2021",8,8,8,,,1.0000
+ACT-III-2023,"Islamabad Capital Territory Prohibition of Interest of Private Loans Act, 2023",18,18,18,,,1.0000
+ORD-VI-2026,"Islamabad Capital Territory Safe City Camera and Surveillance Infrastructure (Protection and Recovery of Penalty) Ordinance, 2026",0,6,0,,1;2;3;4;5;6,
+ACT-IX-2021,"Islamabad Capital Territory Senior Citizens Act, 2021",28,28,28,,,1.0000
+ORD-XXX-2000,"Islamabad Capital Territory Shops, Business and Industrial Establishments (Security) Ordinance, 2000",5,5,5,,,1.0000
+ACT-XXV-2020,"Islamabad Capital Territory Trust Act, 2020.",112,112,112,,,1.0000
+ACT-XXIX-2020,"Islamabad Capital Territory Waqf Properties Act, 2020",29,29,29,,,1.0000
+ORD-XXXIII-1978,"Islamabad Club (Administration) Ordinance, 1978",11,12,11,,6A,1.0000
+ACT-III-1995,"Islamabad Consumers Protection Act, 1995",13,13,13,,,1.0000
+ACT-XXIII-2018,"Islamabad Healthcare Regulation Act, 2018 (Act No_ XXIII of 2018)",51,51,51,,,1.0000
+ACT-XVII-2010,"Islamabad High Court Act, 2010",16,16,16,,,1.0000
+ACT-XVI-2024,"Islamabad Nature Conservation and Wildlife Management Act, 2024",41,41,41,,,1.0000
+ACT-I-2021,"Islamabad Real Estate (Regulation and Development) Act, 2020.",88,88,88,,,1.0000
+ORD-XIII-1984,"Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) Ordinance, 1984",12,12,12,,,1.0000
+ORD-IV-2001,"Islamabad Rent Restriction Ordinance, 2001",33,33,33,,,1.0000
+ACT-V-2016,"Islamabad Subordinate Judiciary Service Tribunal Act, 2016",10,10,10,,,1.0000
+ORD-LXXIII-2002,"Islamabad Transfusion of Safe Blood Ordinance, 2002",13,13,13,,,1.0000
+ACT-I-2024,"Islamabad University of Health Sciences and Emerging Technologies, Islamabad Act, 2024",40,40,40,,,1.0000
+ORD-CII-2002,"Islambad Capital Territory Local Government Elections Ordinance, 2002",3,3,3,,,1.0000
+ORD-VI-1978,"Islamic Development Bank Ordinance, 1978",6,6,6,,,1.0000
+ORD-III-1961,"Jammu and Kashmir (Administration of property) Ordinance, 1961",7,13,7,,3A;3B;3C;5A;5B;5C,1.0000
+ACT-XVIII-1850,"Judicial Officers´ Protection Act, 1850",1,1,1,,,1.0000
+ORD-XXXI-1983,"Jute (Repeal) Ordinance, 1983",2,2,2,,,1.0000
+ACT-XXII-2018,"Juvenile Justice System Act, 2018",25,25,25,,,1.0000
+ACT-XXVII-2023,"Kalam Bibi International Women Institute Bannu Act, 2023",46,46,46,,,1.0000
+ORD-XVII-1999,"Karachi Electric Supply Corporation (Removal from Service) Ordinance, 1999",2,2,2,,,1.0000
+ACT-LVII-1952,"Karachi Electricity Control Act, 1952",12,12,12,,,1.0000
+ACT-XXVII-1953,"Karachi Essential Articles (Price Control and Antl-Hoarding) Act, 1953",18,18,18,,,1.0000
+ACT-LXV-1950,"Karachi Hotels and Lodging-houses (Control) Act, 1950",23,23,23,,,1.0000
+ORD-LXXXIV-2002,"Karachi Port Security Force Ordinance, 2002",19,19,19,,,1.0000
+ACT-VI-1886-2,"Karachi Port Trust Act, 1886",109,118,109,,29A;29B;37A;59D;69D;79B;89;90;91,1.0000
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",28,29,28,,3,1.0000
+ACT-XII-1880,"Kazis Act, 1880",4,4,4,,,1.0000
+ACT-XXXIX-2025,"King Hamad University of Nursing and Associated Medical Sciences Act, 2025",56,56,56,,,1.0000
+ORD-XVI-1982,"Korangi Fisheries Harbour Authority Ordinance, 1982",33,33,33,,,1.0000
+ACT-XXIV-1930,"Lac Cess Act, 1930",13,13,13,,,1.0000
+ACT-XVIII-1885,"Land Acquisition (Mines) Act, 1885",17,17,17,,,1.0000
+ACT-I-1894,"Land Acquisition Act, 1894",60,60,60,,,1.0000
+ACT-XI-1952,"Land Control (Karachi Division) Act, 1952",24,24,24,,,1.0000
+ACT-XIX-1883,"Land Improvement Loans Act, 1883",12,12,12,,,1.0000
+ACT-II-1977,"Land Reforms Act, 1977",35,35,35,,,1.0000
+ORD-XXIX-1978,"Land Reforms Regulation (Validation of Orders) Ordinance, 1978",2,2,2,,,1.0000
+ACT-VIII-1892,"Lansdowne Bridge Act, 1892",3,3,3,,,1.0000
+ORD-XIV-1979,"Law and Justice Commission of Pakistan Ordinance, 1979",13,13,13,,,1.0000
+ORD-XIV-1979-2,"Law Commission Ordinance, 1979",13,13,13,,,1.0000
+ORD-XII-1972,"Law Reforms Ordinance, 1972",5,5,5,,,1.0000
+ACT-XVIII-1875,"Law Reports Act, 1875",8,8,8,,,1.0000
+ACT-XV-1874,"Laws Local Extent Act, 1874",9,9,9,,,1.0000
+ACT-XII-2023,"Lawyers Welfare and Protection Act, 2023",17,17,17,,,1.0000
+ACT-XVI-2020,"Legal Aid and Justice Authority Act, 2020",26,26,26,,,1.0000
+ACT-XXI-1926,"Legal Practitioners (Fees) Act, 1926",6,6,6,,,1.0000
+ACT-XXXV-1973,"Legal Practitioners and Bar Councils Act, 1973",82,83,82,,46A,1.0000
+ACT-XII-1855,"Legal Representatives´ Suits Act, 1855",2,2,2,,,1.0000
+ORD-XXII-1977,"Legal Tender (Inscribed Notes) Ordinance, 1977",3,3,3,,,1.0000
+ACT-III-1898,"Lepers Act, 1898",19,19,19,,,1.0000
+ACT-VI-2020,"Letters of Administration and Succession Certificates Act, 2020",13,13,13,,,1.0000
+PO-10-1972,"Life Insurance (Nationalisation) Order, 1972",52,50,50,40B;50,,0.9615
+ACT-XVII-1927,"Lighthouse Act, 1927",22,22,22,,,1.0000
+ACT-XVIII-1965,"Limitation (Emergency and War Conditions) Act, 1965",4,4,4,,,1.0000
+ACT-IX-1908,"Limitation Act, 1908",30,32,30,,31;32,1.0000
+ACT-XV-2017,"Limited Liability Partnership Act, 2017",55,55,55,,,1.0000
+ORD-CIII-2002,"Listed Companies (Substantial Acquisition of Voting Shares and Takes-Overs) Ordinance, 2002",33,33,33,,,1.0000
+ORD-XXVII-1985,"Literacy Ordinance, 1985",4,4,4,,,1.0000
+ACT-XLII-1973,"Loans for Agricultural, Commercial and Industrial Purposes Act, 1973",6,6,6,,,1.0000
+ACT-IX-1914,"Local Authorities Loans Act, 1914",9,9,9,,,1.0000
+ACT-I-1919,"Local Authorities Pensions and Gratuities Act, 1919",5,5,5,,,1.0000
+ACT-XVIII-1921,"Maintenance Orders Enforcement Act, 1921",12,12,12,,,1.0000
+ACT-IX-1875,"Majority Act, 1875",4,4,4,,,1.0000
+ACT-LXIV-1975,"Malaria Eradication Board (Repeal) Act, 1975",2,2,2,,,1.0000
+ORD-II-1979,"Managed Cement Establishments (Payment to Corporation) Ordinance, 1979",6,6,6,,,1.0000
+ACT-V-1938,"Manoeuvres, Field Firing and Artillery Practice Act, 1938",13,14,13,,10A,1.0000
+ACT-XXII-2018-2,"Marine Insurance Act, 2018",96,96,96,,,1.0000
+ACT-X-1994,"Maritime Security Agency, Act, 1994",20,20,20,,,1.0000
+ORD-LXXXIX-2002,"Marketing Of Petroleum Products (Federal Control) (Repeal) Ordinance, 2002",7,7,7,,,1.0000
+ORD-III-1999,"Marriage Functions (Ostentatious Displays) Ordinance, 1999",0,0,0,,,
+ORD-II-2000,"Marriage Functions (Prohibition of Ostentatious Displays and Wasteful Expenses) Ordinance, 2000",7,7,7,,,1.0000
+ACT-II-1892,"Marriages Validation Act, 1892",6,6,6,,,1.0000
+ACT-III-1874,"Married Women's Property Act, 1874",10,10,10,,,1.0000
+ACT-VI-1989,"Martial Law Regulation No. 60 (Repeal) Act, 1989",1,2,1,,2,1.0000
+ACT-XXXI-2023,"Maternity and Paternity Leave Act, 2023",8,8,8,,,1.0000
+ACT-II-1889,"Measures of Length Act, 1889",7,7,7,,,1.0000
+ORD-XXVI-1982,"Medical and Dental Degrees Ordinance, 1982",10,10,10,,,1.0000
+ORD-XIII-1961,"Medical Colleges (Governing Bodies) Ordinance, 1961",9,9,9,,,1.0000
+ACT-XVI-1992,"Medical Officers (Regularization of Appointments) Act, 1992",4,4,4,,,1.0000
+ORD-IV-1960,"Medical Qualifications (Information) Ordinance, 1960",5,5,5,,,1.0000
+ACT-XXXIV-2020,"Medical Tribunal Act, 2020.",16,16,16,,,1.0000
+ACT-XX-2023,"Members of Majlis-e-Shoora (Parliament) Immunities and Privileges Act, 2023",11,11,11,,,1.0000
+ACT-XXVII-1974,"Members of Parliament (Salaries and Allowances) Act, 1974",22,22,22,,,1.0000
+ACT-XIX-1976,"Members of Parliament and Provincial Assemblies (Exemption of Advisers from Disqualification) Act, 1976",3,3,3,,,1.0000
+ACT-XLII-2016,"Members of the Election Commission (Salary, Allowances, Perks and Privileges) Act, 2016",5,5,5,,,1.0000
+ORD-IX-1963,"Members Of The National Assembly (Exemption From Preventive Detention And Personal Appearance) Ordinance, 1963",4,4,4,,,1.0000
+ORD-VIII-2001,"Mental Health Ordinance, 2001",61,61,61,,,1.0000
+ACT-IV-1889,"Merchandise Marks Act, 1889",23,21,21,10;11,,0.9130
+ACT-XI-1855,"Mesne Profits and Improvements Act, 1855",2,3,2,,3,1.0000
+ACT-I-1889,"Metal Tokens Act, 1889",9,9,9,,,1.0000
+ORD-LV-2001,"Microfinance Institutions Ordinance, 2001",36,36,36,,,1.0000
+ORD-XVII-1962,"Military College of Engineering, Risalpur (Degree) Ordinance, 1962",13,13,13,,,1.0000
+ACT-IV-1923,"Mines Act, 1923",75,75,75,,,1.0000
+ACT-XIX-1941,"Mines Maternity Benefit Act, 1941",18,18,18,,,1.0000
+ORD-XX-1969,"Minimum Wages for Unskilled Workers Ordinance, 1969.",8,8,8,,,1.0000
+ORD-XXXIX-1961,"Minimum Wages Ordinance, 1961",16,18,16,,16;18,1.0000
+ORD-XXXI-1980,"Modaraba Companies and Modaraba (Floatation and Control) Ordinance, 1980",44,46,44,,41A;41B,1.0000
+ORD-XLIII-1979,"Motion Pictures Ordinance, 1979",21,21,21,,,1.0000
+ORD-V-1942,"Motor Vehicles (Drivers) Ordinance, 1942",0,0,0,,,
+ACT-IV-1939,"Motor Vehicles Act, 1939",21,21,21,,,1.0000
+ACT-VI-1942,"Multi-unit Co-operative Societies Act, 1942",7,7,7,,,1.0000
+ACT-XI-1881,"Municipal Taxation Act, 1881",7,7,7,,,1.0000
+ORD-VIII-1961,"Muslim Family Laws Ordinance, 1961",13,13,13,,,1.0000
+ACT-XLII-1923,"Mussalman Wakaf Act, 1923",13,13,13,,,1.0000
+ACT-VI-1913,"Mussalman Wakf Validating Act, 1913",5,5,5,,,1.0000
+ACT-XXII-2020,"Mutual Legal Assistance (Criminal Matters) Act, 2020",26,26,26,,,1.0000
+ACT-VII-2013,"My University Islamabad Act, 2013",35,35,35,,,1.0000
+ORD-XVIII-1999,"National Accountability Ordinance, 1999",57,57,57,,,1.0000
+ACT-IV-2026,"National Agri-trade and Food Safety Authority Act, 2026",43,43,43,,,1.0000
+ACT-XVIII-1976,"National and Provincial Assemblies (Elections to Reserved Seats) Act, 1976",56,57,56,,57,1.0000
+ACT-LIII-2023,"National Anti-Money Laundering and Counter Financing of Terrorism Authority Act, 2023",23,23,23,,,1.0000
+ACT-VI-1993,"National Archives Act, 1993",13,13,13,,,1.0000
+ACT-VII-2018,"National Assembly Secretariat Employees Act, 2018",31,31,31,,,1.0000
+ORD-XIX-1949,"National Bank of Pakistan (NBP) Ordinance, 1949",33,34,33,,26A,1.0000
+ACT-XIX-1972,"National Book Foundation Act, 1972",9,9,9,,,1.0000
+ACT-XIV-2018,"National Civic Education Commission Act, 2018",11,11,11,,,1.0000
+ACT-XXVII-2021,"National College of Arts Institute Act, 2021",43,43,43,,,1.0000
+ORD-XXVIII-1985,"National College of Arts Ordinance, 1985",20,20,20,,,1.0000
+ACT-V-2010,"National Command Authority (NCA) Act, 2010",23,23,23,,,1.0000
+ORD-XXIX-2002,"National Commission For Human Development Ordinance, 2002",23,23,23,,,1.0000
+ACT-XVI-2012,"National Commission for Human Rights Act, 2012",34,34,34,,,1.0000
+ACT-XL-2025,"National Commission for Minorities Rights Act, 2025",35,35,35,,,1.0000
+ACT-XXXII-2017,"National Commission on the Rights of Child Act, 2017",23,23,23,,,1.0000
+ACT-VIII-2012,"National Commission on the Status of Women Act, 2012",23,23,23,,,1.0000
+ACT-XIX-2013,"National Counter Terrorism Authority (NaCTA) Act, 2013",24,23,23,20,,0.9583
+ORD-VIII-2000,"National Database and Registration Authority Ordinance (NADRA), 2000",51,51,51,,,1.0000
+ACT-XIII-2011,"National Defense University Act (NDU) , 2011",44,44,44,,,1.0000
+ORD-XXXIX-1980,"National Development Volunteer Programme (Repeal) Ordinance, 1980",2,2,2,,,1.0000
+ACT-XXIV-2010,"National Disaster Management (NDM) Act, 2010",48,48,48,,,1.0000
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",18,18,18,,,1.0000
+ACT-XXX-2016,"National Energy Efficiency and Conservation Act, 2016",28,28,28,,,1.0000
+ACT-VII-2025,"National Excellence Institute Act, 2025",43,43,43,,,1.0000
+ACT-XXXVII-2024,"National Forensics Agency Act, 2024",26,26,26,,,1.0000
+ACT-VIII-1994,"National Fund for Cultural Heritage Act, 1994",10,10,10,,,1.0000
+ACT-LXI-1973,"National Guards Act, 1973",43,43,43,,,1.0000
+ACT-XI-1991,"National Highway Authority (NHA) Act, 1991",33,33,33,,,1.0000
+ORD-XL-2000,"National Highways Safety Ordinance, 2000",99,99,99,,,1.0000
+ACT-XVII-2022,"National Information Technology Board (NITB) Act, 2022",29,29,29,,,1.0000
+ORD-I-1979,"National Institute of Cardiovascular Diseases (Administration) Ordinance, 1979",22,22,22,,,1.0000
+ORD-III-1979,"National Institute of Electronics Ordinance, 1979",19,19,19,,,1.0000
+ORD-LIV-2002,"National Institute of Folk and Traditional Heritage (Lok Virsa), Ordinance, 2002",24,24,24,,,1.0000
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",34,34,34,,,1.0000
+ACT-III-2007,"National Institute of Oceanography Act, 2007",29,29,29,,,1.0000
+ACT-VI-2025,"National Institute of Technology Act, 2025",48,48,48,,,1.0000
+ORD-XXXVII-2000,"National Insurance Corporation (Reorganization) Ordinance, 2000",9,9,9,,,1.0000
+ORD-VII-1965,"National Investment (Unit) Trust Ordinance, 1965",9,9,9,,,1.0000
+ORD-LXXI-2002,"National Judicial (Policy Making) Committee Ordinance, 2002",9,9,9,,,1.0000
+ACT-LII-2023,"National Logistics Corporation Act, 2023",30,30,30,,,1.0000
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",26,26,26,,,1.0000
+ACT-XIV-1972,"National Press Trust (Appointment of Chairman) Act, 1972",5,5,5,,,1.0000
+ACT-XV-2022,"National Rahmatul-Lil-Aalameen Wa Khatamun Nabiyyin Authority Act, 2022",23,23,23,,,1.0000
+ORD-XCIX-2002,"National School of Public Policy Ordinance, 2002",20,20,20,,,1.0000
+ACT-I-2004,"National Security Council Act, 2004",9,9,9,,,1.0000
+ACT-VIII-2018,"National Skills University Islamabad Act, 2018",43,43,43,,,1.0000
+ORD-XXXIII-1980,"National Sports Trust (Repeal) Ordinance, 1980",2,2,2,,,1.0000
+ACT-XII-2015,"National Tariff Commission Act, 2015",30,30,30,,,1.0000
+ORD-CXXIV-2002,"National Textile University Ordinance, 2002",23,24,23,,19,1.0000
+ORD-IX-1980,"National Training Ordinance, 1980",16,16,16,,,1.0000
+ORD-XXIII-2000,"National University of Computer and Emerging Sciences Ordinance, 2000",25,25,25,,,1.0000
+ACT-XVII-2015,"National University of Medical Sciences Act, 2015",32,32,32,,,1.0000
+ORD-XVIII-2000,"National University of Modern Languages Ordinance, 2000",0,36,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37,
+ACT-XV-2023,"National University of Pakistan Act, 2023",47,46,46,49,,0.9787
+ACT-XX-1997,"National University of Science and Technology Act (NUST) , 1997",27,27,27,,,1.0000
+ACT-VI-2018,"National University of Technology Act, 2018",32,32,32,,,1.0000
+ACT-XV-2011,"National Vocational and Technical Training Commission (NAVTTC) Act, 2011",23,23,23,,,1.0000
+ORD-XVIII-2001,"National Zakat Foundation (Merger in Bait-ul-Mal) Ordinance, 2001",4,4,4,,,1.0000
+ORD-I-1967,"Natural Gas (Development Surcharge) Ordinance, 1967",8,8,8,,,1.0000
+ORD-I-2000,"Natural Gas Regulatory Authority Ordinance, 2000",0,19,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19,
+ACT-VII-1926,"Naturalization Act, 1926",18,18,18,,,1.0000
+ACT-VII-1923,"Naval Armaments Act, 1923",14,14,14,,,1.0000
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",60,60,60,,,1.0000
+ACT-XXVI-1881,"Negotiable Instruments Act, 1881",168,168,168,,,1.0000
+ORD-I-1983,"Net work Analyser Study Centre (Transfer to WAPD) Ordinance, 1983",4,4,4,,,1.0000
+ACT-XIX-2025-2,"New Energy Vehicles Adoption Levy Act, 2025",7,7,7,,,1.0000
+ACT-LVIII-1973,"Newspaper Employees (Conditions of Service) Act, 1973",30,30,30,,,1.0000
+ORD-XI-1971,"Newsprint Control Ordinance, 1971",12,12,12,,,1.0000
+ACT-XIII-2012,"NFC Institute of Engineering and Technology Multan Act, 2012",44,44,44,,,1.0000
+ACT-XXI-2026,"Nippon Institute of Advanced Sciences Act, 2026",44,44,44,,,1.0000
+ORD-LVIII-2000,"Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000",20,20,20,,,1.0000
+ACT-XIII-1915,"North-West Frontier Constabulary Act, 1915",24,23,23,17A,,0.9583
+ORD-XIX-1961,"Notaries Ordinance, 1961",16,15,15,3,,0.9375
+ACT-X-1873,"Oath Act, 1873",16,16,16,,,1.0000
+ACT-XVI-1881,"Obstructions in Fairways Act, 1881",13,13,13,,,1.0000
+ACT-XIV-2025,"Off the Grid (Captive Power Plants) Levy Act, 2025",10,10,10,,,1.0000
+ORD-VIII-1979,"Offence of Qazf (Enforcement of Hadd) Ordinance, 1979",20,17,17,4;6;19,,0.8500
+ORD-VII-1979,"Offence of Zina (Enforcement of Hudood) Ordinance,1979",22,14,14,11;12;13;14;15;16;18;19,,0.6364
+ORD-VI-1979,"Offences Against Property (Enforcement of Hudood) Ordinance, 1979",25,26,25,,5,1.0000
+ORD-IX-1984,"Offences in Respect of Banks (Special Courts) Ordinance, 1984",13,13,13,,,1.0000
+ACT-XIX-1923,"Official Secrets Act, 1923",19,19,19,,,1.0000
+ACT-II-1913,"Official Trustee's Act, 1913",34,34,34,,,1.0000
+ORD-XXVIII-2001,"Oil and Gas Development Corporation (Re-Organization) Ordinance, 2001",7,7,7,,,1.0000
+ORD-V-2026,"Oil and Gas Regulatory Authority (Amendment) Ordinance, 2026",0,3,0,,1;2;3,
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",49,49,49,,,1.0000
+ACT-IX-1946,"Oil Seeds Committee Act, 1946",19,20,19,,17A,1.0000
+ACT-XV-1977,"Organization of the Islamic Conference (Immunities and Privileges) Act, 1977",5,5,5,,,1.0000
+ACT-XVI-2021,"PAF Air War College Institute Act, 2021",44,44,44,,,1.0000
+ACT-XLVII-1950,"Pakistan (Army and Air Force) Reserves Act, 1950",9,9,9,,,1.0000
+ORD-XII-1948,"Pakistan (Exchange of Prisoners) Ordinance, 1948",19,19,19,,,1.0000
+ACT-IV-2013,"Pakistan Academy of Letters' Act, 2013",24,24,24,,,1.0000
+ORD-XXVIII-2000,"Pakistan Aeronautical Complex Board Ordinance, 2000",15,15,15,,,1.0000
+ORD-XXXVIII-1981,"Pakistan Agricultural Research Council Ordinance, 1981",34,34,34,,,1.0000
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",219,217,217,205;206,,0.9909
+ACT-L-2023,"Pakistan Air Safety Investigation Act, 2023",43,43,43,,,1.0000
+ACT-XLV-2023,"Pakistan Airports Authority Act, 2023",72,73,72,,17A,1.0000
+ORD-XLIX-1979,"Pakistan Animal Quarantine (Import and Export of Animals and Animal Products) Ordinance, 1979",14,15,14,,15,1.0000
+ACT-XXXVI-1952,"Pakistan Armed Forces Nursing Service Act, 1952",11,11,11,,,1.0000
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",30,30,30,,,1.0000
+ACT-XXXIX-1952,"Pakistan Army Act, 1952",211,212,210,176AA,9A;15A,0.9953
+ORD-XVII-1965,"Pakistan Atomic Energy Commission Ordinance (PAEC), 1965",26,24,24,8;9,,0.9231
+ACT-I-1992,"Pakistan Bait-ul-Maal Act, 1991",26,26,26,,,1.0000
+ORD-V-1947,"Pakistan Banking (Prevention of Default and Evasion of labilities) Ordinance, 1947",11,11,11,,,1.0000
+ACT-XIII-1992,"Pakistan Banking and Finance Services Commission Act, 1992",14,14,14,,,1.0000
+ORD-XLIII-1959,"Pakistan Boy Scouts Association Ordinance, 1959",6,6,6,,,1.0000
+ACT-XXXII-1973,"Pakistan Broadcasting Corporation Act, 1973",25,25,25,,,1.0000
+ACT-II-1951,"Pakistan Citizenship Act, 1951",26,26,26,,,1.0000
+ACT-XLIX-2023,"Pakistan Civil Aviation Act, 2023",153,153,153,,,1.0000
+ORD-XXX-1982,"Pakistan Civil Aviation Authority Ordinance, 1982",29,29,29,,,1.0000
+ACT-X-2017,"Pakistan Climate Change Act, 2017",19,19,19,,,1.0000
+ACT-XVIII-1973,"Pakistan Coast Guards Act, 1973",19,19,19,,,1.0000
+ACT-III-1906,"Pakistan Coinage Act,1906",27,26,26,15B,,0.9630
+ORD-XX-1962,"Pakistan College of Physicians and Surgeons Ordinance, I962",19,19,19,,,1.0000
+ACT-IX-2017,"Pakistan Commissions of Inquiry Act, 2017",19,19,19,,,1.0000
+ACT-XIV-2017,"Pakistan Council for Science and Technology Act, 2017",25,25,25,,,1.0000
+ORD-IX-1983,"Pakistan Council of Architects and Town Planners Ordinance, 1983",32,32,32,,,1.0000
+ACT-I-2007,"Pakistan Council of Research in Water Resources Act, 2007",29,29,29,,,1.0000
+ACT-XXX-1973,"Pakistan Council of Scientific and Industrial Research Act, 1973",22,23,22,,3A,1.0000
+ACT-XL-1958,"Pakistan Criminal Law Amendment Act, 1958",14,14,14,,,1.0000
+ACT-XXIX-1950,"Pakistan Currency Act, 1950",5,5,5,,,1.0000
+ORD-XIII-2002,"Pakistan Electronic Media Regulatory Authority Ordinance (PEMRA), 2002",50,50,50,,,1.0000
+ACT-V-1976,"Pakistan Engineering Council Act (PEC), 1975",33,37,33,,25A;29A;30A;30B,1.0000
+ACT-XXXIV-1997,"Pakistan Environmental Protection Act, 1997",34,34,34,,,1.0000
+ACT-LIII-1952,"Pakistan Essential Services (Maintenance) Act, 1952",10,11,10,,7A,1.0000
+ACT-XXXV-1997,"Pakistan Fish Inspection and Quality Control Act, 1997",18,18,18,,,1.0000
+ACT-XLIII-2023,"Pakistan General Cosmetics Act, 2023",22,22,22,,,1.0000
+ORD-XLIV-1960,"Pakistan Girl Guides Association Ordinance, 1960",6,6,6,,,1.0000
+ACT-XI-2023,"Pakistan Global Institute Act, 2023",38,38,38,,,1.0000
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",38,38,38,,,1.0000
+ACT-LXXXI-1976,"Pakistan Hotels and Restaurants Act, 1976",31,31,31,,,1.0000
+ORD-LII-1984,"Pakistan Industrial Development Corporation (Dissolution) Ordinance, 1984",12,12,12,,,1.0000
+ACT-XXVIII-1974,"Pakistan Industrial Development Corporation (Transfer of Projects and Companies) Act, 1974",14,14,14,,,1.0000
+ACT-LII-2026,"Pakistan Infrastructure Development and Assets Management Authority Act, 2026",38,38,38,,,1.0000
+ACT-III-2008,"Pakistan Institute for Parliamentary Services Act, 2008",24,24,24,,,1.0000
+ACT-VIII-2010,"Pakistan Institute of Development Economics Act, 2010",45,45,45,,,1.0000
+ORD-X-2000,"Pakistan Institute of Engineering and Applied Science Ordinance, 2000",24,24,24,,,1.0000
+ACT-X-2011,"Pakistan Institute of Fashion and Design Act, 2011",44,44,44,,,1.0000
+ORD-VII-1980,"Pakistan Institute of International Affairs (Administration) Ordinance, 1980",11,11,11,,,1.0000
+ACT-I-2023,"Pakistan Institute of Medical Sciences (PIMS) Act, 2023",6,6,6,,,1.0000
+ACT-XXII-2023,"Pakistan Institute of Research and Registration of Quality Assurance Act, 2023",48,48,48,,,1.0000
+ORD-XXXVI-2000,"Pakistan Insurance Corporation (Re-Organization) Ordinance, 2000",7,7,7,,,1.0000
+ACT-II-2008,"Pakistan International Airline Corporation (Suspension of Trade Unions and Existing Agreements) Order (Repeal) Act, 2008",2,2,2,,,1.0000
+ACT-XXXVIII-2026,"Pakistan International Airlines Corporation (Conversion) (Repeal) Act, 2026",2,2,2,,,1.0000
+ORD-III-2026,"Pakistan International Airlines Corporation (Conversion) (Repeal) Ordinance, 2026",0,2,0,,1;2,
+ACT-XV-2016,"Pakistan International Airlines Corporation - PIA (Conversion) Act, 2016",11,11,11,,,1.0000
+ACT-XXXVI-1953,"Pakistan Junior Cadet Corps Act, 1953",14,14,14,,,1.0000
+ACT-XXV-2025,"Pakistan Land Port Authority Act, 2025",55,55,55,,,1.0000
+ORD-XL-2001,"Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001",22,22,22,,,1.0000
+ORD-XXII-1980,"Pakistan Maritime Shipping (Transfer of Managed Establishments) Ordinance, 1980",14,14,14,,,1.0000
+ACT-XVIII-2023,"Pakistan Maritime Zones Act, 2023",34,34,34,,,1.0000
+ACT-IV-2023,"Pakistan Medical and Dental Council Act, 2022",52,52,52,,,1.0000
+ACT-XXXIII-2020,"Pakistan Medical Commission Act, 2020",0,51,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33;34;35;36;37;38;39;40;41;42;43;44;45;46;47;48;49;50;51,
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",611,611,611,,,1.0000
+ORD-LI-1959,"Pakistan Military Academy (Degrees and Certificates) Ordinance, 1959",4,4,4,,,1.0000
+ACT-XXVIII-1957,"Pakistan Names and Emblems (Prevention of Unauthorized Use) Act, 1957",8,8,8,,,1.0000
+ACT-VI-2017,"Pakistan National Accreditation Council (PNAC) Act, 2017",27,27,27,,,1.0000
+ACT-LIX-1973,"Pakistan National Council of the Arts Act, 1973",11,11,11,,,1.0000
+ORD-XXII-1970,"Pakistan National Service Ordinance, 1970",17,17,17,,,1.0000
+ORD-XX-1979,"Pakistan National Shipping Corporation (PNSC) Ordinance, 1979",41,41,41,,,1.0000
+ORD-XX-1965-2,"Pakistan Naval Academy (Award of Degrees) Ordinance, 1965",5,5,5,,,1.0000
+ACT-XXIV-1950,"Pakistan Navy (Extension of Service) Act, 1950",2,2,2,,,1.0000
+ORD-XXXV-1961,"Pakistan Navy Ordinance, 1961",198,196,196,180;181,,0.9899
+ORD-III-2001,"Pakistan Nuclear Regulatory Authority Ordinance, 2001",60,60,60,,,1.0000
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",53,53,53,,,1.0000
+ORD-IX-2025,"Pakistan Nursing and Midwifery Council Ordinance, 2025",0,0,0,,,
+ORD-XVII-1961,"Pakistan Ordinance Factories Board Ordinance, 1961",15,15,15,,,1.0000
+ORD-XVII-1961-2,"Pakistan Ordinance Factories Board Ordinance, 1961",15,15,15,,,1.0000
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",639,638,636,376B;462I;362N,365A;462N,0.9953
+ACT-LXXV-1976,"Pakistan Plant Quarantine Act, 1976",11,11,11,,,1.0000
+ORD-CXXVI-2002,"Pakistan Postal Services Management Board Ordinance, 2002",31,31,31,,,1.0000
+ACT-VII-1977,"Pakistan Railways Police Act, 1977",20,20,20,,,1.0000
+ORD-XIV-1959,"Pakistan Rangers Ordinance, 1959",25,25,25,,,1.0000
+ACT-XV-1920,Pakistan Red Crescent Society Act,12,12,12,,,1.0000
+ORD-I-1980,"Pakistan Refugees Rehabilitation Finance Corporation (Dissolution) Ordinance, 1980",5,5,5,,,1.0000
+ACT-III-1973,"Pakistan Science Foundation Act, 1973",19,19,19,,,1.0000
+ACT-III-2021,"Pakistan Single Window Act, 2021.",23,23,23,,,1.0000
+ACT-XLVIII-2023,"Pakistan Sovereign Wealth Fund Act, 2023",52,52,52,,,1.0000
+ORD-XX-1981,"Pakistan Space and Upper Atmosphere Research Commission Ordinance, 1981",25,19,19,3;4;5;6;21;22,,0.7600
+ACT-VI-1996,"Pakistan Standards and Quality Control Authority Act, 1996",39,39,39,,,1.0000
+ACT-XXVII-1976,"Pakistan Study Centres Act, 1976",13,13,13,,,1.0000
+ACT-XVII-1996,"Pakistan Telecommunication (Re-organization) Act, 1996",69,69,69,,,1.0000
+ACT-L-1950,"Pakistan Territorial Force Act, 1950",20,20,20,,,1.0000
+ORD-I-1968,"Pakistan Tobacco Board Ordinance, 1968",31,25,24,25;26;27;28;29;30;31,20A,0.7742
+ACT-XXVI-1976,"Pakistan Tourist Guides Act, 1976",12,12,12,,,1.0000
+ACT-XIV-2012,"Pakistan Trade Control of Wiled Fauna and Flora Act, 2012",28,29,28,,28,1.0000
+ACT-III-1996,"Pakistan Veterinary Medical Council Act, 1996",25,25,25,,,1.0000
+ACT-XXXI-1958,"Pakistan Water and Power Development Authority Act, 1958",33,33,33,,,1.0000
+ACT-III-1936,"Parsi Marriage and Divorce Act, 1936",53,53,53,,,1.0000
+ACT-IV-1893,"Partition Act, 1893",10,10,10,,,1.0000
+ACT-IX-1932,"Partnership Act, 1932",74,75,74,,6A,1.0000
+ACT-XX-1974,"Passports Act, 1974",15,15,15,,,1.0000
+ORD-LXI-2000,"Patents Ordinance, 2000",108,107,107,102,,0.9907
+ACT-XXXI-1973,"Pay-As-You-Earn Scheme Act, 1973",5,5,5,,,1.0000
+ACT-IV-1936,"Payment of Wages Act, 1936",26,26,26,,,1.0000
+ACT-IV-2007-3,"Payment Systems and Electronic Fund Transfers Act, 2007",74,74,74,,,1.0000
+ACT-XIX-2024,"Peaceful Assembly and Public Order Act, 2024",10,10,10,,,1.0000
+ACT-XXIII-1871,"Pensions Act, 1871",15,15,15,,,1.0000
+ACT-XXX-1934,"Petroleum Act, 1934",32,32,32,,,1.0000
+ORD-XXV-1961,"Petroleum Products (Petroleum Levy) and Climate Support Levy Ordinance, 1961",10,10,10,,,1.0000
+ACT-XI-1967,"Pharmacy Act, 1967",34,34,34,,,1.0000
+ACT-XXV-2023,"Pir Roshaan Institute of Progressive Sciences and Technologies, Miranshah Act, 2023",49,49,49,,,1.0000
+ACT-L-2016,"Plant Breeders´ Rights Act, 2016",49,49,49,,,1.0000
+ACT-XII-1919,"Poisons Act, 1919",10,10,10,,,1.0000
+ACT-XXII-1922,"Police (Incitement to Disaffection) Act, 1922",6,6,6,,,1.0000
+ACT-V-1861,Police Act 1861,43,52,41,2;33,5A;6;11;15;30A;33A;38;39;40;41;55A,0.9535
+ACT-III-1888,"Police Act, 1888",4,4,4,,,1.0000
+PO-22-2002,"Police Order, 2002",187,187,187,,,1.0000
+ORD-XIV-1981,"Population Welfare Planning Programme (Appointment and Temination of Service) Ordinance, 1981",11,11,11,,,1.0000
+ORD-IX-1962,"Port Authorities Lands And Buildings (Recovery Of Possession) Ordinance, 1962",11,11,11,,,1.0000
+ACT-XLIII-1973,"Port Qasim Authority (PQA) Act, 1973",77,77,77,,,1.0000
+ACT-XV-1908,"Ports Act, 1908",71,71,71,,,1.0000
+ACT-VI-1898,"Post Office Act, 1898",82,81,81,17,,0.9878
+ORD-XLII-1944,"Post Office National Savings Certificates Ordinance, 1944",6,6,6,,,1.0000
+ORD-LIX-1959,"Power Alcohol Ordinance, 1959",9,9,9,,,1.0000
+ACT-VII-1882,"Powers-of-Attorney Act, 1882",5,6,5,,6,1.0000
+ACT-VII-2004,"President to hold Another Office Act, 2004",2,2,2,,,1.0000
+ACT-IX-1975,"President's Pension Act, 1974",5,5,5,,,1.0000
+ACT-LVIII-1975,"President's Salary, Allowances and Privileges Act, 1975",18,18,18,,,1.0000
+ORD-XCVII-2002,"Press Council of Pakistan Ordinance, 2002",24,24,24,,,1.0000
+ORD-XCVIII-2002,"Press Newspapers, News Agencies and Books Registration Ordinance, 2002",45,45,45,,,1.0000
+ACT-VII-1974,"Prevention of Anti-National Activities Act, 1974",21,21,21,,,1.0000
+ACT-II-1947,"Prevention of Corruption Act, 1947",10,9,9,5A,,0.9000
+ACT-XI-1890,"Prevention of Cruelty to Animals Act, 1890",24,24,24,,,1.0000
+ACT-XL-2016,"Prevention of Electronic Crimes Act, 2016",92,92,92,,,1.0000
+ACT-XXVIII-1977,"Prevention of Gambling Act, 1977",11,11,11,,,1.0000
+ACT-X-1911,"Prevention of Seditious Meetings Act, 1911",8,9,8,,9,1.0000
+ACT-XXII-1977,"Prevention of Smuggling Act, 1977",52,52,52,,,1.0000
+ACT-XXVIII-2018,"Prevention Of Smuggling Of Migrants Act, 2018",17,17,17,,,1.0000
+ACT-XXXIV-2018,"Prevention of Trafficking In Persons Act, 2018",16,16,16,,,1.0000
+ACT-XXIX-1977,"Price Control and Prevention of Profiteering and Hoarding Act, 1977",17,17,17,,,1.0000
+ACT-LIX-1975,"Prime Minister's Salary, Allowances and Privileges Act,1975",18,18,18,,,1.0000
+ACT-III-1900,"Prisoners Act, 1900",34,34,34,,,1.0000
+ACT-IX-1894,"Prisons Act, 1894",62,62,62,,,1.0000
+ACT-IV-1974,"Private Military Organizations (Abolition and Prohibition) Act, 1973",5,5,5,,,1.0000
+ACT-VI-2012,"Private Power and Infrastructure Board Act, 2012",33,35,33,,5A;5B,1.0000
+ORD-VI-2001,"Private Security Companies Ordinance, 2001",21,21,21,,,1.0000
+ORD-LII-2000,"Privatization Commission Ordinance, 2000",48,48,48,,,1.0000
+ACT-IX-1968,"Privy Purses (Charged Expenditure) Act, 1968",2,2,2,,,1.0000
+ORD-XLV-1960,"Probation of Offenders Ordinance, 1960",17,17,17,,,1.0000
+ACT-XX-1941,"Professions Tax Limitation Act, 1941",3,3,3,,,1.0000
+ORD-LXXIV-2002,"Prohibitation of Smoking and Protection of Non-Smokers Health Ordinance, 2002",17,17,17,,,1.0000
+PO-4-1979,"Prohibition (Enforcement of Hadd) Order, 1979",33,33,33,,,1.0000
+ACT-IV-2010,"Protection Against Harassment of Women at the Work Place Act, 2010",13,13,13,,,1.0000
+ORD-XCIII-2002,"Protection of Breast Feeding and Child Nutrition Ordinance, 2002",21,21,21,,,1.0000
+ORD-V-2002,"Protection of Communal Properties of Minorities Ordinance, 2001",7,7,7,,,1.0000
+ACT-XII-1992,"Protection of Economic Reforms Act, 1992",11,11,11,,,1.0000
+ACT-XXIII-2021,"Protection of Journalists and Media Professionals Act, 2021",24,24,24,,,1.0000
+ACT-X-2014,"Protection of Pakistan Act, 2014",26,26,26,,,1.0000
+ACT-XVII-1948,"Protection of Ports (Special Measures) Act, 1948",9,9,9,,,1.0000
+ACT-XIX-1925,"Provident Funds Act, 1925",10,10,10,,,1.0000
+ORD-X-1965,"Provincial Employees' Social Security Ordinance, 1965",86,86,83,47A;83;84,17;20A;36,0.9651
+ORD-XXXVIII-1962,"Provincial Industrial Development Corporation (West Pakistan) Ordinance, 1962",26,37,26,,13A;15A;15B;15C;15D;15E;15F;15G;15H;15I;21A,1.0000
+ACT-V-1920,"Provincial Insolvency Act, 1920",86,86,86,,,1.0000
+ORD-XIX-1965,"Provincial Motor Vehicles Ordinance, 1965",137,137,137,,,1.0000
+ACT-XXXII-1974,"Provincial Service Tribunals (Extension of Provisions of the Constitution) Act, 1974",2,2,2,,,1.0000
+ACT-XVI-1931,"Provisional Collection of Taxes Act, 1931",6,6,6,,,1.0000
+ACT-XII-1850,"Public Accountants´ Default Act, 1850",6,6,6,,,1.0000
+ACT-XVIII-1944,"Public Debt, Act, 1944",29,29,29,,,1.0000
+ACT-V-2019-2,"Public Finance Management Act, 2019",50,50,50,,,1.0000
+ACT-III-1867,"Public Gambling Act, 1867",18,18,18,,,1.0000
+ORD-XXI-1944,"Public Health (Emergency Provision) Ordinance, 1944",14,14,14,,,1.0000
+ACT-XXXVI-2017,"Public Interest Disclosures Act, 2017",26,26,26,,,1.0000
+ORD-XLVI-1960,"Public Investments (Financial Safeguards) Ordinance, 1960",11,11,11,,,1.0000
+ORD-IX-1958,"Public Order (Meetings) Ordinance, 1958",7,7,7,,,1.0000
+ORD-XV-1958,"Public Order (Political Uniforms) Ordinance, 1958",6,6,6,,,1.0000
+ACT-VIII-2017,"Public Private Partnership Authority Act, 2017.",37,37,37,,,1.0000
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",28,29,28,,21A,1.0000
+ACT-XIII-2016,"Publication of Laws of Pakistan Act, 2016",28,27,27,22,,0.9643
+ACT-LIV-1973,"Publication of the Holy Quran (Elimination of Printing Errors) Act, 1973",11,11,11,,,1.0000
+ACT-IV-1872,"Punjab Laws Act, 1872",61,61,61,,,1.0000
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",168,168,168,,,1.0000
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",46,56,46,,13A;30A;30B;30C;30D;30E;30F;30G;36A;45,1.0000
+ORD-XXVII-1971,"Quaid-e-Azam's Mazar (Protection and Maintenance) Ordinance, 1971",10,10,10,,,1.0000
+ORD-XCII-2002,"Railway Regulatory Authority Ordinance, 2002",45,45,45,,,1.0000
+ORD-XIX-1944,"Railway Stores (Unlawful Possession) Ordinance, 1944",3,3,3,,,1.0000
+ACT-XXV-1941,"Railways (Local Authorities, Taxation) Act, 1941",5,4,4,4,,0.8000
+ACT-XII-1947,"Railways (Transport of Goods) Act, 1947",6,6,6,,,1.0000
+ACT-IX-1890,"Railways Act, 1890",161,154,154,4;5;6;42B;51A;90;91,,0.9565
+PO-33-1962,"Railways Order, 1962",12,12,12,,,1.0000
+ACT-XVII-2011,"Recognition and Enforcement (Arbitration Agreement and Foreign Arbitral) Act, 2011",10,10,10,,,1.0000
+ACT-XIX-1853,"Recusant Witnesses Act, 1853",44,44,44,,,1.0000
+ACT-VIII-1897,"Reformatory Schools Act, 1897",31,32,31,,3,1.0000
+ORD-LVI-2001,"Regional Development Finance Corporation and Small Business Finance Corporation (Amalgamation and Conversion) Ordinance, 2001",14,14,14,,,1.0000
+ORD-XLV-2000,"Registered Designs Ordinance, 2000",36,36,36,,,1.0000
+ORD-XLIX-2000,"Registered Layout-Designs of Integrated Circuits Ordinance, 2000",22,22,22,,,1.0000
+ACT-XVI-1908,"Registration Act, 1908",95,101,95,,4;9;56;70F;92;93,1.0000
+ACT-XVI-1939,"Registration of Foreigners Act, 1939",9,9,9,,,1.0000
+ACT-XL-1997,"Regulation of Generation Transmission and Distribution of Electric Power Act, 1997",84,83,83,15,,0.9881
+ACT-XXIV-1948,"Regulation of Mines and Oil Fields and Mineral Development (Federal Control) Act, 1948",7,8,7,,3A,1.0000
+ACT-I-1880,"Religious Societies Act, 1880",9,9,9,,,1.0000
+ACT-ILL-2010,"Removal from Service (Special Powers) (Repeal) Act, 2010",2,2,2,,,1.0000
+ACT-LXIII-1973,"Removal of Accused Persons Act, 1973",3,3,3,,,1.0000
+ACT-XL-1976,"Representation Of People Act, 1976",0,6,0,,1;2;3;4;5;6,
+ORD-II-1969,"Requisitioned Land (Continuance of Powers) Ordinance, 1969",10,10,10,,,1.0000
+ORD-XXXIII-1977,"Requisitioned Land (Continuanceof Powers) Ordinance, 1977",9,9,9,,,1.0000
+ORD-XXI-1965,"Reservists (Reinstatement in Civil Employment) Ordinance, 1965",5,5,5,,,1.0000
+ACT-I-1890,"Revenue Recovery Act, 1890",11,11,11,,,1.0000
+ACT-VIII-1992,"Revocation of Privileges Act, 1992",2,2,2,,,1.0000
+ORD-XXX-1977,"Rice Milling Control and Development (Repeal) Ordinance, 1977",15,15,15,,,1.0000
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",29,29,29,,,1.0000
+ACT-XXIV-2012,"Right to Free and Compulsory Education Act, 2012",29,29,29,,,1.0000
+ORD-III-1947,"Riot and Civil Commotion Risks Insurance Ordinance, 1947",16,17,16,,10,1.0000
+ORD-LXXVI-2002,"Riphah International University Ordinance, 2002",28,28,28,,,1.0000
+ORD-XXVIII-1961,"Road Transport Workers Ordinance, 1961",15,15,15,,,1.0000
+ACT-XXIV-1950-2,"Royal Pakistan Navy (Extension of Service) Act, 1950",0,2,0,,1;2,
+PK-1972-RULERS-OF-ACCEDING-STATES-ABOLITION-OF-PRIVY-PURSES-AND-PRIVILEGES-ORDER-1972,"Rulers of Acceding States (Abolition of Privy Purses and Privileges) Order, 1972",8,8,8,,,1.0000
+ACT-XXIV-1937,"Rules and Regulations Continuance Act, 1937",2,2,2,,,1.0000
+PK-UNDATED-RULES-OF-BUSINESS,Rules of Business,62,63,62,,20A,1.0000
+ACT-XXII-2010,"Sacked Employees (Re-instatement) Act, 2010",21,21,21,,,1.0000
+ORD-XXXI-2002,"Safeguard Measures Ordinance, 2002",45,46,45,,42,1.0000
+ACT-III-1930,"Sale of Goods Act, 1930",68,68,68,,,1.0000
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",165,164,164,33A,,0.9939
+ACT-XXII-1867,"Sarais Act, 1867",18,18,18,,,1.0000
+ORD-XII-2000,"Secretariat Allowance (Rescission of Orders, etc) Ordinance, 2000",3,3,3,,,1.0000
+ACT-X-1920,"Securities Act, 1920",27,27,27,,,1.0000
+ACT-III-2015,"Securities Act, 2015",178,178,178,,,1.0000
+ACT-XLII-1997,"Securities and Exchange Commission of Pakistan Act, 1997",92,92,92,,,1.0000
+ACT-XXXV-1952,"Security of Pakistan Act, 1952",27,27,27,,,1.0000
+ACT-XXIX-1976,"Seed Act, 1976",51,51,51,,,1.0000
+ACT-XXII-2017,"Senate Secretariat Services Act, 2017",25,25,25,,,1.0000
+ACT-LXX-1973,"Service Tribunals Act, 1973",10,11,9,9,3A;4A,0.9000
+ACT-VI-1972,"Settlement Commissioners (Validation of Orders) Act, 1972",3,3,3,,,1.0000
+ACT-XV-2013,"Shaheed Zulfiqar Ali Bhutto Medical University, Islamabad, Act, 2013",42,42,42,,,1.0000
+ACT-VII-2012,"Shifa Tameer-e-Millat University Act, 2012",42,42,42,,,1.0000
+ACT-XXI-1973,"Short Titles Act, 1973",2,3,2,,2,1.0000
+ACT-XXIV-1925,"Sikh Gurdwaras (Supplementary) Act, 1925",3,3,3,,,1.0000
+ACT-VII-1925,"Sind Co-operative Societies Act, 1925",116,115,115,70A,,0.9914
+ORD-X-1949,"Sind Textile Board Ordinance, 1949",18,18,18,,,1.0000
+ACT-XX-1896,"Sindh Incumbered Estates Act, 1896",39,39,39,,,1.0000
+ACT-X-1876,"Sindh Revenue Jurisdiction Act, 1876",17,17,17,,,1.0000
+ACT-XXXII-2018,Sir Syed-CASE (Center for Advanced Studies in Engineering) lnstitute of Technology Islamabad Act 2018,36,36,36,,,1.0000
+ORD-XXXIX-2002,"Small and Medium Exterprises Development Authority Ordinance, 2002",40,40,40,,,1.0000
+ORD-XXVI-2002,"Small Claims and Minor Offences Courts Ordinance, 2002",42,42,42,,,1.0000
+ACT-XXXIV-2022,"Smart Institute of Science and Technology Act, 2022",48,48,48,,,1.0000
+ACT-XXI-1860,"Societies Registration Act, 1860",21,21,21,,,1.0000
+ACT-IV-1925,"Soldiers (Litigation) Act, 1925",16,16,16,,,1.0000
+ACT-VI-2013,"South Asian Strategic Stability Institute University Islamabad Act, 2013",35,35,35,,,1.0000
+ACT-XI-1996,"Special Courts for Speedy Trials (Repeal) Act, 1996",2,2,2,,,1.0000
+ACT-XX-2012,"Special Economic Zones Act, 2012",40,40,40,,,1.0000
+ACT-III-1872,"Special Marriage Act, 1872",27,27,27,,,1.0000
+ACT-XVII-2021,"Special Technology Zones Authority Act, 2021",39,40,39,,14,1.0000
+ACT-I-1877,"Specific Relief Act, 1877",57,51,50,45;46;47;48;49;50;51,27A,0.8772
+ORD-XVI-1962,"Sports (Development and Control) Ordinance, 1962",5,5,5,,,1.0000
+ACT-XVI-1861,"Stage-Carriages Act, 1861",24,24,24,,,1.0000
+ACT-II-1899,"Stamp Act, 1899",82,83,82,,32A,1.0000
+ORD-VI-1943,"Standard Time (Interpretation of References) Ordinance, 1943",2,2,2,,,1.0000
+ACT-IX-1939,"Standards of Weight Act, 1939",6,6,6,,,1.0000
+ORD-XXX-1978,"Staple Cotton (Excise Duty) Ordinance, 1978",7,7,7,,,1.0000
+ACT-XXXIII-1956,"State Bank of Pakistan (SBP) Act, 1956",84,81,81,5;6;7,,0.9643
+ORD-LXVII-2001,"State Bank of Pakistan (SBP) Banking Services Corporation Ordinance, 2001",31,31,31,,,1.0000
+ORD-VI-1981,"State Immunity Ordinance, 1981",19,19,19,,,1.0000
+ACT-VII-2023,"State-owned Enterprises (Governance and Operations) Act, 2023",37,37,37,,,1.0000
+ACT-XV-2012,"Stock Exchange (Corporatisation, Demutualization and Integration) Act, 2012",27,27,27,,,1.0000
+ACT-XXXIX-1925,"Succession Act, 1925",386,393,386,,186;189;220;227;248;253;353,1.0000
+ORD-XX-1970,"Sugar Export Subsidy Fund Ordinance, 1970",11,11,11,,,1.0000
+ACT-XV-1934,"SugarCane Act, 1934",8,8,8,,,1.0000
+PK-1887-SUITS-VALUATION-ACT-1887,"Suits Valuation Act, 1887",0,0,0,,,
+ACT-VII-1887,"Suits Valuation Act, 1887",12,12,12,,,1.0000
+ACT-VIII-2020,"Superior Courts (Court Dress and Mode of Address) Order (Repeal) Act, 2020",2,2,2,,,1.0000
+ACT-XXXIII-1997,"Supreme Court (Number of Judges) Act, 1997",2,2,2,,,1.0000
+ACT-XVII-2023,"Supreme Court (Practice and Procedure) Act, 2023",11,11,11,,,1.0000
+ACT-XXIII-2023,"Supreme Court (Review of Judgments and Orders) Act, 2023",7,7,7,,,1.0000
+ACT-XXVII-1973,"Supreme Court and High Court (Extension of Jurisdiction to certain Tribal Areas) Act, 1973",4,4,4,,,1.0000
+ACT-X-2018,"Supreme Court and High Court (Extension of Jurisdiction to Federally Administered Tribal Areas) Act, 2018",3,3,3,,,1.0000
+ACT-XXI-1991,"Surrender of Illicit Arms Act, 1991",15,15,15,,,1.0000
+ORD-XV-2000,"Survey for Documentation of National Economy Ordinance, 2000",8,8,8,,,1.0000
+ACT-I-2014,"Surveying and Mapping Act, 2014",25,25,25,,,1.0000
+ACT-XL-1976-2,"System of Sardari (Abolition) Act, 1976",6,6,6,,,1.0000
+ORD-XXVIII-1960,"Tea (Control of Prices, Distribution and Movement) Ordinance, 1960",34,34,34,,,1.0000
+ORD-XLVI-1959,"Tea Ordinance, 1959",33,33,33,,,1.0000
+ORD-XXXIX-1962,"Tea Plantations Labour Ordinance, 1962",44,44,44,,,1.0000
+ACT-XIII-1885,"Telegraphs Act, 1885",44,45,44,,16,1.0000
+ACT-X-1992,"Terrorist Affected Areas (Special Courts) Act, 1992",27,27,27,,,1.0000
+ACT-XXXV-1964,"The Family Courts Act, 1964",32,32,32,,,1.0000
+ACT-XIII-2024,"The International Islamic Institute for Peace (IIIP) Act, 2024",32,32,32,,,1.0000
+ACT-II-1901,"Tolls (Army and Air Force) Act, 1901",8,8,8,,,1.0000
+ACT-VIII-1851,"Tolls Act, 1851",11,10,10,1A,,0.9091
+ACT-XXVIII-2022,"Torture and Custodial Death (Prevention and Punishment) Act, 2022",20,20,20,,,1.0000
+ACT-III-2024,"Toshakhana (Management and Regulation) Act, 2024",7,7,7,,,1.0000
+ACT-III-2013,"Trade Development authority of Pakistan Act, 2013",39,39,39,,,1.0000
+ACT-LVI-2023,"Trade Dispute Resolution Act, 2022",63,63,63,,,1.0000
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",142,142,142,,,1.0000
+ACT-II-2013,"Trade Organizations Act, 2013",36,36,36,,,1.0000
+ORD-XXXIX-1981,"Traffic Offences (Special Courts) Ordinance, 1981",7,7,7,,,1.0000
+ACT-XXX-2023,"Trained Paramedical Staff Facility Act, 2023",8,8,8,,,1.0000
+ACT-XI-1886,"Tramways Act, 1886",50,50,50,,,1.0000
+ACT-XLV-1956,"Transfer of Evacuee Deposits Act, 1956",14,14,14,,,1.0000
+ACT-XIII-1972,"Transfer of Evacuee Land (Katchi Abadi) Act, 1972",14,14,14,,,1.0000
+ORD-XXXVII-2002,"Transfer of Offenders Ordinance, 2002",14,14,14,,,1.0000
+ORD-XIX-1983,"Transfer of Population Welfare Programme (Field Activities) Ordinance, 1983",12,12,12,,,1.0000
+ACT-IV-1882,"Transfer of Property Act, 1882",148,147,147,130A,,0.9932
+ORD-X-2025,"Transfer of Railways (Amendment) Ordinance, 2025",0,0,0,,,
+ACT-XIII-2018,"Transgender Persons (Protection and Rights) Act, 2018 (Act No_ XIII of 2018)",21,20,20,1,,0.9524
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",18,18,18,,,1.0000
+ACT-XXX-1976,"Travel Agencies Act, 1976",16,16,16,,,1.0000
+ACT-VI-1878,"Treasure-trove Act, 1878",21,20,20,1,,0.9524
+ACT-II-1964,"Tribal Areas (Restoration of Judisdiction) Act, 1964",3,3,3,,,1.0000
+ACT-II-1882,"Trust Act, 1882",97,97,97,,,1.0000
+ACT-II-1965,"Unani, Ayurvedic and Homoeopathic Practitioners Act, 1965",49,49,49,,,1.0000
+ACT-VII-1956,"United Nations (Declaration of Death of Missing Persons) Act, 1956",5,5,5,,,1.0000
+ACT-XX-1948,"United Nations (Privileges and Immunities) Act, 1948",4,4,4,,,1.0000
+ACT-XIV-1948,"United Nations (Security Council) Act, 1948",5,5,5,,,1.0000
+ACT-XXXV-2021,"University of Islamabad Act, 2021",44,44,44,,,1.0000
+ACT-X-1918,"Usurious Loans Act, 1918",4,4,4,,,1.0000
+ACT-XIII-1880,"Vaccination Act, 1880",23,23,23,,,1.0000
+ACT-LXXIV-1950,"Vagrancy (Capital of the Federation) Act, 1950",0,19,0,,1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19,
+ACT-LXIII-1975,"Validation of Laws Act, 1975",2,2,2,,,1.0000
+ACT-XIII-2026,"Virtual Assets Act, 2026",74,74,74,,,1.0000
+ORD-LII-2002,"Virtual University Ordinance, 2002",35,35,35,,,1.0000
+ACT-XXX-2018-2,"Voluntary Declaration of Domestic Assets Act, 2018",14,19,14,,15;16;17;18;19,1.0000
+ORD-XLVI-1961,"Voluntary Social Welfare Agencies (Registration and Control) Ordinance, 1961",19,19,19,,,1.0000
+ACT-XXIII-1943,"War Injuries (Compensation Insurance) Act, 1943",20,20,20,,,1.0000
+ORD-VII-1941,"War Injuries Ordinance, 1941",8,8,8,,,1.0000
+ORD-XXXII-1971,"War Risks Insurance Ordinance, 1971",26,26,26,,,1.0000
+ACT-XXIII-1863,"Waste Lands (Claims) Act, 1863",25,25,25,,,1.0000
+ACT-V-1967,"Weights and Measures (International System) Act, 1967",42,41,40,40;41,13A,0.9524
+ORD-VII-1959,"West Pakistan Agricultural Bank (Recovery of Dues) Ordinance, 1959",2,2,2,,,1.0000
+ACT-XVIII-1958,"West Pakistan Agricultural Development Finance Corporation (Recovery of Arrears) Act, 1958",3,3,3,,,1.0000
+ORD-XXVIII-1959,"West Pakistan Agricultural Pests Ordinance, 1959",16,16,16,,,1.0000
+ACT-XVII-1958,"West Pakistan Agriculturists� Loans Act, 1958",5,5,5,,,1.0000
+PK-1965-WEST-PAKISTAN-AND-CONTROL-OF-LOUDSPEAKERS-SOUND-AMPLIFIERS-1965,"West Pakistan and Control of Loudspeakers sound Amplifiers, 1965",8,8,8,,,1.0000
+ACT-III-1963,"West Pakistan Animals Slaughter Control Act, 1963",12,12,12,,,1.0000
+ORD-XX-1961,"West Pakistan Anti-Corruption Establishment Ordinance, 1961",8,8,8,,,1.0000
+ORD-II-1962,"West Pakistan Civil Courts Ordinance, 1962",28,28,28,,,1.0000
+ORD-VI-1960,"West Pakistan Consolidation of Holdings Ordinance, 1960",31,30,30,30,,0.9677
+ORD-XXXV-1959,"West Pakistan Control of Goondas Ordinance, 1959",34,34,34,,,1.0000
+ACT-XLV-1958,"West Pakistan Departmental Inquiries (Powers) Act, 1958",4,4,4,,,1.0000
+ACT-XXXVI-1958,"West Pakistan Epidemic Diseases Act, 1958",5,5,5,,,1.0000
+ACT-XXXIV-1958,"West Pakistan Essential Services (Maintenance) Act, 1958",10,10,10,,,1.0000
+ORD-XXX-1961,"West Pakistan Fisheries Ordinance, 1961",27,27,27,,,1.0000
+ACT-XX-1958,"West Pakistan Foodstuffs (Control) Act, 1958",14,14,14,,,1.0000
+ORD-XLII-1959,"West Pakistan Goats (Restriction) Ordinance, 1959",12,12,12,,,1.0000
+ORD-XXII-1962-2,"West Pakistan Government Dues Recovery Ordinance, 1962",4,4,4,,,1.0000
+ORD-XI-1960,"West Pakistan Government Educational and Training Institutions Ordinance, 1960",18,18,18,,,1.0000
+ORD-XIV-1960,"West Pakistan Government Servants Benevolent Fund Ordinance, 1960",9,9,9,,,1.0000
+ACT-XXV-1958,"West Pakistan Graveyards (Preservation and Maintenance) Act, 1958",22,22,22,,,1.0000
+ORD-XI-1959,"West Pakistan Hindu Women�s Rights to Agricultural Land Ordinance, 1959",4,4,4,,,1.0000
+ORD-V-1960,"West Pakistan Historical Mosques and Shrines Fund Cess Ordinance, 1960",6,6,6,,,1.0000
+ACT-IV-1958,"West Pakistan Horse-race Betting Tax Act, 1958",14,14,14,,,1.0000
+ORD-IV-1963,"West Pakistan Industries (Control on Establishment and Enlargement) Ordinance, 1963",13,13,13,,,1.0000
+ACT-XXXIX-2018,"West Pakistan Juvenile Smoking (Repeal) Act, 2018",2,2,2,,,1.0000
+ACT-XVII-1967,"West Pakistan Land-Revenue Act, 1967",185,185,185,,,1.0000
+ORD-XXXI-1960,"West Pakistan Maintenance of Public Order Ordinance, 1960",29,29,29,,,1.0000
+ORD-XXXII-1958,"West Pakistan Maternity Benefit Ordinance, 1958",15,15,15,,,1.0000
+ACT-XXXII-1958,"West Pakistan Motor Vehicles Taxation Act, 1958",17,17,17,,,1.0000
+ACT-V-1962,"West Pakistan Muslim Personal Law (Shariat) Application Act, 1962",7,7,7,,,1.0000
+ACT-XXXIII-1958,"West Pakistan National Calamities (Prevention and Relief) Act, 1958",13,13,13,,,1.0000
+ORD-XX-1970-2,"West Pakistan Private Colleges (Management and Control) Ordinance, 1970",23,23,23,,,1.0000
+ORD-II-1960,"West Pakistan Prohibition of Opium Smoking Ordinance, 1960",18,18,18,,,1.0000
+ACT-I-2019,"West Pakistan Prohibition of Smoking in Cinema Houses (Repeal)Act, 2019",2,2,2,,,1.0000
+ACT-XIX-1964,"West Pakistan Redemption and Restitution of Mortgaged Lands Act, 1964",24,24,24,,,1.0000
+ORD-XI-1962,"West Pakistan Registration of Unrecognized Educational Institutions Ordinance, 1962",11,11,11,,,1.0000
+ORD-XV-1960,"West Pakistan Relief of Indebtedness Ordinance, 1960",14,14,14,,,1.0000
+ORD-XIII-1970,"West Pakistan Requisitioning of Stage Carriages (Temporary) Ordinance, 1970",15,15,15,,,1.0000
+ACT-XXX-1958,"West Pakistan Requistioned Land (Continuance) Act, 1958",10,10,10,,,1.0000
+ORD-LVIII-1959,"West Pakistan Rice (Restrictions on Cultivation) Ordinance, 1959",6,6,6,,,1.0000
+PK-1969-WEST-PAKISTAN-SHOPS-AND-ESTABLISHMENTS-ORDINANCE-1969,"West Pakistan Shops and Establishments Ordinance, 1969",34,34,34,,,1.0000
+ACT-III-1972,"West Pakistan Small Industries Corporation (Dissolution) Act, 1972",7,7,7,,,1.0000
+ORD-XXXIV-1959,"West Pakistan Survey and Rectangulation of Lands Ordinance, 1959",7,7,7,,,1.0000
+ACT-XXXVIII-1958,"West Pakistan Tobacco Vend Act, 1958",13,13,13,,,1.0000
+ORD-VIII-1962,"West Pakistan Tolls on Roads and Bridges Ordinance, 1962",20,20,20,,,1.0000
+ORD-XXII-1959,"West Pakistan Undesirable Companies Ordinance, 1959",12,12,12,,,1.0000
+ACT-V-1958,"West Pakistan Urban Immovable Property Tax Act, 1958",24,24,24,,,1.0000
+ORD-XVIII-1959,"West Pakistan Usurious Loans Ordinance, 1959",6,6,6,,,1.0000
+ORD-XXVII-1958,"West Pakistan Vaccination Ordinance, 1958",18,18,18,,,1.0000
+ORD-XX-1958,"West Pakistan Vagrancy Ordinance, 1958",26,26,26,,,1.0000
+ACT-V-1913,"White Phosphorous Matches Prohibition Act, 1913",6,6,6,,,1.0000
+ACT-VIII-1912,"Wild Birds and Animals Protection Act, 1912",9,9,9,,,1.0000
+ACT-XVII-1933,"Wireless Telegraphy Act, 1933",10,11,10,,9,1.0000
+ACT-XXI-2017,"Witness Protection, Security and Benefit Act, 2017",12,12,12,,,1.0000
+ORD-XXIX-1985,"Women's University Ordinance, 1985",48,48,48,,,1.0000
+ORD-XI-1972,"Workers' Children (Education) Ordinance, 1972",7,7,7,,,1.0000
+ORD-XXXVI-1971,"Workers' Welfare Fund Ordinance, 1971",16,24,16,,4A;10A;11A;11B;11C;11D;11E;11F,1.0000
+ACT-VIII-1923,"Workmen's Compensation Act, 1923",42,42,42,,,1.0000
+ACT-VII-1903,"Works of Defence Act, 1903",45,45,45,,,1.0000
+ACT-XV-2020,"Zainab Alert, Response and Recovery Act, 2020",17,17,17,,,1.0000
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",33,33,33,,,1.0000

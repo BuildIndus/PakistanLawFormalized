@@ -1,0 +1,6 @@
+name = "lean-pakistani-law"
+version = "0.1.0"
+defaultTargets = ["PkLaw"]
+
+[[lean_lib]]
+name = "PkLaw"

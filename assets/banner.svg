@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Lean Pakistani Law</title>
+  <desc id="desc">Pakistani federal law, formally checked in Lean 4. The crescent and star sit inside the construction lines of a pointed arch.</desc>
+
+  <rect width="1280" height="640" fill="#01411C"/>
+  <!-- A slim hoist line gives the flag reference without suggesting this is an official publication. -->
+  <rect width="20" height="640" fill="#f7fcf7"/>
+
+  <!-- An architectural elevation: document rules and a symmetrical pointed arch. -->
+  <g aria-hidden="true">
+    <rect x="777" y="72" width="431" height="496" fill="#0c4b28" stroke="#62946e" stroke-opacity=".5"/>
+    <path d="M825 72V568M881 72V568M937 72V568M993 72V568M1049 72V568M1105 72V568M1161 72V568
+             M777 124H1208M777 180H1208M777 236H1208M777 292H1208M777 348H1208
+             M777 404H1208M777 460H1208M777 516H1208"
+          fill="none" stroke="#b8d8c3" stroke-opacity=".12"/>
+    <path d="M825 516V296C825 215 900 156 993 111C1086 156 1161 215 1161 296V516Z
+             M849 516V300C849 232 915 180 993 137C1071 180 1137 232 1137 300V516"
+          fill="none" stroke="#b8d8c3" stroke-opacity=".37"/>
+    <path d="M825 500h336M825 516h336" fill="none" stroke="#b8d8c3" stroke-opacity=".28"/>
+    <path d="M768 72h18m-9-9v18m422-9h18m-9-9v18
+             M768 568h18m-9-9v18m422-9h18m-9-9v18"
+          fill="none" stroke="#b8d8c3" stroke-opacity=".6"/>
+
+    <!-- Identical geometry to flag.svg, in the banner palette. -->
+    <g fill="#78b68a" transform="translate(993 324) scale(.65) translate(-554 -304)">
+      <path d="M507.555689 128.590774
+               A180 180 0 1 0 726.285346 374.661639
+               A165 165 0 1 1 507.555689 128.590774Z"/>
+      <polygon points="697.033677,180.414509 674.996388,218.026587 703.957703,250.608067
+                       661.376594,241.272130 639.339304,278.884208 635.060021,235.502204
+                       592.478912,226.166267 632.415279,208.690650 628.135996,165.308646
+                       657.097311,197.890126"/>
+    </g>
+  </g>
+
+  <text fill="#f7fcf7" font-family="Georgia, 'Liberation Serif', serif" font-size="94" letter-spacing="-1.5"><tspan x="94" y="268">Lean</tspan><tspan x="94" y="364">Pakistani Law</tspan></text>
+  <path d="M99 400h49" stroke="#78b68a" stroke-width="2"/>
+  <text x="98" y="446" fill="#e2efe6" font-family="Arial, 'Liberation Sans', sans-serif" font-size="25">Pakistani federal law, formally checked in Lean 4</text>
+</svg>

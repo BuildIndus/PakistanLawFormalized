@@ -1,0 +1,78 @@
+{
+  "sample_size": 200,
+  "judged": 200,
+  "true_positives": 137,
+  "false_positives": 63,
+  "overall_precision": 0.685,
+  "per_stratum": {
+    "internal_ok": {
+      "judged": 40,
+      "tp": 38,
+      "fp": 2,
+      "precision": 0.95
+    },
+    "internal_fault": {
+      "judged": 40,
+      "tp": 1,
+      "fp": 39,
+      "precision": 0.025
+    },
+    "omitted_ref": {
+      "judged": 40,
+      "tp": 35,
+      "fp": 5,
+      "precision": 0.875
+    },
+    "external_resolved": {
+      "judged": 40,
+      "tp": 35,
+      "fp": 5,
+      "precision": 0.875
+    },
+    "external_unresolved": {
+      "judged": 40,
+      "tp": 28,
+      "fp": 12,
+      "precision": 0.7
+    }
+  },
+  "fp_classes": {
+    "external_misattributed": 16,
+    "amending_clause_other_act": 15,
+    "wrong_site": 11,
+    "missed_existing_section": 6,
+    "missed_omitted_section": 3,
+    "anaphoric_ref": 3,
+    "missed_active_federal_statute": 3,
+    "garbled_title_fragment": 2,
+    "nonoperative_editorial_annotation": 2,
+    "footnote_leak": 2
+  },
+  "bar": 0.95,
+  "meets_bar": false,
+  "systematic_issues": [
+    "References to sections of a named external law are treated as internal. PK-REF-0044: the Goondas Ordinance’s First Schedule lists Penal Code s. 225 (p. 13). PK-REF-0087 and PK-REF-0116: Railways Act s. 10 expressly identifies ss. 18–34 as Land Acquisition Act provisions (p. 12).",
+    "Amendment text is assigned to the amending statute instead of the law it changes. PK-REF-0043: Law Reforms Ordinance Schedule item 128 quotes new CrPC s. 382-A, referring to CrPC ss. 383 and 391 (pp. 4, 28). PK-REF-0056: Finance Ordinance s. 6 substitutes Sales Tax Act s. 34A (pp. 31, 34).",
+    "Citations are attached to the wrong section, schedule, table row or compilation heading. PK-REF-0037: the accountants statute says s. 34(2)(c), not s. 35 (pp. 17, 19). PK-REF-0135: the AML Act citation falls in Schedule I, Section X, not body s. 46 (pp. 35, 41). PK-REF-0199: Estacode Chapter 3 instruction 4.6 is not a Schedule 3 item (p. 132).",
+    "Actual section headings are missed. Examples: Sind Co-operative Societies Act s. 7 lacks a period (PK-REF-0041, p. 9); the Intellectual Property Organization Act prints “*15.” (PK-REF-0047, p. 10); the Customs Act brackets s. 25D after note markers (PK-REF-0072, p. 60).",
+    "Blank deletion markers identified by numbered omission notes are treated as missing targets. PK-REF-0042 and PK-REF-0062 concern Income Tax s. 214D (p. 461); PK-REF-0051 concerns s. 152A (p. 345).",
+    "Defined references to another instrument lose their scope. PK-REF-0053, PK-REF-0054 and PK-REF-0075 come from the same Life Insurance Order art. 38(1) list: “the Act” there means the Insurance Act, 1938 (pp. 4, 16).",
+    "The active target goes unresolved when citation and index metadata differ. PK-REF-0166 uses the old West Pakistan title of ORD-X-1965 (source p. 10, target p. 6); PK-REF-0169 misprints 1985 but gives serial XX of 1965 (source p. 2); PK-REF-0189 uses the short title without the index’s “(FIA)” (source p. 55; target p. 2).",
+    "Title extraction crosses an instrument boundary. PK-REF-0162 includes the preceding Act’s serial (p. 7); PK-REF-0173 includes “Ordinance or under the” from a reference to the host Ordinance (p. 84). Neither extracted target names one instrument.",
+    "Editorial dispositions are read as operative text. PK-REF-0163 picks up the repeal notice for the Limitation Act’s Second Schedule on p. 47; PK-REF-0168 picks up the heading of omitted s. 30 of the Chartered Accountant Ordinance on p. 20.",
+    "Editorial amendment footnotes leak into extracted references. In the Karachi Port Trust Act, PK-REF-0177 is footnote 4 to s. 22 (p. 21) and PK-REF-0193 is footnote 2 to s. 2 (p. 7)."
+  ],
+  "population_size": 20162,
+  "population_by_stratum": {
+    "internal_ok": 12249,
+    "internal_fault": 478,
+    "omitted_ref": 42,
+    "external_resolved": 4718,
+    "external_unresolved": 2675
+  },
+  "population_weighted_precision_estimate": 0.8771947227457594,
+  "measurement_note": "Overall precision is TP/200 in the equal-allocation sample. The population-weighted estimate uses each stratum's sampled precision times its share of extracted citation-target rows in this parse cache; it is not an exhaustive corpus score. Multiple rows can refer to targets in a single phrase. Neither number measures recall.",
+  "input_sample_sha256": "a3dcd775c243d2e19de63aecec21440e1da970f76de611975d74ce45bd05ec1d",
+  "parse_cache_sha256": "1a036ed207415efd0e49a5213c50bc664ef1a3e9eff1e8b5b4377ee107204a4d",
+  "annotated_sample_sha256": "59fd7bf3d6a4cb08b3f82672d796d2a86ffc5566dfd803770be25ecec64ec066"
+}

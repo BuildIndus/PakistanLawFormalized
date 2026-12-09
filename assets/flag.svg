@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Flag of Pakistan</title>
+  <desc id="desc">A white hoist band and a dark green field with a white crescent and five-pointed star.</desc>
+  <!-- Construction, with hoist H = 600: the green field is 675 × 600.
+       A = (562.5, 300), the field's centre; F = (900, 0), the upper fly.
+       With unit vector u from A to F, B = F − (13H/20)u.
+       The crescent is circle (A, 3H/10) less circle (B, 11H/40).
+       The star centre is A + (2H/10)u. Its outer radius is H/10, so
+       the fly-facing point is precisely where the outer arc meets AF.
+       Star vertices alternate radii R and R·sin(18°)/sin(54°) at 36°.
+       Source: Constituent Assembly flag description, as transcribed at
+       https://pakistani.org/pakistan/flagspec.html; see the construction
+       notes and worked figures at https://www.crwflags.com/fotw/flags/pk'.html. -->
+  <path fill="#fff" d="M0 0h225v600H0z"/>
+  <path fill="#01411C" d="M225 0h675v600H225z"/>
+  <g fill="#fff">
+    <path d="M507.555689 128.590774
+             A180 180 0 1 0 726.285346 374.661639
+             A165 165 0 1 1 507.555689 128.590774Z"/>
+    <polygon points="697.033677,180.414509 674.996388,218.026587 703.957703,250.608067
+                     661.376594,241.272130 639.339304,278.884208 635.060021,235.502204
+                     592.478912,226.166267 632.415279,208.690650 628.135996,165.308646
+                     657.097311,197.890126"/>
+  </g>
+</svg>

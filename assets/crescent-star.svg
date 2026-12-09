@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="354 104 400 400" role="img" aria-labelledby="title">
+  <title id="title">Pakistan crescent and star</title>
+  <!-- Flag geometry, unchanged; see flag.svg for the construction. -->
+  <g fill="#01411C">
+    <path d="M507.555689 128.590774
+             A180 180 0 1 0 726.285346 374.661639
+             A165 165 0 1 1 507.555689 128.590774Z"/>
+    <polygon points="697.033677,180.414509 674.996388,218.026587 703.957703,250.608067
+                     661.376594,241.272130 639.339304,278.884208 635.060021,235.502204
+                     592.478912,226.166267 632.415279,208.690650 628.135996,165.308646
+                     657.097311,197.890126"/>
+  </g>
+</svg>
