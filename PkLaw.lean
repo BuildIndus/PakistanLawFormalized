@@ -1,3 +1,5 @@
+import PkLaw.Trees
+import PkLaw.Words
 import PkLaw.Basic
 import PkLaw.Rules
 import PkLaw.Index

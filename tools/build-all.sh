@@ -74,8 +74,7 @@ write_log() {
     } >"$BUILD_LOG"
 }
 
-TARGETS=PkLaw
-[ -f PkLaw/Index.lean ] && TARGETS="PkLaw PkLaw.Index"
+TARGETS="PkLaw PkLaw.Index PkLaw.Words"
 echo "== lake build $TARGETS"
 t0=$(date +%s)
 # shellcheck disable=SC2086
@@ -91,9 +90,17 @@ fi
 : >"$STATE/light.lst"
 : >"$STATE/heavy.lst"
 N=0
+ACTS=0
+CROSS=0
+CERTS=0
 for f in Gen/*.lean; do
     [ -e "$f" ] || continue
     N=$((N + 1))
+    case "$f" in
+        Gen/pk-acts-*.lean) ACTS=$((ACTS + 1));;
+        Gen/pk-cross-*.lean) CROSS=$((CROSS + 1));;
+        Gen/pk-certificates*.lean) CERTS=$((CERTS + 1));;
+    esac
     hdr=$(head -n 1 "$f")
     case $hdr in
         '-- shard-weight: '*' heavy=true'*) heavy=1 ;;
@@ -106,10 +113,18 @@ for f in Gen/*.lean; do
         echo "$f" >>"$STATE/light.lst"
     fi
 done
-if [ "$N" -eq 0 ]; then
-    echo "SUMMARY no shards in Gen/; run python3 tools/generate.py emit first" | tee "$STATE/summary"
+if [ "$ACTS" -eq 0 ] || [ "$CROSS" -eq 0 ]; then
+    echo "FAIL missing statute or cross-reference shards; run python3 tools/generate.py emit first" | tee "$STATE/summary"
     write_log
     exit 1
+fi
+if [ -f results/counts.json ]; then
+    EXPECT=$(python3 -c 'import json; print(json.load(open("results/counts.json"))["shards"])') || exit 1
+    if [ "$((ACTS + CROSS + CERTS))" -lt "$EXPECT" ]; then
+        echo "FAIL missing generated shards (expected $EXPECT, found $((ACTS + CROSS + CERTS)))" | tee "$STATE/summary"
+        write_log
+        exit 1
+    fi
 fi
 echo "== checking $N shard(s): $(wc -l <"$STATE/light.lst") with $JOBS job(s), $(wc -l <"$STATE/heavy.lst") heavy sequentially"
 

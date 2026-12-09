@@ -1,0 +1,119 @@
+[
+  {
+    "source_code": "PK-UNDATED-ESTACODE",
+    "site": "ch2:4.10",
+    "target_section": "178",
+    "target_sub": "2/a",
+    "fault_kind": "missing_sub",
+    "verdict": "FP",
+    "note": "Estacode PDF p.93: Section Officers' (Probation, Training and Seniority) Rules, 1964 preamble; page fn 'Constitution of 1962.' Estacode PDF: text is a pre-1973 instrument citing the 1962 Constitution (1962 Art.178 = services/recruitment; Art.179 = conditions of service; Art.131(2) = Central legislation in national interest). Estacode's own fn marks it 'Constitution of 1962' / 'Article 241, Constitution, 1973 provides continuance'. In the 1973 Const. (NA PDF p.124) Art.178 is 'Oath of Office' and Art.179 'Retiring age' (single-paragraph, no clauses), Art.131 'Governor to be kept informed' (NA PDF p.92) - so the 'missing_sub' is an artefact of resolving against the wrong constitution."
+  },
+  {
+    "source_code": "PK-UNDATED-ESTACODE",
+    "site": "ch6:7.1",
+    "target_section": "179",
+    "target_sub": "1",
+    "fault_kind": "missing_sub",
+    "verdict": "FP",
+    "note": "Estacode PDF p.541: Government Servants (Applications for Services and Posts) Rules, 1966 preamble (pre-1973 rules). Estacode PDF: text is a pre-1973 instrument citing the 1962 Constitution (1962 Art.178 = services/recruitment; Art.179 = conditions of service; Art.131(2) = Central legislation in national interest). Estacode's own fn marks it 'Constitution of 1962' / 'Article 241, Constitution, 1973 provides continuance'. In the 1973 Const. (NA PDF p.124) Art.178 is 'Oath of Office' and Art.179 'Retiring age' (single-paragraph, no clauses), Art.131 'Governor to be kept informed' (NA PDF p.92) - so the 'missing_sub' is an artefact of resolving against the wrong constitution."
+  },
+  {
+    "source_code": "PK-UNDATED-ESTACODE",
+    "site": "ch8:1.1",
+    "target_section": "179",
+    "target_sub": "1",
+    "fault_kind": "missing_sub",
+    "verdict": "FP",
+    "note": "Estacode PDF p.740: Government Servants (Conduct) Rules, 1964 preamble; page fn 'Constitution, 1962. ... Article 241 of the Constitution, 1973 provides that all rules ... continue'. Estacode PDF: text is a pre-1973 instrument citing the 1962 Constitution (1962 Art.178 = services/recruitment; Art.179 = conditions of service; Art.131(2) = Central legislation in national interest). Estacode's own fn marks it 'Constitution of 1962' / 'Article 241, Constitution, 1973 provides continuance'. In the 1973 Const. (NA PDF p.124) Art.178 is 'Oath of Office' and Art.179 'Retiring age' (single-paragraph, no clauses), Art.131 'Governor to be kept informed' (NA PDF p.92) - so the 'missing_sub' is an artefact of resolving against the wrong constitution."
+  },
+  {
+    "source_code": "PK-UNDATED-ESTACODE",
+    "site": "ch8:19.1",
+    "target_section": "178",
+    "target_sub": "2",
+    "fault_kind": "missing_sub",
+    "verdict": "FP",
+    "note": "Estacode PDF p.797: Government Servants (Marriage with Foreign Nationals) Rules, 1962 preamble (uses 'Central Government'). Estacode PDF: text is a pre-1973 instrument citing the 1962 Constitution (1962 Art.178 = services/recruitment; Art.179 = conditions of service; Art.131(2) = Central legislation in national interest). Estacode's own fn marks it 'Constitution of 1962' / 'Article 241, Constitution, 1973 provides continuance'. In the 1973 Const. (NA PDF p.124) Art.178 is 'Oath of Office' and Art.179 'Retiring age' (single-paragraph, no clauses), Art.131 'Governor to be kept informed' (NA PDF p.92) - so the 'missing_sub' is an artefact of resolving against the wrong constitution."
+  },
+  {
+    "source_code": "PK-UNDATED-ESTACODE",
+    "site": "ch9:6.1",
+    "target_section": "131",
+    "target_sub": "2",
+    "fault_kind": "missing_sub",
+    "verdict": "FP",
+    "note": "Estacode PDF p.919: preamble of Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966 (Act XII of 1966) 'requires Central legislation ... under clause(2) of Article 131'; page fn 'Article 241, Constitution of Pakistan, 1973 provides for continuance...'. Estacode PDF: text is a pre-1973 instrument citing the 1962 Constitution (1962 Art.178 = services/recruitment; Art.179 = conditions of service; Art.131(2) = Central legislation in national interest). Estacode's own fn marks it 'Constitution of 1962' / 'Article 241, Constitution, 1973 provides continuance'. In the 1973 Const. (NA PDF p.124) Art.178 is 'Oath of Office' and Art.179 'Retiring age' (single-paragraph, no clauses), Art.131 'Governor to be kept informed' (NA PDF p.92) - so the 'missing_sub' is an artefact of resolving against the wrong constitution."
+  },
+  {
+    "source_code": "ACT-X-1897",
+    "site": "body:3",
+    "target_section": "247",
+    "target_sub": "",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "GCA PDF p.12: s.3(46) 'Regulation' def. '[or by the President or by the Governor under Article 247 of the Constitution of 1973:]' (subs. F.A.O. 1975). Const. NA PDF p.179: '247. [Administration of Tribal Areas.] Omitted by the Constitution (Twenty-fifth Amdt.) Act, 2018'; pakistancode PDF ToC also '247. [Omitted]'. Genuine reference to an omitted Article, but benign/historical (defines regulations made under it, parallel to the 1956/1962 references)."
+  },
+  {
+    "source_code": "ACT-VII-2004",
+    "site": "body:2",
+    "target_section": "41",
+    "target_sub": "7/b/prov",
+    "fault_kind": "missing_sub",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2 '...paragraph (d) of clause (1) of Article 63 read with proviso to paragraph (b) of clause (7) of Article 41 of the Constitution of the Islamic Republic of Pakistan'. Const. NA PDF p.44 (printed p.22): Art.41 ends at clause (6); fn 'Clauses (7) to (9) omitted by the Constitution (Eighteenth Amdt.) Act, 2010, s.13'. Genuine dangling ref, but fault_kind should be omitted (clause explicitly omitted), not 'missing_sub'. The Act is also spent (valid 'only for the present holder' in 2004)."
+  },
+  {
+    "source_code": "ACT-XVII-2023",
+    "site": "body:2A",
+    "target_section": "191A",
+    "target_sub": "3",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2A (ins. Act XXXI of 2024; still printed in RGN 17-11-2025 PDF, unaffected by Act XXXVI of 2025 which omitted ss.4-5) cites 'clause (3) of Article 191A of the Constitution'. Const. NA PDF p.128: '191A. [Constitutional Benches of the Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.37'; pakistancode PDF ToC '191A. [Omitted]'. Genuine stale ref to omitted Article."
+  },
+  {
+    "source_code": "ACT-XVII-2023",
+    "site": "body:2A",
+    "target_section": "191A",
+    "target_sub": "4",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2A (ins. Act XXXI of 2024; still printed in RGN 17-11-2025 PDF, unaffected by Act XXXVI of 2025 which omitted ss.4-5) cites 'clause (4) of Article 191A of the Constitution'. Const. NA PDF p.128: '191A. [Constitutional Benches of the Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.37'; pakistancode PDF ToC '191A. [Omitted]'. Genuine stale ref to omitted Article."
+  },
+  {
+    "source_code": "ACT-XVII-2023",
+    "site": "body:2A",
+    "target_section": "191A",
+    "target_sub": "3",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2A (ins. Act XXXI of 2024; still printed in RGN 17-11-2025 PDF, unaffected by Act XXXVI of 2025 which omitted ss.4-5) cites 'clause (3) of Article 191A of the Constitution'. Const. NA PDF p.128: '191A. [Constitutional Benches of the Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.37'; pakistancode PDF ToC '191A. [Omitted]'. Genuine stale ref to omitted Article."
+  },
+  {
+    "source_code": "ACT-XVII-2023",
+    "site": "body:2A",
+    "target_section": "191A",
+    "target_sub": "3",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2A (ins. Act XXXI of 2024; still printed in RGN 17-11-2025 PDF, unaffected by Act XXXVI of 2025 which omitted ss.4-5) cites 'clause (3) of Article 191A of the Constitution'. Const. NA PDF p.128: '191A. [Constitutional Benches of the Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.37'; pakistancode PDF ToC '191A. [Omitted]'. Genuine stale ref to omitted Article."
+  },
+  {
+    "source_code": "ACT-XXIII-2023",
+    "site": "body:2",
+    "target_section": "184",
+    "target_sub": "",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.2 'original jurisdiction under Article 184 of the Constitution'. Const. NA PDF p.126: '184. [Original Jurisdiction of Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.29'; pakistancode PDF ToC '184. [Omitted]'. Genuine stale ref to omitted Article. (Outside the PDFs: this Act was reportedly struck down by the Supreme Court in Aug 2023; the PDF carries no such note.)"
+  },
+  {
+    "source_code": "ACT-XXIII-2023",
+    "site": "body:5",
+    "target_section": "184",
+    "target_sub": "",
+    "fault_kind": "omitted_section",
+    "verdict": "TP",
+    "note": "Act PDF p.2: s.5 'an order has been made under-clause (3) of Article 184 of the Constitution'. Const. NA PDF p.126: '184. [Original Jurisdiction of Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.29'; pakistancode PDF ToC '184. [Omitted]'. Genuine stale ref to omitted Article. (Outside the PDFs: this Act was reportedly struck down by the Supreme Court in Aug 2023; the PDF carries no such note.)"
+  }
+]

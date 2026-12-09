@@ -1,38 +1,46 @@
 {
   "unit": "Pakistan Code external fault classification (executable check, not a proof)",
   "fault_rows_reconciled": true,
-  "fault_rows_total": 2553,
+  "fault_rows_total": 2569,
   "active_statutes": 962,
   "by_class": {
-    "constitutionRef": 298,
+    "constitutionRef": 300,
     "federalActByName": 0,
-    "repealedOrReplacedFederal": 478,
+    "repealedOrReplacedFederal": 518,
     "financeOrAppropriationAct": 25,
-    "provincialOrRegionalStatute": 315,
-    "subordinateOrGazette": 134,
+    "provincialOrRegionalStatute": 327,
+    "subordinateOrGazette": 133,
     "internationalOrForeign": 5,
-    "notInIndex": 1284,
-    "unclassified": 14
+    "notInIndex": 1245,
+    "unclassified": 16
   },
   "by_rule": {
-    "dated-named-enactment": 1284,
-    "verified-repeal": 478,
-    "regional-title-marker": 315,
-    "constitutional-title": 298,
-    "subordinate-title-or-gazette": 134,
+    "dated-named-enactment": 1245,
+    "verified-repeal": 518,
+    "regional-title-marker": 327,
+    "constitutional-title": 300,
+    "subordinate-title-or-gazette": 133,
     "sessional-fiscal-title": 25,
-    "no-conclusive-rule": 13,
+    "no-conclusive-rule": 15,
     "foreign-jurisdiction": 3,
     "treaty-or-international-title": 2,
     "ambiguous-active-title": 1
   },
   "unclassified_remainder": {
-    "before": 2553,
-    "after": 14
+    "before": 2569,
+    "after": 16
   },
   "unclassified_top_texts": [
     [
       "Code of Criminal Procedure, 1908",
+      2
+    ],
+    [
+      "Pakistan Panel Code, 1860",
+      2
+    ],
+    [
+      "Pakistan Penal Code, 1898",
       2
     ],
     [
@@ -44,19 +52,11 @@
       1
     ],
     [
-      "Pakistan Panel Code, 1860",
-      1
-    ],
-    [
       "Chapter XI of the Bombay Land Revenue Code, 1879",
       1
     ],
     [
       "(English) Companies Acts, 1862",
-      1
-    ],
-    [
-      "Pakistan Penal Code, 1898",
       1
     ],
     [
@@ -94,12 +94,12 @@
     "by_class": {
       "constitutionRef": 19,
       "federalActByName": 0,
-      "repealedOrReplacedFederal": 30,
+      "repealedOrReplacedFederal": 32,
       "financeOrAppropriationAct": 12,
       "provincialOrRegionalStatute": 20,
       "subordinateOrGazette": 12,
       "internationalOrForeign": 5,
-      "notInIndex": 80,
+      "notInIndex": 78,
       "unclassified": 12
     },
     "frozen": false,

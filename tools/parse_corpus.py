@@ -35,9 +35,9 @@ ID = re.compile(r"^\s*(?:\d{1,2}\s*\[?|\[)?\s*(?P<type>Act|Ordinance|Regulation|
                 r"President'?s\s+Order|P\.\s*O\.|Order)\s*(?:(?:No\.?|Number)\s*)?"
                 rf"(?P<num>{NUMBER})\s+of\s+(?P<year>{YEAR})\b", re.I)
 LABEL = r"\d{1,3}(?:[-‐‑–]?[A-Z]{1,5})?"
-SEC = re.compile(rf'''^\s*(?:(?:\d{{1,2}}\s*)?[\["']\s*)*(?P<label>{LABEL})'''
-                 rf"(?:(?:\s+(?:to|and)\s+|[-–])(?P<end>\d{{1,3}}))?[.,．]\s*(?P<title>.*)$")
-CONTENTS = re.compile(r"^(?:(?:TABLE|ARRANGEMENT)\s+OF\s+)?(?:CONTENTS|SECTIONS)\.?$", re.I)
+SEC = re.compile(rf'''^\s*(?:(?:\d{{1,2}}\s*)?[\["']\s*)*(?P<paren>\()?(?P<label>{LABEL})(?(paren)\))'''
+                 rf"(?:(?:\.?\s+(?:to|and|&)\s+|[-–])(?P<end>\d{{1,3}}))?[.,．]\s*(?P<title>.*)$")
+CONTENTS = re.compile(r"^(?:(?:TABLE|ARRANGEMENT)\s+OF\s+)?(?:CONTENTS|CONTETNS|SECTIONS)\.?$", re.I)
 SCHEDULE = re.compile(r"^(?:THE\s+)?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|"
                       r"SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH|THIRTEENTH|FOURTEENTH|"
                       r"FIFTEENTH|SIXTEENTH|SEVENTEENTH)\s+)?(?:SCHEDULE|APPENDIX|ANNEXURE|FORM)"
@@ -50,11 +50,13 @@ FOOT = re.compile(r"^\s*(?:\d{1,3}\s*[.)]?\s*|\*\s+)(?:Subs\.|Ins\.|Omitted\b|Re
 RULE = re.compile(r"^\s*(?:_{8,}|─{8,}|—{8,}|-{10,})\s*$")
 FOOTER = re.compile(r"^(?:Page\s+\d+\s+(?:of|/)\s+\d+|Updated (?:till|up to).*)$", re.I)
 STARS = re.compile(r"^\s*\d*\s*[\[\]*.\s—_-]+\s*$")
-OMIT = re.compile(r"^(?:\d+\s*)?\[?\s*(?:Omitted|Repealed|Rep\.)(?:\s+by\s+[^\[\]]+)?"
+DELETION = r"Omitted\b|Repealed\b|Rep\."
+BARE_DELETION = re.compile(rf"^\[?\s*(?:{DELETION})\s*[\].;:-]*$", re.I)
+OMIT = re.compile(rf"^(?:\d+\s*)?\[?\s*(?P<kind>{DELETION})(?:\s+by\s+[^\[\]]+|,\s*ibid\.?)?"
                   r"\s*[\].;:-]*$", re.I)
 
 
-def clean_pages(raw):
+def clean_pages(raw, footnotes=None):
     pages = raw.translate(TRANSLATE).split("\f")
     if pages and not pages[-1].strip():
         pages.pop()
@@ -64,7 +66,7 @@ def clean_pages(raw):
         top = [l.strip() for l in lines if l.strip()][:2]
         repeated.update(set(top))
     cleaned = []
-    for lines in unfiltered:
+    for page_num, lines in enumerate(unfiltered, 1):
         # Footnotes may have no printed rule. Recover separate marker lines
         # and the *first* note in a block even if its wording is idiosyncratic.
         cut = len(lines)
@@ -88,10 +90,33 @@ def clean_pages(raw):
                         cut = k
                         break
                 break
+        if footnotes is not None:
+            note = None
+            for line in lines[cut:]:
+                s = line.strip()
+                if not s or RULE.fullmatch(line) or FOOTER.fullmatch(s) or s.isdigit():
+                    continue
+                if m := re.match(r"^(\d{1,3}|\*{1,3})\s*[.)]?\s+(.*)", s):
+                    # Numbered quoted provisions stay in the prior note.
+                    if not SEC.match(s) and (note is None or FOOT.match(s)):
+                        note = dict(page=page_num, num=m[1], text=m[2], anchor_section="")
+                        footnotes.append(note)
+                        continue
+                if note is not None:
+                    note["text"] += " " + s
+        # A continuation table's repeated caption may wrap across several
+        # lines; the numbered column key marks its end, not a new provision.
+        header=set()
+        for i,line in enumerate(lines[:6]):
+            if repeated[line.strip()]>=2 and re.match(r"^\s*(?:Serial|S\.?)\s*No\b",line,re.I):
+                for j in range(i+1,min(i+9,len(lines))):
+                    if re.fullmatch(r"\s*\(1\)(?:\s*\(\d+\)){1,}\s*",lines[j]):
+                        header.update(range(i,j+1))
+                        break
         out = []
         for k, line in enumerate(lines[:cut]):
             s = line.strip()
-            if not s or FOOTER.fullmatch(s) or RULE.fullmatch(line) or re.fullmatch(r"\d+|[.*_]{1,3}", s):
+            if k in header or not s or FOOTER.fullmatch(s) or RULE.fullmatch(line) or re.fullmatch(r"\d+|[.*_]{1,3}", s):
                 continue
             if "_"*8 in s and re.match(r"^(?:Chapter|Schedule|Part)\b", s, re.I):
                 continue
@@ -109,9 +134,9 @@ def clean_pages(raw):
     return cleaned, len(pages)
 
 
-def labels(m):
+def labels(m, expand=True):
     first = re.sub(r"[-‐‑–]", "", m["label"])
-    if m["end"] and first.isdigit() and 0 < int(m["end"])-int(first) < 600:
+    if expand and m["end"] and first.isdigit() and 0 <= int(m["end"])-int(first) <= 100:
         return [str(k) for k in range(int(first), int(m["end"])+1)]
     return [first]
 
@@ -170,17 +195,182 @@ def heading(text, toc_head):
     return h[:240]
 
 
-def omitted(text, toc_head):
+def deletion_status(word):
+    return "omitted" if word.lower().startswith("omit") else "repealed"
+
+
+def section_status(text):
     text = flat(text)
-    if OMIT.fullmatch(text) or (STARS.fullmatch(text) and "*" in text):
-        return True
+    if m := OMIT.fullmatch(text):
+        return deletion_status(m["kind"])
+    if STARS.fullmatch(text) and "*" in text:
+        return "omitted"
     # Historical editions retain a bracketed former heading followed by an
     # editorial repeal citation. Do not infer repeal from an inline deletion.
-    return bool(re.fullmatch(r"\[?[^]]{1,400}\]\s*[.—_-]*\s*(?:Rep\.|Repealed|Omitted)\s+by\b.{0,500}", text, re.I)
-                and not re.search(r"\b(?:shall|may)\b", text, re.I))
+    if m := re.fullmatch(rf"\[?[^]]{{1,400}}\]\s*[.—_-]*\s*\[?\s*(?P<kind>{DELETION})"
+                         r"(?:\s+by\b.{1,500}|,\s*ibid\.?)[\].;:-]*", text, re.I):
+        return deletion_status(m["kind"])
+    return "inForce"
+
+
+CHAPTER_ID = r"(?:[IVXLCDM]+|\d{1,3})[A-Z]?"
+CHAPTER = re.compile(rf"^\[?\s*CHAPTER\s+(?P<chapter>{CHAPTER_ID})\b(?P<tail>.*)$", re.I)
+CHAPTER_RANGE = re.compile(
+    rf"^\[\s*Chapters?\s+(?P<first>{CHAPTER_ID})(?:\s+to\s+(?P<last>{CHAPTER_ID}))?"
+    rf"\s+(?:(?:has|have)\s+been\s+)?(?P<kind>{DELETION})", re.I)
+CHAPTER_DELETE = re.compile(rf"^\[?\s*(?P<kind>{DELETION})(?:\s+by\b|\s*[\].;:-]*$)", re.I)
+CHAPTER_NOTE = "@@CHAPTER_DELETION "
+
+
+def chapter_number(label):
+    value, suffix = re.fullmatch(r"(?:([IVXLCDM]+|\d{1,3}))([A-Z]?)", label.upper()).groups()
+    if value.isdigit():
+        return int(value), suffix
+    values = [{"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}[c]
+              for c in value]
+    return sum(-x if x < y else x for x, y in zip(values, values[1:] + [0])), suffix
+
+
+def chapter_notices(lines, start):
+    """Find explicit operative chapter deletions, preserving their scope and citation."""
+    changes = {}
+    resume = start
+    for i in range(start, len(lines)):
+        if i < resume:
+            continue
+        s = lines[i].strip()
+        if schedule_caption(s):
+            break
+        end = i + 1
+        if m := CHAPTER_RANGE.match(s):
+            first, last, kind = m["first"], m["last"] or m["first"], m["kind"]
+            while end < min(i + 5, len(lines)) and "]" not in lines[end - 1]:
+                if SEC.match(lines[end]) or CHAPTER.match(lines[end].strip()):
+                    break
+                end += 1
+            if "]" not in lines[end - 1]:
+                continue
+        elif m := CHAPTER.match(s):
+            first = last = m["chapter"]
+            tail = m["tail"].strip(" ._—–-")
+            # Optional former chapter caption, then an editorial notice on
+            # the same line or immediately below the chapter heading.
+            if tail.startswith("[") and not CHAPTER_DELETE.match(tail) and "]" not in tail:
+                while end < min(i + 4, len(lines)) and "]" not in tail:
+                    if SEC.match(lines[end]) or CHAPTER.match(lines[end].strip()):
+                        break
+                    tail += " " + lines[end].strip()
+                    end += 1
+            tail = re.sub(r"^\[(?!Omitted\b|Repealed\b|Rep\.)[^]]+\]\s*", "", tail, flags=re.I)
+            note = tail
+            if not note and end < len(lines):
+                note = lines[end].strip().removeprefix(CHAPTER_NOTE)
+                end += 1
+            if not (d := CHAPTER_DELETE.match(note)):
+                continue
+            kind = d["kind"]
+            while (end < min(i + 5, len(lines)) and not lines[end - 1].rstrip().endswith((".", "]"))
+                   and lines[end].lstrip()[:1].isalpha()
+                   and not CHAPTER.match(lines[end].strip()) and not schedule_caption(lines[end].strip())):
+                end += 1
+        else:
+            continue
+        resume = end
+        changes[i] = (end, dict(first=first.upper(), last=last.upper(), status=deletion_status(kind),
+                                text=flat(" ".join(line.removeprefix(CHAPTER_NOTE) for line in lines[i:end]))))
+    return changes
 
 
 DEF = re.compile(r'''["']([A-Za-z][\w '/&.-]{0,72}?)["']\s*,?\s*(?:shall\s+)?(?:means?|includes?)\b''', re.I)
+
+SUB_MARK = re.compile(r"(?:^|[.;]\s*|[\uf02d─⸻⸺⎯―—–−_:]\s*|[.]\s*-|(?<=\))\s+(?=\([a-z]))"
+                      r"[\s\[]*\(\s*\[?\s*(\d{1,3}[A-Za-z]{0,3}|[a-z]{1,8})\s*\]?\s*\)")
+ROMAN_SUB = re.compile(r"(?=[ivx])x{0,3}(?:ix|iv|v?i{0,3})(?:[ab])?$")
+SPECIAL_SUB = re.compile(r"(?:^|\[|[:;]\s*)\s*(Provided\s+(?:further\s+|also\s+)?that\b|Explanation\b)",re.I)
+SUB_DELETION = "@@SUBDELETION "
+
+
+def subdivision_status(body):
+    if re.fullmatch(r"[\s.\[\]\d—–_-]*\*[\s.*\[\]—–_-]*",body):
+        return 'omitted'
+    notice=re.fullmatch(r"\s*[\[. —_-]*(Omitted\b|Repealed\b|Rep\.)(?:\s+(?:by|vide|through)\b[^]]*)?[\s\].;,—–_-]*",body,re.I)
+    return ('omitted' if notice[1].lower()=='omitted' else 'repealed') if notice else 'inForce'
+
+
+def subdivisions(pieces, definitions=False):
+    """Use layout boundaries for definitions of designators, not their uses in prose.
+    Offsets are in the same flattened operative string that citations() reads."""
+    lines=[flat(p) for p in pieces if p.strip()]
+    text=' '.join(p for p in lines if not p.startswith(SUB_DELETION))
+    marks=[];special=[];offset=0;deletions={}
+    for line in lines:
+        if line.startswith(SUB_DELETION):
+            value,status,*check=line[len(SUB_DELETION):].split()
+            if check and not any(value in range_values(m[0]) and ' of section ' not in text[m.end():m.end()+14].lower()
+                                 for m in re.finditer(rf"\bomission of sub[\s-]*sections?\s*{PIN_ATOM}(?:{PIN_JOIN}{PIN_ATOM})*",text,re.I)):
+                continue
+            deletions[len(marks)]=status
+            marks.append((offset,offset,value))
+            continue
+        for m in SUB_MARK.finditer(line):
+            pos=offset+m.start(1)-1
+            # A wrapped reference can start a physical PDF line with "(2)".
+            if re.search(r"\b(?:sections?|clauses?|paragraphs?|rules?|articles?|items?|entries|serial no\.)\s*\[?$",
+                         text[max(0,pos-28):pos],re.I):
+                continue
+            marks.append((pos,offset+m.end(),m[1]))
+        if lines and re.match(r'^Short title\b',lines[0],re.I):
+            # In some Gazette short-title provisions the following two
+            # subsections use "2." and "3." rather than "(2)" and "(3)".
+            m=re.match(r'^\s*([23])[.]\s+(?:It extends|It shall come into force)\b',line,re.I)
+            if m and marks and marks[-1][2]==str(int(m[1])-1):
+                marks.append((offset,offset+m.end(1)+1,m[1]))
+        for m in SPECIAL_SUB.finditer(line):
+            special.append((offset+m.start(1),'prov' if m[1].lower().startswith('provided') else 'expl','inForce'))
+        offset+=len(line)+1
+    ss=letter=roman=outer_roman=''; locations=[]; entries=[]; terms=[]
+    if (marks and marks[0][2]=='2' and marks[0][0]>40 and
+        re.search(r"\bsub[\s-]*section\s*\(1\)(?=\s*[,.;]|\s+above\b)",text[marks[0][0]:],re.I)
+        and re.search(r"\b(?:shall|may|means)\b",text[:marks[0][0]],re.I)):
+        # The opening operative paragraph is not numbered, but the section
+        # itself later calls it subsection (1) and explicitly prints (2).
+        ss='1';locations.append((0,'1'));entries.append((0,'1','inForce'))
+    for i,(start,end,value) in enumerate(marks):
+        # A misprinted digit one has no numeric parent and is followed by
+        # subsection (2), possibly after (1)'s own lettered clauses.
+        if value=='l' and not ss and (not letter or i==0):
+            nxt=next((v for _,_,v in marks[i+1:] if v[0].isdigit()),None)
+            if nxt=='2':value='1'
+        if value[0].isdigit():
+            ss=value.upper();letter=roman=outer_roman=''
+        elif (ROMAN_SUB.fullmatch(value) and
+              not (len(value)==len(letter)==1 and ord(value)==ord(letter)+1) and
+              (value=='i' or roman or len(value)>1 and value not in ('xx','xxx'))):
+            if outer_roman and value!='i':
+                outer_roman=letter=''
+            roman=value
+        else:
+            if roman and not letter:
+                previous=text[marks[i-1][1]:start] if i else ''
+                # An independent direction after a finished roman list
+                # introduces its own coordinate (a), (b) (Companies s.244).
+                outer_roman='' if re.search(r';\s*(?:the|such|a)\b[^;]{0,90}\b(?:shall|must|may)\b[^;]*$',previous,re.I) else roman
+            letter=value;roman=''
+        path='/'.join(x for x in (ss,outer_roman,letter,roman) if x)
+        locations.append((start,path))
+        stop=marks[i+1][0] if i+1<len(marks) else len(text)
+        if special:
+            stop=next((p for p,_,_ in special if end<=p<stop),stop)
+        entries.append((start,path,deletions.get(i) or subdivision_status(text[end:stop].strip())))
+    if definitions:
+        for m in DEF.finditer(text):
+            term=flat(m[1]); terms.append(term)
+            special.append((m.start(),'def:'+term,'inForce'))
+    statuses={}
+    for _,path,status in sorted(entries+special,key=lambda row:row[0]):
+        if path not in statuses or status=='inForce':
+            statuses[path]=status
+    return [dict(path=k,status=s) for k,s in statuses.items()],locations,terms
 
 def schedule_caption(s):
     # Brackets are often literal amendment marks around the schedule number.
@@ -224,45 +414,77 @@ def manual_sections(lines):
             label=m[1] or m[3]; head=m[2] or m[4] or ''
             if not re.search(r'\.{3,}|\d+\s*-\s*\d+\s*$',head):
                 active=len(blocks)
-                sections.append(dict(ctx=f'ch{chapter}',label=label,heading=head[:200],omitted=False,subs=[]))
+                sections.append(dict(ctx=f'ch{chapter}',label=label,heading=head[:200],status="inForce",omitted=False,subs=[]))
                 blocks.append([head])
             else:active=None
         elif active is not None:blocks[active].append(s)
+    for rec,pieces in zip(sections,blocks):
+        rec['subs'],rec['_locations'],_=subdivisions(pieces)
     return sections,[flat(' '.join(parts)) for parts in blocks],[],[],0
 
 
-def structure(lines):
+def structure(lines, split=None, chapter_changes=None, source_texts=None):
     if any("ESTACODE"==s.strip().upper() for s in lines[:12]) and any(
             "compilation" in s.lower() for s in lines[:150]):
         return manual_sections(lines)
-    toc, start = boundary(lines)
-    toc_heads = {}
+    toc, start = split if split is not None else boundary(lines)
+    if chapter_changes is None:
+        chapter_changes = chapter_notices(lines, start)
+    toc_heads, toc_chapters = {}, {}
+    chapter = None
     if toc is not None:
-        for line in lines[toc+1:start]:
+        for i in range(toc+1, start):
+            line = lines[i]
             if schedule_caption(line.strip()):
                 break
+            if match := CHAPTER.match(line.strip()):
+                chapter = chapter_number(match["chapter"])
             m = SEC.match(line)
             if not m:
-                bare=re.match(rf"^\s*({LABEL})\s+([A-Z][^\n]+)$",line)
+                bare=re.match(rf"^\s*({LABEL})\s+((?:[A-Z]|\[(?:Omitted|Repealed)\b)[^\n]+)$",line)
                 if bare:m=SEC.match(bare[1]+". "+bare[2])
             if m:
-                for lab in labels(m):
+                row_chapter = chapter
+                # Some contents put an omitted chapter's section range just
+                # before its heading, followed by an explicit deletion banner.
+                if m["end"] and (status:=section_status(m["title"])) != "inForce" and i+2 < start:
+                    next_chapter = CHAPTER.match(lines[i+1].strip())
+                    if next_chapter and section_status(lines[i+2]) == status:
+                        row_chapter = chapter_number(next_chapter["chapter"])
+                for lab in labels(m, expand=True):
                     toc_heads.setdefault(lab, flat(m['title']).strip(" ."))
+                    toc_chapters.setdefault(lab, row_chapter)
     operative_labels=set()
     for l in lines[start:]:
         if schedule_caption(l.strip()):break
         if (actual:=SEC.match(l)) and actual['title'] and re.match(r"""^[\[("'A-Za-z*]""",actual['title']):
             operative_labels.update(labels(actual))
     ctx, nsch = "body", 0
-    records, blocks, defs = [], [], []
+    records, blocks, defs, source_heads = [], [], [], []
     current, previous, seen = None, "", set()
-    hist, divisions, nested_rule = [], {}, False
-    def begin(label,head):
-        records.append(dict(ctx=ctx,label=label,heading="",omitted=False,subs=[]))
+    hist, divisions, nested_rule, range_groups = [], {}, False, []
+    def begin(label,head,status=None,source=None):
+        records.append(dict(ctx=ctx,label=label,heading="",status=status,subs=[]))
         blocks.append([head])
+        source_heads.append(source if source is not None else head)
         return len(records)-1
-    for line in lines[start:]:
+    resume = start
+    for i in range(start, len(lines)):
+        if i < resume:
+            continue
+        if i in chapter_changes:
+            resume, change = chapter_changes[i]
+            current = None
+            first, last = chapter_number(change['first']), chapter_number(change['last'])
+            for lab, ch in toc_chapters.items():
+                if ch is not None and first <= ch <= last and lab not in operative_labels and (ctx,lab) not in seen:
+                    begin(lab, toc_heads[lab], status=change['status'])
+                    seen.add((ctx,lab))
+            continue
+        line = lines[i]
         s = line.strip()
+        if s.startswith(CHAPTER_NOTE):
+            continue
         if s.startswith('@@DELETION '):
             # This marker can only be supplied by the PDF layout pass when a
             # raised note number adjoins an otherwise blank operative line.
@@ -270,10 +492,10 @@ def structure(lines):
             # contents to identify the same label as omitted, not active.
             restored=SEC.match(s.removeprefix('@@DELETION '))
             if restored and ctx=='body':
-                for lab in labels(restored):
+                for lab in labels(restored, expand=True):
                     if (re.match(r"^\[?\s*(?:Omitted|Repealed)\b",toc_heads.get(lab,''),re.I)
                             and (ctx,lab) not in seen and lab not in operative_labels):
-                        begin(lab,"[Omitted]")
+                        begin(lab, restored["title"])
                         seen.add((ctx,lab))
                         hist.append(int(re.match(r'\d+',lab)[0]))
                         current=None
@@ -288,23 +510,28 @@ def structure(lines):
             continue
         if ctx!='body':
             q=s.strip('[] ').strip()
-            unit=re.match(r"^(Part|Division|Section)\s*[-–—:]*\s*([A-Z0-9]+)\b(.*)$",q,re.I)
+            unit=re.match(r"^(Part\b|Division|Section)\s*[-–—:]*\s*([A-Z0-9]+)\b(.*)$",q,re.I)
             if unit and (unit[1].lower()!='section' or unit[2].isalpha()) and (not unit[3].strip() or re.match(r"^[.:—–-]",unit[3]) or
                          re.match(r"^Section[-–]",q)):
                 rank={'part':0,'division':1,'section':2}[unit[1].lower()]
                 divisions={k:v for k,v in divisions.items() if k<rank}
                 divisions[rank]=unit[1].lower()+unit[2].upper()
                 nested_rule=False
-                current=begin('/'.join(divisions.values()),unit[3].strip(' .:—–-'))
+                current=begin('/'.join(divisions.values()),unit[3].strip(' .:—–-'),source=s)
                 continue
             roman=re.match(r"^([IVX]+)\.\s+(Ordinary Powers|Additional Powers|Powers of)\b",q,re.I)
             if roman:
                 # An editorial '[Omitted]' after a Schedule part heading
                 # describes the part, and isn't an operative cross-reference.
                 current=None;continue
-            item=re.match(r"^\s*\[?\((\d+[A-Z]*|[a-z])\)\s*(.+)",s)
+            item=re.match(r"^\s*\[?\((\d+[A-Z]*|[a-z]{1,8})\)\s*(.+)",s)
+            if item and current is not None:
+                last=records[current]['label'].split('/')[-1]
+                if (last[:1].isdigit() and item[1].isalpha() or
+                    re.match(r'^of (?:section|sub[- ]?section|clause|this|the)\b',item[2],re.I)):
+                    item=None
             if item and divisions and not nested_rule:
-                current=begin('/'.join([*divisions.values(),item[1]]),item[2]);continue
+                current=begin('/'.join([*divisions.values(),item[1]]),item[2],source=s);continue
         # PECA prints some inserted sections as "(2G) Powers..." while the
         # official contents prints "2G. Powers...". Require heading agreement.
         pm=re.match(rf"^\[?\(({LABEL})\)\s+(.+)",s)
@@ -315,12 +542,19 @@ def structure(lines):
         # printed heading to corroborate, never instantiate a contents row.
         line=re.sub(r"^(?:(?:\d{1,3}[a-z]?\s*,\s*)+\d{0,3}[a-z]?\s*(?=\[)|\*+(?=\s*\d))","",line.strip())
         line=re.sub(r"^\[+\((?=\d{1,3}[A-Z]+\.\s+[A-Z])", "[",line)
+        if ctx=='body' and not hist and toc_heads.get('1','').casefold() == "short title" and re.match(
+                r"^Short title[.,]\s+This (?:Act|Ordinance) (?:may|shall) be called\b",s,re.I):
+            line="1. "+line
+        # The section number is explicit, even where the typeset edition
+        # leaves its full stop out of an otherwise purely asterisk row.
+        if ctx=='body' and (star:=re.fullmatch(rf"\[?\s*({LABEL})\s+([*.\s\]]+)",line)) and "*" in star[2]:
+            line=star[1]+". "+star[2]
         if ctx=='body' and hist and (expected:=toc_heads.get(str(hist[-1]+1))):
             # Some historic PDFs print the operative heading with no numeric
             # label at all. Require its complete distinctive contents heading,
             # the correct sequence, and an operative punctuation boundary.
             fragment=re.split(r'[.—–]',s,maxsplit=1)[0].strip()
-            if len(fragment)>25 and fragment.casefold()==expected.casefold():
+            if len(fragment)>25 and not fragment.isupper() and fragment.casefold()==expected.casefold():
                 line=str(hist[-1]+1)+'. '+line
         odd=re.match(r"^[\[\s]*([\dIl][\dIlA-Z]{0,8})(?:\.|\]|\s+\[|\s+)\s*(.+)",line)
         if odd:
@@ -331,7 +565,14 @@ def structure(lines):
                 if h and flat(odd[2]).lower().lstrip("[").startswith(h):
                     line=v+". "+odd[2];break
         m = SEC.match(line)
+        if (m and current is not None and re.match(r'''^\s*["']\s*\d''',line)
+                and AMEND_DIRECTION.search(flat(" ".join(blocks[current][-4:])))):
+            # A numbered replacement printed in quotation marks belongs to
+            # the host amendment, not to the host's sequence of sections.
+            m=None
+        if m and m['paren'] and ctx!='body':m=None
         if m:
+            title_status=section_status(m['title']) if m['end'] else 'inForce'
             labs = labels(m)
             # Prevent page numbers, decimal table entries, and embedded
             # enumerations in illustrations from becoming fake provisions.
@@ -357,40 +598,61 @@ def structure(lines):
             if ctx!='body':
                 nested_rule=bool(re.match(r'^\s*\(1\)',m['title']) or
                                  re.search(r"\b(?:rules|following|namely|as follows)\s*[:—-]$",m['title'],re.I))
+            first = len(records)
             for lab in labs:
                 seen.add((ctx,lab))
                 if ctx == "body":
                     hist.append(int(re.match(r"\d+",lab)[0]))
-                current=begin('/'.join([*divisions.values(),lab]) if divisions else lab,m['title'])
+                current=begin('/'.join([*divisions.values(),lab]) if divisions else lab,m['title'],
+                              status=title_status if title_status != "inForce" else None,source=s)
+            if title_status != "inForce":
+                current = None
+            elif len(labs)>1:
+                range_groups.append((first,len(records)))
         elif current is not None:
             blocks[current].append(s)
     texts = []
-    for rec, pieces in zip(records, blocks):
+    for first,end in range_groups:
+        status = section_status(" ".join(blocks[end-1]))
+        if status != "inForce":
+            for rec in records[first:end]:
+                rec["status"] = status
+    for rec, pieces, source in zip(records, blocks, source_heads):
         # Exclude chapter banners (common after the last sentence of a section).
         while len(pieces)>1 and (pieces[-1].isupper() or re.fullmatch(r"[.\s_*—\[\]]+",pieces[-1]) and "*" not in pieces[-1]):
             pieces.pop()
-        text = flat(" ".join(pieces))
+        printed_pieces=[p for p in pieces if not p.startswith(SUB_DELETION)]
+        text = flat(" ".join(printed_pieces))
         texts.append(text)
         toc_head = toc_heads.get(rec["label"], "") if rec["ctx"]=="body" else ""
         rec["heading"] = heading(text, toc_head)
-        rec["omitted"] = omitted(text,toc_head)
+        rec["status"] = rec["status"] or section_status(text)
+        rec["omitted"] = rec["status"] != "inForce"
+        if source_texts is not None:
+            source_texts.append(flat(" ".join([source, *printed_pieces[1:]])) if not rec["omitted"] else "")
         if rec["omitted"]:
             continue
-        subs=[]
-        for p in pieces:
-            markers = re.findall(r"(?:^|[—–−_:]\s*|\.\s+|\[\s*)\s*\((\d+[A-Za-z]?|[a-z]{1,4})\)",p)
-            for v in markers:
-                kind = "ss" if v[0].isdigit() else "scl" if re.fullmatch(r"i{1,3}|iv|vi{0,3}|ix|x{1,3}",v) else "cl"
-                subs.append(f"{kind}:({v})")
-            if re.match(r"^\s*\[?Provided\s+(?:further\s+|also\s+)?that\b",p,re.I):
-                subs.append("prov")
-            if re.match(r"^\s*\[?Explanation\b",p,re.I):
-                subs.append("expl")
-        if re.match(r"^(?:Definitions?|Interpretation|Interpretations)\b",rec["heading"],re.I):
-            for term in DEF.findall(text):
-                term=flat(term)
-                subs.append("def:"+term); defs.append(term)
-        rec["subs"] = uniq(subs)
+        definitions=re.match(r"^(?:Definitions?|Interpretations?)\b",rec["heading"],re.I)
+        rec['subs'],rec['_locations'],terms=subdivisions(pieces,definitions)
+        defs.extend(terms)
+    # A numbered item is independently addressable by its historical schedule
+    # site. It is also a child of its printed Part/Division in the path tree.
+    parents={};children=defaultdict(dict)
+    for i,rec in enumerate(records):
+        if not rec['ctx'].startswith('sch'):continue
+        label=rec['label'];head,_,child=label.rpartition('/')
+        parent=parents.get((rec['ctx'],head))
+        if parent is not None:
+            values=children[parent]
+            status=rec.get('status','omitted' if rec['omitted'] else 'inForce')
+            if values.get(child)!='inForce':values[child]=status
+            for sub in rec['subs']:
+                path=child+'/'+sub['path']
+                if values.get(path)!='inForce':values[path]=sub['status']
+        parents[rec['ctx'],label]=i
+    for i,extra in children.items():
+        known={s['path'] for s in records[i]['subs']}
+        records[i]['subs'].extend(dict(path=p,status=v) for p,v in extra.items() if p not in known)
     return records, texts, list(toc_heads), uniq(defs), start
 
 
@@ -418,7 +680,7 @@ def identify(st, lines=(), start=0):
 def metadata(x):
     st = {k:x.get(k) or "" for k in ("title","act_number","act_type","pdf_file","pdf_url","detail_url","sha256")}
     st.update(year=x.get("year_from_title") or 0,slug=x.get("id") or re.sub(r"\W+","-",st["title"].lower()).strip("-"),
-              pages=0, extraction_status="error",contents_sections=[],sections=[],defs=[],internalRefs=[],externalRefs=[],defRefs=[])
+              pages=0, extraction_status="error",contents_sections=[],sections=[],defs=[],internalRefs=[],externalRefs=[],constitutionRefs=[],defRefs=[],chapter_omissions=[],section_texts={},footnotes=[])
     if not st['year']:
         ym = re.search(YEAR,st['act_number'] or st['title'])
         st['year'] = int(ym[0]) if ym else 0
@@ -444,8 +706,28 @@ def extract(job):
         st['extraction_status']='scanned_or_empty'
         return st,[]
     st['extraction_status']='native_text'
-    lines,st['pages']=clean_pages(typeset_text(path,raw))
-    st['sections'],texts,st['contents_sections'],st['defs'],start=structure(lines)
+    notes=st['footnotes']
+    lines,st['pages']=clean_pages(typeset_text(path,raw,notes),notes)
+    notes.sort(key=lambda note: note['page'])
+    split=boundary(lines)
+    chapter_changes=chapter_notices(lines,split[1])
+    st['chapter_omissions']=[note for _,note in chapter_changes.values()]
+    source_texts=[]
+    st['sections'],texts,st['contents_sections'],st['defs'],start=structure(lines,split,chapter_changes,source_texts)
+    body = []
+    resume = start
+    for i in range(start, len(lines)):
+        if i in chapter_changes:
+            resume = chapter_changes[i][0]
+        if i >= resume and not lines[i].startswith((SYNTH, CHAPTER_NOTE, SUB_DELETION)):
+            if schedule_caption(lines[i].strip()):
+                break
+            body.append(lines[i].strip())
+    st['section_texts']['__body__'] = "\n".join(body)
+    by_site=defaultdict(list)
+    for rec,text in zip(st['sections'],source_texts or texts):
+        by_site[rec['ctx']+':'+rec['label']].append(text)
+    st['section_texts'].update({site:"\n".join(parts) for site,parts in by_site.items()})
     st['code']=identify(st,lines,start)
     return st,texts
 
@@ -458,6 +740,26 @@ OMITTED_NOTE = re.compile(
     rf"|^Omitted\s+(?P<by2>(?:by|through|vide)\s+[^.;:]+)[.,;]?\s+The omitted section\s+(?P<lab2>{LABEL})\b", re.I)
 SYNTH = "@@DELETION "
 BLANK = re.compile(r"\[\s*(?:\.{1,4}|…)?\s*\]")
+
+
+def deleted_sub(note):
+    """Require the page note to identify the unit, its label, and its deletion.
+    Do not inherit a historical deletion from a note about substituted text."""
+    note=flat(note.translate(TRANSLATE))
+    unit=r"(?:sub[\s-]*(?:section|clause)|clause|paragraph)"
+    label=r"\(\s*([0-9]{1,3}[A-Za-z]{0,3}|[a-z]{1,8})\s*\)"
+    if m:=re.match(rf"^(?:The\s+)?{unit}\s*{label}\s+(?:(?:was|is|has been)\s+)?(omitted|repealed)\b",note,re.I):
+        value,action=m.groups()
+    elif m:=re.match(rf"^(Omitted|Repealed)\s+(?:by|vide|through)\b[^.;:]{{1,140}}[.;:]\s*(?:The\s+)?(?:omitted|repealed)\s+{unit}\s*{label}",note,re.I):
+        action,value=m.groups()
+    else:return ''
+    # Notes occasionally contradict their own quotation (ITO p.364 calls
+    # quoted (5) “the omitted sub-section (4)”). Leave that blank unresolved.
+    q=re.search(rf"""(?:as follows|as under)\s*[:.—\s-]*["']\s*{label}""",note,re.I)
+    needs_check=bool(q and q[1].casefold()!=value.casefold())
+    if needs_check:value=q[1]
+    return (SUB_DELETION+(value.upper() if value[0].isdigit() else value.lower())+' '+action.lower()
+            + (' corroborate' if needs_check else ''))
 
 
 def omitted_lines(note):
@@ -486,6 +788,15 @@ NOTE_WORDS = re.compile(r"\b(?:Subs|Ins|Rep|Cl|Ss?)\.|\b(?:omitted|inserted|adde
                         r"re-?numbered|amended|deleted|see|vide|ibid|w\.\s*e\.\s*f)\b", re.I)
 
 
+def note_number(row, body, width):
+    """A small or raised figure at the left edge of a note row (sorted by x)."""
+    m = re.match(r"\s*(\d{1,3}|\*{1,3})(?![\d,])\s*(.*)", row[0][4], re.S)
+    if not m or row[0][1] >= .3*width:
+        return None
+    raised = len(row) > 1 and row[1][0] - row[0][0] >= 2
+    return m if row[0][3] <= .8*body or (raised and row[0][3] < .9*body) else None
+
+
 def footnote_band(page, spans, body):
     """(top, bottom) of the page-bottom note block, or None. Notes need not be
     printed below the 9-point threshold (colonial reprints set 10pt notes under
@@ -506,9 +817,9 @@ def footnote_band(page, spans, body):
         return sum(len(s[4]) for s in text if small(s)) >= .5*sum(len(s[4]) for s in text)
     def numbered(row):
         row = sorted(row, key=lambda s: s[1])
-        m = re.match(r"\s*(?:\d{1,3}|\*{1,3})(?![\d,])\s*(.*)", row[0][4])
-        rest = (m[1] if m else "") + " " + " ".join(s[4] for s in row[1:])
-        return bool(m and row[0][3] <= .8*body and row[0][1] < .3*W and
+        m = note_number(row, body, W)
+        rest = (m[2] if m else "") + " " + " ".join(s[4] for s in row[1:])
+        return bool(m and not BARE_DELETION.fullmatch(rest.strip()) and
                     not re.match(r"\s*(?:\[|\d{1,3}[A-Z]{0,3}\.\s)", rest) and "**" not in rest and
                     NOTE_WORDS.search(rest[:160]))
     rules = sorted({round(r.y1, 1) for dr in page.get_drawings() for r in [dr["rect"]]
@@ -535,7 +846,7 @@ def footnote_band(page, spans, body):
     return (top, H + 1) if top is not None else None
 
 
-def page_lines(page, body, threshold):
+def page_lines(page, body, threshold, note_anchors=None):
     spans=[]
     for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
         for l in b.get('lines',()):
@@ -544,23 +855,46 @@ def page_lines(page, body, threshold):
                     spans.append((v['origin'][1],v['bbox'][0],v['bbox'][2],v['size'],v['text'],v['flags']))
     zone=footnote_band(page,spans,body)
     inzone=lambda s:zone is not None and zone[0]<s[0]<zone[1]
-    # Notes ascend down the page from one left edge; numbers inside a quoted
-    # former text are indented or out of sequence and continue the note.
-    notes={};n=None;base=None;left=None
-    for s in sorted(filter(inzone,spans),key=lambda s:(s[0],s[1])):
+    rows=[]
+    for s in sorted(filter(inzone,spans),key=lambda s:s[0]):
         if re.fullmatch(r"[.\s]*",s[4]):continue
-        if base is None or s[0]-base>4.6:
-            base=s[0]
-            q=re.match(r"\s*(\d{1,3})(?![\d,])\s*(.*)",s[4],re.S) if s[3]<=.8*body else None
-            if q and (left is None or abs(s[1]-left)<6) and (n is None or int(q[1])>int(n)):
-                left=s[1];n=q[1];notes[n]=q[2];continue
-        if n:notes[n]+=" "+s[4]
+        if rows and s[0]-rows[-1][0][0]<=4.6:rows[-1].append(s)
+        else:rows.append([s])
+    # Follow the longest consecutive note-number chain down one left edge;
+    # figures from quoted historical text do not start a new note.
+    heads=[]
+    stars={}
+    for i,row in enumerate(rows):
+        row.sort(key=lambda s:s[1])
+        q=note_number(row,body,page.rect.width)
+        if q and q[1].isdigit():
+            heads.append((i,int(q[1]),row[0][1]))
+        elif q and q[2].strip():
+            stars[i]=q[1]
+    best=[]
+    for k,(i,num,x) in enumerate(heads):
+        chain=[(i,num)]
+        for j,n2,x2 in heads[k+1:]:
+            if n2==chain[-1][1]+1 and abs(x2-x)<6:chain.append((j,n2))
+        if len(chain)>len(best):best=chain
+    starts={**stars, **{i:str(n) for i,n in best}}
+    notes={};n=None
+    for i,row in enumerate(rows):
+        text=flat(" ".join(s[4] for s in row))
+        if FOOTER.fullmatch(text) or text.isdigit():
+            continue
+        if i in starts:
+            n=starts[i]
+            notes[n]=note_number(row,body,page.rect.width)[2]+" "+" ".join(s[4] for s in row[1:])
+        elif n:
+            notes[n]+=" "+" ".join(s[4] for s in row)
     body_spans=[s for s in spans if not inzone(s)]
     runs=[(s[0],s[1],s[2],s[4],None) for s in body_spans if s[3]>=threshold and not s[5]&1]
+    markers=[s for s in body_spans if s[3]<=.8*body and
+             re.fullmatch(r"\s*\d{1,3}(?:\s*,\s*\d{1,3}[a-z]?)*\s*",s[4])]
     # FBR prints a deleted section as a numbered blank "[ ]" and names it
     # only in its (stripped) note: keep that as an omitted-section line.
-    for m in body_spans:
-        if m[3]>.8*body or not re.fullmatch(r"\s*\d{1,3}(?:\s*,\s*\d{1,3}[a-z]?)*\s*",m[4]):continue
+    for m in markers:
         synth=[x for k in re.findall(r"\d+",m[4]) for x in omitted_lines(notes.get(k,""))]
         if not synth:continue
         for i,r in enumerate(runs):
@@ -569,25 +903,84 @@ def page_lines(page, body, threshold):
                 if re.fullmatch(r"[\s\[\].,;:—–-]*",BLANK.sub("",row)):
                     runs[i]=r[:4]+(synth,)
                 break
+    lines=[]
     def assemble(group):
-        synth=[x for r in sorted(group,key=lambda r:r[1]) if r[4] for x in r[4]]
+        ordered=sorted(group,key=lambda r:r[1])
+        synth=[x for r in ordered if r[4] for x in r[4]]
         if synth:return synth
         buf="";end=None
-        for y,x,x2,t,_ in sorted(group,key=lambda r:r[1]):
+        for y,x,x2,t,_ in ordered:
             if end is not None and x-end>1 and buf and not buf.endswith(' '):buf+=' '
             buf+=t;end=x2
+        if '[' in buf and re.fullmatch(r"[\s\[\].…]+",buf):
+            links={n for y,x,_,v,_ in ordered if v.lstrip().startswith('[') for m in markers
+                   if 0<y-m[0]<6 and -1<=x-m[2]<2 for n in re.findall(r"\d+",m[4])}
+            deleted={d for n in links if (d:=deleted_sub(notes.get(n,'')))}
+            if len(deleted)==1:
+                return [buf,*deleted]
+        h = SEC.match(buf)
+        if buf.lstrip().startswith("[") and (h or (STARS.fullmatch(buf) and "*" in buf)):
+            y,x=ordered[0][:2]
+            linked=set()
+            for mark in markers:
+                if 0<y-mark[0]<6 and -1<=x-mark[2]<2:
+                    linked.update(re.findall(r"\d+",mark[4]))
+            if h and note_anchors is not None:
+                for n in linked:
+                    note_anchors[n].add(labels(h)[0])
+            elif not h and lines and (chapter:=CHAPTER.match(lines[-1].strip())) and not chapter["tail"].strip(" .]"):
+                changes = [flat(notes.get(n,"")) for n in linked if CHAPTER_DELETE.match(flat(notes.get(n,"")))]
+                if len(changes) == 1:
+                    return [CHAPTER_NOTE + changes[0]]
         return [buf]
-    lines=[];current=[];base=None
+    groups=[];current=[];base=None
     for run in sorted(runs,key=lambda r:r[:2]):
         if base is None or run[0]-base>2.4:
-            if current:lines.extend(assemble(current))
+            if current:groups.append(current)
             base=run[0];current=[]
         current.append(run)
-    if current:lines.extend(assemble(current))
+    if current:groups.append(current)
+    # In limitation tables a whole statutory citation can wrap inside the
+    # description column. Reading across baselines interleaves two unrelated
+    # cells into that citation. Use the printed column divider, not spaces.
+    heading=next((r for r in runs if r[3].strip().lower().rstrip('.')=='period of limitation'),None)
+    divider=0
+    if heading:
+        divider=max((d['rect'].x0 for d in page.get_drawings() if d['rect'].width<2
+                     and d['rect'].height>5 and d['rect'].y0<=heading[0]<=d['rect'].y1
+                     and d['rect'].x0<heading[1]),default=0)
+    lines=[];row=[];other=[];original=[]
+    def finish_row():
+        cell=flat(' '.join(row))
+        if (END_TITLE.search(cell) and INTERNAL.search(cell)
+                and not (END_TITLE.search(original[0]) and INTERNAL.search(original[0]))):
+            lines.append(flat(' '.join([cell,*other])))
+        else:
+            lines.extend(original)
+        row.clear();other.clear();original.clear()
+    for group in groups:
+        if divider:
+            first=[r for r in group if r[1]<divider]; rest=[r for r in group if r[1]>=divider]
+            lead=flat(' '.join(assemble(first)))
+            numbered=bool(re.match(r"^\[?\d+[A-Z]?\s*\.",lead))
+            if row and (numbered or any(re.match(r"\s*(?:Part|Page|Division)\b",r[3],re.I) for r in group)):
+                finish_row()
+            if numbered or row:
+                row.extend(assemble(first));other.extend(assemble(rest))
+                original.extend(assemble(group))
+                continue
+        lines.extend(assemble(group))
+    if row:finish_row()
+    # A current heading takes precedence over the older deletion note, e.g.
+    # s. 236Y in the Income Tax Ordinance.
+    printed={labels(m)[0] for l in lines if (m:=SEC.match(l)) and m["title"]
+             and section_status(m["title"])=="inForce"}
+    lines=[l for l in lines if not (l.startswith(SYNTH) and
+           (m:=SEC.match(l.removeprefix(SYNTH))) and set(labels(m, expand=True)) <= printed)]
     return lines, notes
 
 
-def typeset_text(path, raw):
+def typeset_text(path, raw, footnotes=None):
     """Keep operative-size spans, dropping superscripts and the Ministry's
     small-font editorial apparatus. Reassemble runs by baseline (not PDF object
     order), including section labels and headings in separate layout blocks."""
@@ -601,12 +994,25 @@ def typeset_text(path, raw):
         if not freq:return raw
         body=freq.most_common(1)[0][0]
         threshold=min(9.2,.90*body)
-        return '\f'.join('\n'.join(page_lines(p,body,threshold)[0]) for p in d)+'\f'
+        pages=[]
+        for num,page in enumerate(d,1):
+            anchors=defaultdict(set) if footnotes is not None else None
+            lines,notes=page_lines(page,body,threshold,anchors)
+            if footnotes is not None:
+                footnotes.extend(dict(page=num,num=n,text=flat(t),
+                                      anchor_section=next(iter(anchors[n])) if len(anchors[n])==1 else "")
+                                 for n,t in notes.items() if t.strip())
+            pages.append('\n'.join(lines))
+        return '\f'.join(pages)+'\f'
 
 
 def norm(s):
     s=re.sub(r"\s*\((?:as amended|updated|under review|same as on|as on|amended up to)[^)]*\)", "", s, flags=re.I)
+    s=re.sub(r"\s+[-–—]\s+(?![IVXLCDM]+\b)[A-Z]{2,8}(?=\s*\()", " ", s)
     s=re.sub(r"\((?:[A-Z]{2,8}|CrPC)\)", "", s)
+    s=re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", s)
+    s=re.sub(r"\bre[-‐‑–](?=organi[sz]ation\b)", "re", s, flags=re.I)
+    s=re.sub(r"\bvalidating(?=\s+act\b)", "validation", s, flags=re.I)
     return norm_title(s)
 
 
@@ -715,10 +1121,29 @@ def titles(text,index):
         parts=[]
         for w in reversed(ws):
             token=w[0].strip("[]")
-            if not TOKEN.fullmatch(token) or token in {"In","Under","Section","Whereas","Amendment","Amended","under"} or (
+            if not TOKEN.fullmatch(token.rstrip(',')) or token in {"In","Under","Section","Whereas","Amendment","Amended","under"} or (
                     token.startswith('(') and re.search(rf"\bof\s+{YEAR}\b",token,re.I)) or re.match(r"Section[-–]",token,re.I):
                 break
             parts.insert(0,(token,w.start()))
+        # "this Act and the X Act" and "A Acts or the B Act" are not
+        # compound names. Unlike a bare "and", the instrument noun makes
+        # the boundary unambiguous.
+        for j in range(len(parts)-1,1,-1):
+            if (parts[j][0].lower()=='the' and parts[j-1][0].lower() in {'and','or'}
+                    and re.fullmatch(r"(?:Acts?|Ordinances?|Orders?|Regulations?|Codes?),?",parts[j-2][0],re.I)):
+                parts=parts[j+1:]
+                break
+        # Cross a comma only when the complete suffix is an indexed title.
+        # Otherwise keep the conservative prose/title boundary.
+        commas=[j for j,(w,_) in enumerate(parts) if w.endswith(',')]
+        if commas:
+            base=m.start()-len(left)
+            for j,(_,pos) in enumerate(parts):
+                if norm(text[base+pos:m.end()]) in index.names:
+                    parts=parts[j:]
+                    break
+            else:
+                parts=parts[commas[-1]+1:]
         while parts and (parts[0][0][0].islower() or parts[0][0] in {'The','For','Under','Of','In'}):
             parts.pop(0)
         if not parts:continue
@@ -761,12 +1186,99 @@ def titles(text,index):
     return out
 
 
-REFLABEL = r"\d{1,3}(?:[-‐‑–]?[A-Z]{1,5})?(?![\w.]\d|\w)"
-SUB = r"(?:\s*\([0-9a-zA-Z]{1,4}\)){0,4}"
+REFLABEL = r"(?:\d{1,3}|\d{1,2}l(?=[A-Z]))(?:[-‐‑–]?[A-Z]{1,5})?(?![\w.]\d|\w)"
+PIN_ATOM = r"\(\s*(?:\d{1,3}[A-Za-z]{0,3}|[A-Za-z]{1,8})\s*\)"
+SUB = rf"(?:\s*{PIN_ATOM}){{0,4}}"
 ATOM=REFLABEL+SUB
 JOIN=r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or|to)\s+|\s*[-–]\s*)"
-INTERNAL=re.compile(rf"(?<![-\w])(?i:sections?)\s+(?P<list>{ATOM}(?:{JOIN}{ATOM})*)")
-TARGETS=re.compile(rf"(?:^|{JOIN})({REFLABEL}){SUB}")
+TARGETS=re.compile(rf"(?:^|{JOIN})({REFLABEL})({SUB})")
+PIN_KINDS=(r'sub[\s‐‑-]*sections?',r'sub[\s‐‑-]*clauses?',r'sub[\s‐‑-]*paragraphs?',r'clauses?',r'paragraphs?')
+PIN_WORD='(?:'+'|'.join(PIN_KINDS)+')'
+PIN_JOIN=r"(?:\s*\[?\s*,\s*(?:(?:and|or)\b[\]\s]*)?|\s+\[?(?:and|or|to)\b[\]\s]*)"
+PIN_GROUP='(?:'+'|'.join(rf"{word}\s*\[?{PIN_ATOM}(?:{PIN_JOIN}(?:(?:in\s+)?{word}\s*)?\[?{PIN_ATOM})*"
+                          for word in PIN_KINDS)+')'
+PIN_LINK=r"(?:\]?\s*of\s+|\s*,\s*)"
+PIN_CHAIN=re.compile(rf"(?<![\w-]){PIN_GROUP}(?:{PIN_LINK}{PIN_GROUP})*",re.I)
+PIN_PART=re.compile(PIN_GROUP,re.I)
+INTERNAL=re.compile(rf"(?<![-\w])(?i:sections?)\s+(?P<list>{ATOM}(?:{JOIN}{ATOM})*)"
+                    rf"(?P<tail>(?i:(?:\s*,\s*{PIN_GROUP}){{0,4}}))")
+PIN_VALUE = re.compile(PIN_ATOM)
+
+
+def pin_value(value):
+    v=value.strip('() ')
+    return v.upper() if v[0].isdigit() else v.lower()
+
+
+def pin_parts(chain):
+    return [(re.sub(r'[\s‐‑-]','',re.match(PIN_WORD,m[0],re.I)[0].lower()).rstrip('s'),m[0]) for m in PIN_PART.finditer(chain)]
+
+
+def range_values(text):
+    atoms=list(PIN_VALUE.finditer(text))
+    vals=[]
+    for i,a in enumerate(atoms):
+        v=pin_value(a[0])
+        if i and re.fullmatch(r'\s+to\s+',text[atoms[i-1].end():a.start()],re.I):
+            prev=vals[-1]
+            if prev.isdigit() and v.isdigit() and 0<=int(v)-int(prev)<=100:
+                vals.extend(str(k) for k in range(int(prev)+1,int(v)))
+            elif len(prev)==len(v)==1 and prev.isalpha() and v.isalpha() and prev<=v:
+                vals.extend(chr(k) for k in range(ord(prev)+1,ord(v)))
+            # Labels with suffixes have no universal successor. Keep the
+            # explicit endpoints but do not invent absent intermediate labels.
+        vals.append(v)
+    return vals
+
+
+def pin_paths(chain):
+    """Pakistani designators name the child before the parent; paths do the reverse."""
+    paths=['']; rank=0; detached=[]
+    parts=pin_parts(chain)
+    if re.search(r'\]\s*of\s+|\)\s*of\s+',chain,re.I):parts.reverse()
+    for key,values in parts:
+        depth={'subsection':1,'clause':2,'subclause':3,'paragraph':4,'subparagraph':5}[key]
+        vals=range_values(values)
+        # "clause (e) of sub-section (3) or sub-section (5)" gives two
+        # alternatives, not a claim that (5) contains its own clause (e).
+        if len(parts)>1 and rank==0 and re.search(rf"\bor\s+{PIN_WORD}\b",values,re.I):
+            detached=vals[1:];vals=vals[:1]
+        if depth<=rank or key=='subsection' and any(not v[0].isdigit() for v in vals):
+            return []
+        rank=depth
+        paths=[f'{p}/{v}' if p else v for p in paths for v in vals]
+    return paths+detached
+
+
+def pinpoint_prefixes(t):
+    prefixes={}
+    for p in PIN_CHAIN.finditer(t):
+        of=re.match(r"\]?\s*of\s+(?=sections?\b)",t[p.end():p.end()+32],re.I)
+        if of:
+            prefixes[p.end()+of.end()]=(p.start(),pin_paths(p[0]))
+    return prefixes
+
+
+def section_designators(t,m,prefixes):
+    """Each list member shares the citation span, but has its own target."""
+    start,paths=prefixes.get(m.start(),(m.start(),['']))
+    for i,q in enumerate(TARGETS.finditer(m['list'])):
+        target=re.sub(r"[-‐‑–]","",q[1]).replace('l','1').lstrip('0') or '0'
+        suffix=[pin_value(s) for s in PIN_VALUE.findall(q[2])]
+        # After a complete prefix designator an isolated "(a)" can be the
+        # next operative clause (CrPC 476), not a child of the target.
+        end=m.end()
+        if start<m.start() and q[2].startswith(' ') and len(suffix)==1 and suffix[0].isalpha():
+            suffix=[];end=m.start('list')+q.start(2)
+        if (len(suffix)==2 and suffix[0]<suffix[1] and re.fullmatch(r"\s*\([a-z]\)\s+\([a-z]\)",q[2])
+                and not any(ROMAN_SUB.fullmatch(v) for v in suffix)):
+            # Two coordinate letters separated by space in a list of
+            # sections (CrPC 131A), not a letter nested inside another.
+            for leaf in suffix:yield start,end,target,leaf
+            continue
+        for path in paths if i==0 else ['']:
+            for tail in pin_paths(m['tail']) if m['tail'] and q.end()==len(m['list']) else ['']:
+                yield start,end,target,'/'.join(x for x in [*suffix,path,tail] if x)
 EXTERNAL_OF=re.compile(r"^\s*[,;]?\s*of\b(?!\s+this\s+(?:Act|Ordinance|Order|Code|Regulation)\b)",re.I)
 GOV=re.compile(r"\b(?:of|by|under|in|to|against|amendment of|amendment to)\s+(?:the\s+)?$",re.I)
 GOV_UNDATED=re.compile(r"\b(?:[Ii]n|under|of|against)\s+the\s+(?:[A-Z][\w-]+\s+|of\s+|the\s+){1,10}"
@@ -790,11 +1302,102 @@ def snippet(t,a,b):
     return ("…" if a>125 else "")+t[max(0,a-125):min(len(t),b+125)]+("…" if b+125<len(t) else "")
 
 
+def bare_designators(t,locations,masked,ranges):
+    """Bare references have local scope only if no explicit host governs them."""
+    loc=0; active=''; printed={path for _,path in locations}
+    for m in PIN_CHAIN.finditer(t):
+        a,b=m.span()
+        while loc<len(locations) and locations[loc][0]<=a:
+            active=locations[loc][1];loc+=1
+        if any(lo<b and hi>a for lo,hi in masked):continue
+        before=t[max(0,a-300):a];after=t[b:b+200]
+        if (re.match(r"\s*[\],;]?\s*(?:of\b(?!\s+this\s+section\b)|thereof\b|ibid\b|above-mentioned\b)",after,re.I)
+                or re.search(r"\b(?:that|this|said|aforesaid)\s+$",before,re.I)
+                or re.match(rf"\s+(?:and|or)\s+(?:first\s+|second\s+)?proviso\s+to\s+{PIN_WORD}\s*{PIN_ATOM}\s+of\s+section\b",after,re.I)
+                or re.search(r"\b(?:sections?|articles?|rules?|orders?)\s+\d+[A-Z]?(?:\s*[,(:\-]\s*|\s+)$",before,re.I)
+                or re.search(r"\b(?:sections?|articles?|rules?)\s+\d+[A-Z]?\s+(?:except\s+in|excluding|including)\s+$",before,re.I)
+                or re.match(r"\s*[,;]?\s*(?:read with|under)\s+(?:the\s+)?(?:rules?|orders?)\b",after,re.I)):
+            continue
+        # A shared trailing external qualifier may govern a list containing
+        # both bare clauses and named sections. Do not guess at its scope.
+        if (any(b<=x<b+460 and not LIST_GLUE.sub('',t[b:x]).strip() for x,y in ranges) or
+            any(y<=a and a-y<240 and not re.search(r";|\.\s+(?=[A-Z])",t[y:a]) for x,y in ranges) or
+            re.search(r"\b(?:said|principal|aforesaid|repealed)\s+(?:Act|Code|Ordinance)\b",before,re.I)):
+            continue
+        path_parts=active.split('/')
+        ss=path_parts[0] if path_parts[0][:1].isdigit() else ''
+        parts=pin_parts(m[0])
+        outer=(parts[-1] if re.search(r'\)\]?\s*of\s+',m[0],re.I) else parts[0])[0]
+        for path in pin_paths(m[0]):
+            base=''
+            first=path.split('/')[0]
+            if outer=='clause':base='' if first[0].isdigit() else ss
+            elif outer=='subclause':
+                if ROMAN_SUB.fullmatch(first):
+                    i=1 if ss else 0
+                    if len(path_parts)<=i or not path_parts[i] or ROMAN_SUB.fullmatch(path_parts[i]):continue
+                    base='/'.join(path_parts[:i+1])
+                else:base=ss
+            elif outer!='subsection':continue
+            target='/'.join(p for p in (base,path) if p)
+            if outer in ('clause','subclause') and base and target not in printed and any(
+                    p==path or p.endswith('/'+path) for p in printed):
+                # A previously numbered subsection owns a competing clause.
+                # Without an explicit parent a local assignment is ambiguous.
+                continue
+            yield a,b,target
+
+
+# An Article label is only constitutional when the instrument is named.
+# "Article" is also used by schedules, treaties and other Orders.
+ARTICLE_JOIN=r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)"
+CON_ART=re.compile(rf"\b(?i:articles?)\s+(?P<list>{ATOM}(?:{ARTICLE_JOIN}(?:(?i:article)\s+)?{ATOM})*)"
+                   r"\s+(?i:of\s+(?:the\s+)?Constitution\b(?:\s+of\s+(?:the\s+Islamic\s+Republic\s+of\s+)?Pakistan\b)?)")
+OLD_CON=re.compile(r"^[\]\[,\s.(-]*(?:(?:of|of the year|as (?:adopted|enacted) in)\s+)?(?:1956|1962|1972)\b"
+                   r"|^[\]\[,\s.(-]*(?:\d{4}\s+)?(?:interim\b|provisional\b|order\b|act\b|of\s+(?!1973\b))",re.I)
+
+
+def extract_constitution_refs(st,texts):
+    refs=[]
+    for rec,t in zip(st['sections'],texts):
+        if rec['omitted']:continue
+        site=rec['ctx']+':'+rec['label']
+        prefixes={}
+        for p in PIN_CHAIN.finditer(t):
+            of=re.match(r"\s+of\s+(?=articles?\b)",t[p.end():p.end()+32],re.I)
+            if of:
+                # Constitutional clauses are numbered; the PDF layer sometimes
+                # renders digit one as lowercase L, e.g. Art. 62(1)(f).
+                chain=re.sub(r"\bclause\s+\(l\)","clause (1)",p[0],flags=re.I)
+                prefixes[p.end()+of.end()]=(p.start(),pin_paths(chain))
+        for m in CON_ART.finditer(t):
+            tail=t[m.end():]
+            if OLD_CON.match(tail):continue
+            year=re.match(r"^[\s,(\[]*(?:of\s+)?1973\b\)?",tail,re.I)
+            if st['year'] and st['year']<1973 and not year:
+                # A bare "the Constitution" in older legislation is ambiguous;
+                # an amendment expressly naming 1973 remains admissible.
+                continue
+            start,paths=prefixes.get(m.start(),(m.start(),['']))
+            proviso=re.search(r"\b(?:first |second )?proviso to\s+$",t[max(0,start-30):start],re.I)
+            if proviso:start=max(0,start-30)+proviso.start()
+            end=m.end()+(year.end() if year else 0)
+            for i,item in enumerate(re.finditer(rf"({REFLABEL})({SUB})",m['list'])):
+                suffix='/'.join(pin_value(v) for v in PIN_VALUE.findall(item[2]))
+                for path in paths if i==0 else ['']:
+                    refs.append(dict(site=site,target_article=re.sub('[-‐‑–]','',item[1]),
+                        target_sub='/'.join(v for v in (suffix,path,'prov' if proviso else '') if v),raw=t[start:end],context=snippet(t,start,end)))
+    return refs
+
+
 def citations(st,texts,index):
     defs={k.casefold():k for k in st['defs']}
-    schedule_text=defaultdict(list)
+    st['constitutionRefs']=extract_constitution_refs(st,texts)
+    schedule_text=defaultdict(list);body_paths=defaultdict(set)
     for rec,t in zip(st['sections'],texts):
         if rec['ctx'].startswith('sch'):schedule_text[rec['ctx']].append(t)
+        if rec['ctx']=='body':
+            body_paths[rec['label']].update(v['path'] for v in rec['subs'])
     external_schedules=set()
     for ctx,parts in schedule_text.items():
         blob=' '.join(parts)
@@ -805,31 +1408,64 @@ def citations(st,texts,index):
     other_act_defined=any(re.search(r'''["'](?:the )?Act["']\s+means\s+(?:the\s+)?[A-Z]''',t,re.I) for t in texts)
     finance=bool(re.match(r'(?:the )?Finance (?:Act|Ordinance)',st['title'],re.I))
     for rec,t in zip(st['sections'],texts):
+        locations=rec.pop('_locations',[])
         if rec['omitted'] or (rec['ctx']!='body' and len(re.findall(r'\bDitto\b',t,re.I))>2):
             continue
         site=rec['ctx']+":"+rec['label']
         ext=titles(t,index)
+        prefixes=pinpoint_prefixes(t)
+        pre_by_end={};post_by_start={}
+        if ext:
+            for m in INTERNAL.finditer(t):
+                link=re.match(r"\s+of\s+(?:the\s+)?",t[m.end():],re.I)
+                if link:pre_by_end[m.end()+link.end()]=m
+                post_by_start[m.start()]=m
+        caption=re.split(r"[⸺⸻]",rec['heading'],maxsplit=1)[0].rstrip(" .")
+        cap_end=len(caption) if (rec['ctx']=='body' and caption and t.startswith(caption) and
+                                 re.match(r"\s*[.—–⸺⸻]+\s*\S",t[len(caption):])) else 0
         ranges=[]
         for a,b,title,code in ext:
             if code==st['code'] or norm(title)==norm(st['title']):continue
             # Self-citation in the short-title clause, even across brackets.
-            if re.search(r"\b(?:called|cited as)\s+(?:the\s+)?[^.;:]{0,120}$",t[max(0,a-155):a],re.I):continue
-            pre=re.search(rf"(?<![-\w])(?i:sections?)\s+({REFLABEL}){SUB}\s+(?i:of\s+(?:the\s+)?)$",t[max(0,a-100):a])
-            start=a if not pre else max(0,a-100)+pre.start()
-            st['externalRefs'].append(dict(site=site,target_code=code,target_text=title,
-                target_section=re.sub("[-‐‑–]","",pre[1]) if pre else "",resolved=bool(code),raw=t[start:b],context=snippet(t,start,b)))
+            if re.search(r"\b(?:called|cited as)\s+(?:the\s+)?(?:\bNo\.\s*\d+|[^.;:]){0,150}$",t[max(0,a-175):a],re.I):continue
+            if b<=cap_end and 'constitution' not in title.lower():continue
+            pre=pre_by_end.get(a)
+            if pre:
+                items=[(s,b,sec,sub) for s,_,sec,sub in section_designators(t,pre,prefixes)]
+            else:
+                # "Under the X Act, 1925 (XXXIX of 1925), section 360 or
+                # section 361" scopes both pinpoints to the same enactment.
+                items=[]
+                link=re.match(r"\s*,\s*(?=sections?\b)",t[b:],re.I)
+                post=post_by_start.get(b+link.end()) if link else None
+                while post and not re.match(r"\s+of\b",t[post.end():],re.I):
+                    items.extend((a,e,sec,sub) for _,e,sec,sub in section_designators(t,post,prefixes))
+                    link=re.match(r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)(?=sections?\b)",t[post.end():],re.I)
+                    post=post_by_start.get(post.end()+link.end()) if link else None
+            for start,end,section,sub in items or [(a,b,'','')]:
+                st['externalRefs'].append(dict(site=site,target_code=code,target_text=title,
+                    target_section=section,target_sub=sub,resolved=bool(code),raw=t[start:end],context=snippet(t,start,end)))
             ranges.append((a,b))
         amending=bool(AMENDING.search(t) or (AMEND_DIRECTION.search(t) and (
                           finance or ranges and re.search(r"\b(?:in|for|after|before|new|following)\s+(?:the\s+)?(?:sub[- ]?)?section\b",t,re.I))) or
                       rec['ctx'] in external_schedules)
         other_sections=bool((other_act_defined or st['act_type'] in ('Rules','Order','Ordinance','Regulation')) and
                 re.search(r"\b(?:sections?|provisions?)\s+of\s+the\s+Act\b",t,re.I))
+        prefixes=pinpoint_prefixes(t)
+        masked=[]
         for m in INTERNAL.finditer(t):
+            # Reserve spans even when an external/amending scope guard below
+            # rejects the reference: its prefix is never a bare local use.
+            masked.append((prefixes.get(m.start(),(m.start(),()))[0],m.end()))
             if norm(st['title']).startswith('qanun e shahadat') or rec['ctx'].startswith('ch'):
                 # The provisions of the evidence Order are articles; a
                 # "section" in its illustrations is not an internal article.
                 continue
             after=t[m.end():m.end()+460]; pre=t[max(0,m.start()-320):m.start()]
+            if m.end()<=cap_end:continue
+            if (re.match(r"\s+inserted\s+(?:by|under)\b",after,re.I) and
+                    re.search(r"\bwhich\s+(?:stands?|was|is)\s+(?:omitted|repealed)\b",after.split(';',1)[0],re.I)):
+                continue
             if rec['ctx'].startswith('sch') and re.match(r"^\.\s+[A-Z]",after):
                 # “Section 9. Immunities from taxation” in an annexed
                 # instrument is a heading, not a reference to host s.9.
@@ -872,35 +1508,66 @@ def citations(st,texts,index):
                     not re.search(r";|\.\s+(?=[A-Z])",t[b:m.start()]) and
                     GOV.search(t[max(0,a-36):a]) for a,b in ranges):
                 continue
-            for q in TARGETS.finditer(m['list']):
-                st['internalRefs'].append(dict(site=site,target=re.sub(r"[-‐‑–]","",q[1]).lstrip('0') or '0',
-                                         raw=m[0],context=snippet(t,m.start(),m.end())))
+            for a,b,target,path in section_designators(t,m,prefixes):
+                available=body_paths.get(target,())
+                if path and path not in available:
+                    if path.startswith('l/') and '1/'+path[2:] in available:
+                        path='1/'+path[2:]
+                    elif path.isalpha():
+                        # A printed "clause (b) of section X" may omit its
+                        # subsection. Resolve only one possible numeric parent;
+                        # retain the literal citation in raw in all cases.
+                        options=[p for p in available if re.fullmatch(r'\d+[A-Z]*/'+path,p)]
+                        if len(options)==1:path=options[0]
+                st['internalRefs'].append(dict(site=site,target=target,target_sub=path,
+                    ref_kind='section_sub' if path else 'section',raw=t[a:b],context=snippet(t,a,b)))
+        if rec['ctx']=='body' and not amending and not other_sections:
+            for a,b,path in bare_designators(t,locations,masked,ranges):
+                st['internalRefs'].append(dict(site=site,target=rec['label'],target_sub=path,
+                    ref_kind='bare_sub',raw=t[a:b],context=snippet(t,a,b)))
         for m in DEFREF.finditer(t):
             term=defs.get(m[1].casefold())
             if term and not re.match(r"\s*,?\s*(?:shall\s+)?(?:means?|includes?)\b",t[m.end():],re.I):
                 st['defRefs'].append(dict(site=site,target=term,context=snippet(t,m.start(),m.end())))
 
 
+def internal_strata(st):
+    by_label=defaultdict(list)
+    for s in st['sections']:
+        by_label[s['label']].append((s['ctx'],s['omitted'],{v['path']:v['status'] for v in s['subs']}))
+    for r in st['internalRefs']:
+        options=by_label[r['target']]
+        if not options:
+            yield 'internal_fault',r
+            continue
+        sub=r['target_sub']
+        ctx=r['site'].split(':',1)[0] if r['ref_kind']=='bare_sub' else 'body'
+        def rank(s):
+            level=3 if s[1] else 0 if not sub else (2 if sub not in s[2] else int(s[2][sub]!='inForce'))
+            return level,s[0]!=ctx
+        _,omitted,paths=min(options,key=rank)
+        yield ('omitted_ref' if omitted else 'internal_ok' if not sub else
+               'sub_fault' if sub not in paths else 'sub_ok' if paths[sub]=='inForce' else 'sub_omitted'),r
+
+
 def sample(path,statutes):
     buckets=defaultdict(list)
     for st in statutes:
-        sections={}
-        for s in st['sections']:
-            sections[s['label']]=s['omitted'] and sections.get(s['label'], True)
-        for r in st['internalRefs']:
-            key=('internal_fault' if r['target'] not in sections else
-                 'omitted_ref' if sections[r['target']] else 'internal_ok')
-            buckets[key].append((key,st['code'],st['title'],r['site'],r['target'],st['code'],r['raw'],r['context']))
+        for key,r in internal_strata(st):
+            buckets[key].append((key,st['code'],st['title'],r['site'],r['target'],st['code'],r['target_sub'],r['ref_kind'],r['raw'],r['context']))
+        for r in st['constitutionRefs']:
+            key='const_ref'
+            buckets[key].append((key,st['code'],st['title'],r['site'],r['target_article'],'',r['target_sub'],'article',r['raw'],r['context']))
         for r in st['externalRefs']:
             key='external_resolved' if r['resolved'] else 'external_unresolved'
-            buckets[key].append((key,st['code'],st['title'],r['site'],r['target_text'],r['target_code'],r['raw'],r['context']))
+            buckets[key].append((key,st['code'],st['title'],r['site'],r['target_text'],r['target_code'],r.get('target_sub',''),'external',r['raw'],r['context']))
     rng=random.Random(20260401)
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open("w",encoding="utf-8",newline="") as f:
         w=csv.writer(f)
-        w.writerow("sample_id,stratum,source_code,source_title,site,target,target_code,raw,context,verdict,judge_note".split(","))
+        w.writerow("sample_id,stratum,source_code,source_title,site,target,target_code,target_sub,ref_kind,raw,context,verdict,judge_note".split(","))
         n=0
-        for k in ('internal_ok','internal_fault','omitted_ref','external_resolved','external_unresolved'):
+        for k in ('internal_ok','internal_fault','omitted_ref','sub_ok','sub_fault','sub_omitted','const_ref','external_resolved','external_unresolved'):
             for r in rng.sample(buckets[k],min(40,len(buckets[k]))):
                 n+=1
                 w.writerow((f"PK-REF-{n:04}",*r,"",""))
@@ -920,6 +1587,8 @@ def main():
     ap.add_argument("--manifest",type=Path,default=Path('src-data/manifest.json'))
     ap.add_argument("--out",type=Path,default=Path('src-data/parse-cache.json'))
     ap.add_argument("--sample-out",type=Path,default=Path('results/precision-sample.csv'))
+    ap.add_argument("--texts-out",type=Path,help="Write cleaned operative texts keyed by statute and site (__body__ for the entire body)")
+    ap.add_argument("--footnotes-out",type=Path,help="Write numbered amendment notes with one-based PDF page numbers")
     ap.add_argument("--limit",type=int,help="Test a deterministic landmark-inclusive slice")
     args=ap.parse_args()
     rows=json.loads(args.manifest.read_text())
@@ -929,10 +1598,15 @@ def main():
     if args.limit is None:
         selected=set(ix)
     else:
-        priority=[i for i in ix if rows[i].get('error') or norm(rows[i]['title']).startswith((
+        priority=[i for i in ix if norm(rows[i]['title']).startswith((
             'code of civil procedure','code of criminal procedure','contract act 1872','companies act 2017',
             'pakistan penal code','income tax ordinance 2001','prevention of electronic crimes act',
+            'federal excise act 2005','police act 1861','railways act 1890','motor vehicles act 1939',
+            'offence of zina','state bank of pakistan act 1956','elephants preservation act 1879',
+            'national anti money laundering and counter financing','countervailing duties act 2015',
+            'national university of technology act 2018',
             'elections act 2017','qanun e shahadat','anti terrorism act 1997','abandoned properties management'))]
+        priority.extend(i for i in ix if i not in priority and rows[i].get('error'))
         rest=[i for i in ix if i not in priority]
         random.Random(20260401).shuffle(rest)
         selected=set((priority+rest)[:args.limit])
@@ -952,13 +1626,18 @@ def main():
             n+=1;st['code']=base+"-"+str(n)
         used.add(st['code']);all_st.append(st)
     index=Federal(all_st)
-    statutes=[]
+    statutes=[];section_texts={};footnotes={}
     for st,texts in data.values():
+        notes=st.pop('footnotes',[])
+        if args.footnotes_out:footnotes[st['code']]=notes
+        body=st.pop('section_texts',{})
+        if args.texts_out:section_texts[st['code']]=body
         citations(st,texts,index)
         statutes.append(st)
     summary={k:0 for k in ("native_text","scanned_or_empty","error","upstream_404","total_sections",
             "active_sections","omitted_sections","total_subdivisions","total_defs","total_internal_refs",
-            "total_external_refs","resolved_external_refs","unresolved_external_refs","total_def_refs")}
+            "total_external_refs","resolved_external_refs","unresolved_external_refs","total_def_refs",
+            "total_constitution_refs","section_sub_refs","bare_sub_refs")}
     summary.update(total_in_manifest=len(rows),excluded_constitution=excluded,parsed_statutes=len(statutes))
     for st in statutes:
         summary[st['extraction_status']]+=1
@@ -967,8 +1646,11 @@ def main():
             summary['omitted_sections' if sec['omitted'] else 'active_sections']+=1
             summary['total_subdivisions']+=len(sec['subs'])
         for target,field in [('total_defs','defs'),('total_internal_refs','internalRefs'),
-                             ('total_external_refs','externalRefs'),('total_def_refs','defRefs')]:
+                             ('total_external_refs','externalRefs'),('total_def_refs','defRefs'),
+                             ('total_constitution_refs','constitutionRefs')]:
             summary[target]+=len(st[field])
+        for r in st['internalRefs']:
+            if r['ref_kind']!='section':summary[r['ref_kind']+'_refs']+=1
         for r in st['externalRefs']:
             summary['resolved_external_refs' if r['resolved'] else 'unresolved_external_refs']+=1
     args.out.parent.mkdir(parents=True,exist_ok=True)
@@ -977,6 +1659,12 @@ def main():
                        summary=summary,statutes=statutes),f,ensure_ascii=False,separators=(',',':'))
         f.write("\n")
     sample(args.sample_out,statutes)
+    for path,sidecar in ((args.texts_out,section_texts),(args.footnotes_out,footnotes)):
+        if path:
+            path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open('w',encoding='utf-8') as f:
+                json.dump(sidecar,f,ensure_ascii=False,separators=(',',':'))
+                f.write('\n')
     print(json.dumps(summary))
 
 

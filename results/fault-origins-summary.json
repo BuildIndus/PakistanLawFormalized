@@ -1,0 +1,72 @@
+{
+  "total_faults_examined": 473,
+  "by_fault_file": {
+    "faults-internal.csv": 13,
+    "faults-omitted.csv": 48,
+    "faults-subdivisions.csv": 329,
+    "faults-cross-section.csv": 83
+  },
+  "traced": {
+    "count": 66,
+    "percentage": 13.95
+  },
+  "untraced": {
+    "count": 407,
+    "percentage": 86.05
+  },
+  "by_match_strength": {
+    "exact_inline_heading": 17,
+    "exact_footnote_label": 19,
+    "exact_page_superscript_anchor": 30,
+    "untraced": 407
+  },
+  "by_action": {
+    "": 407,
+    "inserted": 32,
+    "omitted": 10,
+    "repealed": 8,
+    "substituted": 16
+  },
+  "top_amending_instruments": [
+    {
+      "amending_instrument": "Indian Mines (Amdt.) Act, 1936 (XI of 1936)",
+      "count": 10
+    },
+    {
+      "amending_instrument": "Offence of Zina (Enforcement of Hudood) Ordinance, 1979 (VII of 1979)",
+      "count": 7
+    },
+    {
+      "amending_instrument": "Act No. XXXVII of 2023",
+      "count": 6
+    },
+    {
+      "amending_instrument": "Finance Act, 2018",
+      "count": 5
+    },
+    {
+      "amending_instrument": "Act No. XXXI of 2024",
+      "count": 4
+    },
+    {
+      "amending_instrument": "Finance Act, 2021",
+      "count": 4
+    },
+    {
+      "amending_instrument": "Ordinance 11 of 2001",
+      "count": 4
+    },
+    {
+      "amending_instrument": "Act No. X of 1997",
+      "count": 3
+    },
+    {
+      "amending_instrument": "Finance Act, 2007",
+      "count": 3
+    },
+    {
+      "amending_instrument": "Act XI of 2022",
+      "count": 2
+    }
+  ]
+}

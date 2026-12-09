@@ -1,1094 +1,1868 @@
 {
-  "PK-REF-0001": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.8: s.15(1) 'Phases of Regulatory Reform' reads 'regulatory reform under sections 9, 10, 11, 12, 13 and 14'; s.11 'Review by Government Agencies' active on PDF p.8."
-  },
-  "PK-REF-0002": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.25: s.25(1) 'Representation Committees' reads 'in accordance with the provisions of section 19'; s.19 'Senate' active on PDF p.18."
-  },
-  "PK-REF-0003": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.10: s.10(1) 'Statement of responsibility' reads 'Every statement prepared under sections 5, 6 and 7' (bracketed amendment text, operative); s.6 'The fiscal policy statement' active on PDF p.7."
-  },
-  "PK-REF-0004": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.67: s.126(3) (s.126 'Forms and contents of agreement') reads 'The agreement with the crew made under section 125'; s.125 'Agreement with crew' active on PDF p.66."
-  },
-  "PK-REF-0005": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.65: s.42I(1) proviso ('Temporary Public Funding for Resolution') reads 'scheme of amalgamation prepared under section 42G of this ordinance'; s.42G 'Powers of State Bank to prepare scheme of reconstruction or amalgamation' active on PDF p.58."
-  },
-  "PK-REF-0006": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.5 (definitions page): s.2(3) reads '\"Board\" means the Board of Trustees set up under section 4'; s.4 'Board of Trustees' active on PDF p.5 (Chapter II)."
-  },
-  "PK-REF-0007": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.17: s.47 reads 'an inspection under section 46 ... authorized by him under section 45 or section 46'; s.46 'Inspection of books of indebted society' active on PDF p.17."
-  },
-  "PK-REF-0008": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.18: s.12G(1) 'Appellate procedures' reads 'a Tribunal established under section 11'; s.11 'Tribunals' active on PDF p.15."
-  },
-  "PK-REF-0009": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: s.7 'Forms of oaths and affirmations' reads 'All oaths and affirmations made under section 5'; s.5 'Oaths or affirmations to be made by' active on PDF p.3."
-  },
-  "PK-REF-0010": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.2: s.2(3) reads 'in the manner prescribed by rule made under section 13'; s.13 'Power to make rules' active on PDF p.7."
-  },
-  "PK-REF-0011": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.595 (printed p.575; text begins PDF p.594): Second Schedule Part I clause (23A) proviso, after sub-clauses (a)-(c), reads 'tax shall be charged at the rate specified in sub-section (6) of section 12'. Operative schedule text, not a footnote (the footnotes on p.594 are clauses (18), (20), (21)). s.12 'Salary' active on PDF p.68. CAVEAT: the proviso belongs to clause (23A), not strictly to sub-clause (c); the site label 'partI/c' is the parser's last-item label and is ambiguous (8 'partI/c' items in sch2)."
-  },
-  "PK-REF-0012": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.11: s.9A(2) reads 'any inquiry under section 9 pending at the time shall be discontinued'; s.9 'Inquiry into accidents' (inserted, bracketed) active on PDF p.10."
-  },
-  "PK-REF-0013": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.41: s.123 Explanation reads 'In this section, and in this sections 124, 125 and 126, \"Collector\" shall be deemed...' (sic in PDF); s.124 'Effect of fixing a boundary between riverain estates' active on PDF p.41."
-  },
-  "PK-REF-0014": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.9: s.12(1) reads 'in contravention of provision of sections 10 or 11'; s.10 'Prohibition of improper use of Authority marks' active on PDF p.8."
-  },
-  "PK-REF-0015": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.10: s.15(a) 'Funds' reads 'funds of the Institute which stand transferred to the Institute under section 25'; s.25 'Dissolution of Institute' (transfers old Institute's assets/funds) active on PDF p.11."
-  },
-  "PK-REF-0016": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.8: s.18(2)(b) reads 'the specification of offences for the purposes of sub-section (3) of section 9'; s.9 'Missing warrant to be reconstructed' active on PDF p.5 and its sub-s.(3) refers to 'a prescribed offence'."
-  },
-  "PK-REF-0017": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.15: s.31(1) 'Punishment' reads 'contravenes the provisions of section 4, 10, 13, 14, 16 or 17'; s.13 'Conditions applicable to modaraba' active on PDF p.7."
-  },
-  "PK-REF-0018": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.6: s.2(l) reads '\"Overseas Identity Card\" means a card issued under section 12'; s.12 'Overseas Identity Cards' active on PDF p.15."
-  },
-  "PK-REF-0019": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.165: s.475 operative heading reads 'Counterfeiting device or mark used for authenticating documents described in section 467'; s.467 'Forgery for valuable security will, etc.' active on PDF p.164."
-  },
-  "PK-REF-0020": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.14: s.22 'Bar of suits' reads 'an application under section 15 ... a direction under section 15 ... proceeding under section 15'; s.15 active on PDF p.10."
-  },
-  "PK-REF-0021": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.19: s.44 'Force Majeure' reads 'not be liable under clauses (i) and (ii) of section 43'; s.43 'Liability of Financial Institutions/Authorized Parties' active on PDF p.18."
-  },
-  "PK-REF-0022": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.12: s.5(b) reads 'security interests created pursuant to sections 11 and 12'; s.12 'Security interest in a negotiable instrument' active on PDF p.14."
-  },
-  "PK-REF-0023": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.7: s.8(2) reads 'exceeding the percentage specified in section 5 or section 6'; s.6 'Consolidation of holdings' active on PDF p.7."
-  },
-  "PK-REF-0024": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.19: s.18A(1)(e) reads 'fails to affix the abstracts ... as required by section 10D'; s.10D 'Fixation of abstracts of the Act or rules...' active on PDF p.14."
-  },
-  "PK-REF-0025": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.94: s.185(1) reads 'such erection or re-erection is an offence under section 184'; s.184 'Illegal erection and re-erection' active on PDF p.94."
-  },
-  "PK-REF-0026": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: s.9 'Compensation' reads 'requisitioned under sub-section (1) of section 3'; s.3 'Requisitioning of motor vehicles' active on PDF p.2."
-  },
-  "PK-REF-0027": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.68: s.32B 'Compounding of offence' reads 'Notwithstanding anything contained in section 32 and 32A'; s.32A 'Fiscal fraud' active on PDF p.67."
-  },
-  "PK-REF-0028": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.9: s.13 (inserted) heading 'Offence under section 4 to be cognizable' and text 'an offence punishable under section 4'; s.4 'Penalty for practising phooka' active on PDF p.5."
-  },
-  "PK-REF-0029": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: s.8 reads 'No notification under section 3 or rule under section 7 shall be issued'; s.3 'Power to issue notification prohibiting import of cotton into protected area' active on PDF p.3."
-  },
-  "PK-REF-0030": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.22: s.36 reads 'such admission shall not, except as provided in section 61, be called in question'; s.61 'Revision of certain decisions of Courts regarding the sufficiency of stamps' active on PDF p.30."
-  },
-  "PK-REF-0031": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.270: s.441 reads 'section 435 or section 436 ... complied with the provisions of section 435 and section 436'; s.436 'Return to be delivered to registrar by foreign companies whose documents altered' active on PDF p.268."
-  },
-  "PK-REF-0032": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: operative s.7 heading 'Penalty for contravening section 3' and text 'Whoever, in contravention of section 3, kills...'; s.3 'Killing and capture of wild elephants prohibited' active on PDF p.2. CAVEAT: the same string is the ToC entry on PDF p.1 ('CONTETNS', unrecognised by the parser: contents_sections is empty, parsed s.1-s.10 are ToC lines, and the real body text is lumped into body:10), so this record was probably taken from the ToC line. The claim (s.7 cites s.3, and s.3 is active) still holds in the operative text."
-  },
-  "PK-REF-0033": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.11: s.21(1) reads 'decision of the Grievance Committee under section 19 or 20'; s.19 'Violation of directions of the Council' active on PDF p.10."
-  },
-  "PK-REF-0034": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.34: s.46(1) proviso reads 'exempted from the provisions of section 26'; s.26 'Children' active on PDF p.20."
-  },
-  "PK-REF-0035": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.24: s.23(1) reads 'any review carried out pursuant to sections 19, 20 and 21'; s.19 'Expiry reviews' active on PDF p.22."
-  },
-  "PK-REF-0036": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.9: s.5(3) reads 'Notwithstanding anything contained in clause (j) of section 2'; s.2 'Definitions' active on PDF p.6 (clause (j) 'factory' present)."
-  },
-  "PK-REF-0037": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.4: s.7(1)-(2) reads 'return made under section 6 ... return referred to in section 6'; s.6 'Delivery of monthly returns' active on PDF p.3."
-  },
-  "PK-REF-0038": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.60: s.152(1) reads 'suspended under section 144 ... officer specified in section 144'; s.144 'Suspension of sentence...' active on PDF p.58."
-  },
-  "PK-REF-0039": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.65: s.131(2) reads 'subject to the rules contained in sections 120, 121, 122, 123, 124, 125, 126, 127, 129 and 130'; s.121 'Vesting of interest in bequest to such members of a class...' active on PDF p.61."
-  },
-  "PK-REF-0040": {
-    "stratum": "internal_ok",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.48-49: s.84(2)(g) reads 'filing a complaint under sub-section (2) of section' + (p.49) '32; and' (split by the page footer, still operative text); s.32 'Filing of complaints with the Authority' active on PDF p.30, and its sub-s.(2) exists."
-  },
   "PK-REF-0041": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_exists_ocr_garbled",
-    "note": "PDF p.7 (Gazette p.307, scanned): '5. Amendments of the Income Tax Ordinance, 1979 (XXXI of 1979).- The following amendments shall be made...' — section 5 exists; its heading is OCR-garbled in the text layer (only '...following amendments shall be made' survives), so the parser saw only ss.1,2,3,4,7. Citation on p.2 s.1(3)(b) 'section 5 which shall come into force on such date...' resolves (s.6 is on p.31)."
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: s.13A(1)(a) (operative) cites 'sub-section (2) of section 13'. ToC p.1 and body go 12 -> 13A; no s.13 exists (fn: 13A 'Subs. by the Finance Act, 2006 ... for \"section 13\"'). s.13 neither active nor shown as omitted -> genuine dangling ref."
   },
   "PK-REF-0042": {
     "stratum": "internal_fault",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.10: s.20(1) 'Save as provided in the proviso to sub-section (2) of this section and section 24, the provisions of this Act shall be in addition to...'. Act ends at s.23 'Power to interpret' (p.11, 'Page 11 of 11'); CONTENTS p.1-2 lists 1-23 only; no section 24, active or omitted, anywhere in the PDF."
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21B exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
   },
   "PK-REF-0043": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "external_ref_other_act",
-    "note": "PDF p.21-22, First Schedule art.43: 'Under the [Succession Act, 1925 (XXXIX of 1925), section 360 or section 361,] to compel a refund...' — section 360 is of the Succession Act 1925, not the Limitation Act (which has ss.1-32)."
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21E exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
   },
   "PK-REF-0044": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_repealed_placeholder",
-    "note": "PDF p.12: s.106(2) '...the report required by section 89'. But PDF p.3 (operative body, before Chapter VII) carries the explicit editorial placeholder '[Chapters I to VI have been repealed in its application to the Province of West Pakistan by the Provincial Motor Vehicles Ordinance, 1965 (XIX of 1965) section 122 and 14th Schedule.]'; Chapter VII begins at s.92, so s.89 falls inside the explicitly repealed Chapters I-VI. Dangling to a repealed provision, not a phantom section."
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21D exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
   },
   "PK-REF-0045": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "amending_clause_quoted_text_other_act",
-    "note": "PDF p.5: s.8 'Substitution of section 10, Act X of 2015.—In the said Act, for section 10, the following shall be substituted: \"10. Local governments.— ... as provided in sections 11 and 12, respectively.\"' — quoted substituted text of the ICT Local Government Act 2015 (Act X of 2015) referring to that Act's ss.11-12. (Moreover the Ordinance itself has its own s.11 'Substitution of section 15, Act X of 2015', p.5.)"
-  },
-  "PK-REF-0046": {
-    "stratum": "internal_fault",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.17: s.12(6) 'Without prejudice to the provisions of section 42, an applicant, the government of an exporting country...may...inspect all information'. The Act ends at s.40 'Act to override other laws' (body PDF p.35; CONTENTS lists 1-40; final page 'Page 40 of 40'); no section 42 active or omitted. (Confidentiality is s.29, cited correctly in the next sentence of 12(6) — s.42 looks like a carry-over from a sister statute.)"
-  },
-  "PK-REF-0047": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_omitted_placeholder",
-    "note": "PDF p.41: s.148(2) 'For the purposes of sections 5, 21, 83, ...138, the expression \"railway employee\" includes...'. Section 5 is explicitly marked omitted: body PDF p.10 Chapter II 'INSPECTION OF RAILWAYS — 4. to 6. [Omitted]' and CONTENTS p.1 '5. [Omitted]'."
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21F exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
   },
   "PK-REF-0048": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_exists_parser_miss",
-    "note": "PDF p.10: '26. [District Superintendent] may detain property and issue proclamation. (1)...' — section 26 is active (also CONTENTS p.1). Citing text PDF p.11 s.27(2) '...proceeds of property sold under section 26...' resolves."
-  },
-  "PK-REF-0049": {
-    "stratum": "internal_fault",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023, s.10) 'Complaint against the offences under sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A] and abatement thereof may be lodged with [investigation agency]...'. PECA has s.21 then s.22, 22A-22C (CONTENTS p.3; body PDF p.22); no section 21B active or omitted anywhere in the PDF (the string '21B' occurs only in s.43A)."
-  },
-  "PK-REF-0050": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_exists_misnumbered",
-    "note": "PDF p.15: s.17(n) '...deal with them in the manner provided for in the section 27 and 28'. The Statutes section exists between s.26 (Pension...) and s.28 (Regulations) but is misprinted '47. Statutes.—(1) Subject to the provisions of this Act, statutes...' (PDF p.22; CONTENTS p.2 also '47. Statutes'). The citation is correct in substance; the fault is a typographical misnumbering of s.27, not a dangling reference. (Borderline: literal label '27' is absent.)"
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21C exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
   },
   "PK-REF-0051": {
     "stratum": "internal_fault",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.35: s.43A '...offences under sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]...'. No section 21E active or omitted in PECA (s.21 → s.22, CONTENTS p.3); '21E' occurs only in s.43A."
+    "note": "PDF p.35: s.43A (ins. by Act XXXVII of 2023) lists 'sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]'. ToC p.3 and body (p.22) have s.21 then s.22/22A/22B/22C; no s.21A exists or is marked omitted -> genuine dangling ref (raw '2lF' is the PDF's own typo)."
+  },
+  "PK-REF-0046": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "target_in_repealed_chapter_range",
+    "note": "PDF p.12: s.106(2) cites 'section 89' (operative). PDF p.3 states '[Chapters I to VI have been repealed in its application to the Province of West Pakistan by the Provincial Motor Vehicles Ordinance, 1965 ...]'; Chapter VII starts at s.92, so s.89 falls inside the explicitly repealed Chapters I-VI. Target is explicitly repealed (block repeal), not non-existent -> belongs in omitted_ref, not internal_fault."
+  },
+  "PK-REF-0047": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "target_in_omitted_chapter",
+    "note": "PDF p.277: Sch. III item (8) 'Power to commit for trial, section 206.' PDF p.105 (and ToC p.13): 'CHAPTER XVIII.__ [Of Inquiry into Cases triable by the Court of Session or High Court.] Omitted by the Law Reforms Ordinance, 1972' sits between s.205 and s.221, so s.206 is explicitly omitted via chapter omission -> omitted_ref, not internal_fault."
+  },
+  "PK-REF-0049": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "source_pdf_misnumbered_heading",
+    "note": "PDF p.15: s.17(n) cites 'section 27 and 28'. PDF p.22 (and ToC p.2) print the Statutes section as '47. Statutes' between s.26 and s.28 - a typographical misnumbering of s.27. The cited provision exists; not a genuine dangling ref."
+  },
+  "PK-REF-0050": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "ocr_extraction_miss",
+    "note": "PDF p.2: s.1(3)(b) 'section 5 which shall come into force...'. Scanned gazette (OCR text). Rendered PDF p.7 shows heading '5. Amendments of the Income Tax Ordinance, 1979 (XXXI of 1979).' - s.5 exists; OCR garbled the heading so the parser missed it."
   },
   "PK-REF-0052": {
     "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_explicitly_omitted_by_statute",
-    "note": "PDF p.45: '[72B. Effect of section 72A.—The provisions of section 72A inserted under section 2 of the Elections (Amendment) Ordinance, 2021 (XX of 2021), which stands omitted on the repeal of the said Ordinance ... shall always be deemed to have been omitted and shall have no ... effect'. The reference is deliberate: s.72B itself explicitly declares s.72A omitted (an Ordinance-inserted provision). Not a dangling cross-reference."
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: s.20(1) 'Save as provided in the proviso to sub-section (2) of this section and section 24'. ToC p.2 and body (p.11) end at s.23 'Power to interpret'; no s.24 exists or is marked omitted -> genuine drafting error."
   },
   "PK-REF-0053": {
     "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.17: s.12(6) 'Without prejudice to the provisions of section 42'. ToC p.3 and body end at s.40 'Act to override other laws' (p.35); no s.42 -> genuine dangling ref (confidentiality is s.29)."
+  },
+  "PK-REF-0174": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.2(c) 'Deputy Director-General' means one appointed under 'sub-section (2) of section 4'. PDF p.6: s.4 '(2) * * * * *' with fn 'Subs and omitted by Act No. XXVI of 1997'. Explicitly omitted."
+  },
+  "PK-REF-0175": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.6: s.5(1) 'other than those mentioned in [sub-sections (1) and (2)] of section 4'. Same page: s.4(2) shown as '* * *', fn 'Subs and omitted by Act No. XXVI of 1997'."
+  },
+  "PK-REF-0176": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.520 (printed 501): s.240(1) 'Subject to sub-section (2)'. s.240(2) is '3[ ]' with fn 3 'Sub-section (2) omitted by the Finance Act, 2010'."
+  },
+  "PK-REF-0177": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.364 (printed 345): s.159(6) 'Notwithstanding omission of sub-sections (3), (4) and (5)'; (3),(4),(5) shown as empty brackets with fns 'Omitted by Finance Act, 2015'. Sub-section (5) explicitly omitted. (Deliberate savings reference, but meets criterion.)"
+  },
+  "PK-REF-0180": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.364 (printed 345): s.159(6) 'Notwithstanding omission of sub-sections (3), (4) and (5)'; (3),(4),(5) shown as empty brackets with fns 'Omitted by Finance Act, 2015'. Sub-section (3) explicitly omitted. (Deliberate savings reference, but meets criterion.)"
+  },
+  "PK-REF-0187": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.364 (printed 345): s.159(6) 'Notwithstanding omission of sub-sections (3), (4) and (5)'; (3),(4),(5) shown as empty brackets with fns 'Omitted by Finance Act, 2015'. Sub-section (4) explicitly omitted. (Deliberate savings reference, but meets criterion.)"
+  },
+  "PK-REF-0178": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31: s.23C(3) cites 'sub-section (4) or sub-section (5) or sub-section (6) of section 23B'. PDF p.30: 23B(6) '1[(6) * * *]' fn 'Omitted by Act (XXXIII of 2016), sec.4'. Explicitly omitted."
+  },
+  "PK-REF-0179": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31: s.23C(3) cites sub-sections (4)/(5)/(6) of s.23B. PDF p.29: '4[(5) * * *]' fn 4 'Omitted by Act XXXIII of 2016, s.4'. Explicitly omitted."
+  },
+  "PK-REF-0181": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.242: s.114(1)(b) 'any person not covered by clause [(a), (ab), (ac) or (ad)]'. PDF p.241: (ad) is '7[ ]' with fn 7 'Clause (ad) omitted by the Finance Act, 2021'."
+  },
+  "PK-REF-0182": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.134: s.376(1A) cites 'sub-section (1) or sub-section (2)'. Same page: '(2) [* * *]' fn 2 'Omitted. by Act LVI of 2021, s.4'."
+  },
+  "PK-REF-0183": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.2 definition cites 'explanation to sub-section (4) of section 53'. PDF p.29: s.53 '(4) 1[ * * * ]' (omitted by Amendment Act XXXIII of 2021); only the Explanation text survives. Sub-section (4) explicitly omitted."
+  },
+  "PK-REF-0184": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.330: s.148(2A) 'Notwithstanding omission of sub-section (2)'; s.148(2) shown as empty bracket, fn 2 'Omitted by Finance act, 2015'. (Deliberate savings reference.)"
+  },
+  "PK-REF-0185": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.21: s.30 '[,subject to the provisions of sub-section (2A) of section 10,]'. PDF p.15: s.10 '[(2A) * * *]' fn 'Omitted by Ordinance No. LIII of 2000, s. 4'."
+  },
+  "PK-REF-0186": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.3: s.5(2) 'a notification under sub-section (3) of section 4'. Same page: s.4 '(3) 4[* * *]' fn 4 'Omitted by the Federal Laws (Revision and Declaration) Ordinance, 1981'."
+  },
+  "PK-REF-0188": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.709: Second Sch. Part IV cl.(56F) (operative, ins. Finance Act 2014) cites 'clause (a) of sub-section (1) of section 169'. PDF p.379: s.169(1)(a) is '1[ ]' fn 'Clause (a) omitted through Finance Act, 2020'."
+  },
+  "PK-REF-0189": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.492: s.231B(1) proviso 'as specified in clauses (a), (b) and (c) of sub-section (6)'. PDF p.494: s.231B(6)(c) '1[ ]' fn 'Clause (c) omitted by the Finance Act, 2026'."
+  },
+  "PK-REF-0190": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.150: s.411A(2) 'notwithstanding anything contained in section 418, or section 423, sub-section (2)'. PDF p.153: s.423 '(2) [* * *]' fn 4 'Omitted ibid.' (Law Reforms Ordinance, 1972)."
+  },
+  "PK-REF-0191": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31: s.3(5) 'in addition to the tax levied under sub-section (1) [...], [...] sub-section (2) and sub-section (4)'. Same page: '[(4) ***]' fn 175 'Sub section (4) omitted by Finance Act, 2008'."
+  },
+  "PK-REF-0192": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.15: s.2M(1) 'in accordance with Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan' (operative). Art.170 exists (Const. NA PDF ToC p.15)."
+  },
+  "PK-REF-0193": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.729: 2nd Sch. Pt IV cl.(109A) (operative) '...under paragraph (d) of Article 246 of the Constitution'. 1973 Const. Art.246(d) exists (NA PDF p.179, added by 25th Amdt 2018)."
+  },
+  "PK-REF-0194": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.2(r) 'Public Account ... as defined under Article 78(2) of the Constitution'. 1973 Art.78(2) exists (NA PDF p.68)."
+  },
+  "PK-REF-0195": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.581: Estacode ch6 12.5 (Law Division view re Civil Servants Act 1973 / Parliament) 'whether Article 241 of the Constitution would be attracted'. 1973 Art.241 'Existing rules, etc., to continue' (NA PDF p.175); body text, not footnote."
+  },
+  "PK-REF-0196": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2(a) 'an Order under paragraph (c) of clause (2) of Article 232 of the Constitution' (1976 Act). 1973 Art.232(2)(c) exists, matching text (NA PDF p.165)."
+  },
+  "PK-REF-0197": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: s.3(46) '[or by the President or by the Governor under Article 247 of the Constitution of 1973:]' - explicitly 1973. (Art.247 since omitted by 25th Amdt 2018, NA PDF p.179.)"
+  },
+  "PK-REF-0198": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.18: s.26(1) 'paragraphs (a) to (p) of clause (1) of Article 63 of the Constitution of the Islamic Republic of Pakistan' - range expansion; 1973 Art.63(1)(l) exists (NA PDF p.58)."
+  },
+  "PK-REF-0199": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.6: s.4(1) 'consistent with Articles 80 and 81 of the Constitution'. 1973 Art.81 exists (NA PDF p.69)."
+  },
+  "PK-REF-0200": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2(a) 'appointed under clause (1) of Article 213 of the Constitution'; s.2(b) defines Constitution as that of the Islamic Republic. 1973 Art.213(1) exists (NA PDF p.153)."
+  },
+  "PK-REF-0201": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.30: s.37(5) 'Subject to the provisions of Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.169 exists (NA PDF p.110)."
+  },
+  "PK-REF-0202": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.18: s.26(1) Art.63(1)(a)-(p) range; 1973 Art.63(1)(e) exists (NA PDF p.57)."
+  },
+  "PK-REF-0203": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.25: s.33 'Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973'. Explicit 1973; Art.212 exists (NA PDF p.151)."
+  },
+  "PK-REF-0204": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: s.16(1)/(2) 'Articles 169 and 170 of the Constitution'. 1973 Art.170 exists."
+  },
+  "PK-REF-0205": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2(b) 'high treason as defined in Article 6 of the Constitution' (Act LXVIII of 1973, post-14 Aug 1973). 1973 Art.6 'High treason' (NA PDF ToC p.7)."
+  },
+  "PK-REF-0206": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.2(k) 'financial year ... as defined under Article 260 of the constitution'. 1973 Art.260 defines 'financial year' (NA PDF p.186)."
+  },
+  "PK-REF-0207": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.2(v) 'supplementary grant ... within the meaning of Article 84 of the Constitution'. 1973 Art.84 (NA PDF p.71)."
+  },
+  "PK-REF-0208": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.6(2) 'called Armed Forces in aid of civil power under Article 245 of the Constitution'. 1973 Art.245 (NA PDF p.177)."
+  },
+  "PK-REF-0209": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.18: s.26(1) Art.63(1)(a)-(p) range; 1973 Art.63(1)(i) exists (NA PDF p.58)."
+  },
+  "PK-REF-0210": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.580: Estacode ch6 12.3 (Law Division U.O. Note 763/75-Law, 13-5-1975) 'existing laws, as defined in clause (7) of Article 268 of the Constitution' re 'permanent Constitution'. 1973 Art.268(7) defines 'existing laws' (NA PDF p.193)."
+  },
+  "PK-REF-0211": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.6 '[...laws made pursuant to Article 240 of the Constitution of the Islamic Republic of Pakistan...]'. 1973 Art.240 (NA PDF p.175)."
+  },
+  "PK-REF-0212": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2(d) 'Government of Pakistan as defined under Article 90 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.90 (NA PDF p.74)."
+  },
+  "PK-REF-0213": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2(b) 'a Proclamation under Article 234 of the Constitution is in force'. 1973 Art.234 (NA PDF p.168)."
+  },
+  "PK-REF-0214": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2 'the same as an appeal under Article 185 of the Constitution'. 1973 Art.185 (NA PDF p.126)."
+  },
+  "PK-REF-0215": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.580: Estacode ch6 12.3 (Law Division note 1975) 'until the Parliament makes a law under Article 240 of the Constitution'. 1973 Art.240."
+  },
+  "PK-REF-0216": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.10 'specified in Article 209 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.209 (NA PDF p.148)."
+  },
+  "PK-REF-0217": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8: s.23 'in accordance with Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.169."
+  },
+  "PK-REF-0218": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8: s.17 (ins.) 'held the office of the Prime Minister under Clause (4) of Article 91 of the Constitution'. 1973 Art.91(4) (PM election) exists (NA PDF p.75)."
+  },
+  "PK-REF-0219": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.9: s.21(1) 'into the Public Account of the Federation as required under Article 78 of the Constitution'. 1973 Art.78."
+  },
+  "PK-REF-0220": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.10(1) 'Subject to Articles 169 and 170 of the Constitution'. 1973 Art.169."
+  },
+  "PK-REF-0221": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.26: s.34 'Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973'. Explicit 1973."
+  },
+  "PK-REF-0222": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.18: s.26(1) Art.63(1)(a)-(p) range; 1973 Art.63(1)(j) exists (NA PDF p.58)."
+  },
+  "PK-REF-0223": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.2(z) 'annual budget statement referred to in Article 82(2) of the Constitution'. 1973 Art.82(2) (NA PDF p.70)."
+  },
+  "PK-REF-0224": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.14: s.18(4) 'Subject to Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.170."
+  },
+  "PK-REF-0225": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8: s.2(q) 'Election Commission constituted under Article 218 of the Constitution of the Islamic Republic of Pakistan'. 1973 Art.218 (NA PDF p.155)."
+  },
+  "PK-REF-0226": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.6(1) proviso 'in accordance with the provisions of Article 10 of the Constitution'. 1973 Art.10 (NA PDF p.30)."
+  },
+  "PK-REF-0227": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.729: 2nd Sch. Pt IV cl.(110) (operative) '...under paragraph (d) of Article 246 of the Constitution'. 1973 Art.246(d) (NA PDF p.179)."
+  },
+  "PK-REF-0228": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: s.6(b) 'in the manner as provided in Article 209 of the Constitution'. 1973 Art.209."
+  },
+  "PK-REF-0229": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: s.2 'original jurisdiction under Article 184 of the Constitution'. 1973 Art.184 (now omitted by 27th Amdt 2025, NA PDF p.126) - still a 1973 citation."
+  },
+  "PK-REF-0230": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.18: s.26(1) Art.63(1)(a)-(p) range; 1973 Art.63(1)(g) exists (NA PDF p.57)."
+  },
+  "PK-REF-0231": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.2(g) 'Finance Committee of the Senate as provided for in Article 88 of the Constitution'. 1973 Art.88 (NA PDF p.72)."
+  },
+  "PK-REF-0094": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.48: s.52(1)(a) cites \"sub-section (2) of section 51\"; s.51(2) (Director General may refer decision of Board to secretary administrative division) exists, in force (only s.51(3) omitted)."
+  },
+  "PK-REF-0095": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.22: s.15(3) \"Notwithstanding the provisions of sub-section (1)\"; s.15(1) (DG may delegate powers) exists."
+  },
+  "PK-REF-0096": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.10(2) cites sub-section (1); s.10(1) (one percent disabled persons) exists."
+  },
+  "PK-REF-0097": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.32-33: s.35(12) cites sub-sections (6),(7),(8),(10),(11); s.35(7) (Chairman may impose conditions on disclosed information) exists."
+  },
+  "PK-REF-0098": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8,10: s.14(1) cites \"sub-section (2) of section 9\"; s.9(2) (penalty for contravening compulsory insurance) exists."
+  },
+  "PK-REF-0099": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.9(1) cites \"notification issued under sub-section (1) of section 8\"; s.8(1) (Federal Government fixes maximum rates by notification) exists."
+  },
+  "PK-REF-0100": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7-8: s.9(1) cites \"offences as specified in sub-section (6)\"; s.9(6) (diversion in prescribed cases (a),(b)) exists."
+  },
+  "PK-REF-0101": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.13: s.32(2)(c) cites \"agency as the Federal Government determines under clause (b)\"; s.32(2)(b) exists."
+  },
+  "PK-REF-0102": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.15: s.18 cites \"72 hours referred to in clause (iii) of section 12\"; s.12(iii) (urgent application ceases after 72 hours) exists."
+  },
+  "PK-REF-0103": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.77: s.123(3) cites sub-section (1); s.123(1) (acquirer shall furnish security) exists."
+  },
+  "PK-REF-0104": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.27: s.33(2) cites sub-section (1); s.33(1) (enquiry into claims and objections) exists."
+  },
+  "PK-REF-0105": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.261: s.426(2) cites \"sub-section (3) of section 425\"; s.425(3) (registrar notice re striking off) exists."
+  },
+  "PK-REF-0106": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: s.6(3) cites \"apportionment under sub-section (2)\"; s.6(2) (apportionment in case of lease) exists."
+  },
+  "PK-REF-0107": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.21: s.28(4) cites \"steps...under sub-section (2)\"; s.28(2) exists."
+  },
+  "PK-REF-0108": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.4(d) cites \"persons specified in clause (a)\"; s.4(a) (financial assistance to destitute widows, orphans...) exists."
+  },
+  "PK-REF-0109": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: s.8(2)(a) cites \"sub-section (1) [or sub-section (1A)]\" of s.8; s.8(1) exists (raw slice is clipped but the reference is genuine)."
+  },
+  "PK-REF-0110": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7-8: s.12(5) cites \"sub-sections (2), (3) and (4)\"; s.12(2) (appeal limitation exclusion) exists."
+  },
+  "PK-REF-0111": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.483-484: s.230F(7) cites \"valuation made under sub-section (4)\"; s.230F(4) exists."
+  },
+  "PK-REF-0112": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.62: s.158(4) cites sub-section (2); s.158(2) (deceased officer whose representative gave security) exists."
+  },
+  "PK-REF-0113": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.100: s.227(2) cites sub-section (1); s.227(1) (set aside decrees against serving seaman) exists."
+  },
+  "PK-REF-0114": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.20: s.33(4) cites sub-section (3); s.33(3) (State Bank may direct Board to make regulations) exists."
+  },
+  "PK-REF-0115": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: s.14(1) \"subject to the provisions of sub-section (2)\"; s.14(2) (public right to pass along tramway road) exists."
+  },
+  "PK-REF-0116": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: s.16(11) \"Subject to sub-section (8)\"; s.16(8) exists."
+  },
+  "PK-REF-0117": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.16 / s.40: cites \"terms of tenure provided in sub-section (4) of section 17\"; s.17(4) exists and is in force, so TP under the existence standard. NOTE semantic mis-pointer: tenure is in s.17(3) (\"shall hold office for four years\"); s.17(4) is \"The Senate shall meet at least once in a calendar year\"."
+  },
+  "PK-REF-0118": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.9: s.21(2) cites sub-section (1); s.21(1) (representation against eligibility decision) exists."
+  },
+  "PK-REF-0119": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.5(1) cites \"approval under sub-section (2) of section 4\"; s.4(2) (Commission approval) exists."
+  },
+  "PK-REF-0120": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12-13: s.20(1) \"Subject to sub-section (2)\"; s.20(2) (non-compoundable if previously convicted) exists."
+  },
+  "PK-REF-0121": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.11: s.9(1)(c) cites \"clauses (a) and (b)\" of s.9(1); s.9(1)(a) exists."
+  },
+  "PK-REF-0122": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.213: s.317(3) cites sub-section (2); s.317(2) (percentage remuneration of official liquidator) exists."
+  },
+  "PK-REF-0123": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.15: s.33B(3) cites \"sub-section (1) or sub-section (2)\"; s.33B(2) (person dies after award) exists."
+  },
+  "PK-REF-0124": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.210 site / p.365: s.210(1A) cites \"order of recovery under sub-section (3) of section 161\"; s.161(3) (Commissioner may amend order of recovery, subs. by Finance Act) exists in operative text."
+  },
+  "PK-REF-0125": {
+    "stratum": "sub_ok",
     "verdict": "FP",
-    "fp_class": "target_exists_parser_miss",
-    "note": "PDF p.39: s.26(1) '...as required under section 45A of this Act'. Section 45A exists: PDF p.59 '5[(45A). Monitoring or tracking by electronic or other means.–(1) Subject to such conditions...' (fn5 'Section (45A) substituted through Finance Act, 2026'); CONTENTS p.4 '45A Monitoring or tracking by electronic or other means ... 59'. The parenthesised label '(45A).' defeated the parser."
+    "fp_class": "glyph_l_vs_1",
+    "note": "PDF p.28: s.32(2) proviso \"clauses (a) and (I) of sub-section (1)\". The \"(I)\" is the letter l: s.32(1)(l) (printed \"(1)\") = Representation Committees; the HEC template proviso reads \"(a) and (l)\" in sibling Acts (e.g. ACT-XI-2018, ACT-XXIV-2018, ACT-XXXV-2021). Parser normalised I->i, resolving to s.32(1)(i) (arrangements with other institutions) -- wrong subdivision."
+  },
+  "PK-REF-0126": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.28: s.46(3) cites \"agency authorized under sub-section (1)\"; s.46(1) exists."
+  },
+  "PK-REF-0127": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.24: s.28 \"Illustrations to clause (c)\"; s.28(c) (assent given under mistake of fact) exists. Illustration heading is statutory text."
+  },
+  "PK-REF-0128": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7: s.10(2) cites sub-section (1); s.10(1) (declaration of protected antiquities) exists."
+  },
+  "PK-REF-0129": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.43: s.68(2) cites sub-section (1); s.68(1) exists."
+  },
+  "PK-REF-0130": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.9(2) \"Subject to subsection (1)\"; s.9(1) (meetings called by Chairman) exists."
+  },
+  "PK-REF-0131": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: s.8(4) cites \"clause (b) of sub-section (2) of section 7\"; s.7(2)(b) (loan by a government) exists."
+  },
+  "PK-REF-0132": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.42: s.62 cites \"condition specified in sub-section (3) of section 61\"; s.61(3) (conditions of every permit) exists."
+  },
+  "PK-REF-0133": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.71: s.65(3) cites \"sub-sections (1) and (2)\"; s.65(1) exists."
+  },
+  "PK-REF-0134": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.25: s.14(1) has clauses (a)-(h) after the (i)-(iv) list (\"if the securities exchange -- (a)...(h)\"); clause (b) \"ceases to operate a securities market\" exists and is active. Parser only kept (i)-(iv) under (1). Ref genuine (s.14(2))."
+  },
+  "PK-REF-0135": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: s.6 \"Procedure in civil trials\" lists clauses (i)-(vi) only; clause (v) says \"lists of documents referred to in clause (4)\". No clause (4) exists; intended clause (iv). Genuine drafting defect (Arabic numeral for Roman clause)."
+  },
+  "PK-REF-0136": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_site_schedule",
+    "note": "PDF p.24: raw \"clause (4)\" is in Schedule-II para 5 (Framework for Enforcing Public Service Obligations) and refers to Schedule-II para 4 (Public Service Obligation Agreement), which exists. Not operative text of s.37 (Removal of difficulty, p.23); parser attached schedule text to s.37."
+  },
+  "PK-REF-0137": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.19: s.46 opens \"(I) The Federal Government may...constitute...Special Appellate Courts\" -- sub-section (1) typeset as roman (I); exists, in force. Parser did not map (I)->(1)."
+  },
+  "PK-REF-0138": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.30: s.31A says \"regulations under clause (i) and clauses (k) to (s) inclusive of section 29\" -- target is s.29 (p.25ff), not s.31A. Parser bound the clause list to the citing section."
+  },
+  "PK-REF-0139": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_l_vs_1",
+    "note": "PDF p.12-13: s.10(m) \"appointed under clause (1)\" -- s.10 is lettered (a)-(w); clause (l) \"direct any designated consumer to designate or appoint energy manager\" exists. Digit-1/letter-l typo; intended clause (l) exists."
+  },
+  "PK-REF-0140": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "note": "PDF p.20: s.25 body opens without a printed \"(1)\" but lists (a)-(k) then \"(2)\",\"(3)\"; clause (h) \"four Institute Teachers\" exists. s.25(3) proviso cites \"clause (h) of sub-section (1)\" -- unnumbered first sub-section is sub-section (1) by structure."
+  },
+  "PK-REF-0141": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "extraction_error",
+    "note": "PDF p.22-23: raw \"clauses (c) and (d) of sub-section (3), (5)\" -- the \"(5)\" is the next sub-section number (\"(5) The tenure of the Nominator Committees...\"). Real ref is s.24(3)(c),(d), which exist. Target_sub 5/c is a parser artefact."
+  },
+  "PK-REF-0142": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.3-4: s.3(2) has clauses (a)-(r) incl. (n) \"any claim by a master or members of the crew of a ship for wages\". Clause (l) printed \"(1)\" so parser re-rooted (m)-(r) under 1/. Ref in s.4(7) genuine; target exists."
+  },
+  "PK-REF-0143": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: s.5 (Definitions) is a single undivided section with clauses (a)...(da)...; there is no sub-section (1). s.42H(1) (p.64) cites \"clause (da) of sub-section (1) of section 5\". Clause (da) \"bridge bank\" exists, but the cited path 5(1)(da) does not -- genuine (minor) mis-citation; intended target recoverable."
+  },
+  "PK-REF-0144": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.3: s.5 heading \"...undertakings.(1) After the registration of the Company...\" -- sub-section (1) exists; dash glyph lost so parser missed the inline (1)."
+  },
+  "PK-REF-0145": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.8: s.7 \"Board of Trustees.(1) The Board of Trustees shall consist of...(a)-(f)\" -- sub-section (1) with clauses (d) employers,(e) insured persons exists. Parser missed inline (1) after heading (lost dash glyph)."
+  },
+  "PK-REF-0146": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.20: s.23 (Roll of advocates of the Supreme Court, as substituted) is one undivided paragraph -- no clause (a), nothing omitted. s.35(1)(a) (p.24) cites \"[clause (a) of section 23,]\" (ins. by Act V of 2014). Genuine dangling clause reference (s.24/s.25 by contrast have (2)(a))."
+  },
+  "PK-REF-0147": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.8: s.5 \"Wrongful communication...information.(1) If any person ... (a) wilfully communicates...\" -- s.5(1)(a)-(d) exist; parser missed inline (1) after heading (dash glyph lost), filing a-d at top level."
+  },
+  "PK-REF-0148": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.4: s.7 says \"notice referred to in sub-section (1) [or sub-section (2), as the case may be] of section 4\" -- target is s.4, not s.7 (s.7 is a single para + proviso). Parser cut off the trailing \"of section 4\" after the bracketed insertion."
+  },
+  "PK-REF-0149": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "note": "PDF p.8: s.6A opens unnumbered (\"If the Federal Government is of opinion...(a)...(b)\") followed by (2),(3),(4); (2) itself cites \"clause (a) or clause (b) of sub-section (1)\" and s.6B/6D cite \"sub-section (1) of section 6A\". Sub-section (1) exists structurally; just no printed \"(1)\"."
+  },
+  "PK-REF-0150": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.18: s.23 has \"(1) No person shall...\", \"*(2) No person shall,...\" (LPG/LNG/CNG), \"(3)\"... -- sub-section (2) exists; the leading asterisk on \"*(2)\" defeated the parser."
+  },
+  "PK-REF-0151": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.15: s.14 (Powers and functions regarding issuance of cards) is a single undivided paragraph -- no sub-section (1), none omitted. s.2(k) (p.6) defines NIC as \"a card issued under sub-section (1) of section 14\". Genuine stale/dangling cross-reference."
+  },
+  "PK-REF-0152": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.7: s.6 \"Power to make orders in times of war or emergency.-- 1) In the event of war...\" -- sub-section (1) exists, printed with missing opening parenthesis \"1)\"."
+  },
+  "PK-REF-0153": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "note": "PDF p.8-10: same as s.6A above -- first sub-section of s.6A unnumbered but structurally sub-section (1) (followed by (2)-(4), and (2) cites sub-section (1)). Ref in s.6D(2) genuine."
+  },
+  "PK-REF-0154": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.8 & p.14: s.13(6) cites \"clause (a) or clause (b) of sub-section (1) of section 5\"; s.5(1)(b) \"uses the information...for the benefit of any enemy\" exists. Parser missed inline (1) after s.5 heading."
+  },
+  "PK-REF-0155": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.4: s.6 \"Continuation of service in the Company.(1) All permanent employees...\" -- sub-section (1) exists; parser missed inline (1) glued to heading (dash glyph lost)."
+  },
+  "PK-REF-0156": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.5: s.2(j) \"as defined in clauses (23) [,(24)] and (27) of Article 3 of the Basic Democracies Order, 1959\" -- external reference to P.O. 18 of 1959, not to s.2 of the CDA Ordinance."
+  },
+  "PK-REF-0157": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_l_vs_1",
+    "note": "PDF p.3-4: s.3(2) clauses (a)-(r) all exist; range \"(j) to (q)\" includes (l), which is printed \"(1)\" (any claim in respect of necessaries supplied to a ship). Kernel \"proved absent\" only because the letter l is typeset as digit 1."
+  },
+  "PK-REF-0158": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "note": "PDF p.3: s.3 \"Levy of Development Surcharge.__ Every company shall...pay...\" (unnumbered) then \"(2)\",\"(3)\"; (3) cites \"sub-section (1) or under sub-section (2)\". Sub-section (1) exists structurally, \"(1)\" not printed (same in s.1)."
+  },
+  "PK-REF-0159": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.120: s.50B \"Electronic scrutiny and intimation.-- (1) The Board may implement a computerized system...\" -- sub-section (1) exists, in force."
+  },
+  "PK-REF-0160": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.98: s.93A ends \"within the purview of clauses (ee) and (gg) or section 5\" -- \"or\" is a typo for \"of\"; target is s.5, where (ee) and (gg) exist (p.10ff). Not a reference to s.93A."
+  },
+  "PK-REF-0161": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "relative_ref",
+    "note": "PDF p.4: s.2(x) \"environment\" means (a)-(g); (g) \"inter-relationships between any of the factors in sub-clauses (a) to (f)\" -- refers to sub-clauses of clause (x) itself (path x/c exists). Parser resolved to top-level s.2 clause (c)."
+  },
+  "PK-REF-0162": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.4: s.3(2A) \"The following provisions of the Sales Tax Act, 1990, shall apply...(c) sub-sections (2), (3), (6) and (7) of section 13\" -- external ref to Sales Tax Act s.13, not ICT Ordinance s.13 (which is a schedule serial no.)."
+  },
+  "PK-REF-0163": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "note": "PDF p.6: Art.12 \"No police officer shall detain or arrest...\" (unnumbered) then \"(2) Whoever contravenes the provisions of clause (1)\" -- clause (1) is the unnumbered first paragraph; exists structurally."
+  },
+  "PK-REF-0164": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.30: s.31A \"regulations under clause (i) and clauses (k) to (s) inclusive of section 29\" -- target is s.29 (p.23-25), whose clause (i) is present. Parser bound to s.31A."
+  },
+  "PK-REF-0165": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.4: s.5(1) lists \"(a)\",(b),\"(c) five persons to be nominated by the Provincial Government\",\"(d)\" -- clause (c) exists; opening quotation mark before \"(c)\" (substituted text) defeated the parser."
+  },
+  "PK-REF-0166": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "relative_ref",
+    "note": "PDF p.14: s.8(c) proviso has items (i),(ii),(iii); inserted proviso says \"limit specified in clause (iii) and]\" -- refers to item (iii) of the (c) proviso (path c/iii exists). Raw also swallowed the next item label \"(iii)\"."
+  },
+  "PK-REF-0167": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.28-30: s.36 (Minimum reserves, subs. by Act IX of 2012) has only sub-sections (1)-(3); no (6),(7),(8) and no omission markers. s.38 still applies \"subsections (6), (7) and (8) of section 36\". Genuine stale cross-reference after substitution."
+  },
+  "PK-REF-0168": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "extraction_error",
+    "note": "PDF p.185/189: s.482 cites \"clause (b) of sub-section (1) and sub-section (2) of section 470\" = s.470(1)(b) and s.470(2), both exist. Parser fused them into 2/b."
+  },
+  "PK-REF-0169": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "note": "PDF p.8: s.7 lists (a),(b), then \"the following further particulars, namely: (i)...(ii)...(iii)\" at section level -- clauses (i)-(iii) exist; parser nested them under (b)."
+  },
+  "PK-REF-0170": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.30: s.31A refers to clauses (k) to (s) \"of section 29\"; clause (n) of s.29 (machinery) exists (p.25). Parser bound to s.31A."
+  },
+  "PK-REF-0171": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "extraction_error",
+    "note": "PDF p.34: s.76A(b) \"sections 45 (1) (2), 56 (I) and 70 (2)\" = s.45(1) and s.45(2), both exist (p.24). Parser read \"(1) (2)\" as nested path 1/2."
+  },
+  "PK-REF-0172": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.27: s.23(1) \"[clause(c) of sub-section(1) sub-section (3) of section 20]\" -- target is s.20 (s.20(1)(c) exists, p.~25); parser bound to s.23 because \"of section 20\" follows another item."
+  },
+  "PK-REF-0173": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "note": "PDF p.40: s.61(1) \"an application under sub-section (9) Section 33\" -- target is s.33(9) (exists: \"(9) Any collective bargaining agent...\"); missing \"of\" made parser bind to s.61."
+  },
+  "PK-REF-0001": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.67 (cite), p.31 (target): s.43A(1) \"in contravention of section 27A\"; s.27A \"Prohibition of advertising for deposits and collection\" in force"
+  },
+  "PK-REF-0002": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.29 (cite), p.29 (target): s.36 \"(ii) is, as determined in accordance with section 37, a fit and proper person\"; s.37 \"Need to satisfy fit and proper person test\" in force"
+  },
+  "PK-REF-0003": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.401 (cite), p.460 (target): s.177 Explanation \"powers of the Board under section 214C\"; s.214C \"Selection for audit by the Board\" in force"
+  },
+  "PK-REF-0004": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12 (cite), p.11 (target): s.22(1) \"Commission's report pursuant to section 19\"; s.19 \"Report of provisional determination\" in force"
+  },
+  "PK-REF-0005": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.13 (cite), p.12 (target): s.32(1) \"conferred by sections 29 and 30\"; s.29 \"Power of make rules\" in force"
+  },
+  "PK-REF-0006": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.97 (cite), p.89 (target): s.25 \"depreciated or amortised under section 22 or 24\"; s.22 \"Depreciation\" in force"
+  },
+  "PK-REF-0007": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.236 (cite), p.241 (target): s.194B(6) \"Save as otherwise expressly provided in section 196\"; s.196 \"Reference to High Court\" in force"
+  },
+  "PK-REF-0008": {
+    "stratum": "internal_ok",
+    "verdict": "FP",
+    "fp_class": "site_misattribution_schedule_caption",
+    "note": "PDF p.2-3: s.6 \"Trial of cases\" (body:6) contains no reference to section 2; the string \"section 2\" is the Schedule caption \"THE SHEDULE (See section 2)\" printed after s.6(2), a heading/marginal cross-reference not operative text of s.6. (s.2 \"Definition\" itself is in force, p.2.)"
+  },
+  "PK-REF-0009": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.36 (cite), p.35 (target): s.4(1) \"each office established under section 3\"; s.3 \"Office of Mercantile Marine Department\" in force"
+  },
+  "PK-REF-0010": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.19 (cite), p.18 (target): s.24 \"or in section 23C shall apply\"; s.23C \"Employment of women\" in force"
+  },
+  "PK-REF-0011": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.14 (cite), p.13 (target): s.19(1) \"rents due under section 15\"; s.15 \"Authority's lien for tolls and charges\" in force"
+  },
+  "PK-REF-0012": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31 (cite), p.21 (target): s.62(1) proviso \"penalty ... paid ... under section 35, section 40 or section 61\"; s.35 \"Instruments not duly stamped inadmissible in evidence\" in force"
+  },
+  "PK-REF-0013": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.9 (cite), p.8 (target): s.24(1) \"contravention of the provisions of section 18\"; s.18 \"Control of export of tobacco\" in force"
+  },
+  "PK-REF-0014": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4 (cite), p.8 (target): s.2(a) \"authenticated ... under section 10\"; s.10 \"Authentication of the declaration\" in force"
+  },
+  "PK-REF-0015": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.194 (cite), p.192 (target): s.495(a) \"order of cancellation or suspension made by it under section 489\"; s.489 in force"
+  },
+  "PK-REF-0016": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.59 (cite), p.59 (target): s.121A \"conspires to commit any of the offences punishable by section 121\"; s.121 \"Waging ... war against Pakistan\" in force"
+  },
+  "PK-REF-0017": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.33 (cite), p.29 (target): s.55 illus.(d) \"illustration (y) to section 54\"; s.54 \"Perpetual injunctions when granted\" in force (illustrations are part of enacted text)"
+  },
+  "PK-REF-0018": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8 (cite), p.8 (target): s.2(39) \"meaning set out in sub-section 2 of section 3\"; s.3 \"Scope of application\" in force"
+  },
+  "PK-REF-0019": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.11 (cite), p.61 (target): s.2(xxiiia) \"Protocol as defined in section 92B\"; s.92B \"Definitions\" in force"
+  },
+  "PK-REF-0020": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.333 (cite), p.35 (target): s.149(1) \"[including tax under section 4AB]\"; s.4AB surcharge provision in force (fn: inserted FA 2024)"
+  },
+  "PK-REF-0021": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.3 (cite), p.17 (target): s.2(xiv) \"as defined in section 20\"; s.20 \"National licensing examination (NLE)\" in force"
+  },
+  "PK-REF-0022": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5 (cite), p.6 (target): s.6(1) \"Where under Section 7\"; s.7 \"Power to acquire requisitioned property\" in force"
+  },
+  "PK-REF-0023": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.77 (cite), p.75 (target): s.145(1) \"any provision of section 142, 143 or 144\"; s.142 \"Presentation of petition\" in force"
+  },
+  "PK-REF-0024": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4 (cite), p.4 (target): s.6 \"On receipt of information under section 5\"; s.5 \"Cognizance of cases by Tribunal\" in force"
+  },
+  "PK-REF-0025": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2 (cite), p.2 (target): s.2(b) \"list compiled and published under section 4\"; s.4 in force"
+  },
+  "PK-REF-0026": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.30 (cite), p.28 (target): s.30(5) \"pursuant to section 29\"; s.29 \"Confidentiality\" in force"
+  },
+  "PK-REF-0027": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4 (cite), p.4 (target): s.2(g) \"person appointed under section 5\"; s.5 \"Appointment and powers of superior officers\" in force"
+  },
+  "PK-REF-0028": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.41 (cite), p.39 (target): s.89(a) \"specified ... under section 82\"; s.82 in force"
+  },
+  "PK-REF-0029": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.151 (cite), p.144 (target): s.377 \"provisions of sections 362, 363 and 364 shall apply\"; s.363 in force"
+  },
+  "PK-REF-0030": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4 (cite), p.4 (target): s.11(1) \"appeals from decisions under section 10\"; s.10 \"Settlement of compensation\" in force"
+  },
+  "PK-REF-0031": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.29 (cite), p.25 (target): s.40 \"statutes and regulations made under sections 27 and 28\"; s.27 \"Statutes\" in force"
+  },
+  "PK-REF-0032": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.27 (cite), p.24 (target): s.64 \"furnished to him under section 58\"; s.58 in force"
+  },
+  "PK-REF-0033": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.30 (cite), p.19 (target): s.80(2)(iii) \"certificates under sections 35, 36 and 39\"; s.39 \"Injury benefits\" in force"
+  },
+  "PK-REF-0034": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31 (cite), p.32 (target): s.54 \"direction given ... under sections 59 or 60\"; s.60 \"Other directions to the Authority\" in force"
+  },
+  "PK-REF-0035": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.623 (cite), p.133 (target): Sch.II Pt I cl.(103A) \"entitled to group taxation under section 59AA\"; s.59AA \"Group taxation\" in force"
+  },
+  "PK-REF-0036": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.65 (cite), p.65 (target): s.167 \"provisions of sections 168 to 173 shall apply\"; s.168 in force"
+  },
+  "PK-REF-0037": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.7 (cite), p.4 (target): s.14(1) \"order of the Controller under section 5, 6, 7 or 9\"; s.6 in force"
+  },
+  "PK-REF-0038": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.11 (cite), p.22 (target): s.6(2)(m) \"subject to section 41, make rules\"; s.41 \"Power to make rules\" in force"
+  },
+  "PK-REF-0039": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.727 (cite), p.329 (target): Sch.II Pt IV cl.(99) \"provisions of section 148 shall not apply\"; s.148 \"Imports\" in force"
+  },
+  "PK-REF-0040": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.29 (cite), p.32 (target): s.4(1)(ma) \"appointed under sections 12 and 14\"; s.12 \"Sub-ordinate Magistrates\" in force"
   },
   "PK-REF-0054": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_omitted_placeholder",
-    "note": "PDF p.277: Third Schedule item '(8) Power to commit for trial, section 206.' Section 206 lay in Chapter XVIII, which is explicitly marked omitted: body PDF p.105 'CHAPTER XVIII.__ [Of Inquiry into Cases triable by the Court of Session or High Court.] Omitted by the Law Reforms Ordinance, 1972 (XII of 1972), s.2 and Sch.' (between s.205 and s.221); CONTENTS p.13 'CHAPTER XVIII [Omitted.]'. Stale schedule item pointing at an explicitly omitted chapter."
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.461 (cite), p.461 (target): s.214E(1)(i) \"sub-section (1) of the omitted section 214D\"; fn3 p461 \"Section 214D omitted by the Finance Act, 2018\""
   },
   "PK-REF-0055": {
-    "stratum": "internal_fault",
+    "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.16: heading of s.34A (ins.) '[34A. Penalty for contravention of any rule or order made under section 33. Whoever contravenes any rule or order made under section 33A...'. The body has no section 33 (active or omitted): the street-rules section is numbered '[33A. Powers to make rules regarding use of street, etc.' (PDF p.13) directly after s.32 (p.12); only CONTENTS p.2 (excluded) labels it '33'. Caveat: raw occurs in the enacted section heading/marginal note of s.34A, not its operative sentence (which correctly says 33A) — heading-only fault."
+    "note": "PDF p.461 (cite), p.461 (target): s.214E(1) \"under sub-section (2) of section 214D\"; fn3 p461 \"Section 214D omitted by the Finance Act, 2018\""
   },
   "PK-REF-0056": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_exists_parser_miss",
-    "note": "PDF p.40: s.27(4) '...goods subject to monitoring under section 45A of this Act...'. Section 45A exists on PDF p.59 ('(45A). Monitoring or tracking by electronic or other means.–'), CONTENTS p.4."
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.14 (cite), p.14 (target): s.20 \"which it directs under section 19 to be paid\"; p14 \"19.[Power to discharge judgement-debtor...] Rep. by ... Act, 1895 (VI of 1895)\""
   },
   "PK-REF-0057": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_exists_parser_miss",
-    "note": "PDF p.39: s.27(1) '...as required under section 45A of this Act...'. Section 45A exists on PDF p.59 ('(45A). Monitoring or tracking by electronic or other means.–'), CONTENTS p.4."
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.13 (cite), p.50 (target): s.2(18) \"made under section 122 or section 125\"; p50 \"125. [Omitted].\""
   },
   "PK-REF-0058": {
-    "stratum": "internal_fault",
+    "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.35: s.43A '...offences under sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]...'. No section 21C active or omitted in PECA (s.21 → s.22); '21C' occurs only in s.43A."
+    "note": "PDF p.148 (cite), p.150 (target): s.65(6) \"tax credit under section 65B, 65D or 65E\"; fn6 p150 \"Section 65D omitted by the Finance Act, 2021\""
   },
   "PK-REF-0059": {
-    "stratum": "internal_fault",
-    "verdict": "FP",
-    "fp_class": "target_explicitly_omitted_by_statute",
-    "note": "PDF p.45: same s.72B, operative sentence 'The provisions of section 72A inserted under section 2 of the Elections (Amendment) Ordinance, 2021 (XX of 2021), which stands omitted ... shall always be deemed to have been omitted'. Deliberate reference to a provision the statute itself declares omitted."
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.85 (cite), p.72 (target): s.70(3) \"sanctioned by the Federal Government under section 47\"; p72 \"[47. [* * *]\" fn1 \"Subs., and omitted by Act No. XXIX of 2024\""
   },
   "PK-REF-0060": {
-    "stratum": "internal_fault",
+    "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.35: s.43A '...offences under sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]...'. No section 21D active or omitted in PECA (s.21 → s.22); '21D' occurs only in s.43A."
+    "note": "PDF p.4 (cite), p.2 (target): s.12(1) \"persons mentioned in section 3, 4, 5, and 6\"; p2 \"3. [Omitted.]\" fn3 omitted by MFLO 1961, s.12"
   },
   "PK-REF-0061": {
-    "stratum": "internal_fault",
+    "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.10: s.13A(1)(a) '...fails to comply with any of the conditions imposed upon it under sub-section (2) of section 12 or sub-section (2) of section 13, as the case may be'. No section 13 in the PDF: s.12 (p.9) is followed directly by '[13A. Suspension or cancellation of a licence' (p.10), fn1 'Subs. by the Finance Act, 2006 (3 of 2006), s.18 for \"section 13\"' — old s.13 was replaced by 13A, with no omitted placeholder; CONTENTS p.1 lists 12, 13A, 14."
+    "note": "PDF p.40 (cite), p.15 (target): s.143(1) \"A rule under section 22, section 34 or section 84\"; p15 \"16-25. [Omitted]\" fn5 \"Sections 16-25 Omitted by Ord. 92 of 02\""
   },
   "PK-REF-0062": {
-    "stratum": "internal_fault",
+    "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.35: s.43A '...offences under sections 10, 21, 21A, 21B, 21C, 21D, 21E, 2lF [26A]...'. No section 21A active or omitted in PECA (s.21 → s.22, 22A); '21A' occurs only in s.43A."
+    "note": "PDF p.8 (cite), p.8 (target): s.17(1) \"Subject to the provisions of section 16\"; p8 \"16. [Omitted.]\" fn2 Omitted by A.O. 1964"
   },
   "PK-REF-0063": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.461: The opening of s.214E(1) says “Notwithstanding the omission of section 214D”; the numbered blank bracket on that page is tied to footnote 3, which states that all of s.214D was omitted by Finance Act, 2018."
+    "note": "PDF p.20 (cite), p.22 (target): s.17(4D) \"omitted sections 17A, 17B, 17C, 17D and 17E\"; p22 \"17E. [* * *]\" fn3 Omitted by SBP (Amendment) Act 2022"
   },
   "PK-REF-0064": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.379: Section 169(1)(b) lists “section 152, 152A” in its final-tax rule. PDF p.345: the numbered blank bracket and footnote 3 expressly mark s.152A as omitted by Finance Act, 2021."
+    "note": "PDF p.2 (cite), p.2 (target): s.2(1) \"This section and section 3 extend to the whole of Pakistan\"; body p2 \"3. [Repeal of Act X of 1879...] Rep. by the Repealing Act, 1938\" (ToC p1 numbering differs; body governs)"
   },
   "PK-REF-0065": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.156: Section 228(6) applies “sections 223, 233, 234, 235 and 236” to the holding company. PDF p.158: the body entry for s.234 contains only asterisks and footnote 1 says it was omitted by Act XXXVII of 2021, s.20."
+    "note": "PDF p.41 (cite), p.15 (target): s.148(2) \"For the purposes of sections 5, 21, 83, ...\"; p15 \"16-25. [Omitted]\" fn5"
   },
   "PK-REF-0066": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.20: Section 17(4D) transfers balances held under, among others, omitted s.17D. PDF p.22: s.17D contains only asterisks; footnote 3 confirms the omission by the State Bank of Pakistan (Amendment) Act, 2022."
+    "note": "PDF p.20 (cite), p.22 (target): s.17(4D) \"omitted sections 17A, 17B, ...\"; p22 \"17B. [* * *]\" fn3 Omitted 2022"
   },
   "PK-REF-0067": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.98: Section 91A lists s.15B among the Ordinance provisions that prevail. PDF p.21: s.15B contains only asterisks linked to the 2024 amendment footnote; p.2 explicitly lists it as omitted."
+    "note": "PDF p.377 (cite), p.345 (target): s.168(3)(cb) \"sub-section (2) of section 152A\"; fn3 p345 \"Section 152A omitted by the Finance Act, 2021\""
   },
   "PK-REF-0068": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.48: Section 84(3)(b) refers to copyright under an Act repealed by this Ordinance’s s.83. PDF p.47: the body prints “83. [Omitted]”; footnote 2 identifies the 1981 amending Ordinance."
+    "note": "PDF p.41 (cite), p.10 (target): s.148(2) \"For the purposes of sections 5, 21, ...\"; p10 \"4. to 6. [Omitted]\" fn1 \"section 4-6 omitted by ord. 92 of 02\""
   },
   "PK-REF-0069": {
     "stratum": "omitted_ref",
-    "verdict": "FP",
-    "fp_class": "heading_not_operative",
-    "note": "PDF p.8: “For breach of sections 5, 6, 10, 13 to 17” is s.19’s bold caption, also copied in the contents at p.2. After the caption, the operative penalty clauses no longer cite s.13; the body of s.13 is expressly omitted at p.7."
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.30 (cite), p.24 (target): s.29 \"procedure specified under section 16\"; p24 \"[16. *******]\" fn2 \"S. 16 omitted by AML (Second Amendment) Act, 2020\""
   },
   "PK-REF-0070": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.86: The “under Section 47” occurrence is in the enacted as-if omission in s.70(6)(b)(i), quoting the citation to this Ordinance’s s.47 found in s.70(4); it is not in an editorial footnote. PDF p.72: s.47 contains only asterisks and the 2024 omission note."
+    "note": "PDF p.20 (cite), p.18 (target): s.18 proviso \"in accordance with sections 10D, 10E and 10F\"; p18 \"10D. [* * *]\" fn3 Omitted by Act XXXIV of 2025"
   },
   "PK-REF-0071": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.40: The private-carrier permit rule in s.55 disapplies the s.65 countersignature requirement. PDF p.44: s.65 contains only asterisks; footnote 2 explicitly records omission by West Pakistan Ordinance IX of 1970, s.13."
+    "note": "PDF p.86 (cite), p.72 (target): s.70(6)(b)(i) quoted words \"...under Section 47,\" were omitted — operative modification clause quoting s.70(4); words refer to this Ordinance s.47 (BORDERLINE: quoted-words mention); p72 \"[47. [* * *]\" omitted by Act XXIX of 2024"
   },
   "PK-REF-0072": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.3: Section 1(3) expressly brings this Act’s s.31 into force immediately. PDF p.13: the joint entry for ss.30 and 31 expressly says both were repealed by the Repealing and Amending Act, 1930."
+    "note": "PDF p.41 (cite), p.44 (target): s.57 \"requirements of section 65 as to countersignature\"; p44 \"[65. * * *]\" fn2 \"Omitted by West Pakistan Ordinance No. IX of 1970\""
   },
   "PK-REF-0073": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.20: Section 17(4D) transfers balances held under, among others, omitted s.17E. PDF p.22: s.17E contains only asterisks; footnote 3 confirms the omission by the State Bank of Pakistan (Amendment) Act, 2022."
+    "note": "PDF p.20 (cite), p.22 (target): s.17(4D) \"omitted sections 17A, 17B, 17C, ...\"; p22 \"17C. [* * *]\" fn3"
   },
   "PK-REF-0074": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.2: Section 2(1) makes “this section and section 3” extend to Pakistan. Later on the same page, the body entry for s.3 expressly says it was repealed by the Repealing Act, 1938."
+    "note": "PDF p.20 (cite), p.22 (target): s.17(4D) \"omitted sections 17A, ...\"; p22 \"17A. [* * *]\" fn3"
   },
   "PK-REF-0075": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.40: Section 143(1) refers to variation of rules under s.47(4) of this Act. PDF p.16: the body prints “47-52. [omitted]”; footnote 4 expressly names s.47 in the omitted range."
+    "note": "PDF p.239 (cite), p.150 (target): s.113C(8)(xii) \"tax credit under section 65D [,65E and 100C]\"; fn p150 \"Section 65D omitted by the Finance Act, 2021\""
   },
   "PK-REF-0076": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.20: Section 17(4D) transfers balances held under, among others, omitted s.17A. PDF p.22: s.17A contains only asterisks; footnote 3 confirms the omission by the State Bank of Pakistan (Amendment) Act, 2022."
+    "note": "PDF p.40 (cite), p.16 (target): s.143(1) \"under section 47, sub-section (4)\"; p16 \"47-52. [omitted]\" fn4 \"Sections 47,...52 omitted by Ord. 92 of 02\""
   },
   "PK-REF-0077": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.148: Section 65(6) expressly names s.65D in “section 65B, 65D or 65E”. PDF p.150: the blank bracket keyed to footnote 6 marks the omission of s.65D by Finance Act, 2021."
+    "note": "PDF p.462 (cite), p.461 (target): s.214E(1) Explanation \"automatic selection under the omitted section 214D\"; fn3 p461"
   },
   "PK-REF-0078": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.40: Section 143(1) refers to a rule under s.34. PDF p.15: chapter V’s body expressly says “26 to 40. [Relating to Railway Commissions.] Rep. by A.O., 1937.”"
+    "note": "PDF p.462 (cite), p.461 (target): s.214E(2) \"automatically selected for audit under omitted section 214D\"; fn3 p461"
   },
   "PK-REF-0079": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.30: In s.29’s warrant execution clause, a person arrested is dealt with under s.16. PDF p.24: the s.16 body entry contains only asterisks and footnote 2 expressly says it was omitted by the 2020 Second Amendment Act."
+    "note": "PDF p.379 (cite), p.345 (target): s.169(1)(b) \"sub-section (1E) of section 152, 152A\"; fn3 p345 \"Section 152A omitted by the Finance Act, 2021\""
   },
   "PK-REF-0080": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.2: Section 2(3) defines the Council by reference to its constitution under this Ordinance’s s.8. PDF p.6: the body prints “8. [Omitted.]”; footnote 2 identifies A.O., 1964."
+    "note": "PDF p.461 (cite), p.461 (target): s.214E(1) \"Notwithstanding the omission of section 214D\"; fn3 p461"
   },
   "PK-REF-0081": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.86: In s.70(4) the words “under section 47” refer to the Federal Government sanction under this Ordinance; the Companies Ordinance is separately identified as supplying s.235. PDF p.72: s.47 contains only asterisks and the 2024 omission note."
+    "note": "PDF p.47 (cite), p.47 (target): s.84(2) \"under any Act repealed by section 83\"; p47 \"83. [Omitted]\" fn2 Omitted by Ord. XXVII of 1981"
   },
   "PK-REF-0082": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.18: The further proviso to s.15 lists s.14F for the tenure of the Chairman of the Joint Chiefs of Staff Committee. PDF p.17: s.14F contains only asterisks linked to the 2025 omission note."
+    "note": "PDF p.3 (cite), p.13 (target): s.1(3) \"This section and section 31 shall come into force at once\"; p13 \"30 and 31. [...] Rep. by the Repealing and Amending Act, 1930\""
   },
   "PK-REF-0083": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.20: Section 17(4D) transfers balances held under, among others, omitted s.17B. PDF p.22: s.17B contains only asterisks; footnote 3 confirms the omission by the State Bank of Pakistan (Amendment) Act, 2022."
+    "note": "PDF p.86 (cite), p.72 (target): s.70(6)(a)(i) quoted words \"...under section 47 and\" ... \"If\" were substituted — operative modification clause quoting s.70(3) (BORDERLINE: quoted-words mention); p72 \"[47. [* * *]\""
   },
   "PK-REF-0084": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.6: Section 17(2)(a) refers to the insurance policy forms under this Ordinance’s s.6(2). PDF p.4: the body prints “6. [Repealed]”; footnote 1 identifies Ordinance XXII of 1948, s.2."
+    "note": "PDF p.40 (cite), p.15 (target): s.143(1) \"A rule under section 22, section 34 or section 84\"; p15 \"26 to 40. [Relating to Railway Commissions.] Rep. by A.O., 1937\""
   },
   "PK-REF-0085": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.14: Section 20 refers to the amount ordered to be paid under s.19. On the same page the s.19 body entry expressly says it was repealed by the Dekkhan Agriculturists Relief Act, 1895."
+    "note": "PDF p.40 (cite), p.44 (target): s.55 \"requirements of section 65 as to countersignature\"; p44 \"[65. * * *]\" fn2 Omitted by W.P. Ord. IX of 1970"
   },
   "PK-REF-0086": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.40: Section 143(1) refers to a rule under s.22 of this Act. PDF p.15: the body prints “16-25. [Omitted]”; footnote 5 confirms omission of the entire range."
+    "note": "PDF p.5 (cite), p.13 (target): s.2(cc) \"list of Homoeopaths prepared under section 27 as that list existed...\"; p13 \"1[25. * * * 26. * * * 27. * * *]\" fn1 Omitted by Ord. XXII of 1978"
   },
   "PK-REF-0087": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.461: The second mention in the opening of s.214E(1) invokes an audit conducted under s.214D(2); the numbered blank bracket is tied to footnote 3, which expressly records omission of s.214D by Finance Act, 2018."
+    "note": "PDF p.85 (cite), p.72 (target): s.70(3) \"sanctioned ... under section 47 and the Federal Government is of opinion\"; p72 \"[47. [* * *]\""
   },
   "PK-REF-0088": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.461: Section 214E(1)(i) refers to an audit selection under sub-s.(1) of “the omitted section 214D”; the numbered blank bracket and footnote 3 mark its whole-section omission by Finance Act, 2018."
+    "note": "PDF p.20 (cite), p.18 (target): s.18 proviso \"sections 10D, 10E and 10F\"; p18 \"10F. [* * *]\" fn3 Omitted by Act XXXIV of 2025"
   },
   "PK-REF-0089": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.239: Section 113C(8)(xii) refers to income subject to tax credit under this Ordinance’s s.65D. PDF p.150: the blank bracket keyed to footnote 6 expressly marks the omission of s.65D by Finance Act, 2021."
+    "note": "PDF p.98 (cite), p.21 (target): s.91A \"section 13, 15A, 15B, 15C, ...\"; p21 \"15B. [* * *]\" fn1 omitted by Act XXIX of 2024"
   },
   "PK-REF-0090": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.377: Section 168(3)(cb) refers to the final tax under this Ordinance’s s.152A(2). PDF p.345: the numbered blank bracket and footnote 3 expressly mark s.152A as omitted by Finance Act, 2021."
+    "note": "PDF p.18 (cite), p.17 (target): s.15 proviso \"sections 14D, 14E and 14F\"; p17 \"14D. [* * *]\" fn2 Omitted by Act XXXV of 2025"
   },
   "PK-REF-0091": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.4: Section 12(1) expressly refers to persons in “section 3, 4, 5, and 6 of this Act”. PDF p.2: the s.3 body entry is “[Omitted.]” and footnote 3 identifies the 1961 Ordinance."
+    "note": "PDF p.6 (cite), p.4 (target): s.15 \"punishable under sub-section (2) of section 8\"; p4 \"8. [Repealed]\" fn1 Rep. by Ord. XXII of 1948"
   },
   "PK-REF-0092": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.462: The enacted Explanation to s.214E(1) refers to audits automatically selected under the omitted s.214D. PDF p.461: the numbered blank bracket and footnote 3 record omission of the whole section by Finance Act, 2018."
+    "note": "PDF p.15 (cite), p.13 (target): s.33(3) \"practitioner registered under section 25\"; p13 \"1[25. * * *\" fn1 Omitted by Ord. XXII of 1978"
   },
   "PK-REF-0093": {
     "stratum": "omitted_ref",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.85: Section 70(3) refers to Federal Government sanction “under section 47” of this Ordinance. PDF p.72: s.47 contains only asterisks and the 2024 omission note."
+    "note": "PDF p.2 (cite), p.6 (target): s.2(3) \"Council constituted under section 8\"; p6 \"8. [Omitted.]\" fn2 Omitted by A.O., 1964"
   },
-  "PK-REF-0094": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.41: The public-carrier permit rule continued from s.57 on p.40 disapplies the s.65 countersignature requirement. PDF p.44: s.65 contains only asterisks and footnote 2 records its omission by West Pakistan Ordinance IX of 1970, s.13."
-  },
-  "PK-REF-0095": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.18: The further proviso to s.15 lists s.14E for the tenure of the Chairman of the Joint Chiefs of Staff Committee. PDF p.17: s.14E contains only asterisks linked to the 2025 omission note."
-  },
-  "PK-REF-0096": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.5: Section 2(cc) defines “list” using the list prepared under s.27 before the 1978 amendment. PDF p.13: s.27 contains only asterisks, within the bracket keyed to the 1978 omission note."
-  },
-  "PK-REF-0097": {
-    "stratum": "omitted_ref",
-    "verdict": "FP",
-    "fp_class": "heading_not_operative",
-    "note": "PDF p.8: “For breach of sections 5, 6, 10, 13 to 17” is s.19’s bold caption, also copied in the contents at p.2. After the caption, the operative penalty clauses no longer cite s.10; the body of s.10 is expressly omitted at p.6."
-  },
-  "PK-REF-0098": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.20: The further proviso to s.18 lists s.10D for the tenure of the Chairman of the Joint Chiefs of Staff Committee. PDF p.18: s.10D contains only asterisks linked to the 2025 omission note."
-  },
-  "PK-REF-0099": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.86: The “under section 47” occurrence is in the enacted as-if substitution in s.70(6)(a)(i), quoting the citation to this Ordinance’s s.47 found in s.70(3); it is not in an editorial footnote. PDF p.72: s.47 contains only asterisks and the 2024 omission note."
-  },
-  "PK-REF-0100": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.20: The further proviso to s.18 lists s.10E for the tenure of the Chairman of the Joint Chiefs of Staff Committee. PDF p.18: s.10E contains only asterisks linked to the 2025 omission note."
-  },
-  "PK-REF-0101": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.41: Section 148(2) expressly includes s.21 among the provisions to which its expanded railway employee definition applies. PDF p.15: the body prints “16-25. [Omitted]”; footnote 5 confirms omission of the entire range."
-  },
-  "PK-REF-0102": {
-    "stratum": "omitted_ref",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.15: Under s.33(3), a practitioner registered under s.25 has specified privileges and restrictions. PDF p.13: s.25 contains only asterisks, within the bracket keyed to the 1978 omission note."
-  },
-  "PK-REF-0103": {
+  "PK-REF-0232": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.3: §4(2) makes the banking licence subject to §27 of the Banking Companies Ordinance, 1962; the target PDF p.8 confirms No. LVII despite the source's ‘LVll’ typography."
+    "note": "PDF p.20: Section 59(4) authorizes rules for acts constituting both a prison offence and an offence under the Pakistan Penal Code."
   },
-  "PK-REF-0104": {
+  "PK-REF-0233": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.10: §32(1)(b) expressly authorizes investment in securities specified in §20 of the Trusts Act, 1882 (II of 1882). The target PDF p.6 confirms the plural title and Act II, notwithstanding the singular catalog title."
+    "note": "PDF p.19: Section 11EE provides for punishment under the Pakistan Arms Ordinance, 1965 (W.P. Ord. XX); the target PDF p.3 confirms the same ordinance under its present title."
   },
-  "PK-REF-0105": {
+  "PK-REF-0234": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.2: §2(b) assigns ‘railway administration’ the meaning in §3(6) of the Railways Act, 1890 (IX of 1890)."
+    "note": "PDF p.3: Section 2 borrows the definition of foreigner from the Foreigner's Act, XXXI of 1946."
   },
-  "PK-REF-0106": {
+  "PK-REF-0235": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.13: §15's substantive saving expressly preserves the Pakistan Arms Ordinance, 1965 (W.P. Ordinance No. XX of 1965); the citation is in the bracketed enactment text, not its amendment footnote."
+    "note": "PDF p.3: Section 2's proviso addresses pending investigations and reports under section 173 CrPC, Act V of 1898."
   },
-  "PK-REF-0107": {
+  "PK-REF-0236": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.126: §384(3) cites the Code of Civil Procedure in the finality rule and expressly mentions its §141. The printed date/number order is unusual but identifies Act V of 1908."
+    "note": "PDF p.33: Section 29 treats a public holiday under the Negotiable Instruments Act, XXVI of 1881, as an exception to the reporting date."
   },
-  "PK-REF-0108": {
+  "PK-REF-0237": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.2: §2(b) adopts definitions from the Pakistan Penal Code (Act XLV of 1860)."
+    "note": "PDF p.21: Section 24(10) treats the officer's order as a decree for execution under the Code of Civil Procedure, Act V of 1908."
   },
-  "PK-REF-0109": {
+  "PK-REF-0238": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.54: §135(3) prescribes execution of a commission as in a Chapter XX trial under the Code of Criminal Procedure, 1898 (Act V of 1898)."
+    "note": "PDF p.4: Section 5 requires service as authorized by section 141 of the Railways Act, IX of 1890; the citation begins on PDF p.3 and continues on p.4."
   },
-  "PK-REF-0110": {
+  "PK-REF-0239": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.16: §23(2) deems the tribunal a civil court for §§480 and 482 of the Code of Criminal Procedure 1898 (Act V of 1898)."
+    "note": "PDF p.10: Schedule Part I, Section A, item (6) lists sections 24, 26 and 27 of the Cattle-trespass Act, I of 1871."
   },
-  "PK-REF-0111": {
+  "PK-REF-0240": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.18: §7A(3) applies the algorithmic settlement mechanism of the Sales Tax Act, 1990 (VII of 1990), mutatis mutandis."
+    "note": "PDF p.18: Section 27(1) defines judicial proceedings by Penal Code sections 193, 219 and 228."
   },
-  "PK-REF-0112": {
+  "PK-REF-0241": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.237: §194C(6) confers the powers vested in a court under the Code of Civil Procedure, 1908 (V of 1908)."
+    "note": "PDF p.54: Section 135 invokes the CrPC both to issue the commission and to execute it as in a Chapter XX case (PDF p.54; printed p.56)."
   },
-  "PK-REF-0113": {
+  "PK-REF-0242": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.7: §8's recovery provision expressly says ‘Code of Civil Procedure’; footnote 2 independently confirms the intended Act V of 1908."
+    "note": "PDF p.32: First Schedule, Part VII, entry 117 applies to a foreign judgment as defined in the Code of Civil Procedure, V of 1908."
   },
-  "PK-REF-0114": {
+  "PK-REF-0243": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.37: Article 64's proviso specifies proceedings under the Divorce Act, 1869 (IV of 1869)."
+    "note": "PDF p.463: Section 216(2)'s operative notwithstanding clause names the Qanun-e-Shahadat, P.O. No. 10 of 1984."
   },
-  "PK-REF-0115": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: §8 subjects officers in military training to the Pakistan Army Act, 1952 (XXXIX of 1952)."
-  },
-  "PK-REF-0116": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.23: §17 defines which personnel are deemed public servants within §21 of the Pakistan Penal Code, 1860 (Act XLV of 1860)."
-  },
-  "PK-REF-0117": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.4: §8(1) expressly uses the Pakistan Penal Code (XLV of 1860) to define ‘coin.’"
-  },
-  "PK-REF-0118": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.19: §23 expressly provides for recovery under W.P. Act XVII of 1967. The target's original extent is shown on target PDF p.10; the ICT Local Government Act PDF p.10 confirms the same Act XVII as adapted in the Islamabad Capital Territory."
-  },
-  "PK-REF-0119": {
+  "PK-REF-0244": {
     "stratum": "external_resolved",
     "verdict": "FP",
-    "fp_class": "table_header_wrong_site",
-    "note": "PDF pp.170–171: the chemical list at p.170 has no operative row numbered ‘2N’. The match immediately before the next page's Ethion entry is the repeated p.171 column header ‘Heading Nos. of the First Schedule to the Customs Act, 1969 (IV of 1969),’ not text at the recorded item."
+    "fp_class": "wrong_site",
+    "note": "PDF p.75: The Customs Act section 25 citation is in First Schedule, Table 1, serial 55A (electric cars and SUVs), not the recorded item 2. PDF p.70 expressly shows serial 2 as omitted."
   },
-  "PK-REF-0120": {
+  "PK-REF-0245": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.3: §3's enacted Explanation defines ‘competent authority’ by reference to the Civil Servants Act, 1973 (LXXI of 1973)."
+    "note": "PDF p.866: Chapter 8, serial 34 reproduces the National Accountability Ordinance; its section 14(a) invokes the motive or reward specified in PPC sections 161–163."
   },
-  "PK-REF-0121": {
+  "PK-REF-0246": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.65: Second Schedule, Overseas Pakistanis and Human Resource Development Division, item 10(e), assigns administration of the Employees’ Old Age Benefits Act, 1976 (XIV of 1976)."
+    "note": "PDF p.177: Section 259 deems the inspector's proceedings judicial within the meaning of PPC sections 193 and 228."
   },
-  "PK-REF-0122": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.45: Fifth Schedule, rule 15, cites §13 of the Negotiable Instruments Act, 1881 (XXVI of 1881), in the proviso governing electronic airway bills."
-  },
-  "PK-REF-0123": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.64: Second Schedule item 34(a) assigns administrative functions under the Allied Health Professionals Council Act, 2022 (IX of 2022)."
-  },
-  "PK-REF-0124": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.41: Schedule I, Section VIII, names the Control of Narcotic Substances Act, 1997 (XXV of 1997), as the statute whose enumerated offences are listed. This is an enacted schedule designation, not a running header: §2(xxvi) (PDF p.8) incorporates the schedule as the predicate-offence list."
-  },
-  "PK-REF-0125": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.27: §2(oa) adopts the definition in §2(1)(n) of the Pakistan Single Window Act, 2021 (III of 2021)."
-  },
-  "PK-REF-0126": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.97: §195(2) excludes the Registrar or Sub-Registrar under the bracketed Registration Act, 1908 (XVI of 1908); the bracketed title is enacted text."
-  },
-  "PK-REF-0127": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.6: §11 applies §§5 and 12 of the Limitation Act, 1908 (IX of 1908), to appeals."
-  },
-  "PK-REF-0128": {
-    "stratum": "external_resolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.5: §2(r) imports ‘Electronic’ from the Electronic Transactions Ordinance, 2002 (LI of 2002)."
-  },
-  "PK-REF-0129": {
+  "PK-REF-0247": {
     "stratum": "external_resolved",
     "verdict": "FP",
-    "fp_class": "section_heading_only",
-    "note": "PDF p.12: the exact raw ‘Civil Procedure Code’ occurs only in the §45 caption (also reflected in the ToC on p.3). The operative sentence instead cites ‘the Code of Civil Procedure, 1908 (V of 1908).’ The intended target is right, but the sampled raw is heading-only."
+    "fp_class": "nonoperative_index",
+    "note": "PDF p.990: The page is headed INDEX (printed p.995). “Educational Qualifications … and Pakistan Penal Code 839-840” is a subject-index pointer, not operative text at ch10:6.3."
   },
-  "PK-REF-0130": {
+  "PK-REF-0248": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.33: §29(3) expressly cites the Negotiable Instruments Act, 1881 (XXVI of 1881), to determine which Thursday is a public holiday."
+    "note": "PDF p.106: Section 177's transition provision expressly covers actions under the Listed Companies (Substantial Acquisition of Voting Shares and Take-Overs) Ordinance, CIII of 2002."
   },
-  "PK-REF-0131": {
+  "PK-REF-0249": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.5: §6 makes the hours-of-work rule subject to the Factories Act, 1934 (XXV of 1934)."
+    "note": "PDF p.30: Section 56 expressly disapplies Transfer of Property Act sections 130, 131, 132 and 134 to assignments of receivables."
   },
-  "PK-REF-0132": {
+  "PK-REF-0250": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.6: §3(5) expressly names the Higher Education Commission Ordinance, 2002, but misprints ‘LII’. The source's own §2(vii) (PDF p.4) and the target's title page (PDF p.3) both give LIII, establishing the intended target unambiguously."
+    "note": "PDF p.112: Section 47(2) applies Income Tax Ordinance section 133 and associated rules to High Court references."
   },
-  "PK-REF-0133": {
+  "PK-REF-0251": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.7: §9(2) uses first-class magistrate appointments under the Code of Criminal Procedure 1898 (Act V of 1898)."
+    "note": "PDF p.3: Section 3(4)(a) preserves pending appeals under Code of Civil Procedure section 102."
   },
-  "PK-REF-0134": {
+  "PK-REF-0252": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.12: §11 applies §§175 and 176 of the Pakistan Penal Code (XLV of 1860)."
+    "note": "PDF p.3: Section 6 names the Payment of Wages Act, 1936. The source prints VI, but the matching statute's own PDF p.3 confirms its title and correct number IV of 1936."
   },
-  "PK-REF-0135": {
+  "PK-REF-0253": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.15: §15's substantive definition of coercion expressly refers to acts forbidden by the Pakistan Penal Code (XLV of 1860)."
+    "note": "PDF p.17: Section 30(1) conditions referral on suspicion of an offence under the narcotics statute, XXV of 1997."
   },
-  "PK-REF-0136": {
+  "PK-REF-0254": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.5: §8's non-obstante clause expressly names the Negotiable Instruments Act, 1881 (XXVI of 1881)."
+    "note": "PDF p.15: Section 32(1) lists the Code of Criminal Procedure 1898 (Act V of 1898) among laws not derogated from."
   },
-  "PK-REF-0137": {
+  "PK-REF-0255": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.122: §372(2) deems false verification an offence under §198 of the Pakistan Penal Code (XLV of 1860)."
+    "note": "PDF p.3: Section 5 authorizes a magistrate to act for the purposes of an investigation or proceeding under the Criminal Procedure Code, V of 1898."
   },
-  "PK-REF-0138": {
+  "PK-REF-0256": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.3: §3(5A) provides for summary trial under §§262 to 265 of the Code of Criminal Procedure, 1898 (Act V of 1898)."
+    "note": "PDF p.11: Section 12 refers to section 195 and Chapter XXXV of the Code of Criminal Procedure, V of 1898, in deeming the authority a civil court."
   },
-  "PK-REF-0139": {
+  "PK-REF-0257": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.17: §40E(2) directs recovery of arrears in accordance with the Income Tax Ordinance, 2001 (XLIX of 2001)."
+    "note": "PDF p.13: First Schedule, Part I, Chapter XI, row 2 adds whipping to the punishment under the Pakistan Penal Code for section 225, Parts III–V."
   },
-  "PK-REF-0140": {
+  "PK-REF-0258": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.48: §127(2) expressly names the Capital Development Authority Ordinance, 1960; the target PDF p.4 identifies it as No. XXIII of 1960."
+    "note": "PDF p.3: Section 6 gives the Tribunal a civil court's powers under the Code of Civil Procedure, V of 1908."
   },
-  "PK-REF-0141": {
+  "PK-REF-0259": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.31: Second Schedule para. 6(c) expressly names the Partnership Act, 1932 (IX of 1932), for removal of a converted firm from the records."
+    "note": "PDF p.10: Schedule item 12 lists offences under the Customs Act, 1969 (IV of 1969)."
   },
-  "PK-REF-0142": {
+  "PK-REF-0260": {
     "stratum": "external_resolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.3: §2(d)(b) names the Pakistan Citizenship Act, 1951. The source shows its number as ‘11’; the target PDF p.3 confirms Act II of 1951. The source's §1(3) on the same page contains a two-year sunset, but the match is in printed statutory body text and the cited target is distinct."
+    "note": "PDF p.126: Section 344A imposes a trial deadline for cases under PPC sections 354A, 376, 377 and 377B."
   },
-  "PK-REF-0143": {
+  "PK-REF-0261": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31: Section 82(b) saves cases governed by Chapter IV of the Dekkhan Agriculturists Relief Act, XVII of 1879."
+  },
+  "PK-REF-0262": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.9: Section 13(1) borrows civil court powers under the Code of Civil Procedure, V of 1908, for commission inquiries."
+  },
+  "PK-REF-0263": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.11: Section 15(3)(e)(vi) lists business provided for in the Securities Act, 1920 (X of 1920)."
+  },
+  "PK-REF-0264": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.15: Section 10 excludes authority employees from civil-servant status under the Civil Servants Act, LXXI of 1973."
+  },
+  "PK-REF-0265": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.352: Section 153(7)'s prescribed-person definition includes a person registered under the Sales Tax Act, 1990."
+  },
+  "PK-REF-0266": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: Section 21 names the Private Military Organization (Abolition and Prohibition) Act, IV of 1974. Target PDF pp.1–2 distinguishes its 1973 short-title year from its 1974 Act number."
+  },
+  "PK-REF-0267": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.110: Section 235's illustration of adultery after house entry permits separate charges under PPC sections 454 and 497."
+  },
+  "PK-REF-0268": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: Section 2(f) adopts the meaning of smuggling in Customs Act section 2(s)."
+  },
+  "PK-REF-0269": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.110: Section 235's illustration on knowingly groundless accusations expressly permits two charges under PPC section 211."
+  },
+  "PK-REF-0270": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.26: Section 25(1)(d) exempts imports covered by an export customs-duty scheme under the Customs Act, 1969."
+  },
+  "PK-REF-0271": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8: Section 14(5) deems designated officials public servants within the meaning of PPC section 21."
+  },
+  "PK-REF-0272": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.4: s.2(2) operative definitions text '...the Displaced Persons (Compensation and Rehabilitation) Act, 1958 (XXVIII, of 1958)...'. Not in parse-cache (only ACT-XIV-1975 Evacuee Property and Displaced Persons Laws (Repeal) Act, a different instrument)."
+    "note": "PDF p.8: Section 2(2) supplies undefined terms from the Insurance Ordinance, 2000, distinct from the indexed insurance-corporation reorganization ordinances."
   },
-  "PK-REF-0144": {
+  "PK-REF-0273": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.5: s.4(b) operative '...all other courts created by the Constitution or the law'. Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
+    "note": "PDF p.54: Section 39B saves decisions of Special Courts constituted under the Suppression of Terrorist Activities (Special Courts) Act, 1975; the repealed Act is not indexed."
   },
-  "PK-REF-0145": {
+  "PK-REF-0274": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.77: s.55(2) operative '...a claim under section 230 the 1[Companies Ordinance, 1984 (XLVII of 1984)], shall state...' (bracket = substitution marker, text in force). Companies Ordinance 1984 absent from parse-cache (only Companies Act, 2017 ACT-XIX-2017)."
+    "note": "PDF p.5: Section 15 expressly repeals the Rice Milling Control and Development Act, LVIII of 1976. The indexed 1977 repeal ordinance is not the 1976 Act."
   },
-  "PK-REF-0146": {
+  "PK-REF-0275": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.22: s.2(3A) operative definition '...registered with the SECP under Insurance Ordinance, 2000 (XXXIX of 2000);]'. No Insurance Ordinance 2000 in parse-cache (only unrelated insurance instruments)."
+    "note": "PDF p.4: Section 6 names the Pakistan Nursing Council Act, XXVI of 1973, in its tribunal jurisdiction provisions; later nursing council instruments are distinct."
   },
-  "PK-REF-0147": {
+  "PK-REF-0276": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.618 (printed p.620), Estacode Ch.7 body text '...before the promulgation of the Civil Servants Ordinance, 1973 (15-8-1973) shall not be disturbed'. Ordinance XIV of 1973 is a distinct predecessor instrument; parse-cache has only Civil Servants Act, 1973 (ACT-LXXI-1973) and Civil Servants (Validation of Rules) Ordinance, 2001."
+    "note": "PDF p.3: Section 6 identifies the Medical and Dental Council Ordinance, XXXII of 1962, as the Council's constituting instrument; the later indexed Act is distinct."
   },
-  "PK-REF-0148": {
+  "PK-REF-0277": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.12: s.25(1) operative '...and the Karachi Rent Restriction Ordinance, 1953 (Ord. I of 1953)(hereinafter referred to as \"the said enactments\")'. Predecessor ordinance absent from parse-cache (only the Act VIII of 1953 itself)."
+    "note": "PDF p.11: Section 22's tax exemption expressly overrides the Wealth Tax Act, XVI of 1963."
   },
-  "PK-REF-0149": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.7: s.19(2) operative '...for purposes of clause (3) of Article 155 of the Constitution of the Islamic Republic of Pakistan.' Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
-  },
-  "PK-REF-0150": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.21: s.28A operative '...on the date of coming into force of the Mines (Amendment) Ordinance, 1973, under any existing law...'. Amendment ordinance absent from parse-cache (only Mines Act, 1923 itself)."
-  },
-  "PK-REF-0151": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.33: s.2(18) operative '\"company law\" means the repealed Companies Act, 1913 (VII of 1913), Companies Ordinance, 1984(XLVII of 1984), ...'. Companies Ordinance 1984 absent from parse-cache."
-  },
-  "PK-REF-0152": {
+  "PK-REF-0278": {
     "stratum": "external_unresolved",
     "verdict": "FP",
-    "fp_class": "target_in_index",
-    "note": "PDF p.2: s.2(2) operative '...repeal of the Pakistan International Airlines Corporation (Conversion) Act, 2016 (XV of 2016)'. Instrument IS in parse-cache: ACT-XV-2016 'Pakistan International Airlines Corporation - PIA (Conversion) Act, 2016', act_number 'ACT NO. XV OF 2016' (title variant '- PIA' defeated resolver)."
+    "fp_class": "in_index",
+    "note": "PDF p.21: Section 22(e) identifies permissible investments by section 20 of the Trusts Act, 1882. The index has ACT-II-1882 under “Trust Act, 1882”; its own PDF pp.6,12 confirms the plural short title and investment provision. The cited III is a source error."
   },
-  "PK-REF-0153": {
+  "PK-REF-0279": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.15: s.27(1) operative '...provisions of Articles 169 and 170 of the Constitution.' Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
+    "note": "PDF p.12: Section 6(2) uses commencement of the Finance Act, 1990 to apportion Ushr. It is not separately indexed: the Sales Tax Act target PDF p.1 identifies itself as a different Act amended by Act VII of 1990."
   },
-  "PK-REF-0154": {
+  "PK-REF-0280": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: Section 1(3) dates commencement by reference to the Pakistan Currency Ordinance, XIII of 1948; it is not the indexed 1950 Act."
+  },
+  "PK-REF-0281": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.20: Section 17(9) authorizes holding assets under the Pakistan (Monetary System and Reserve Bank) Order, 1947."
+  },
+  "PK-REF-0282": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.11: Schedule division VI (Punjab Ordinances), item 14 lists the West Pakistan Text Book Board (Punjab Amendment) Ordinance, V of 1971."
+  },
+  "PK-REF-0283": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.6: Section 16(c) repeals the Bombay District Vaccination Act, 1892, as applied to Khairpur."
+  },
+  "PK-REF-0284": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.31: Section 38(3) overrides the Pakistan (Audit and Accounts) Order, XXI of 1973, on auditing the company's accounts."
+  },
+  "PK-REF-0285": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: Schedule division V, item 46 lists the West Pakistan Land Reforms Regulation (Amendment) Ordinance, XXVI of 1970."
+  },
+  "PK-REF-0286": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.8: Section 9(2) makes its custody and investigation provisions “Subject to the Constitution”; the Constitution is excluded from the statute index."
+  },
+  "PK-REF-0287": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.843: Chapter 8, item 33.1 reproduces the FIA Act; its definition of “specified persons” refers to article 3 of the 1962 Special Police and Provincial Police (Amalgamation) Order."
+  },
+  "PK-REF-0288": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.21: Section 11EEEE's detention provision identifies the magistrate appointed under the Shariah Nizam-e-Adl Regulation, 2009."
+  },
+  "PK-REF-0289": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: Section 6 specifies that staff are appointed under laws made pursuant to article 240 of the Constitution; the Constitution is excluded from the index."
+  },
+  "PK-REF-0290": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.25: Section 34 invokes article 212 of the Constitution regarding employees and tribunals; the Constitution is excluded from the index."
+  },
+  "PK-REF-0291": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.68: Section 176's rule-making text reserves the application of article 243 of the Constitution to a Field Marshal; the Constitution is excluded from the index."
+  },
+  "PK-REF-0292": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.84: Section 67 refers to proceedings under section 235 of the Companies Ordinance, XLVII of 1984, including the transfer-of-property clause. The 1984 ordinance is not the indexed 2017 Act."
+  },
+  "PK-REF-0293": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.629: Chapter 7, item 2.3, promotion rules expressly require no penalty under the Removal from Service (Special Powers) Ordinance, 2000, “since repealed”; the indexed 2010 repeal Act is distinct."
+  },
+  "PK-REF-0294": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.4: Section 5(2) assigns retrospective effect to the substitution made by the Pakistan Citizenship (Amendment) Ordinance, XIII of 2000. It is a reference in the operative subsection to a separate amendment."
+  },
+  "PK-REF-0295": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.3: Schedule division I (President's Orders), item 5 lists the High Court Judges (Leave, Pension and Privileges) (Amendment) Order, No. 15 of 1970."
+  },
+  "PK-REF-0296": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.75: Section 50(3) overrides section 176 of the Companies Ordinance, XLVII of 1984, when the court liquidator succeeds the official liquidator."
+  },
+  "PK-REF-0297": {
     "stratum": "external_unresolved",
     "verdict": "FP",
-    "fp_class": "site_misattributed",
-    "note": "PDF p.218: text is in First Schedule, Appendix A (Pleadings), Defences Form No. 15 'PROBATE OF WILL IN SOLEMN FORM' para 1 '...provisions of the Indian Succession Act, 1865 (X of 1865) [or of the Hindu Wills Act, 1870...]' (footnote: 'See now the Succession Act, 1925'). Recorded site 'sch2:partNERSHIP/1' is wrong: not a Second Schedule and not the Partnership form (Plaint form No. 49, p.211). Instrument itself is genuinely external and absent from parse-cache (only Succession Act, 1925 ACT-XXXIX-1925), so this fails only condition (1) site."
+    "fp_class": "in_index",
+    "note": "PDF p.19: Section 21(e) names section 20 of the Trusts Act, 1882 for permitted investments; printed “Act 11 of 1982” is erroneous. ACT-II-1882 is indexed, and its own PDF pp.6,12 confirms title and section."
   },
-  "PK-REF-0155": {
+  "PK-REF-0298": {
     "stratum": "external_unresolved",
     "verdict": "TP",
     "fp_class": "",
-    "note": "PDF p.27: s.61(a) operative '...the Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970 (V of 1970), hereinafter referred to as the repealed Act, shall stand repealed'. Absent from parse-cache."
+    "note": "PDF p.2: Section 2(1)(a) defines the company as incorporated under the Companies Ordinance, 1984, distinct from the indexed 2017 Act."
   },
-  "PK-REF-0156": {
+  "PK-REF-0299": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.14: Section 30 directs the managing director to follow the Companies Act, VII of 1913; the 1913 Act is not the later indexed companies statute."
+  },
+  "PK-REF-0300": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: The Schedule, serial 2, assigns “The Pakistan Capital Regulation, 1960” as the short title of the named regulation."
+  },
+  "PK-REF-0301": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.10: The illustration to section 13 makes registration subject to the Indian Registration Act, III of 1877, not the indexed 1908 Registration Act."
+  },
+  "PK-REF-0302": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.5: Section 2(j) defines “Ordinance” as the Companies Ordinance, XLVII of 1984, not the indexed Companies Act, 2017."
+  },
+  "PK-REF-0303": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.9: Section 12(1) expressly repeals the Coal Mines Labour Welfare Fund Act, 1947 (identified in the heading as XXXII of 1947)."
+  },
+  "PK-REF-0304": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.25: Section 23(1) permits securities received as assets under the Pakistan (Monetary System and Reserve Bank) Order, 1947."
+  },
+  "PK-REF-0305": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: Section 2(b) incorporates the essential-commodity definition in section 2 of the Essential Supplies (Temporary Powers) Act, XXIV of 1946."
+  },
+  "PK-REF-0306": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.16: Section 14(1A) preserves approvals preceding commencement of the Public Private Partnership Authority (Amendment) Act, 2022, a separate instrument from the indexed 2017 Act."
+  },
+  "PK-REF-0307": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.32: Section 31D's proviso addresses proceedings pending before the National Accountability Bureau (Second Amendment) Ordinance, 2000, distinct from the source ordinance."
+  },
+  "PK-REF-0308": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.12: Section 2(xlii) borrows the public-company definition in section 2(1)(30) of the Companies Ordinance, XLVII of 1984."
+  },
+  "PK-REF-0309": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.2: Section 2 validates orders made under the Dir and Swat (Settlement of Disputes of Immovable Property) Regulation, 1972."
+  },
+  "PK-REF-0310": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "note": "PDF p.6: Section 3 overrides anything in the Companies Ordinance, 1984; the index includes the 2017 Act but not the 1984 ordinance."
+  },
+  "PK-REF-0311": {
     "stratum": "external_unresolved",
     "verdict": "FP",
-    "fp_class": "garbled_span",
-    "note": "PDF p.3: s.5 proviso reads '...between the provisions of this Act and the Shaheed Zulfiqar Ali Bhutto Medical University Islamabad (Amendment) Act, 2018 (III of 2018)...'. Extracted raw/target begins 'Act and the ...' -- span swallowed 'this Act and the' prose, so target string does not name a real instrument. (Underlying SZABMU (Amendment) Act 2018 is not itself in parse-cache; base ACT-XV-2013 is.)"
-  },
-  "PK-REF-0157": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.46: s.2(49A) operative '\"repealed Ordinance\" means Income Tax Ordinance, 1979 (XXXI of 1979);]'. ITO 1979 absent from parse-cache (only ORD-XLIX-2001)."
-  },
-  "PK-REF-0158": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.10: s.14(1) proviso (inserted text, in force) '...immediately before the commencement of the Chartered Accountants (Amendment) Ordinance, 1983, shall be three years.' Amendment ordinance absent from parse-cache (only ORD-X-1961)."
-  },
-  "PK-REF-0159": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.26: s.41A(6) operative '...shall, on commencement of the Foreigners (Amendment) Act, 2016 (XX of 2016), stand transferred to and vested in the Authority.' Absent from parse-cache (only Foreigners Act, 1946 and Registration of Foreigners Act, 1939)."
-  },
-  "PK-REF-0160": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.7: s.9(1) operative '...and the Admiralty Court Act, 1861 (24 Vict. C. 10), in so far as they apply... are hereby repealed.' UK statute; absent from parse-cache."
-  },
-  "PK-REF-0161": {
-    "stratum": "external_unresolved",
-    "verdict": "FP",
-    "fp_class": "truncated_span_target_in_index",
-    "note": "PDF p.3: s.2(h) reads '...established under section 3 of the Regulation of Generation, Transmission and Distribution of Electric Power Act, 1997;'. Raw drops 'Regulation of Generation,' prefix; full instrument IS in parse-cache: ACT-XL-1997 'Regulation of Generation Transmission and Distribution of Electric Power Act, 1997'."
-  },
-  "PK-REF-0162": {
-    "stratum": "external_unresolved",
-    "verdict": "FP",
-    "fp_class": "truncated_span_target_in_index",
-    "note": "PDF p.49: Sch.I Art.57 exemption (1) reads '...advances under the Land Improvement Loans Act, 1883 (XIX of 1883), or the Agriculturists Loans Act, 1884...'. Raw 'Loans Act, 1883 (XIX of 1883)' drops 'Land Improvement'; instrument IS in parse-cache: ACT-XIX-1883 'Land Improvement Loans Act, 1883' (ACT NO. XIX OF 1883)."
-  },
-  "PK-REF-0163": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.86: s.70(4) operative '...the provision of section 235 of the 2[Companies Ordinance, 1984 (XLVII of 1984)], and those of section 67 shall... apply'. Raw carries a 'section 235 of the' pinpoint prefix but names the instrument correctly; Companies Ordinance 1984 absent from parse-cache."
-  },
-  "PK-REF-0164": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.19: s.54 operative '...Directorate of Nuclear Safety and Radiation Protection (DNSRP) of the Commission set up under the Pakistan Nuclear Safety and Radiation Protection (PNSRP) Ordinance 1984, shall stand dissolved'. Absent from parse-cache (only ORD-III-2001 PNRA Ordinance and ACT-V-2004)."
-  },
-  "PK-REF-0165": {
-    "stratum": "external_unresolved",
-    "verdict": "FP",
-    "fp_class": "garbled_span",
-    "note": "PDF p.11: s.3(43ai) reads '...under any of the Indian Councils Acts or the Government of India Act, 1915 or an Act made by...'. Raw/target merges two distinct instruments ('Indian Councils Acts' [a generic series] + 'Government of India Act, 1915') into one non-existent title."
-  },
-  "PK-REF-0166": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.85: Schedule IV item 48 'Assent to Bills amending the Constitution. Amended provisions of Article 239.' (operative schedule entry; neighbouring items 45/49/50 are 'Omitted', 48 is not). Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
-  },
-  "PK-REF-0167": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.4: Art.2(a) operative '\"Act\" means the Insurance Act, 1938 (IV of 1938);'. Insurance Act 1938 absent from parse-cache."
-  },
-  "PK-REF-0168": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: Art.4(1) operative '...the Railway Board Ordinance, 1959 (XLVIII of 1959), hereinafter referred to as the said Ordinance, shall stand repealed...'. Absent from parse-cache."
-  },
-  "PK-REF-0169": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.5: s.12 operative '...and the West Pakistan National Calamities (Prevention and Relief) Ordinance, 1956 (W.P. Ordinance XI of 1956), are hereby repealed.' (trailing 'RGN Date' footer is outside the raw). Absent from parse-cache (only ACT-XXXIII-1958 itself)."
-  },
-  "PK-REF-0170": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.8: First Schedule Part V item 7 'The West Pakistan Publication of Books (Regulation and Control) Ordinance, 1969 (W. P. Ord. No. XV of 1969).' (operative validated-laws list). Absent from parse-cache."
-  },
-  "PK-REF-0171": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.4: s.1(2)(a) operative '...or to the Indian Ports Act, 1875, or to the Indian Ports Act, 1889 (X of 1889);'. Absent from parse-cache (only Ports Act, 1908 itself)."
-  },
-  "PK-REF-0172": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.729 (printed p.710): Second Schedule Part IV clause 8[(110)] operative '...under paragraph (d) of Article 246 of the Constitution with effect from the 1st day of June, 2018 to the 30th day of June, ...[2026]'. Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
-  },
-  "PK-REF-0173": {
-    "stratum": "external_unresolved",
-    "verdict": "FP",
-    "fp_class": "self_citation",
-    "note": "PDF p.2: s.1(1) 'This Act may be called the Martial Law Regulation No. 60 (Repeal) Act, 1989.' Raw '(Repeal) Act, 1989' is a truncated fragment of the source's own short title (source ACT-VI-1989 is itself in parse-cache)."
-  },
-  "PK-REF-0174": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.6: First Schedule item 63 'The Provincial Industrial Development Corporation (West Pakistan) (Amendment) Ordinance, 1971 (XXVI of 1971).' Amendment ordinance absent from parse-cache (base ORD-XXXVIII-1962 present but different instrument)."
-  },
-  "PK-REF-0175": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.3: s.7 operative 'The West Pakistan Small Industries Corporation (Dissolution) Ordinance, 1972 (XXIV of 1972), is hereby repealed.' Repealed predecessor ordinance absent from parse-cache (only ACT-III-1972 itself)."
-  },
-  "PK-REF-0176": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.25: s.33(1) operative '...in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973:'. Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
-  },
-  "PK-REF-0177": {
-    "stratum": "external_unresolved",
-    "verdict": "FP",
-    "fp_class": "target_in_index",
-    "note": "PDF p.386: s.172(1)(c) operative '...valid under the MussalmanWakf Validation Act, 1913 (VI of 1913)'. Instrument IS in parse-cache: ACT-VI-1913 'Mussalman Wakf Validating Act, 1913' (ACT No. VI of 1913); spacing/'Validation' vs 'Validating' variant defeated resolver."
-  },
-  "PK-REF-0178": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.6: s.16 operative '...the provisions of the Companies Act, 1913, shall not apply to, or in relation to, the Board.' Companies Act 1913 absent from parse-cache."
-  },
-  "PK-REF-0179": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.14: s.16(8) operative '...a public company as defined in the Companies Ordinance, 1984 (XLVII of 1984) shall be eligible...'. Absent from parse-cache."
-  },
-  "PK-REF-0180": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.31: s.45(1) operative '...in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973:'. Constitution is not among parse-cache.json statutes (summary.excluded_constitution=1); no title match for 'Constitution of the Islamic Republic'."
-  },
-  "PK-REF-0181": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.2: s.2(a)/(b) operative '...a company formed and registered under the Companies Act, 1913 (VII of 1913)...'. Absent from parse-cache."
-  },
-  "PK-REF-0182": {
-    "stratum": "external_unresolved",
-    "verdict": "TP",
-    "fp_class": "",
-    "note": "PDF p.13: s.29(3) operative '(3) The Karachi Rent Restriction Ordinance, 1953 (Ord I of 1953), are hereby repealed.' Absent from parse-cache."
+    "fp_class": "nonoperative_bibliography",
+    "note": "PDF p.191: Under “Suggested Readings” the entry reads “Companies Act 1984 Practical Auditing” opposite “Spiecer and Pegler.” This bibliography line is not an operative legal citation."
   }
 }

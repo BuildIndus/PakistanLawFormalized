@@ -1,8 +1,170 @@
 # Independent pre-release verification
 
+## Phase 2 — Maximum-Granularity Structural & Reference Formalization
+
+**Date:** 2026-12-09 UTC · **Verifier:** OpenAI ChatGPT (exact backend model identifier not exposed) · **Toolchain:** Lean 4.23.0 (`50aaf682e9b74ab92880292a25c68baa1cc81c87`), Lake `5.0.0-src+50aaf68`.
+
+**Final Phase 2 verdict: PASS on the amended documentation and the checked release artifacts.** All twelve initial documentation findings were corrected and independently re-verified. The initial FAIL record and fingerprints remain below for traceability. PASS applies to the stated checks, not to exhaustive primary-source interpretation, unmeasured performance, or unsampled axiom dependencies.
+
+### Re-verification of the amended documentation
+
+The independent full recount and sampled core/Index/Constitution axiom output were byte-identical to the initial runs. The PDF archive inventory, warm public library build, 40 core/Index/Constitution axiom queries, and both Python self-tests were rerun successfully. The unchanged shard proof and PDF evidence below were used to check the revised claims. No generator or parser was rerun.
+
+| Initial issue | Re-check | Evidence in the amended snapshot |
+|---|---|---|
+| 1. Core declarations | **PASS** | Explicit declarations are correctly scoped: Trees 77 and Basic 69, including 134 total `def`/`theorem` declarations, of which 67 are theorems. |
+| 2. Words false-positive terminology | **PASS** | Both locations now state 31/33 adjudicated FPs across the seven counted classes, not 31 parser misses. |
+| 3. Certificate execution boundary | **PASS** | The Python pre-screen implementing the Words designation tests covers 673 candidates: 286 executable suspect flags and one no-text case are distinguished from the 386 Lean absence proofs. |
+| 4. Axiom claim | **PASS** | The absence of `axiom` declarations is distinct from the zero dependencies reported by sampled `#print axioms` queries. |
+| 5. Art. 272 locator | **PASS** | The standalone paragraph is now `272(a)`, matching NA p. 201 and PC p. 140. |
+| 6. Railways target range | **PASS** | S. 3 now ends at `(w)` (pp. 8–10); s. 148(1)'s four numbered targets are still absent. |
+| 7. CrPC capture scope | **PASS** | The PDF and modeled faults are now distinguished at ss. 156 and 199, and the two s. 497 hits at s. 235 are identified. The 411A description correctly gives both printed source subsections and one captured row. |
+| 8. Estacode 1962 attribution | **PASS** | Four rules and the 1966 Act XII preamble are identified; vintage and constitutional context are distinguished from explicitly dated footnotes at some sites. |
+| 9. Supreme Court Review Act citation count | **PASS** | Two captured section citations plus the separate printed preamble citation match archive p. 2 and the checked section rows. |
+| 10. Income Tax Ordinance wording | **PASS** | The amended text quotes `clauses (a), (13) and (c)` from p. 285. |
+| 11. Index, status, and legal-force scope | **PASS** | The opening now distinguishes representation in Lean from extraction where official PDF text is available; resolution is scoped to active-index entries. Federal subdivision counts match the independent recount, and printed structural findings are distinguished from legal defects. |
+| 12. Reproduction boundary | **PASS** | The guide separates a live crawl from snapshot replay, names the two Constitution PDF basenames and manifest digests, preserves frozen audit artifacts, and distinguishes substantive outputs from the wall-clock `generated_at` and build log. Timing and RAM are expressly environment-specific, not performance guarantees independently measured here. |
+
+**Amended Phase 2 documentation SHA-256:** `README.md` `cb8c020cebcb243242331f58fd6ca47cb236f51a37373efd99b0f65021b2af18`; `REPRODUCE.md` `a9d1b4a1bcee2ec36e9d39041599a6b41587df7d740e6796238469a2507336c8`.
+
+### Initial Phase 2 verification record
+
+**Initial verdict: FAIL for the initial documentation snapshot.** The independent corpus, generated Lean reconciliation, direct builds, sampled axiom audit, and recorded precision arithmetic passed. The initial README had factual wording and scope errors, and the initial reproduction guide did not distinguish a fresh crawl from an exact snapshot replay. The FAIL entries below are historical and do not invalidate the checked kernel outputs.
+
+#### Initial verification checklist
+
+| Check | Result | Independent evidence |
+|---|---|---|
+| Archived source inventory and cache membership | **PASS** | 963 distinct English manifest PDF URLs; 959 PDFs on disk (406,727,532 bytes) and four archived HTTP 404 outcomes. The 962 federal cache PDFs/placeholder records reconcile by URL, path and digest, excluding just the English Pakistan Code Constitution, which is formalized separately. All 959 English, 51 Urdu (386,052,123 bytes), and two Constitution files (2,596,274 bytes) match the manifests by exact byte size, SHA-256 and `%PDF-` signature; total 795,375,929 PDF bytes across folders. Repeal index: 86 rows. Listing archive: 445 English discovery pages plus Urdu and NA listing pages. |
+| Full federal recount, `counts.json`, and structural/fault CSVs | **PASS** | Recomputed counts, complete CSV row tuples and multiplicities, and `CONTENTS` label-set and recall metrics from the 962 cache records, not from cache summaries or generator outputs. Zero numerical or row-content discrepancies after normalizing ordering of displayed label sets. |
+| External classification and sample | **PASS** | 2,569 classified rows reconcile with every independently recomputed external fault, including exact raw citation and context; class, rule, unclassified-text and sample-allocation totals agree with the JSON. All 190 sampled rows belong to this population, have unique IDs and are unadjudicated. Canonical repeal-title totals agree with the README. This is aggregation and row reconciliation, not an independent legal adjudication of the taxonomy. |
+| Amendment-origin provenance | **PASS** | All 473 origin rows match the recomputed fault census by source file, source, site, target and kind; trace coverage, evidence-method/action counts and top-ten ranking reconcile. This does not independently adjudicate every origin attribution against the official gazette. |
+| Constitution structure and internal fault lists | **PASS** | All 529 section records and 1,426 subdivision/status records, 41 definitions, and 381 citation rows reconcile with the Lean payload. Independently recomputed eight internal faults match both JSON and Lean lists, including the two distinct Art. 271 occurrences. Body, schedule, rights, subdivision and reference counts are below. |
+| All act, cross and certificate shards; Index and build log | **PASS** | All 962 instruments appear exactly once; full ordered data and all nine ordered main fault lists per instrument match the independent cache reconstruction. All 1,750 cross citation inputs and their ordered main fault lists match; zero mismatches. The 386 proved certificate IDs and Lean quotes agree with the certificate CSV and independent designation-pattern checks. Index code order matches cache order. The log has exactly one library PASS, 47 distinct shard PASS lines matching the on-disk paths, and zero FAIL lines (recorded elapsed: 807 s). |
+| Lean scanner, build and direct checks | **PASS** | A nested-comment-, line-comment-, and string-aware scanner found no `sorry`, `admit`, `native_decide`, or `axiom` tokens in the 54 Lean files in scope. `lake build PkLaw PkLaw.Index PkLaw.Words` (warm cache) and all six requested direct checks exited 0. No independent all-shard re-build or controlled peak-memory measurement was made. |
+| Actual axiom dependency checks | **PASS** | All 52 `#print axioms` calls under `set_option Elab.async false` said “does not depend on any axioms”: nine public Basic bridges/helpers, twelve Trees theorems, five Words bridges/helpers, both Index theorems, all twelve Constitution theorems, and twelve explicitly named shard theorems including chunked proofs. No claim about dependencies of unsampled theorems. |
+| Primary-source findings | **FAIL** | The cited missing/omitted targets and PECA's six kernel faults were confirmed from the archived PDFs. The source designation `272(1)(a)` and the `(z)` endpoint in Railways s. 3 are wrong; the scope of the CrPC→PPC examples and the Estacode explanation also needs correction. See PDF evidence below. |
+| Python self-tests | **PASS** | `python3 -B tools/classify_external.py --self-test`: 96/96, exit 0. `python3 -B tools/trace_origins.py --self-test`: seven groups, exit 0. The generator self-test was not rerun; it exercises generation, which was outside this independent audit. |
+| Phase-2 precision artifacts and earlier arithmetic | **PASS** | 311/311 matching CSV-to-verdict records, exact deterministic replay of the blank sample, 9/9 stratum population/TP/FP totals, both weighted readings, 40/40 joins to Words certificate statuses, and the complete 13-row federal-to-Constitution fault census. Archived Rounds 1 and 2 annotated rows and weighted arithmetic also reconcile; the old populations are archived claims, not re-parsed here. |
+| README numeric wording and proof/empirical scope | **FAIL** | Incorrect combined “62 declarations” and “31/33 parser misses” claims; certificate execution and axiom evidence are overstated; several primary-source descriptions need correction. Headline corpus/theorem counts and weighted precision figures otherwise agree with the audited artifacts. |
+| REPRODUCE exact replay guidance | **FAIL** | Documented CLI options match the tools, and the unannotated sample path and digest guard are sound. A fresh crawl of mutable sites cannot guarantee these archived inputs, and the Constitution script hardcodes the two snapshot PDF basenames. The guide does not explain this precondition for exact replay or the difference between regenerated artifacts and checked-in human/agent annotations. Wall-time/RAM figures are not independently verified performance guarantees. |
+
+### Recomputed totals
+
+- **Federal instruments:** 962 = 656 Acts + 290 Ordinances + 9 Orders + 4 Codes + 1 Rules compilation + 2 unknowns. Extraction: 956 native text (954 with recovered sections), 2 scanned-or-empty and 4 upstream HTTP 404 placeholders. The eight sectionless instruments are `ACT-I-1944`, `ORD-IV-2026`, `PK-1892-GOVERNMENT-MANAGEMENT-OF-PRIVATE-ESTATES-ACT-1892`, `ORD-III-1999`, `ORD-V-1942`, `ORD-IX-2025`, `PK-1887-SUITS-VALUATION-ACT-1887`, and `ORD-X-2025`. The two archive buckets with four existing but sectionless PDFs were previously inspected in Phase 1.
+- **Federal structure and references:** 38,747 sections = 37,595 in force + 821 omitted + 331 repealed (1,152 non-live); 132,521 subdivisions = 131,439 in force + 1,082 omitted + zero marked repealed; 9,161 definitions. 29,775 reference rows = 21,956 internal (9,655 plain, 2,702 explicit section+subdivision, 9,599 bare subdivision) + 7,598 external (5,029 resolved to index entries, including 1,570 with pinpoints; 2,569 unresolved; no erroneous resolved flag against the index) + 180 federal-to-Constitution + 41 definition references.
+- **Federal kernel results:** 13 missing sections, 48 non-live sections, 311 missing subdivisions and 18 non-live subdivisions; 2,569 external and zero definition faults. 858 repeated keys produce 3,081 excess occurrences; zero duplicate numbered subdivision paths; 301 bounded body-section gaps. Federal-to-federal faults: 17 missing sections, 28 non-live sections, 25 missing subdivisions, zero non-live subdivisions (70). Federal-to-Constitution: zero missing Articles, seven non-live Articles, six missing subdivisions and zero non-live subdivisions (13).
+- **`CONTENTS`:** 962 data rows: 938 with an extracted label set and 24 without. Exact equality is 827/938 = 88.1663%; complete listed-label recall is 897/938 = 95.6290%, including 70 cases with extra parsed body labels. Mean per-instrument recall is 99.722589%; weighted recall is 28,540/28,619 = 99.72396%. These are checks against extracted contents, not citation recall.
+- **Constitution:** 529 sections (502 in force, 23 omitted, four repealed); 329 body Articles (312 in force, 15 omitted, two repealed), including 25 Fundamental Rights Articles and the 12 `175A`–`175L` Federal Constitutional Court Articles. Seven schedule headers/placeholders (five live, two omitted), 192 schedule entries and one Objectives Resolution. 1,426 subdivisions (1,377 in force, 47 omitted, two repealed), including 42 definition subdivisions, one omitted, and 41 definitions. 381 references = 120 Article-only + 72 pinpoint + 189 bare. Eight internal faults = zero missing articles + one omitted article + three missing subdivisions + four omitted subdivisions. Zero duplicate body/schedule keys, duplicate numbered subdivisions, or defref faults.
+- **Declarations:** 35 act shards = 9,815 (`8,658` main + `807` chunk + `350` private helpers); eight cross shards = 1,048 (1,008 non-private + 40 private helpers); four certificate shards = 386; Constitution = 12 (seven structural/reference and five Words); Index = two. Total **11,263**. The balanced-tree height equality checked by Lean is 10; the index contains exactly the 962 federal codes.
+- **Certificate audit:** 673 candidates (13 internal missing sections + 311 internal missing subdivisions + 17 cross missing sections + 31 cross missing subdivisions + 301 body gaps); 128 `kernel_proved_absent`, 258 `kernel_proved_absent_in_window`, 286 `text_contains_desig_parser_suspect`, and one `no_text` (`ACT-VII-1870`, source `sch2:11`, target section `35`). The certificate tests concern the specified designation in the quoted text, not absence in the full law or the correctness of quote selection.
+- **External classifications:** `notInIndex` 1,245 (48.5%), `repealedOrReplacedFederal` 518 (20.2%), `provincialOrRegionalStatute` 327 (12.7%), `constitutionRef` 300 (11.7%), `subordinateOrGazette` 133 (5.2%), `financeOrAppropriationAct` 25 (1.0%), `unclassified` 16 (0.6%), `internationalOrForeign` five (0.2%), `federalActByName` zero. Canonical leaders: Companies Ordinance 1984 **210**; Companies Act 1913 **82**; Evidence Act 1872 **42**; Income Tax Ordinance 1979 **34**; Securities and Exchange Ordinance 1969 **32**; Patents and Designs Act 1911 **24**; Merchant Shipping Act 1923 **13**; Insurance Act 1938 **12**; Trade Marks Act 1940 **11**; Banking Tribunals Ordinance 1984 **10**.
+- **Origins:** 66/473 (13.95%) traced and 407/473 (86.05%) untraced. Exact-method buckets: 17 inline headings, 19 explicit footnote labels, 30 same-page superscript anchors. Actions: 32 inserted, 10 omitted, 8 repealed, 16 substituted. Leaders: Indian Mines Amdt. Act 1936 (10), Offence of Zina Ordinance 1979 (7), Act XXXVII of 2023 (6), Finance Act 2018 (5), Act XXXI of 2024 (4) and Finance Act 2021 (4).
+
+| `results/` CSV (data rows, header excluded) | Rows | `results/` CSV (data rows, header excluded) | Rows |
+|---|---:|---|---:|
+| `certificates-audit.csv` | 673 | `contents-audit.csv` | 962 |
+| `duplicate-subs.csv` | 0 | `duplicates.csv` | 858 |
+| `external-classified.csv` | 2,569 | `external-sample.csv` | 190 |
+| `extraction-audit.csv` | 962 | `fault-origins.csv` | 473 |
+| `faults-cross-section.csv` | 83 | `faults-defRefs.csv` | 0 |
+| `faults-external.csv` | 2,569 | `faults-internal.csv` | 13 |
+| `faults-omitted.csv` | 48 | `faults-subdivisions.csv` | 329 |
+| `precision-sample-run1.csv` | 200 | `precision-sample-run2.csv` | 182 |
+| `precision-sample.csv` | 311 | `section-gaps.csv` | 301 |
+
+### Precision audit
+
+| Stratum | Independently reconstructed population | TP / sample | Row precision |
+|---|---:|---:|---:|
+| `internal_ok` | 9,600 | 39/40 | 97.5% |
+| `internal_fault` | 13 | 9/13 | 69.23% |
+| `omitted_ref` | 48 | 40/40 | 100%; strict 38/40 |
+| `sub_ok` | 11,966 | 39/40 | 97.5% |
+| `sub_fault` | 311 | 5/40 | 12.5%; strict 4/40 |
+| `sub_omitted` | 18 | 18/18 | 100% |
+| `const_ref` | 180 | 40/40 | 100% |
+| `external_resolved` | 5,029 | 38/40 | 95% |
+| `external_unresolved` | 2,569 | 37/40 | 92.5% |
+
+The population is 29,734 extracted citation rows; 41 definition-reference rows are excluded. Equal allocation: 265/311 = 85.209%, strict 262/311 = 84.244%. Applying each stratum rate to its population yields **95.764445%** (`142373/148670`); strict, overriding `PK-REF-0071`, `PK-REF-0083`, `PK-REF-0143`, gives **95.730225%** (`1138577/1189360`). Both meet the 95% weighted bar; neither unweighted figure does. This is precision on sampled extracted rows, not PDF citation recall. Reviewer families are archived metadata, not independently established identities.
+
+All 40 sampled `sub_fault` rows join unambiguously by source/site/target/path to the certificate audit: `kernel_proved_absent` 3 TP / 4 FP; `text_contains_desig_parser_suspect` 2 TP / 31 FP. The 31 false positives include 13 `parser_miss`, six `wrong_target`, five `implicit_sub1`, three `extraction_error`, two `relative_ref`, one `wrong_site_schedule` and one `glyph_l_vs_1`. Among the four certified-absent FPs, three are `wrong_target` and one `glyph_l_vs_1`. The federal-to-Constitution census matches the 13 emitted rows, including multiplicities, and has eight true printed links to non-live provisions and five wrong-constitution rows. Historical recalculations: Run 1 137/200 and 87.719472%; Run 2 157/182 and 96.103403%.
+
+### Primary-source PDF spot-checks
+
+Page numbers are 1-based PDF pages, not printed page numbers. Quotes below describe the archived editions and do not establish legal force or a legislative drafting error in every case.
+
+| Claim tested | Result | Direct PDF evidence |
+|---|---|---|
+| Constitution Art. 183(1) → omitted 183(3) | **PASS** | NA p. 126 and PC p. 90 both have “subject to clause (3)”; NA attributes the omission to the 27th Amendment (s. 28), PC groups the changes under ss. 28–30. |
+| Constitution Art. 203H(2) → nonexistent 203B(1) | **PASS** | NA pp. 145 / 137 and PC pp. 102 / 97 give the cited wording and the definitions target. Target has `(a)`, `(b)`, `(bb)`, `(c)`, and an elided `(d)`, but no clause (1). The date of the older source citation is historical context, not inferred conclusively from these two consolidated PDFs alone. |
+| Constitution Art. 271 → nonexistent Art. 51(2A), twice | **PASS** | Both citations NA p. 200 / PC p. 139, with no clause (2A) in target Art. 51 (NA pp. 48–49 / PC pp. 33–34). A historical note for **Art. 271** mentioning its own temporary clause (2A) is not the referenced target. |
+| Constitution Arts. 59(3A) and 272 → omitted Art. 59 paragraphs | **FAIL** (source locator) | NA p. 55 / PC p. 38 contain both explicit omission references; 25th-Amendment omission markers/notes are at NA pp. 53–54 / PC pp. 37–38. NA p. 201 / PC p. 140 contain the third reference in Art. **272(a)**, not `272(1)(a)`. The three fault rows are genuine printed references. |
+| Constitution Arts. 267B and 230(2) | **PASS** | NA p. 192 / PC p. 134 refer to the omission of Art. 152A in the saving provision. PC p. 116 prints Art. `299`, NA p. 163 prints `229`. |
+| Supreme Court Practice & Procedure Act 2023 s. 2A → 191A | **PASS** | `ACT-XVII-2023` p. 2 has three citations to clause (3) and one to clause (4); omission by 27th Amendment s. 37 at NA p. 128 / PC p. 91. |
+| Supreme Court Review Act 2023 ss. 2, 5 → 184 | **PASS** | `ACT-XXIII-2023` p. 2 has both checked section citations and a separate preamble occurrence. Art. 184 omission (27th Amendment s. 29): NA p. 126 / PC p. 90. The judgment invalidating the Act is not established by these archived statutory PDFs. |
+| General Clauses Act 1897 s. 3(46) → 247 | **PASS** | `ACT-X-1897` p. 12 specifies Article 247 “of the Constitution of 1973”; omission NA p. 179 / PC p. 126. |
+| President to Hold Another Office Act 2004 s. 2 → 41(7)(b) proviso | **PASS** | `ACT-VII-2004` p. 2 prints the proviso citation. NA pp. 43–44 / PC p. 30 show clauses (7)–(9) omitted by the 18th Amendment. |
+| Five Estacode wrong-constitution citations | **FAIL** (description) | Estacode pp. 93, 541, 740, 797, 919 confirm five printed pre-1973 citations to Arts. 178, 179 and 131. The last source is the **1966 Act XII preamble**, not a rule. Some sites have explicit 1962 Constitution footnotes (e.g. pp. 93 and 740); the era and text support the attribution at the other sites, not five direct footnote confirmations. |
+| State Bank Act s. 38 → 36(6)–(8) | **PASS** | `ACT-XXXIII-1956` p. 30 names all three; substituted s. 36 on pp. 28–29 ends at (3) before s. 37. |
+| CrPC ss. 528(4) → 192(2), 411A → 423(2) | **PASS** | `ACT-V-1898` p. 180 prints the first citation, p. 96 shows unnumbered substituted s. 192; ss. 411A(1) and (2) on pp. 149–150 both print the second citation, p. 153 marks target as omitted. There is one modeled 411A→423(2) row, not a count of both print occurrences. |
+| Income Tax Ordinance ss. 130(4), 159(6) | **PASS** | `ORD-XLIX-2001` p. 285 reads “clauses (a), (13) and (c)” (rather than literal singular “clause (13)”), and same-page s. 130(3) uses (a)–(e). P. 364 s. 159(6) expressly saves under omitted (3), (4), (5); footnote 4 describes “sub-section (4)” but quotes “(5) The Board shall place …”. |
+| NADRA Ordinance s. 2(k) → 14(1) | **PASS** | `ORD-VIII-2000` p. 6 cites sub-section (1) of s. 14; p. 15 prints one unnumbered paragraph at s. 14. |
+| Legal Practitioners Act s. 35(1)(a) → 23(a) | **PASS** | `ACT-XXXV-1973` p. 24 prints the citation; p. 20 has substituted s. 23 without any clauses. |
+| Small Claims Ordinance s. 6(v) → clause (4) | **PASS** | `ORD-XXVI-2002` p. 4 prints “clause (4)”; its s. 6 lists (i)–(vi), with (iv) the immediate preceding clause. |
+| Railways Act s. 148(1) → s. 3(4)–(7) | **FAIL** (target range description) | `ACT-IX-1890` p. 41 prints the three clauses (5), (6), (7) and later bare (4) of s. 3. Substituted s. 3 pp. 8–10 ends at **(w)**, not `(z)`. None of the four numbered clauses exists. |
+| Pakistan Penal Code s. 376(1A) → omitted s. 376(2) | **PASS** | `ACT-XLV-1860` p. 134 prints the reference and a star elision for (2), with a footnote “Omitted. by Act LVI of 2021, s.4.” |
+| PECA s. 43A → ss. 21A–21E and `2lF` | **PASS** | `ACT-XL-2016` p. 35 prints `21A, 21B, 21C, 21D, 21E, 2lF`; p. 22 has 21 and 22, p. 23 continues 22A–22C. Six ordered kernel missing-section tuples, with the glyph normalized to `21F`; the PDF is not claimed to print a literal `21F`. |
+| CrPC ss. 156, 199 → PPC 497 and 498 | **FAIL** (kernel-report scope) | CrPC pp. 80 and 100 print both targets; PPC p. 171 confirms repeal. For these two sites the current cross-statute theorem/CSV reports **only s. 498**; s. 497 is captured at a different site, CrPC s. 235 (two rows). Read the four printed occurrences separately from the two modeled rows. |
+
+### Initial discrepancies and release boundary
+
+1. Replace the ambiguous combined “62 zero-axiom core library declarations” claim. In `Basic.lean`, 38 `def` + 24 `theorem` = 62, plus six structures and one inductive; `Trees.lean` adds 29 `def`, 43 `theorem`, five inductives. That is 146 explicit declarations combined across these kinds (134 definitions/theorems, 67 theorems), including private declarations. Use an explicitly scoped count or omit it.
+2. Apply the primary-source corrections in the FAIL rows above. Prefer “eight confirmed structural findings” to implying all are drafting errors; in particular Art. 59(3A) and 267B are deliberate references to omissions. Clarify that Art. 184 occurred twice **in captured sections**, not twice in the whole Review Act PDF.
+3. Change both README descriptions of Words filtering from “31/33 parser misses” to “31/33 adjudicated false positives”; see the class breakdown. Separate 386 successfully proved certificate outcomes from the executable 286 suspect flags and the one no-text result. Avoid “Lean [checks] every … or flags”, and describe “zero axioms” as no new axiom declarations plus actual zero axioms for the sampled proofs. A pattern absence in a chosen quote is not proof of source completeness or citation correctness.
+4. Replace “resolved to active federal statutes” where it could suggest legal-force adjudication with “resolved to active-index entries”; the tally includes placeholders and instruments listed without authoritative present-force status. Likewise, the scope is all indexed candidates **represented**, not successful PDF conversion for the eight entries without body sections.
+5. Explain in REPRODUCE that a live crawl is best effort. Exact replay requires the archived bytes/input manifests, the expected Constitution basenames (or explicit configuration if added), and preservation of annotated artifacts. The current and independently reconstructed blank sample hashes agree, so the positional-ID guard is correct for this snapshot. Archived time (807 s for two jobs) is a concrete run; tooling, timing and peak memory outside that run depend on environment. This audit did not benchmark a fresh crawl, parser regeneration, a cold all-shard build or peak memory.
+
+### Commands and initial Phase 2 fingerprints
+
+Independent scripts were written under `/tmp/p2-verify/` (`inventory.py`, `recount.py`, `audit_results.py`); no use of `tools/generate.py` or `tools/parse_corpus.py` to regenerate outputs. The raw citation strata were recomputed from target/status joins and replayed with the published sampler seed; Lean fault equalities were read from literal or append-of-chunk expected lists. Official PDF evidence was inspected with `pdftotext -layout`.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+lake build PkLaw PkLaw.Index PkLaw.Words
+lake env lean PkLaw/Constitution.lean
+lake env lean Gen/pk-acts-01.lean
+lake env lean Gen/pk-acts-14.lean       # Income Tax Ordinance 2001, instr_334
+lake env lean Gen/pk-acts-11.lean       # Estacode, instr_223
+lake env lean Gen/pk-cross-03.lean      # includes CONST-1973, target_0
+lake env lean Gen/pk-certificates-01.lean
+```
+
+Axiom checks used the public Basic theorems (including the six `*_sound` bridges), `StrTree.contains_iff_mem_toList`, `KeyCheck.nodup_of_build` and related Trees results, `mem_findDuplicates_iff`, `printsSecDesig_false_imp_absent`, `printsSubDesig_false_imp_absent` and the other public Words results, both Index theorems and every Constitution theorem. The shard checks used `instr_1_missing_sec`, `instr_1_external`, `instr_334_missing_sec`, `instr_334_missing_sec_0`, `instr_334_missing_sub`, `instr_334_missing_sub_0`, all four `target_0_{missing,omitted}_{sec,sub}` and `cert_2` / `cert_10`.
+
+| Audited input/artifact | SHA-256 |
+|---|---|
+| `README.md` | `cbf89a58f9a7ca81465070f9698ff05dd528293d8510c97b9c858118af9e37c5` |
+| `REPRODUCE.md` | `000ad8694d3df2798ede60392e2d9b84ae0606b9929b2c8c78c8c057432dbbd1` |
+| `src-data/manifest.json` | `77f269a697717aeb31f41327adbdc5ff6552d625ae4c299a10d4e8679b48fd61` |
+| `src-data/parse-cache.json` | `9d311bbf274799b8067605ce766d86ba0e5a93b59a672f9ce5df4ca2c51145f1` |
+| Constitution PDF, National Assembly (252 pp.) | `1a6740ea1af759b4baa5ddf50ef9a242475876eaa5e996f765dff8f0ecd170f1` |
+| Constitution PDF, Pakistan Code (176 pp.) | `bd0caf96b8ea2b257e7dd5d70684fba71b70e41e7c64720314d9ba619b4009e9` |
+| `results/constitution-sections.json` | `c500e0d783c5c320c29140b5b0d1be7c900710e9486161bcefaadd7a16ceefe7` |
+| `results/counts.json` | `1e26b5de860c71f45b41d951c13261be03877b40ceb7d28fdf35243b2ca4aa96` |
+| `results/build-log.txt` | `3d8f903d61bdf88751d1ada05ab4fc1a4bc2a80f76a60706a05b255af666fe1d` |
+| `results/precision-summary.json` | `6a86e920dff206813944380370f1f6736c10d375908fceb5363f619aeb74f3d4` |
+| Phase 2 precision sample, independently replayed before annotation | `e43b109f137938d7c1e30afe745d3cd598c472668bd48403d39610fa6c243d07` |
+| `results/precision-sample.csv` (annotated) | `d1550a597b6cfbdedc0ffb0a8b1857c9fb3c2cc02e9c3e55e72f97dc2973a574` |
+
+---
+
+## Phase 1 — historical audit and re-verification
+
 **Date:** 2026-12-09 UTC · **Verifier:** Tilda / OpenAI ChatGPT (exact backend model identifier not exposed) · **Toolchain:** Lean 4.23.0 (`50aaf682e9b74ab92880292a25c68baa1cc81c87`), Lake `5.0.0-src+50aaf68`.
 
-**Current overall verdict: PASS — the eight documentation and reproduction findings were corrected and re-verified.** The initial FAIL record and both document snapshots are preserved below. PASS applies to the checked release artifacts and stated verification scope; it is not an exhaustive validation of PDF extraction, statutory interpretation, citation adjudication, or every theorem's axiom dependencies.
+**Phase 1 final verdict: PASS — the eight documentation and reproduction findings were corrected and re-verified.** The initial FAIL record and both Phase 1 document snapshots are preserved below. PASS applies to the Phase 1 release artifacts and stated verification scope; it is not an exhaustive validation of PDF extraction, statutory interpretation, citation adjudication, or every theorem's axiom dependencies.
 
 ## Re-verification of amended documentation
 

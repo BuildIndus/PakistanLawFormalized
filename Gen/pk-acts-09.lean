@@ -1,7 +1,7 @@
--- shard-weight: 89806 heavy=false
+-- shard-weight: 75309 heavy=false
 -- Generated shard pk-acts-09 by tools/generate.py from src-data/parse-cache.json.
 -- Do not edit by hand.
--- Instruments: ORD-XLIX-2001, ACT-XII-1963, ACT-XXII-1992, ORD-VI-1968, ACT-XII-2011, ACT-X-2012, ACT-XIX-1942, ACT-XII-2004, ACT-I-1917, ACT-III-1909, ORD-XXXVII-1981, ACT-XXXI-2018
+-- Instruments: ACT-IV-1969, ACT-X-1938, ACT-XVIII-1992, ACT-VI-2026, ACT-XXII-2026, ACT-V-1953, ACT-V-2013, ACT-XXVIII-2023, ACT-XLIII-1975, ORD-LVI-2002, ACT-XII-2013, ORD-IV-2026, ORD-XIX-1969, ACT-XLVII-2026, ACT-XXIII-2010, ACT-XVII-1879, ACT-XXXIV-1974, ACT-XXXVII-2016, ACT-LXXXIII-1975, ACT-V-1917, ORD-XXVI-1979, ACT-XIII-1949, ACT-I-2025, ACT-XIX-2025, ACT-XXI-1948, ACT-IX-1972, ACT-XXIX-1957, ACT-II-1963, ORD-XL-1981, ACT-XXV-1972, ACT-VIII-1939, ORD-LIV-1962, ACT-IV-1869, ACT-XIX-1934, ACT-IX-1974, ACT-X-2026, ACT-XX-1966, ACT-V-1910, ACT-XLIII-1976, ACT-XIX-1876, ACT-XXI-2012, ACT-XXXI-1976, ACT-XVII-1957, ACT-XXIV-2022, ACT-V-2011, ACT-V-1882, ORD-XXIII-1981
 import PkLaw.Basic
 import PkLaw.Index
 
@@ -13,2393 +13,2998 @@ namespace PkLaw.Gen
 
 open PkLaw
 
-private theorem filterMapAppend {α β : Type} (f : α → Option β) :
-    ∀ (a b : List α), (a ++ b).filterMap f = a.filterMap f ++ b.filterMap f
-  | [], _ => rfl
-  | x :: xs, b => by
-    show (match f x with
-          | none => List.filterMap f (xs ++ b)
-          | some y => y :: List.filterMap f (xs ++ b)) =
-        (match f x with
-          | none => List.filterMap f xs
-          | some y => y :: List.filterMap f xs) ++ List.filterMap f b
-    cases f x with
-    | none => exact filterMapAppend f xs b
-    | some y => exact congrArg (y :: ·) (filterMapAppend f xs b)
-
 private theorem appEq {α : Type} {a b c d : List α} (h₁ : a = c) (h₂ : b = d) :
     a ++ b = c ++ d := h₁ ▸ h₂ ▸ rfl
 
-private theorem splitInternal (i : Instr) (S : List Section) (a b : List (String × String × Nat))
-    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
-    internalFaults i = internalFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
-      internalFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
-  subst hs; unfold internalFaults; rw [h]; exact filterMapAppend _ a b
+private theorem appAssoc {α : Type} : ∀ a b c : List α, (a ++ b) ++ c = a ++ (b ++ c)
+  | [], _, _ => rfl
+  | x :: xs, b, c => congrArg (x :: ·) (appAssoc xs b c)
 
-private theorem splitOmitted (i : Instr) (S : List Section) (a b : List (String × String × Nat))
-    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
-    omittedRefFaults i = omittedRefFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
-      omittedRefFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
-  subst hs; unfold omittedRefFaults; rw [h]; exact filterMapAppend _ a b
+private theorem flatAppend {α β : Type} (f : α → List β) :
+    ∀ a b : List α, (a ++ b).flatMap f = a.flatMap f ++ b.flatMap f
+  | [], _ => rfl
+  | x :: xs, b => (congrArg (f x ++ ·) (flatAppend f xs b)).trans (appAssoc _ _ _).symm
 
-private theorem splitExternal (idx : List String) (i : Instr) (a b : List (String × String × Nat))
+private theorem splitDupSub (a b : List Section) :
+    duplicateSubPaths ⟨"", "", 0, a ++ b, [], [], [], []⟩ =
+    duplicateSubPaths ⟨"", "", 0, a, [], [], [], []⟩ ++
+    duplicateSubPaths ⟨"", "", 0, b, [], [], [], []⟩ := flatAppend _ a b
+
+private theorem splitExternal (idx : List String) (tree : Trees.StrTree) (i : Instr) (a b : List (String × String × Nat))
     (h : i.externalRefs = a ++ b) :
-    externalFaults idx i = externalFaults idx ⟨"", "", 0, [], [], [], a, []⟩ ++
-      externalFaults idx ⟨"", "", 0, [], [], [], b, []⟩ := by
-  unfold externalFaults; rw [h]; exact filterMapAppend _ a b
+    externalFaults idx tree i = externalFaults idx tree ⟨"", "", 0, [], [], [], a, []⟩ ++
+      externalFaults idx tree ⟨"", "", 0, [], [], [], b, []⟩ := by
+  unfold externalFaults; rw [h]; exact PkLaw.filterMap_append _ a b
 
 private theorem splitDefRefs (i : Instr) (D : List String) (a b : List (String × String × Nat))
     (hd : i.defs = D) (h : i.defRefs = a ++ b) :
     defRefFaults i = defRefFaults ⟨"", "", 0, [], D, [], [], a⟩ ++
       defRefFaults ⟨"", "", 0, [], D, [], [], b⟩ := by
-  subst hd; unfold defRefFaults; rw [h]; exact filterMapAppend _ a b
+  subst hd; unfold defRefFaults; rw [h]; exact PkLaw.filterMap_append _ a b
 
--- ORD-XLIX-2001: Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)
-def instr_334_sections_0 : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(1A)", "ss:(1B)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(3B)", "ss:(3C)", "ss:(3D)", "ss:(3E)", "ss:(4)", "ss:(5)", "ss:(5A)", "ss:(5B)", "ss:(5C)", "ss:(6)", "ss:(6A)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(7)", "ss:(7A)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(10A)", "ss:(11)", "ss:(11A)", "ss:(11B)", "ss:(11C)", "ss:(12)", "ss:(13)", "ss:(13A)", "cl:(d)", "expl", "ss:(13B)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(17B)", "ss:(17C)", "ss:(18)", "ss:(18A)", "ss:(19)", "cl:(e)", "cl:(f)", "scl:(iv)", "ss:(19A)", "prov", "ss:(19B)", "ss:(19C)", "ss:(19D)", "ss:(19E)", "ss:(20)", "ss:(21)", "ss:(22)", "ss:(22B)", "ss:(22C)", "ss:(23)", "ss:(24)", "ss:(25)", "ss:(26)", "ss:(27)", "ss:(27A)", "ss:(28)", "ss:(28A)", "ss:(29)", "ss:(29A)", "ss:(29B)", "ss:(29C)", "cl:(aa)", "cl:(ab)", "ss:(30)", "ss:(30A)", "ss:(30B)", "ss:(30C)", "ss:(30D)", "ss:(31)", "ss:(31A)", "ss:(32)", "ss:(33)", "ss:(34)", "ss:(35)", "ss:(35A)", "ss:(35B)", "ss:(36)", "ss:(37)", "ss:(38)", "ss:(38A)", "ss:(38B)", "ss:(39)", "ss:(40)", "ss:(40A)", "ss:(41)", "cl:(ba)", "cl:(bb)", "cl:(g)", "ss:(42)", "ss:(42A)", "ss:(43)", "ss:(44)", "ss:(44A)", "ss:(45)", "ss:(46)", "ss:(47)", "ss:(47A)", "ss:(47B)", "ss:(47C)", "ss:(48)", "ss:(49)", "ss:(49A)", "ss:(50)", "ss:(51)", "ss:(52)", "ss:(53)", "ss:(54)", "ss:(55)", "ss:(56)", "ss:(57)", "ss:(58)", "ss:(59)", "ss:(59A)", "cl:(ia)", "ss:(59B)", "ss:(60A)", "ss:(61)", "ss:(61A)", "ss:(62)", "ss:(62A)", "ss:(62B)", "ss:(63)", "ss:(64)", "ss:(66)", "ss:(66A)", "ss:(67)", "ss:(68)", "ss:(69)", "ss:(70)", "ss:(70A)", "ss:(71)", "ss:(72)", "ss:(73)", "ss:(73A)", "ss:(74)", "ss:(75)", "def:active taxpayer' list", "def:algorithmic settlement mechanism", "def:amalgamation", "def:Appellate Tribunal", "def:approved gratuity fund", "def:Approved Annuity Plan", "def:Approved Income Payment Plan", "def:Approved Pension Fund", "def:Approved Employment Pension or Annuity Scheme", "def:Approved Occupational Savings Scheme", "def:approved superannuation fund", "def:assessment", "def:assessment year", "def:asset management company", "def:assets move", "def:association of persons", "def:banking company", "def:beneficial owner", "def:Board", "def:bonus shares", "def:business", "def:business bank account", "def:capital asset", "def:charitable purpose", "def:Chief Commissioner", "def:company", "def:Commissioner", "def:consumer goods", "def:Contribution to an Approved Pension Fund", "def:co-operative society", "def:debt", "def:deductible allowance", "def:depreciable asset", "def:Developmental REIT Scheme", "def:digital means", "def:digitally delivered services", "def:distributor", "def:dividend", "def:e-commerce", "def:electronic record", "def:electronic resource", "def:electronically readable format", "def:telecommunication system", "def:employee", "def:employer", "def:employment", "def:fair market value", "def:fee for offshore digital services", "def:FBR Refund Settlement Company Limited", "def:fee for technical services", "def:financial institution", "def:finance society", "def:firm", "def:foreign-source income", "def:greenfield industrial undertaking", "def:House Building Finance Corporation", "def:income", "def:income year", "def:Individual Pension Account", "def:Industrial undertaking", "def:intangible", "def:integrated enterprise", "def:investment company", "def:Iris", "def:leasing company", "def:liaison office", "def:minor child", "def:modaraba", "def:modaraba certificate", "def:Mutual Fund", "def:National faceless center", "def:NCCPL", "def:non-banking finance company", "def:non-profit organization", "def:non-resident person", "def:non-resident taxpayer", "def:Officer of Inland Revenue", "def:offshore evader", "def:offshore enabler", "def:online marketplace", "def:Originator", "def:Pakistan-source income", "def:Pension Fund Manager", "def:cohesive business operation", "def:person", "def:PMEX", "def:PRAL", "def:pre-commencement expenditure", "def:prescribed", "def:private company", "def:public company", "def:REIT Scheme", "def:Rental REIT Scheme", "def:recognised provident fund", "def:rent", "def:repealed Ordinance", "def:resident company", "def:resident individual", "def:resident person", "def:resident taxpayer", "def:salary", "def:Schedule", "def:securitization", "def:small and medium enterprise", "def:Small Company", "def:Special Judge", "def:specified jurisdiction", "def:speculation business", "def:stock fund", "def:stock-in-trade", "def:startup", "def:SWAPS agent", "def:tax", "def:taxable income", "def:taxpayer", "def:tax invoice", "def:tax treaty", "def:tax year", "def:total income", "def:trust", "def:turnover", "def:underlying ownership", "def:units", "def:unit trust", "def:unspecified jurisdiction", "def:whistleblower"] },
-   { ctx := "body", label := "3", omitted := false, subs := [] },
-   { ctx := "body", label := "4", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "4AB", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "4B", omitted := false, subs := ["ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "4C", omitted := false, subs := ["prov", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(5A)", "ss:(6)"] },
-   { ctx := "body", label := "5", omitted := false, subs := ["ss:(1)", "ss:(19)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "5A", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "5AA", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)"] },
-   { ctx := "body", label := "6A", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "7A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "expl", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "7B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "7C", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)"] },
-   { ctx := "body", label := "7D", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)"] },
-   { ctx := "body", label := "7E", omitted := true, subs := [] },
-   { ctx := "body", label := "7F", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "expl", "ss:(3)", "prov", "ss:(4)"] },
-   { ctx := "body", label := "7G", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "scl:(i)", "scl:(ii)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "11", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "expl", "scl:(i)", "scl:(ii)", "cl:(d)", "cl:(e)", "scl:(iii)", "scl:(iv)", "scl:(v)", "cl:(f)", "cl:(g)", "ss:(2A)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "13", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(d)", "ss:(3)", "ss:(5)", "ss:(6)", "ss:(7)", "cl:(a)", "prov", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "scl:(i)", "scl:(ii)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "14", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "scl:(i)", "scl:(ii)", "cl:(b)", "ss:(4)", "cl:(c)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "15", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "15A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "scl:(ii)", "scl:(iii)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "16", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "18", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "expl", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "19", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(e)", "ss:(2)", "cl:(c)"] },
-   { ctx := "body", label := "20", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "21", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "prov", "cl:(ca)", "cl:(d)", "cl:(e)", "cl:(ea)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(l)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "cl:(la)", "cl:(m)", "cl:(n)", "cl:(o)", "cl:(p)", "cl:(q)", "cl:(r)", "cl:(s)"] },
-   { ctx := "body", label := "22", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(5)", "cl:(a)", "cl:(b)", "expl", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "cl:(c)", "cl:(d)", "ss:(14)", "ss:(15)"] },
-   { ctx := "body", label := "23", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "23A", omitted := true, subs := [] },
-   { ctx := "body", label := "23B", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "24", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)"] },
-   { ctx := "body", label := "25", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "26", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "27", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "28", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "prov", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "29", omitted := false, subs := ["ss:(1)", "cl:(a)", "scl:(i)", "scl:(ii)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "29A", omitted := false, subs := ["ss:(1)", "ss:(2)", "expl"] },
-   { ctx := "body", label := "30", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "31", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "32", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "33", omitted := false, subs := [] },
-   { ctx := "body", label := "34", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(5)", "ss:(5A)", "ss:(6)"] },
-   { ctx := "body", label := "35", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "36", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "37", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(4)", "cl:(a)", "cl:(b)", "ss:(5)", "cl:(d)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "prov"] },
-   { ctx := "body", label := "37A", omitted := false, subs := ["ss:(1)", "prov", "scl:(i)", "scl:(ii)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(3A)", "cl:(a)", "cl:(b)", "expl", "ss:(3B)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "38", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)"] },
-   { ctx := "body", label := "39", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(cc)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(fa)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(lb)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(4A)", "ss:(4B)", "ss:(5)"] },
-   { ctx := "body", label := "40", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "41", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(c)"] },
-   { ctx := "body", label := "42", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "43", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "44", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "44A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "45", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "46", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "47", omitted := false, subs := [] },
-   { ctx := "body", label := "48", omitted := false, subs := [] },
-   { ctx := "body", label := "49", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "50", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "51", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "52", omitted := true, subs := [] },
-   { ctx := "body", label := "53", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "53A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "54", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "55", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "body", label := "56", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "56A", omitted := false, subs := [] },
-   { ctx := "body", label := "57", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(2A)", "ss:(2B)", "ss:(2C)", "ss:(3)", "ss:(4)", "prov", "ss:(5)"] },
-   { ctx := "body", label := "57A", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "ss:(2A)", "ss:(3)"] },
-   { ctx := "body", label := "58", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "59", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "59A", omitted := false, subs := ["ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "59AA", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "59B", omitted := false, subs := ["ss:(1)", "prov", "ss:(1A)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(ba)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "60", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "60A", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "60B", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "60C", omitted := true, subs := [] },
-   { ctx := "body", label := "60D", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "61", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "scl:(i)", "scl:(ii)", "prov", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "62", omitted := true, subs := [] },
-   { ctx := "body", label := "62A", omitted := true, subs := [] },
-   { ctx := "body", label := "63", omitted := false, subs := ["ss:(1)", "ss:(2)", "scl:(i)", "scl:(ii)", "prov", "ss:(3)"] },
-   { ctx := "body", label := "63A", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "64", omitted := true, subs := [] },
-   { ctx := "body", label := "64B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "64C", omitted := true, subs := [] },
-   { ctx := "body", label := "64D", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "65", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "65A", omitted := true, subs := [] },
-   { ctx := "body", label := "65B", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "65C", omitted := true, subs := [] },
-   { ctx := "body", label := "65D", omitted := true, subs := [] },
-   { ctx := "body", label := "65E", omitted := false, subs := ["ss:(1)", "scl:(i)", "scl:(ii)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "prov"] },
-   { ctx := "body", label := "65F", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "expl", "ss:(2)", "cl:(c)"] },
-   { ctx := "body", label := "65G", omitted := false, subs := ["ss:(2)", "ss:(3)", "cl:(a)", "scl:(i)", "scl:(ii)", "prov", "cl:(b)"] },
-   { ctx := "body", label := "66", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "67", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(ab)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "68", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "expl"] },
-   { ctx := "body", label := "69", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "70", omitted := false, subs := [] },
-   { ctx := "body", label := "71", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "72", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "73", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "74", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(2A)", "scl:(i)", "scl:(ii)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)"] },
-   { ctx := "body", label := "75", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "75A", omitted := false, subs := ["cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "76", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)", "expl", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(8A)", "ss:(9)", "ss:(10)", "ss:(11)"] },
-   { ctx := "body", label := "77", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "78", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "79", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "expl", "cl:(c)", "ss:(5)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "80", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "cl:(va)", "cl:(vb)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "81", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "82", omitted := false, subs := ["cl:(a)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "83", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "84", omitted := false, subs := [] },
-   { ctx := "body", label := "85", omitted := false, subs := ["ss:(1)", "scl:(i)", "scl:(ii)", "expl", "scl:(iii)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "86", omitted := false, subs := [] },
-   { ctx := "body", label := "87", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(2A)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "88", omitted := false, subs := [] },
-   { ctx := "body", label := "88A", omitted := true, subs := [] },
-   { ctx := "body", label := "89", omitted := false, subs := [] },
-   { ctx := "body", label := "90", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "scl:(i)", "scl:(ii)", "cl:(c)"] },
-   { ctx := "body", label := "91", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "92", omitted := false, subs := ["ss:(1)", "prov", "ss:(4A)"] },
-   { ctx := "body", label := "93", omitted := true, subs := [] },
-   { ctx := "body", label := "94", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "95", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(3)"] },
-   { ctx := "body", label := "96", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(3)"] },
-   { ctx := "body", label := "97", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "97A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "98", omitted := false, subs := ["cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "98A", omitted := false, subs := [] },
-   { ctx := "body", label := "98B", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "98C", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "99", omitted := false, subs := [] },
-   { ctx := "body", label := "99A", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "99B", omitted := false, subs := [] },
-   { ctx := "body", label := "99C", omitted := false, subs := [] },
-   { ctx := "body", label := "99D", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(3)"] },
-   { ctx := "body", label := "100", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "prov", "ss:(3)"] },
-   { ctx := "body", label := "100A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "100B", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(e)", "ss:(3)"] },
-   { ctx := "body", label := "100BA", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "100C", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "ss:(3)", "prov", "ss:(4)", "scl:(ii)", "ss:(5)", "ss:(6)", "expl"] },
-   { ctx := "body", label := "100D", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "prov", "ss:(2)", "cl:(c)", "scl:(i)", "scl:(ii)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(3)", "ss:(4)", "scl:(iii)", "scl:(iv)", "scl:(v)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "cl:(h)", "ss:(10)"] },
-   { ctx := "body", label := "100E", omitted := false, subs := ["ss:(1)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)"] },
-   { ctx := "body", label := "101", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "cl:(c)", "cl:(d)", "cl:(e)", "expl", "ss:(3A)", "ss:(3B)", "scl:(i)", "scl:(ii)", "scl:(iii)", "prov", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(12A)", "ss:(13)", "ss:(13A)", "ss:(14)", "ss:(15)", "ss:(16)"] },
-   { ctx := "body", label := "101A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(9)", "prov", "ss:(8)", "ss:(10)", "ss:(11)", "ss:(12)"] },
-   { ctx := "body", label := "102", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "103", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "104", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "105", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "106", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "scl:(i)", "scl:(ii)"] },
-   { ctx := "body", label := "106A", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "scl:(x)", "cl:(xi)"] },
-   { ctx := "body", label := "107", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(1B)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(3)"] }]
-def instr_334_sections_1 : List Section :=
-  [{ ctx := "body", label := "108", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "ss:(5)", "prov", "ss:(6)"] },
-   { ctx := "body", label := "108A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "108B", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "109", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "109A", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "scl:(i)", "scl:(ii)"] },
-   { ctx := "body", label := "110", omitted := false, subs := [] },
-   { ctx := "body", label := "111", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "scl:(i)", "scl:(ii)", "prov", "ss:(2)", "expl", "ss:(2A)", "ss:(3)", "ss:(4)", "ss:(4A)", "ss:(5)", "scl:(iii)", "scl:(iv)", "scl:(v)", "ss:(9)"] },
-   { ctx := "body", label := "112", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "113", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "expl", "prov"] },
-   { ctx := "body", label := "113B", omitted := true, subs := [] },
-   { ctx := "body", label := "113C", omitted := false, subs := ["ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)", "expl", "ss:(6)", "ss:(7)", "ss:(8)", "scl:(i)", "scl:(ii)", "cl:(xii)", "ss:(9)", "ss:(10)", "ss:(11)"] },
-   { ctx := "body", label := "114", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(ab)", "cl:(ac)", "cl:(ae)", "cl:(b)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "scl:(x)", "cl:(c)", "ss:(1A)", "ss:(2)", "prov", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(2A)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "cl:(ba)", "ss:(6A)", "ss:(6B)", "ss:(7)"] },
-   { ctx := "body", label := "114A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "114B", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "114C", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)", "scl:(i)", "scl:(ii)", "prov", "cl:(e)", "ss:(5)"] },
-   { ctx := "body", label := "115", omitted := false, subs := ["ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "116", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "expl", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "prov", "ss:(3)"] },
-   { ctx := "body", label := "116A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "117", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "118", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(2A)", "prov", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "119", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(d)", "ss:(2)", "ss:(3)", "cl:(b)", "cl:(c)", "ss:(4)", "prov", "ss:(6)"] },
-   { ctx := "body", label := "120", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "prov", "scl:(i)", "scl:(ii)", "ss:(1A)", "ss:(2)", "ss:(2A)", "scl:(iii)", "scl:(iv)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "120A", omitted := true, subs := [] },
-   { ctx := "body", label := "120B", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "121", omitted := false, subs := ["ss:(1)", "cl:(ab)", "cl:(ac)", "ss:(3)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(1A)", "expl", "ss:(2)", "cl:(a)", "prov"] },
-   { ctx := "body", label := "122", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "ss:(4)", "ss:(4A)", "ss:(5)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(5A)", "ss:(5B)", "ss:(6)", "cl:(c)", "cl:(d)", "ss:(7)", "ss:(8)", "ss:(9)", "prov"] },
-   { ctx := "body", label := "122A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "ss:(5)"] },
-   { ctx := "body", label := "122B", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "122C", omitted := true, subs := [] },
-   { ctx := "body", label := "122D", omitted := false, subs := ["ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "122E", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov"] },
-   { ctx := "body", label := "123", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "124", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "ss:(3)", "ss:(4)", "ss:(4A)", "ss:(4B)", "ss:(5)", "cl:(a)", "cl:(b)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "124A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "125", omitted := false, subs := [] },
-   { ctx := "body", label := "126", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "126A", omitted := true, subs := [] },
-   { ctx := "body", label := "127", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "cl:(e)", "ss:(3A)", "scl:(i)", "scl:(ii)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "128", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "129", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "129A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "130", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "131", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "132", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)", "cl:(c)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)"] },
-   { ctx := "body", label := "133", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)"] },
-   { ctx := "body", label := "133A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "134", omitted := true, subs := [] },
-   { ctx := "body", label := "134A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "expl", "ss:(2)", "ss:(3)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(10A)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(18)", "ss:(19)", "ss:(20)"] },
-   { ctx := "body", label := "134B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "135", omitted := true, subs := [] },
-   { ctx := "body", label := "136", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "137", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "ss:(7)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "138", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)", "ss:(3A)", "ss:(4)"] },
-   { ctx := "body", label := "138A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "138B", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "139", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "140", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(6A)", "ss:(10)"] },
-   { ctx := "body", label := "141", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "142", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "143", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(1B)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "144", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "145", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "146", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "cl:(c)"] },
-   { ctx := "body", label := "146A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "146B", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "146C", omitted := false, subs := [] },
-   { ctx := "body", label := "146D", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "147", omitted := false, subs := ["ss:(1)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(4)", "prov", "expl", "ss:(4A)", "ss:(5)", "cl:(a)", "ss:(5A)", "ss:(5B)", "ss:(5C)", "scl:(i)", "scl:(ii)", "ss:(6)", "ss:(6A)", "ss:(6B)", "ss:(7)", "ss:(7A)", "ss:(8)", "ss:(9)", "ss:(10)"] },
-   { ctx := "body", label := "147A", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "148", omitted := false, subs := ["ss:(1)", "prov", "ss:(2A)", "ss:(5)", "ss:(6)", "ss:(6A)", "ss:(7)", "ss:(7A)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "ss:(9)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "149", omitted := false, subs := ["ss:(1)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "150", omitted := false, subs := [] },
-   { ctx := "body", label := "150A", omitted := true, subs := [] },
-   { ctx := "body", label := "151", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(1A)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "151A", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "151B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(4)"] },
-   { ctx := "body", label := "152", omitted := false, subs := ["ss:(1)", "ss:(1A)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(1B)", "ss:(1C)", "prov", "ss:(1D)", "ss:(1E)", "ss:(2)", "ss:(2A)", "ss:(2B)", "ss:(3)", "cl:(d)", "ss:(4)", "ss:(4A)", "ss:(4B)", "ss:(5)", "ss:(5A)", "ss:(6)", "ss:(7)", "scl:(i)", "scl:(ii)", "ss:(8)"] },
-   { ctx := "body", label := "152A", omitted := true, subs := [] },
-   { ctx := "body", label := "153", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "ss:(2)", "ss:(2A)", "scl:(i)", "scl:(ii)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(d)", "cl:(f)", "cl:(g)", "ss:(6)", "ss:(7)", "cl:(e)", "cl:(h)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(m)", "cl:(n)", "cl:(iia)", "cl:(iib)", "scl:(iii)", "scl:(iv)", "scl:(v)"] },
-   { ctx := "body", label := "153A", omitted := true, subs := [] },
-   { ctx := "body", label := "153B", omitted := true, subs := [] },
-   { ctx := "body", label := "154", omitted := false, subs := ["ss:(1)", "ss:(3)", "ss:(3A)", "ss:(3B)", "ss:(3C)", "ss:(4)"] },
-   { ctx := "body", label := "154A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(da)", "cl:(e)", "ss:(2)", "prov", "ss:(3)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "154B", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "155", omitted := false, subs := ["ss:(1)", "expl", "ss:(3)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "cl:(via)", "cl:(vib)", "scl:(vii)"] },
-   { ctx := "body", label := "156", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "156A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "157", omitted := true, subs := [] },
-   { ctx := "body", label := "158", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "159", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "ss:(1A)", "ss:(1B)", "ss:(1C)", "ss:(1D)", "ss:(2)", "ss:(6)"] },
-   { ctx := "body", label := "160", omitted := false, subs := [] },
-   { ctx := "body", label := "161", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(1A)", "ss:(1B)", "ss:(2)", "ss:(3)", "prov"] },
-   { ctx := "body", label := "162", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "163", omitted := false, subs := [] },
-   { ctx := "body", label := "164", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "164A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "165", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "expl", "ss:(1A)", "ss:(2)", "ss:(2A)", "ss:(2B)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "165A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(f)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "165AB", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "cl:(a)", "scl:(i)", "scl:(ii)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)"] },
-   { ctx := "body", label := "165B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "165C", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "166", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "167", omitted := false, subs := [] },
-   { ctx := "body", label := "168", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(2A)", "ss:(2B)", "ss:(3)", "cl:(ca)", "cl:(cb)", "cl:(ea)", "cl:(f)", "cl:(g)", "cl:(j)", "cl:(k)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "169", omitted := false, subs := ["ss:(1)", "cl:(b)", "ss:(2)", "cl:(a)", "cl:(c)", "scl:(i)", "scl:(ii)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(3)", "expl", "ss:(4)"] },
-   { ctx := "body", label := "170", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "scl:(i)", "scl:(ii)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "170A", omitted := false, subs := [] },
-   { ctx := "body", label := "171", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "expl"] },
-   { ctx := "body", label := "171A", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)"] },
-   { ctx := "body", label := "172", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(2)", "ss:(3)", "expl", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "173", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "cl:(a)", "cl:(b)", "ss:(5)"] },
-   { ctx := "body", label := "174", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov", "expl", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "175", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)"] },
-   { ctx := "body", label := "175A", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "prov", "cl:(g)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "175AA", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "175B", omitted := false, subs := ["ss:(1)", "ss:(2)", "scl:(i)", "scl:(ii)", "cl:(a)", "cl:(b)", "scl:(iii)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "175C", omitted := false, subs := [] },
-   { ctx := "body", label := "176", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(d)", "ss:(5)"] },
-   { ctx := "body", label := "177", omitted := false, subs := ["ss:(1)", "prov", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(2A)", "cl:(c)", "expl", "ss:(6)", "ss:(6A)", "ss:(6B)", "cl:(d)", "cl:(e)", "scl:(i)", "scl:(ii)", "scl:(iii)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)"] },
-   { ctx := "body", label := "178", omitted := false, subs := [] },
-   { ctx := "body", label := "179", omitted := false, subs := [] },
-   { ctx := "body", label := "180", omitted := false, subs := [] },
-   { ctx := "body", label := "181", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "181A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "181AA", omitted := false, subs := [] },
-   { ctx := "body", label := "181B", omitted := false, subs := [] },
-   { ctx := "body", label := "181C", omitted := false, subs := [] },
-   { ctx := "body", label := "181D", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)"] },
-   { ctx := "body", label := "181E", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "182", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "expl", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "182A", omitted := false, subs := ["ss:(1)", "cl:(a)", "prov", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)"] },
-   { ctx := "body", label := "183", omitted := false, subs := [] },
-   { ctx := "body", label := "184", omitted := true, subs := [] },
-   { ctx := "body", label := "185", omitted := true, subs := [] },
-   { ctx := "body", label := "186", omitted := true, subs := [] },
-   { ctx := "body", label := "187", omitted := true, subs := [] },
-   { ctx := "body", label := "188", omitted := true, subs := [] },
-   { ctx := "body", label := "189", omitted := true, subs := [] },
-   { ctx := "body", label := "190", omitted := true, subs := [] },
-   { ctx := "body", label := "191", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(ca)", "cl:(d)", "cl:(e)", "cl:(g)", "cl:(h)", "scl:(i)", "ss:(2)"] },
-   { ctx := "body", label := "191A", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "191B", omitted := false, subs := [] },
-   { ctx := "body", label := "192", omitted := false, subs := [] },
-   { ctx := "body", label := "192A", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "192B", omitted := false, subs := [] },
-   { ctx := "body", label := "193", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "194", omitted := false, subs := [] },
-   { ctx := "body", label := "195", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "195A", omitted := false, subs := [] },
-   { ctx := "body", label := "195B", omitted := false, subs := [] },
-   { ctx := "body", label := "196", omitted := false, subs := [] },
-   { ctx := "body", label := "197", omitted := false, subs := [] },
-   { ctx := "body", label := "198", omitted := false, subs := [] },
-   { ctx := "body", label := "199", omitted := false, subs := [] },
-   { ctx := "body", label := "200", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "201", omitted := false, subs := [] },
-   { ctx := "body", label := "202", omitted := false, subs := [] },
-   { ctx := "body", label := "203", omitted := false, subs := ["ss:(1)", "prov", "ss:(1A)", "ss:(1B)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "203A", omitted := false, subs := [] },
-   { ctx := "body", label := "203B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "prov"] },
-   { ctx := "body", label := "203C", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "expl", "ss:(11)", "ss:(12)", "ss:(13)"] },
-   { ctx := "body", label := "203D", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "203E", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "203F", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "203G", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "203H", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "203I", omitted := false, subs := [] },
-   { ctx := "body", label := "204", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "205", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "ss:(1A)", "ss:(1B)", "ss:(4A)", "ss:(2)", "ss:(3)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "205A", omitted := false, subs := [] },
-   { ctx := "body", label := "206", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "206A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "207", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(ga)", "cl:(h)", "scl:(i)", "cl:(ia)", "cl:(ib)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(m)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "ss:(4A)", "ss:(5)"] },
-   { ctx := "body", label := "208", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "209", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "expl", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(a)", "cl:(b)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(8A)", "ss:(9)"] },
-   { ctx := "body", label := "209A", omitted := true, subs := [] },
-   { ctx := "body", label := "209B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "prov", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "210", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(1B)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "211", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "212", omitted := false, subs := [] },
-   { ctx := "body", label := "213", omitted := false, subs := [] },
-   { ctx := "body", label := "214", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "214A", omitted := false, subs := ["expl", "prov"] },
-   { ctx := "body", label := "214B", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "214C", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)", "expl"] },
-   { ctx := "body", label := "214D", omitted := true, subs := [] },
-   { ctx := "body", label := "214E", omitted := false, subs := ["ss:(1)", "scl:(i)", "scl:(ii)", "scl:(iii)", "prov", "expl", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "215", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "216", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)", "cl:(ba)", "cl:(g)", "cl:(d)", "cl:(e)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(ka)", "cl:(kc)", "cl:(kd)", "cl:(ke)", "cl:(l)", "cl:(m)", "cl:(n)", "cl:(o)", "cl:(p)", "cl:(q)", "cl:(r)", "cl:(s)", "cl:(t)", "prov", "expl", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(6A)", "ss:(6B)", "ss:(6C)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "216A", omitted := true, subs := [] },
-   { ctx := "body", label := "217", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "218", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "219", omitted := false, subs := [] },
-   { ctx := "body", label := "220", omitted := false, subs := [] },
-   { ctx := "body", label := "221", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "222", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "222A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "223", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)"] },
-   { ctx := "body", label := "224", omitted := false, subs := [] },
-   { ctx := "body", label := "225", omitted := false, subs := [] },
-   { ctx := "body", label := "226", omitted := false, subs := ["cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)"] },
-   { ctx := "body", label := "227", omitted := false, subs := ["ss:(1)", "expl", "ss:(2)"] },
-   { ctx := "body", label := "227A", omitted := false, subs := ["ss:(1)", "scl:(i)", "ss:(2)"] },
-   { ctx := "body", label := "227B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(aa)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)"] },
-   { ctx := "body", label := "227BA", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "227C", omitted := true, subs := [] },
-   { ctx := "body", label := "227D", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "227E", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "228", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "228A", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "229", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "230", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "230A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "230B", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "230C", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "230D", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(l)", "cl:(a)", "cl:(b)", "ss:(3)", "cl:(c)", "cl:(d)", "ss:(4)", "expl", "ss:(5)", "ss:(6A)", "ss:(6)"] }]
-def instr_334_sections_2 : List Section :=
-  [{ ctx := "body", label := "230F", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "prov", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(18)", "ss:(19)", "ss:(20)", "ss:(21)", "cl:(d)", "ss:(22)"] },
-   { ctx := "body", label := "230G", omitted := false, subs := ["ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "230H", omitted := false, subs := ["ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "230I", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "230J", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "prov", "ss:(13)"] },
-   { ctx := "body", label := "230K", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "231", omitted := true, subs := [] },
-   { ctx := "body", label := "231A", omitted := true, subs := [] },
-   { ctx := "body", label := "231AA", omitted := true, subs := [] },
-   { ctx := "body", label := "231AB", omitted := false, subs := ["ss:(1)", "expl"] },
-   { ctx := "body", label := "231B", omitted := false, subs := ["ss:(1)", "prov", "ss:(1A)", "ss:(2)", "ss:(2A)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(6)", "ss:(7)", "scl:(i)", "scl:(ii)", "scl:(iii)"] },
-   { ctx := "body", label := "231C", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "233", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(2A)", "ss:(2B)", "ss:(3)", "expl"] },
-   { ctx := "body", label := "233A", omitted := true, subs := [] },
-   { ctx := "body", label := "233AA", omitted := true, subs := [] },
-   { ctx := "body", label := "234", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(2A)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "235", omitted := false, subs := ["prov", "ss:(2)", "expl", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "235A", omitted := true, subs := [] },
-   { ctx := "body", label := "236", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)"] },
-   { ctx := "body", label := "236A", omitted := false, subs := ["ss:(1)", "expl", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "236B", omitted := true, subs := [] },
-   { ctx := "body", label := "236C", omitted := false, subs := ["ss:(1)", "expl", "prov", "ss:(2)", "ss:(2A)", "ss:(4)", "cl:(a)", "scl:(i)", "scl:(ii)", "cl:(b)"] },
-   { ctx := "body", label := "236CB", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "236G", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "236H", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "236HA", omitted := true, subs := [] },
-   { ctx := "body", label := "236I", omitted := true, subs := [] },
-   { ctx := "body", label := "236K", omitted := false, subs := ["ss:(1)", "expl", "ss:(2)", "prov", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "236L", omitted := true, subs := [] },
-   { ctx := "body", label := "236M", omitted := true, subs := [] },
-   { ctx := "body", label := "236N", omitted := true, subs := [] },
-   { ctx := "body", label := "236O", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "236P", omitted := true, subs := [] },
-   { ctx := "body", label := "236Q", omitted := true, subs := [] },
-   { ctx := "body", label := "236S", omitted := true, subs := [] },
-   { ctx := "body", label := "236T", omitted := true, subs := [] },
-   { ctx := "body", label := "236V", omitted := true, subs := [] },
-   { ctx := "body", label := "236W", omitted := true, subs := [] },
-   { ctx := "body", label := "236Y", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "236Z", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "237", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "scl:(i)", "scl:(ii)", "cl:(ab)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(da)", "cl:(e)", "cl:(f)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "237A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "237B", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "237C", omitted := false, subs := [] },
-   { ctx := "body", label := "238", omitted := false, subs := ["ss:(3)"] },
-   { ctx := "body", label := "239", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)", "ss:(14)", "ss:(15)", "ss:(16)", "ss:(17)", "ss:(18)"] },
-   { ctx := "body", label := "239A", omitted := false, subs := [] },
-   { ctx := "body", label := "239B", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "body", label := "240", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "body", label := "241", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "242", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/6", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partI/divisionI/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/8", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionI/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionI/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionIIA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIA/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionIIA/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIA/2", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partI/divisionIIB", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIB/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIB/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIB/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIB/4", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partI/divisionIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIII/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIII/b", omitted := false, subs := ["cl:(ba)", "prov"] },
-   { ctx := "sch1", label := "partI/divisionIII/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIII/d", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIA/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIA/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIA/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIA/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIB", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIB/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIB/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIIIB/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIVA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIVA/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partI/divisionV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionV/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionV/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionVII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVII/8", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partI/divisionVII/i", omitted := false, subs := ["scl:(ii)", "prov", "expl"] },
-   { ctx := "sch1", label := "partI/divisionVIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionVIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIII/7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIIIA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionVIIIB", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partI/divisionIX/1", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch1", label := "partI/divisionIX/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/2", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch1", label := "partI/divisionIX/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/3", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch1", label := "partI/divisionIX/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/d", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/e", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/f", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/g", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partI/divisionIX/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII/3", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partII/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIIB", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionI", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionI/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionI/b", omitted := false, subs := ["cl:(ba)", "prov"] },
-   { ctx := "sch1", label := "partIII/divisionI/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionI/d", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIA/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIA/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIA/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIA/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIB", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIB/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIB/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIB/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIC", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIC/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIII/divisionII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/1A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/1A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/3A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partIII/divisionII/5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/i", omitted := false, subs := ["prov", "scl:(ii)"] },
-   { ctx := "sch1", label := "partIII/divisionII/6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/c", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionII/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partIII/divisionIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/1", omitted := false, subs := ["expl"] },
-   { ctx := "sch1", label := "partIII/divisionIII/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partIII/divisionIII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/i", omitted := false, subs := ["prov", "expl", "scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch1", label := "partIII/divisionIII/v", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)"] },
-   { ctx := "sch1", label := "partIII/divisionIII/3A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIII/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partIII/divisionIIIAA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIIIAB", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIV/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIV/3", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIII/divisionIVA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIVA/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIII/divisionIVA/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionIVA/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/a", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIII/divisionV/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/b", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionV/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIII/divisionVI", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionVI/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionVI/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIII/divisionVIA", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/1A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionIII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIV/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIV/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionIV/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch1", label := "partIV/divisionV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionV/a", omitted := false, subs := ["cl:(b)"] },
-   { ctx := "sch1", label := "partIV/divisionVII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/9", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partIV/divisionVII/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "prov"] },
-   { ctx := "sch1", label := "partIV/divisionVII/2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/9", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partIV/divisionVII/3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch1", label := "partIV/divisionVII/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionVIII", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partIV/divisionX", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXI", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXIV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXIV/1", omitted := false, subs := ["ss:(2)", "ss:(3)"] },
-   { ctx := "sch1", label := "partIV/divisionXIV/1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXIV/2", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "partIV/divisionXV", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXVIII", omitted := false, subs := [] },
-   { ctx := "sch1", label := "partIV/divisionXXVII", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/5A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/9", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch2", label := "partI/12", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/13", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)", "prov"] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/16", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/17", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/19", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/22", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/23", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/23A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/23C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/24", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/25", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/26", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/39A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/40", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/51", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/52", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/53A", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partI/v", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/55", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/56", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/1", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/d", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/57", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch2", label := "partI/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch2", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partI/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "cl:(xiv)", "expl"] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := ["cl:(xv)", "cl:(xvi)", "cl:(xvii)"] },
-   { ctx := "sch2", label := "partI/4", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partI/65A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/65B", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/66", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partI/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "cl:(xxix)", "scl:(xxx)", "cl:(xxxi)", "cl:(xxxv)", "cl:(xl)", "cl:(xli)", "cl:(xlii)", "cl:(xliv)", "cl:(xlv)", "cl:(xlvi)", "cl:(xlix)"] },
-   { ctx := "sch2", label := "partI/l", omitted := false, subs := ["cl:(li)", "cl:(lii)", "cl:(liii)", "cl:(liv)", "cl:(lv)", "cl:(lvi)", "cl:(lvii)"] },
-   { ctx := "sch2", label := "partI/75", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/78", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/79", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/98AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/99", omitted := false, subs := ["prov", "expl"] },
-   { ctx := "sch2", label := "partI/99A", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partI/99B", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partI/99C", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/103A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/103D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/105B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/105C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/107", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/107A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/114B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126", omitted := false, subs := ["ss:(126A)"] },
-   { ctx := "sch2", label := "partI/126AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126AB", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126AC", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126AD", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch2", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/126D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126E", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126EA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/126M", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/132", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/132AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/132C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/139", omitted := false, subs := ["cl:(a)", "prov"] },
-   { ctx := "sch2", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/140", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/140A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/142", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partI/145A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/147", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/149", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/i", omitted := false, subs := ["scl:(ii)", "expl"] },
-   { ctx := "sch2", label := "partI/150", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partI/151", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partI/153", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/5A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/78", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partII/5AA", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partII/5AB", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partII/5AC", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/9AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/9AB", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/9AD", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)"] },
-   { ctx := "sch2", label := "partII/18C", omitted := false, subs := ["prov", "expl"] },
-   { ctx := "sch2", label := "partII/24A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/24C", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partII/24CB", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partII/24D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/4", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/5", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/6", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/7", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/8", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/9", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/10", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/11", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/12", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/13", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/14", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/27", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/28C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/28D", omitted := false, subs := ["prov", "expl"] },
-   { ctx := "sch2", label := "partII/28E", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/28F", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partII/31", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/3A", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIII/4", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/9", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIII/9A", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIII/9B", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIII/17", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIII/18", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIII/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIII/19", omitted := false, subs := ["expl", "prov"] },
-   { ctx := "sch2", label := "partIV", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/1A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/4A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/5", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["prov", "scl:(ii)", "scl:(iii)"] },
-   { ctx := "sch2", label := "partIV/9AA", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/11A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "prov", "expl", "scl:(iii)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "prov", "scl:(vii)", "scl:(viii)", "cl:(xi)", "cl:(xii)", "cl:(xiv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(xx)", "cl:(xxi)", "cl:(xxii)", "cl:(xxiv)", "cl:(xxv)", "cl:(xxvi)", "scl:(xxx)", "cl:(xxxi)", "cl:(xxxv)", "cl:(xl)", "cl:(xli)", "ss:(126E)", "cl:(xliv)", "cl:(xlv)", "cl:(xlvi)"] },
-   { ctx := "sch2", label := "partIV/11B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/11C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/11D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/11E", omitted := false, subs := ["ss:(12)"] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12BA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12E", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "prov"] },
-   { ctx := "sch2", label := "partIV/12H", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12I", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12K", omitted := false, subs := ["cl:(a)"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12L", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12M", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12N", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/5", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/7", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/13", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/14", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/15", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/17", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/19", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/21", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/23", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/40", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/41", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/51", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/52", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/53", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/54", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/55", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/56", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/61", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/62", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/63", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/64", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/69", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/75", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/78", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/80", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/85", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/86", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/87", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/96", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/103", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/110", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/111", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/113", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/114", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/115", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/116", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/117", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/119", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/120", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/122", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/14", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/45", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/49", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/52", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/68", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/75", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/82", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/84", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/91", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/93", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/107", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12O", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/12P", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/16", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/19", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/36A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/36B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/36C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/36D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/36E", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38AAA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/38D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/42", omitted := false, subs := ["ss:(3)"] },
-   { ctx := "sch2", label := "partIV/43A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43D", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/43E", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43F", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43G", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/43H", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/45", omitted := false, subs := ["ss:(1)", "prov"] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/45A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partIV/1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/45B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/46", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/46AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)", "prov"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)"] },
-   { ctx := "sch2", label := "partIV/x", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/47A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/47B", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partIV/47C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/47D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/56", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["cl:(ia)", "scl:(ii)", "scl:(iii)", "cl:(iiia)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)"] },
-   { ctx := "sch2", label := "partIV/x", omitted := false, subs := ["cl:(xi)", "cl:(xii)", "cl:(xiii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(xx)"] },
-   { ctx := "sch2", label := "partIV/56F", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/59", omitted := false, subs := ["scl:(ii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60C", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60D", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60DA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/60E", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/62", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/65", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/66", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/d", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/e", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/67", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/67A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/68", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/69", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/70", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/71", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/72", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/72AA", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/73", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/74", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/75", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/77", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/78", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch2", label := "partIV/79A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/91", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)"] },
-   { ctx := "sch2", label := "partIV/x", omitted := false, subs := ["cl:(xi)", "cl:(xii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(ii)"] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(iii)"] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := ["scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)"] },
-   { ctx := "sch2", label := "partIV/x", omitted := false, subs := ["cl:(xi)", "cl:(xii)", "cl:(xiii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)"] },
-   { ctx := "sch2", label := "partIV/v", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch2", label := "partIV/92", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/93", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/95", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/95A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/96", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/97", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/97A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/98", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/99", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/102", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/102A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/103", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/104", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/104A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/104B", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/105A", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/107", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/108", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/109A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/110", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/111", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/111A", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/111AB", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/111AC", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/113", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/114", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/114A", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/a", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/b", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/c", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/d", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/e", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/115", omitted := false, subs := ["expl"] },
-   { ctx := "sch2", label := "partIV/116", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/118", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/119", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/120", omitted := false, subs := ["prov"] },
-   { ctx := "sch2", label := "partIV/121", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/122", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/123", omitted := false, subs := [] },
-   { ctx := "sch2", label := "partIV/124", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch3", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch4", label := "1", omitted := false, subs := [] },
-   { ctx := "sch4", label := "2", omitted := false, subs := [] },
-   { ctx := "sch4", label := "3", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)"] },
-   { ctx := "sch4", label := "5", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "sch4", label := "6", omitted := false, subs := [] },
-   { ctx := "sch4", label := "6B", omitted := false, subs := ["ss:(6C)"] },
-   { ctx := "sch4", label := "6D", omitted := false, subs := [] },
-   { ctx := "sch4", label := "6DA", omitted := false, subs := [] },
-   { ctx := "sch4", label := "6E", omitted := false, subs := [] },
-   { ctx := "sch4", label := "7", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/1", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/6", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/7", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/8", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(4A)", "prov"] },
-   { ctx := "sch5", label := "partI/4A", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4AA", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4AB", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4AC", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/6", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/1", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/4", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/6", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/7", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partI/8", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/2", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "sch5", label := "partII/2A", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/3", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "sch5", label := "partII/5", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/6", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch5", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/1", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/4", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/a", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/b", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/c", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/i", omitted := false, subs := ["scl:(ii)"] },
-   { ctx := "sch6", label := "partI/d", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/e", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/f", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/g", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/i", omitted := false, subs := ["scl:(ii)", "scl:(iii)"] },
-   { ctx := "sch6", label := "partI/h", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/4", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/6", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/7", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/h", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/4", omitted := false, subs := ["prov"] },
-   { ctx := "sch6", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/8", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/9", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/10", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/11", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/12", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/13", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/e", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/f", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/14", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/e", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/f", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/g", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/h", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partI/15", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/1", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/3", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/4", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/5", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/6", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/7", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/8", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/9", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/10", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/11", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/e", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/f", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/g", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partII/12", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/1", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/3", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/4", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/5", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/6", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/7", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/8", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/9", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/3", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/10", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch6", label := "partIII/a", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/b", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/c", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/d", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/e", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/f", omitted := false, subs := [] },
-   { ctx := "sch6", label := "partIII/11", omitted := false, subs := [] },
-   { ctx := "sch7", label := "1", omitted := false, subs := ["cl:(a)", "cl:(aa)", "scl:(i)", "scl:(ii)", "cl:(b)", "cl:(ba)", "prov", "expl", "cl:(c)", "scl:(iii)", "scl:(iv)", "scl:(v)", "cl:(d)", "cl:(da)", "cl:(e)", "cl:(f)", "cl:(fa)", "cl:(g)", "cl:(h)"] },
-   { ctx := "sch7", label := "2", omitted := false, subs := ["scl:(i)", "scl:(ii)", "scl:(iii)"] },
-   { ctx := "sch7", label := "3", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "sch7", label := "3A", omitted := false, subs := ["expl"] },
-   { ctx := "sch7", label := "4", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "scl:(i)", "scl:(ii)"] },
-   { ctx := "sch7", label := "5", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)"] },
-   { ctx := "sch7", label := "6", omitted := false, subs := [] },
-   { ctx := "sch7", label := "6C", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(6A)", "scl:(i)", "scl:(ii)", "expl", "prov"] },
-   { ctx := "sch7", label := "7A", omitted := false, subs := ["ss:(7B)", "ss:(7C)", "prov", "expl"] },
-   { ctx := "sch7", label := "7D", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "sch7", label := "7E", omitted := false, subs := ["prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "sch7", label := "7F", omitted := false, subs := ["ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(1)"] },
-   { ctx := "sch7", label := "8", omitted := false, subs := ["ss:(1)", "ss:(1A)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "sch7", label := "8A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov"] },
-   { ctx := "sch7", label := "9", omitted := false, subs := [] },
-   { ctx := "sch7", label := "10", omitted := false, subs := [] },
-   { ctx := "sch8", label := "1", omitted := false, subs := ["ss:(1)", "ss:(1A)", "prov", "ss:(1B)", "ss:(2)", "ss:(3)", "ss:(3A)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "sch8", label := "2", omitted := false, subs := ["ss:(1)", "prov", "cl:(a)", "cl:(b)", "ss:(2)", "cl:(c)", "ss:(3)"] },
-   { ctx := "sch8", label := "3", omitted := false, subs := [] }]
-def instr_334_sections_3 : List Section :=
-  [{ ctx := "sch8", label := "4", omitted := false, subs := [] },
-   { ctx := "sch8", label := "4A", omitted := false, subs := [] },
-   { ctx := "sch8", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "sch8", label := "7", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/1", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/2", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/3", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/b", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/4", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch9", label := "partI/5", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/1", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/2", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/c", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/3", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/4", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/b", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/5", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partII/6", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/1", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/3", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/4", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/5", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/1", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/6", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/7", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/8", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/9", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/10", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/11", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/b", omitted := false, subs := ["expl"] },
-   { ctx := "sch9", label := "partIII/12", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/13", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/14", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/15", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/a", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/b", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/3", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/16", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/17", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/1", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/2", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/3", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/4", omitted := false, subs := [] },
-   { ctx := "sch9", label := "partIII/5", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch9", label := "partIII/6", omitted := false, subs := [] },
-   { ctx := "sch10", label := "1", omitted := false, subs := ["prov", "ss:(1)"] },
-   { ctx := "sch10", label := "2", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)", "prov"] },
-   { ctx := "sch10", label := "3", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov"] },
-   { ctx := "sch10", label := "4", omitted := false, subs := ["ss:(2)", "ss:(3)"] },
-   { ctx := "sch10", label := "5", omitted := false, subs := [] },
-   { ctx := "sch10", label := "6", omitted := false, subs := ["cl:(b)"] },
-   { ctx := "sch10", label := "7", omitted := false, subs := [] },
-   { ctx := "sch10", label := "8", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)"] },
-   { ctx := "sch10", label := "9", omitted := false, subs := [] },
-   { ctx := "sch10", label := "10", omitted := false, subs := ["cl:(a)", "cl:(aa)", "cl:(b)", "ss:(2A)", "cl:(ba)", "cl:(bb)", "cl:(c)", "cl:(ca)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(ga)", "cl:(h)", "cl:(ha)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(m)", "cl:(n)", "cl:(o)", "cl:(p)", "cl:(q)", "cl:(r)", "cl:(s)", "cl:(t)", "cl:(y)"] },
-   { ctx := "sch11", label := "1", omitted := false, subs := [] },
-   { ctx := "sch11", label := "2", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(b)", "prov"] },
-   { ctx := "sch11", label := "3", omitted := false, subs := ["ss:(1)", "cl:(a)", "prov", "cl:(b)", "ss:(2)"] },
-   { ctx := "sch11", label := "4", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "sch11", label := "5", omitted := false, subs := [] },
-   { ctx := "sch11", label := "6", omitted := false, subs := ["prov"] },
-   { ctx := "sch11", label := "7", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "sch11", label := "8", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "sch11", label := "9", omitted := false, subs := ["ss:(1)", "cl:(a)", "scl:(i)", "cl:(b)", "scl:(ii)", "cl:(c)", "cl:(d)", "prov", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "cl:(j)", "cl:(k)", "ss:(2)", "def:area", "def:building", "def:commercial building", "def:commencement of project", "def:completion of project", "def:NAPHDA", "def:NESPAK", "def:residential building", "def:unit"] },
-   { ctx := "sch11", label := "10", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov"] },
-   { ctx := "sch12", label := "partI", omitted := false, subs := [] },
-   { ctx := "sch12", label := "partI/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch12", label := "partII", omitted := false, subs := [] },
-   { ctx := "sch12", label := "partII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch12", label := "partIII", omitted := false, subs := [] },
-   { ctx := "sch12", label := "partIII/1", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch13", label := "1", omitted := false, subs := [] },
-   { ctx := "sch13", label := "2", omitted := false, subs := [] },
-   { ctx := "sch13", label := "3", omitted := false, subs := [] },
-   { ctx := "sch13", label := "4", omitted := false, subs := [] },
-   { ctx := "sch13", label := "5", omitted := false, subs := [] },
-   { ctx := "sch13", label := "6", omitted := false, subs := [] },
-   { ctx := "sch13", label := "7", omitted := false, subs := [] },
-   { ctx := "sch13", label := "8", omitted := false, subs := [] },
-   { ctx := "sch13", label := "9", omitted := false, subs := [] },
-   { ctx := "sch13", label := "10", omitted := false, subs := [] },
-   { ctx := "sch13", label := "11", omitted := false, subs := [] },
-   { ctx := "sch13", label := "12", omitted := false, subs := [] },
-   { ctx := "sch13", label := "13", omitted := false, subs := [] },
-   { ctx := "sch13", label := "14", omitted := false, subs := [] },
-   { ctx := "sch13", label := "15", omitted := false, subs := [] },
-   { ctx := "sch13", label := "16", omitted := false, subs := [] },
-   { ctx := "sch13", label := "17", omitted := false, subs := [] },
-   { ctx := "sch13", label := "18", omitted := false, subs := [] },
-   { ctx := "sch13", label := "19", omitted := false, subs := [] },
-   { ctx := "sch13", label := "20", omitted := false, subs := [] },
-   { ctx := "sch13", label := "21", omitted := false, subs := [] },
-   { ctx := "sch13", label := "22", omitted := false, subs := [] },
-   { ctx := "sch13", label := "23", omitted := false, subs := [] },
-   { ctx := "sch13", label := "24", omitted := false, subs := [] },
-   { ctx := "sch13", label := "25", omitted := false, subs := [] },
-   { ctx := "sch13", label := "26", omitted := false, subs := [] },
-   { ctx := "sch13", label := "27", omitted := false, subs := [] },
-   { ctx := "sch13", label := "28", omitted := false, subs := [] },
-   { ctx := "sch13", label := "29", omitted := false, subs := [] },
-   { ctx := "sch13", label := "30", omitted := false, subs := [] },
-   { ctx := "sch13", label := "31", omitted := false, subs := [] },
-   { ctx := "sch13", label := "32", omitted := false, subs := [] },
-   { ctx := "sch13", label := "33", omitted := false, subs := [] },
-   { ctx := "sch13", label := "34", omitted := false, subs := [] },
-   { ctx := "sch13", label := "35", omitted := false, subs := [] },
-   { ctx := "sch13", label := "36", omitted := false, subs := [] },
-   { ctx := "sch13", label := "37", omitted := false, subs := [] },
-   { ctx := "sch13", label := "38", omitted := false, subs := [] },
-   { ctx := "sch13", label := "39", omitted := false, subs := [] },
-   { ctx := "sch13", label := "40", omitted := false, subs := [] },
-   { ctx := "sch13", label := "41", omitted := false, subs := [] },
-   { ctx := "sch13", label := "42", omitted := false, subs := [] },
-   { ctx := "sch13", label := "43", omitted := false, subs := [] },
-   { ctx := "sch13", label := "44", omitted := false, subs := [] },
-   { ctx := "sch13", label := "45", omitted := false, subs := [] },
-   { ctx := "sch13", label := "46", omitted := false, subs := [] },
-   { ctx := "sch13", label := "47", omitted := false, subs := [] },
-   { ctx := "sch13", label := "48", omitted := false, subs := [] },
-   { ctx := "sch13", label := "49", omitted := false, subs := [] },
-   { ctx := "sch13", label := "50", omitted := false, subs := [] },
-   { ctx := "sch13", label := "51", omitted := false, subs := [] },
-   { ctx := "sch13", label := "52", omitted := false, subs := [] },
-   { ctx := "sch13", label := "53", omitted := false, subs := [] },
-   { ctx := "sch13", label := "54", omitted := false, subs := [] },
-   { ctx := "sch13", label := "55", omitted := false, subs := [] },
-   { ctx := "sch13", label := "56", omitted := false, subs := [] },
-   { ctx := "sch13", label := "57", omitted := false, subs := [] },
-   { ctx := "sch13", label := "58", omitted := false, subs := [] },
-   { ctx := "sch13", label := "59", omitted := false, subs := [] },
-   { ctx := "sch13", label := "60", omitted := false, subs := [] },
-   { ctx := "sch13", label := "61", omitted := false, subs := [] },
-   { ctx := "sch13", label := "62", omitted := false, subs := [] },
-   { ctx := "sch13", label := "63", omitted := false, subs := [] },
-   { ctx := "sch13", label := "64", omitted := false, subs := [] },
-   { ctx := "sch13", label := "65", omitted := false, subs := ["prov"] },
-   { ctx := "sch14", label := "1", omitted := false, subs := [] },
-   { ctx := "sch14", label := "2", omitted := false, subs := [] },
-   { ctx := "sch14", label := "3", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch14", label := "1", omitted := false, subs := [] },
-   { ctx := "sch14", label := "2", omitted := false, subs := [] },
-   { ctx := "sch14", label := "4", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "sch14", label := "1", omitted := false, subs := [] },
-   { ctx := "sch14", label := "2", omitted := false, subs := ["ss:(2)", "ss:(3)"] },
-   { ctx := "sch14", label := "5", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "sch14", label := "6", omitted := false, subs := [] },
-   { ctx := "sch14", label := "7", omitted := false, subs := [] },
-   { ctx := "sch14", label := "8", omitted := false, subs := [] },
-   { ctx := "sch14", label := "9", omitted := false, subs := ["ss:(1)"] }]
-def instr_334_sections : List Section :=
-  instr_334_sections_0 ++ (instr_334_sections_1 ++ (instr_334_sections_2 ++ (instr_334_sections_3)))
-def instr_334_defs : List String :=
-  ["active taxpayer' list", "algorithmic settlement mechanism", "amalgamation", "Appellate Tribunal", "approved gratuity fund", "Approved Annuity Plan", "Approved Income Payment Plan", "Approved Pension Fund", "Approved Employment Pension or Annuity Scheme", "Approved Occupational Savings Scheme", "approved superannuation fund", "assessment", "assessment year", "asset management company", "assets move", "association of persons", "banking company", "beneficial owner", "Board", "bonus shares", "business", "business bank account", "capital asset", "charitable purpose", "Chief Commissioner", "company", "Commissioner", "consumer goods", "Contribution to an Approved Pension Fund", "co-operative society", "debt", "deductible allowance", "depreciable asset", "Developmental REIT Scheme", "digital means", "digitally delivered services", "distributor", "dividend", "e-commerce", "electronic record", "electronic resource", "electronically readable format", "telecommunication system", "employee", "employer", "employment", "fair market value", "fee for offshore digital services", "FBR Refund Settlement Company Limited", "fee for technical services", "financial institution", "finance society", "firm", "foreign-source income", "greenfield industrial undertaking", "House Building Finance Corporation", "income", "income year", "Individual Pension Account", "Industrial undertaking", "intangible", "integrated enterprise", "investment company", "Iris", "leasing company", "liaison office", "minor child", "modaraba", "modaraba certificate", "Mutual Fund", "National faceless center", "NCCPL", "non-banking finance company", "non-profit organization", "non-resident person", "non-resident taxpayer", "Officer of Inland Revenue", "offshore evader", "offshore enabler", "online marketplace", "Originator", "Pakistan-source income", "Pension Fund Manager", "cohesive business operation", "person", "PMEX", "PRAL", "pre-commencement expenditure", "prescribed", "private company", "public company", "REIT Scheme", "Rental REIT Scheme", "recognised provident fund", "rent", "repealed Ordinance", "resident company", "resident individual", "resident person", "resident taxpayer", "salary", "Schedule", "securitization", "small and medium enterprise", "Small Company", "Special Judge", "specified jurisdiction", "speculation business", "stock fund", "stock-in-trade", "startup", "SWAPS agent", "tax", "taxable income", "taxpayer", "tax invoice", "tax treaty", "tax year", "total income", "trust", "turnover", "underlying ownership", "units", "unit trust", "unspecified jurisdiction", "whistleblower", "area", "building", "commercial building", "commencement of project", "completion of project", "NAPHDA", "NESPAK", "residential building", "unit"]
-def instr_334_internalRefs_0 : List (String × String × Nat) :=
-  [("body:2", "181A", 288), ("body:2", "134B", 213), ("body:2", "130", 206), ("body:2", "80", 120), ("body:2", "143", 224), ("body:2", "172", 274), ("body:2", "172", 274), ("body:2", "181", 287), ("body:2", "37", 52), ("body:2", "208", 338), ("body:2", "80", 120), ("body:2", "208", 338), ("body:2", "208", 338), ("body:2", "111", 171), ("body:2", "22", 34), ("body:2", "75", 114), ("body:2", "63", 91), ("body:2", "68", 107), ("body:2", "80", 120), ("body:2", "101", 156), ("body:2", "148", 234), ("body:2", "234", 396), ("body:2", "236Z", 420), ("body:2", "24", 38), ("body:2", "227D", 371), ("body:2", "81", 121), ("body:2", "101", 156), ("body:2", "80", 120), ("body:2", "25", 39), ("body:2", "15", 27), ("body:2", "16", 29), ("body:2", "12", 24), ("body:2", "203", 322), ("body:2", "19", 31), ("body:2", "35", 50), ("body:2", "9", 21), ("body:2", "107", 164), ("body:2", "74", 113), ("body:2", "74", 113), ("body:2", "10", 22), ("body:2", "80", 120), ("body:2", "113", 173), ("body:2", "98", 140), ("body:2", "80", 120), ("body:2", "227B", 368), ("body:4", "103", 159), ("body:4", "8", 20), ("body:4", "169", 269), ("body:4B", "2", 1), ("body:4B", "137", 216), ("body:4C", "2", 1), ("body:4C", "137", 216), ("body:4C", "147", 232), ("body:5", "2", 1), ("body:5A", "118", 184), ("body:6A", "154", 246), ("body:6A", "154A", 247), ("body:6A", "8", 20), ("body:7B", "151", 238), ("body:7F", "9", 21), ("body:8", "143", 224), ("body:8", "144", 225), ("body:12", "14", 26), ("body:13", "12", 24), ("body:13", "12", 24), ("body:15A", "21", 33), ("body:18", "5A", 8), ("body:18", "5AA", 9), ("body:18", "6", 10), ("body:18", "7", 12), ("body:18", "7A", 13), ("body:19", "58", 78), ("body:20", "22", 34), ("body:20", "23", 35), ("body:20", "24", 38), ("body:20", "25", 39), ("body:21", "161", 256), ("body:21", "162", 257), ("body:21", "149", 235), ("body:21", "114A", 177), ("body:22", "23", 35), ("body:22", "23", 35), ("body:22", "23", 35), ("body:22", "23", 35), ("body:23", "76", 116), ("body:23B", "23", 35), ("body:23B", "23", 35), ("body:24", "77", 117), ("body:25", "22", 34), ("body:25", "24", 38), ("body:37", "21", 33), ("body:37", "22", 34), ("body:37", "24", 38), ("body:37", "38", 54), ("body:37", "68", 107), ("body:37", "101A", 157), ("body:37", "161", 256), ("body:37", "162", 257), ("body:37", "182", 294), ("body:37", "191", 304), ("body:37", "205", 333), ("body:37A", "37", 52), ("body:38", "37", 52), ("body:39", "85", 125), ("body:39", "2", 1), ("body:40", "22", 34), ("body:40", "23", 35), ("body:40", "21", 33), ("body:53A", "113", 173), ("body:56", "58", 78), ("body:56", "59", 79), ("body:56", "11", 23), ("body:56A", "56", 74), ("body:56A", "57", 76), ("body:57", "58", 78), ("body:57", "56", 74), ("body:57", "22", 34), ("body:57", "23", 35), ("body:57", "22", 34), ("body:57", "23", 35), ("body:57A", "57", 76), ("body:59A", "56", 74), ("body:59A", "57", 76), ("body:59A", "58", 78), ("body:59A", "59", 79), ("body:59A", "57", 76), ("body:59A", "22", 34), ("body:59A", "22", 34), ("body:59A", "23", 35), ("body:59A", "24", 38), ("body:59A", "25", 39), ("body:59A", "57", 76), ("body:59A", "56", 74), ("body:59A", "58", 78), ("body:59B", "57", 76), ("body:60D", "149", 235), ("body:61", "100C", 153), ("body:61", "2", 1), ("body:63", "2", 1), ("body:63A", "15A", 28), ("body:65", "92", 133), ("body:65", "61", 88), ("body:65", "62", 1397), ("body:65", "63", 91), ("body:65", "64", 1399), ("body:65", "92", 133), ("body:65", "61", 88), ("body:65", "62", 1397), ("body:65", "63", 91), ("body:65", "64", 1399), ("body:65", "92", 133), ("body:65", "4", 3), ("body:65", "4", 3), ("body:65", "92", 133), ("body:65", "65B", 99), ("body:65", "65D", 101), ("body:65", "65E", 102), ("body:65", "169", 269), ("body:65", "113", 173), ("body:65B", "65E", 102), ("body:65F", "2", 1), ("body:65G", "2", 1), ("body:67", "4", 3), ("body:68", "37", 52), ("body:68", "111", 171), ("body:75A", "68", 107), ("body:75A", "22", 34), ("body:75A", "23", 35), ("body:75A", "24", 38), ("body:75A", "25", 39), ("body:75A", "76", 116), ("body:76", "75", 114), ("body:76", "68", 107), ("body:77", "75", 114), ("body:79", "85", 125), ("body:80", "2", 1), ("body:88", "92", 133), ("body:88", "92", 133), ("body:88", "92", 133), ("body:94", "5", 7), ("body:95", "35", 50), ("body:95", "22", 34), ("body:95", "23", 35), ("body:95", "24", 38), ("body:95", "22", 34), ("body:95", "23", 35), ("body:95", "24", 38), ("body:96", "35", 50), ("body:96", "92", 133), ("body:96", "22", 34), ("body:96", "23", 35), ("body:96", "24", 38), ("body:96", "22", 34), ("body:96", "23", 35), ("body:96", "24", 38), ("body:97", "35", 50), ("body:97", "22", 34), ("body:97", "23", 35), ("body:97", "24", 38), ("body:97", "22", 34)]
-def instr_334_internalRefs_1 : List (String × String × Nat) :=
-  [("body:97", "23", 35), ("body:97", "24", 38), ("body:97A", "35", 50), ("body:97A", "22", 34), ("body:97A", "23", 35), ("body:97A", "24", 38), ("body:97A", "22", 34), ("body:97A", "23", 35), ("body:97A", "24", 38), ("body:98", "92", 133), ("body:98B", "117", 183), ("body:99A", "235", 397), ("body:99A", "235", 397), ("body:99A", "100BA", 152), ("body:100A", "2", 1), ("body:100B", "4C", 6), ("body:100B", "37A", 53), ("body:100B", "37A", 53), ("body:100BA", "118", 184), ("body:100BA", "119", 185), ("body:100BA", "214A", 347), ("body:100C", "2", 1), ("body:100C", "2", 1), ("body:100D", "236A", 400), ("body:100D", "236K", 408), ("body:100D", "113", 173), ("body:100D", "113C", 175), ("body:100D", "111", 171), ("body:100D", "111", 171), ("body:100D", "68", 107), ("body:100E", "2", 1), ("body:101", "5A", 8), ("body:101", "5AA", 9), ("body:101", "6", 10), ("body:101", "7", 12), ("body:101", "7A", 13), ("body:101", "2", 1), ("body:101A", "68", 107), ("body:101A", "22", 34), ("body:101A", "37", 52), ("body:101A", "37A", 53), ("body:103", "4", 3), ("body:103", "4", 3), ("body:103", "67", 106), ("body:104", "67", 106), ("body:106A", "108", 165), ("body:106A", "109", 168), ("body:106A", "106", 162), ("body:106A", "106", 162), ("body:106A", "106", 162), ("body:107", "216", 353), ("body:107", "109", 168), ("body:108A", "122", 190), ("body:109", "2", 1), ("body:109", "107", 164), ("body:109A", "103", 159), ("body:109A", "103", 159), ("body:113", "169", 269), ("body:113", "4B", 5), ("body:113C", "113", 173), ("body:113C", "65D", 101), ("body:113C", "64B", 94), ("body:114", "2", 1), ("body:114", "116A", 182), ("body:114", "172", 274), ("body:114", "116", 181), ("body:114", "116A", 182), ("body:114", "121", 189), ("body:114", "122", 190), ("body:114", "122A", 191), ("body:114", "120", 186), ("body:114", "177", 283), ("body:114", "122", 190), ("body:114", "122", 190), ("body:114A", "181", 287), ("body:114B", "114", 176), ("body:114B", "114", 176), ("body:114C", "111", 171), ("body:115", "114", 176), ("body:116", "122", 190), ("body:117", "120", 186), ("body:118", "114", 176), ("body:118", "116", 181), ("body:118", "114", 176), ("body:118", "116", 181), ("body:118", "116", 181), ("body:118", "117", 183), ("body:119", "114", 176), ("body:119", "117", 183), ("body:119", "116", 181), ("body:119", "205", 333), ("body:119", "137", 216), ("body:120", "114", 176), ("body:120", "177", 283), ("body:120", "114", 176), ("body:120", "114", 176), ("body:120", "182A", 295), ("body:120B", "216", 353), ("body:121", "114", 176), ("body:121", "117", 183), ("body:121", "143", 224), ("body:121", "144", 225), ("body:121", "116", 181), ("body:121", "177", 283), ("body:121", "177", 283), ("body:121", "174", 276), ("body:121", "114", 176), ("body:121", "114", 176), ("body:122D", "122", 190), ("body:122D", "122", 190), ("body:122E", "177", 283), ("body:122E", "214C", 349), ("body:122E", "111", 171), ("body:122E", "221", 359), ("body:122E", "177", 283), ("body:122E", "176", 282), ("body:122E", "227E", 372), ("body:123", "121", 189), ("body:123", "121", 189), ("body:123", "122", 190), ("body:124", "129", 204), ("body:124", "132", 208), ("body:127", "120", 186), ("body:127", "121", 189), ("body:127", "122", 190), ("body:127", "143", 224), ("body:127", "144", 225), ("body:127", "161", 256), ("body:127", "172", 274), ("body:127", "221", 359), ("body:127", "137", 216), ("body:129", "127", 202), ("body:129", "122", 190), ("body:129A", "127", 202), ("body:129A", "127", 202), ("body:129A", "128", 203), ("body:129A", "129", 204), ("body:130", "237", 421), ("body:131", "127", 202), ("body:131", "130", 206), ("body:132", "134A", 212), ("body:132", "122", 190), ("body:132", "133", 209), ("body:133A", "133", 209), ("body:134B", "121", 189), ("body:134B", "122", 190), ("body:134B", "122E", 195), ("body:134B", "114", 176), ("body:134B", "111", 171), ("body:134B", "177", 283), ("body:134B", "122", 190), ("body:137", "147", 232), ("body:137", "147", 232), ("body:137", "205", 333), ("body:140", "127", 202), ("body:140", "160", 255), ("body:140", "161", 256), ("body:140", "162", 257), ("body:140", "163", 258), ("body:143", "2", 1), ("body:143", "7", 12), ("body:143", "7", 12), ("body:143", "7", 12), ("body:143", "7", 12), ("body:144", "7", 12), ("body:144", "7", 12), ("body:146A", "138A", 218), ("body:146A", "138A", 218), ("body:146B", "237", 421), ("body:146C", "138", 217), ("body:146C", "138A", 218), ("body:146C", "138B", 219), ("body:146C", "139", 220), ("body:146C", "140", 221), ("body:146C", "141", 222), ("body:146C", "142", 223), ("body:146C", "143", 224), ("body:146C", "144", 225), ("body:146C", "145", 226), ("body:146C", "146", 227), ("body:146C", "146A", 228), ("body:146C", "146B", 229), ("body:147", "168", 268), ("body:147", "168", 268), ("body:147", "113", 173), ("body:147", "113C", 175), ("body:147", "4", 3), ("body:147", "4", 3), ("body:147", "170", 270), ("body:147A", "147", 232), ("body:147A", "4", 3), ("body:147A", "4", 3), ("body:147A", "170", 270), ("body:148", "153", 243), ("body:149", "4AB", 4), ("body:149", "61", 88), ("body:149", "4AB", 4), ("body:151", "80", 120), ("body:151", "152", 241), ("body:151", "7B", 14)]
-def instr_334_internalRefs_2 : List (String × String × Nat) :=
-  [("body:152", "6", 10), ("body:152", "6", 10), ("body:152", "148", 234), ("body:152", "149", 235), ("body:152", "150", 236), ("body:152", "172", 274), ("body:152", "2", 1), ("body:152", "153", 243), ("body:153", "148", 234), ("body:154A", "114", 176), ("body:155", "16", 29), ("body:158", "151", 238), ("body:159", "151", 238), ("body:159", "37", 52), ("body:159", "236C", 402), ("body:159", "116", 181), ("body:159", "2", 1), ("body:165", "165A", 262), ("body:165", "149", 235), ("body:165A", "216", 353), ("body:165C", "165", 261), ("body:168", "92", 133), ("body:168", "152", 241), ("body:168", "152A", 242), ("body:168", "154A", 247), ("body:168", "156", 250), ("body:168", "156A", 251), ("body:168", "236Z", 420), ("body:168", "4", 3), ("body:168", "4", 3), ("body:168", "170", 270), ("body:169", "152", 241), ("body:169", "152A", 242), ("body:169", "154A", 247), ("body:169", "154B", 248), ("body:169", "156", 250), ("body:169", "156A", 251), ("body:169", "236Z", 420), ("body:169", "162", 257), ("body:169", "5", 7), ("body:169", "6", 10), ("body:169", "120", 186), ("body:169", "120", 186), ("body:170", "2", 1), ("body:170A", "170", 270), ("body:171", "170", 270), ("body:171", "120", 186), ("body:171A", "170", 270), ("body:171A", "171", 272), ("body:174", "111", 171), ("body:175A", "216", 353), ("body:175AA", "216", 353), ("body:175B", "122", 190), ("body:175B", "122", 190), ("body:176", "177", 283), ("body:177", "122", 190), ("body:177", "122", 190), ("body:177", "175", 277), ("body:177", "176", 282), ("body:177", "174", 276), ("body:177", "121", 189), ("body:177", "214C", 349), ("body:177", "214C", 349), ("body:177", "175", 277), ("body:177", "176", 282), ("body:177", "174", 276), ("body:177", "121", 189), ("body:179", "174", 276), ("body:179", "175", 277), ("body:179", "176", 282), ("body:181AA", "181", 287), ("body:182A", "114", 176), ("body:182A", "118", 184), ("body:182A", "214A", 347), ("body:182A", "119", 185), ("body:182A", "171", 272), ("body:191", "114", 176), ("body:191", "116", 181), ("body:191", "147", 232), ("body:191", "165", 261), ("body:191", "140", 221), ("body:191", "176", 282), ("body:191", "141", 222), ("body:191", "175", 277), ("body:191B", "99B", 146), ("body:192A", "111", 171), ("body:195", "182", 294), ("body:195A", "116A", 182), ("body:195A", "116A", 182), ("body:198", "107", 164), ("body:198", "216", 353), ("body:203", "203B", 324), ("body:203B", "177", 283), ("body:203B", "214C", 349), ("body:203B", "121", 189), ("body:203B", "122", 190), ("body:203C", "203B", 324), ("body:203C", "203B", 324), ("body:205", "147", 232), ("body:205", "140", 221), ("body:205", "141", 222), ("body:205", "129", 204), ("body:205", "137", 216), ("body:205", "147", 232), ("body:205", "147", 232), ("body:205", "160", 255), ("body:205", "129", 204), ("body:205", "137", 216), ("body:205", "131", 207), ("body:205", "161", 256), ("body:205A", "205", 333), ("body:207", "222", 360), ("body:209B", "209", 339), ("body:209B", "209", 339), ("body:209B", "209", 339), ("body:209B", "209", 339), ("body:209B", "210", 342), ("body:210", "122", 190), ("body:210", "161", 256), ("body:210", "177", 283), ("body:210", "177", 283), ("body:211", "210", 342), ("body:211", "177", 283), ("body:214A", "207", 337), ("body:214C", "177", 283), ("body:214C", "177", 283), ("body:214C", "177", 283), ("body:214E", "214D", 350), ("body:214E", "214D", 350), ("body:214E", "214D", 350), ("body:214E", "122", 190), ("body:214E", "182", 294), ("body:214E", "169", 269), ("body:214E", "5", 7), ("body:214E", "5AA", 9), ("body:214E", "6", 10), ("body:214E", "7", 12), ("body:214E", "7A", 13), ("body:214E", "7B", 14), ("body:214E", "214D", 350), ("body:214E", "177", 283), ("body:214E", "214C", 349), ("body:214E", "214D", 350), ("body:215", "210", 342), ("body:216", "207", 337), ("body:216", "165", 261), ("body:216", "107", 164), ("body:218", "117", 183), ("body:223", "176", 282), ("body:223", "172", 274), ("body:227D", "207", 337), ("body:228A", "207", 337), ("body:230", "207", 337), ("body:230D", "207", 337), ("body:230D", "177", 283), ("body:230D", "177", 283), ("body:230D", "177", 283), ("body:230D", "214C", 349), ("body:230D", "122", 190), ("body:230F", "111", 171), ("body:230F", "37", 52), ("body:230F", "68", 107), ("body:230G", "207", 337), ("body:230H", "207", 337), ("body:230I", "207", 337), ("body:230J", "216", 353), ("body:230K", "207", 337)]
-def instr_334_internalRefs_3 : List (String × String × Nat) :=
-  [("body:230K", "207", 337), ("body:230K", "208", 338), ("body:230K", "207", 337), ("body:230K", "208", 338), ("body:231B", "148", 234), ("body:233", "153", 243), ("body:233", "153", 243), ("body:234", "231B", 391), ("body:235", "147", 232), ("body:236A", "80", 120), ("body:236A", "147", 232), ("body:236A", "98B", 142), ("body:236A", "145", 226), ("body:236C", "37", 52), ("body:236C", "7E", 1244), ("body:238", "1", 0), ("body:239", "151", 238), ("body:239", "159", 254), ("body:241", "230", 376), ("sch1:partI/divisionIIB", "4C", 6), ("sch1:partI/divisionIIB", "4C", 6), ("sch1:partI/divisionIII", "5", 7), ("sch1:partI/divisionIIIA", "7B", 14), ("sch1:partI/divisionIIIA/c", "151", 238), ("sch1:partI/divisionIIIB", "5AA", 9), ("sch1:partI/divisionIV", "6", 10), ("sch1:partI/divisionIVA", "6A", 11), ("sch1:partI/divisionV", "7", 12), ("sch1:partI/divisionVII", "37A", 53), ("sch1:partI/divisionVIII", "37", 52), ("sch1:partI/divisionVIIIA", "7C", 15), ("sch1:partI/divisionVIIIB", "7D", 16), ("sch1:partI/divisionIX", "113", 173), ("sch1:partI/divisionIX/e", "2", 1), ("sch1:partII", "148", 234), ("sch1:partIIB", "147", 232), ("sch1:partIII/divisionI", "150", 236), ("sch1:partIII/divisionIA", "151", 238), ("sch1:partIII/divisionIA/b", "151", 238), ("sch1:partIII/divisionII/1A", "152", 241), ("sch1:partIII/divisionII/1A", "152", 241), ("sch1:partIII/divisionII/2", "152", 241), ("sch1:partIII/divisionII/3A", "152", 241), ("sch1:partIII/divisionII/4", "152", 241), ("sch1:partIII/divisionII/b", "152", 241), ("sch1:partIII/divisionII/i", "2", 1), ("sch1:partIII/divisionII/i", "2", 1), ("sch1:partIII/divisionII/c", "152", 241), ("sch1:partIII/divisionIII/a", "153", 243), ("sch1:partIII/divisionIII/2", "153", 243), ("sch1:partIII/divisionIII/i", "2", 1), ("sch1:partIII/divisionIII/i", "2", 1), ("sch1:partIII/divisionIII/i", "2", 1), ("sch1:partIII/divisionIII/3", "153", 243), ("sch1:partIII/divisionIII/3A", "153", 243), ("sch1:partIII/divisionIIIAA", "151A", 239), ("sch1:partIII/divisionIIIAB", "154B", 248), ("sch1:partIII/divisionIV/1", "154", 246), ("sch1:partIII/divisionIV/3", "153", 243), ("sch1:partIII/divisionIVA", "154A", 247), ("sch1:partIII/divisionV/a", "155", 249), ("sch1:partIII/divisionV/b", "155", 249), ("sch1:partIII/divisionVI/1", "156", 250), ("sch1:partIII/divisionVI/2", "156", 250), ("sch1:partIII/divisionVIA", "156A", 251), ("sch1:partIV/divisionII", "233", 393), ("sch1:partIV/divisionIII", "234", 396), ("sch1:partIV/divisionV", "236", 399), ("sch1:partIV/divisionV/a", "114B", 178), ("sch1:partIV/divisionVII/1", "231B", 391), ("sch1:partIV/divisionVII/2", "231B", 391), ("sch1:partIV/divisionVII/3", "231B", 391), ("sch1:partIV/divisionVIII", "236A", 400), ("sch1:partIV/divisionX", "236C", 402), ("sch1:partIV/divisionXI", "236CB", 403), ("sch1:partIV/divisionXIV", "236G", 404), ("sch1:partIV/divisionXV", "236H", 405), ("sch1:partIV/divisionXVIII", "236K", 408), ("sch1:partIV/divisionXXVII", "236Y", 419), ("sch2:partI/c", "12", 24), ("sch2:partI/66", "100C", 153), ("sch2:partI/103A", "59AA", 81), ("sch2:partI/1", "236C", 402), ("sch2:partII/5A", "152", 241), ("sch2:partII/5AA", "152", 241), ("sch2:partII/5AB", "151", 238), ("sch2:partII/5AC", "152", 241), ("sch2:partII/5AC", "151", 238), ("sch2:partII/9AA", "148", 234), ("sch2:partII/9AB", "148", 234), ("sch2:partII/9AD", "148", 234), ("sch2:partII/24A", "153", 243), ("sch2:partII/24C", "153", 243), ("sch2:partII/24CB", "153", 243), ("sch2:partII/24CB", "236A", 400), ("sch2:partII/24D", "113", 173), ("sch2:partII/28C", "2", 1), ("sch2:partII/28D", "113", 173), ("sch2:partII/28E", "113", 173), ("sch2:partII/28F", "153", 243), ("sch2:partII/31", "153", 243), ("sch2:partIII/4", "148", 234), ("sch2:partIII/4", "39", 55), ("sch2:partIV/1A", "46", 63), ("sch2:partIV/3", "61", 88), ("sch2:partIV/5", "111", 171), ("sch2:partIV/9AA", "153", 243), ("sch2:partIV/11A", "113", 173), ("sch2:partIV/v", "49", 66), ("sch2:partIV/11B", "150", 236), ("sch2:partIV/11B", "59AA", 81), ("sch2:partIV/11C", "151", 238), ("sch2:partIV/11C", "59AA", 81), ("sch2:partIV/11D", "113C", 175), ("sch2:partIV/11E", "153", 243), ("sch2:partIV/a", "21", 33), ("sch2:partIV/1", "153", 243), ("sch2:partIV/b", "153", 243), ("sch2:partIV/12A", "150", 236), ("sch2:partIV/12B", "148", 234), ("sch2:partIV/12BA", "148", 234), ("sch2:partIV/12C", "148", 234), ("sch2:partIV/12D", "148", 234), ("sch2:partIV/12E", "148", 234), ("sch2:partIV/12H", "148", 234), ("sch2:partIV/12I", "148", 234), ("sch2:partIV/12K", "148", 234), ("sch2:partIV/12L", "148", 234), ("sch2:partIV/12L", "153", 243), ("sch2:partIV/12M", "148", 234), ("sch2:partIV/a", "148", 234), ("sch2:partIV/b", "154", 246), ("sch2:partIV/i", "148", 234), ("sch2:partIV/12O", "148", 234), ("sch2:partIV/12P", "148", 234), ("sch2:partIV/19", "113", 173), ("sch2:partIV/36A", "151", 238), ("sch2:partIV/36B", "151", 238), ("sch2:partIV/36C", "151", 238), ("sch2:partIV/36D", "150", 236), ("sch2:partIV/36D", "151", 238), ("sch2:partIV/36E", "151", 238), ("sch2:partIV/38", "151", 238), ("sch2:partIV/38A", "150", 236), ("sch2:partIV/38A", "151", 238), ("sch2:partIV/38A", "233", 393), ("sch2:partIV/38AA", "150", 236), ("sch2:partIV/38AAA", "152", 241), ("sch2:partIV/38D", "151", 238), ("sch2:partIV/38D", "153", 243), ("sch2:partIV/42", "153", 243), ("sch2:partIV/43A", "153", 243), ("sch2:partIV/43B", "153", 243), ("sch2:partIV/43C", "153", 243), ("sch2:partIV/43D", "153", 243), ("sch2:partIV/43E", "153", 243), ("sch2:partIV/43F", "153", 243), ("sch2:partIV/43F", "2", 1), ("sch2:partIV/43G", "153", 243), ("sch2:partIV/43H", "153", 243), ("sch2:partIV/45", "153", 243), ("sch2:partIV/45A", "153", 243), ("sch2:partIV/1", "153", 243), ("sch2:partIV/v", "153", 243), ("sch2:partIV/45B", "153", 243), ("sch2:partIV/46", "153", 243), ("sch2:partIV/46AA", "153", 243), ("sch2:partIV/a", "181", 287), ("sch2:partIV/47A", "153", 243), ("sch2:partIV/47A", "148", 234), ("sch2:partIV/47B", "150", 236), ("sch2:partIV/47B", "151", 238), ("sch2:partIV/47C", "154", 246), ("sch2:partIV/47C", "148", 234), ("sch2:partIV/47D", "153", 243), ("sch2:partIV/56", "148", 234), ("sch2:partIV/56F", "156A", 251), ("sch2:partIV/56F", "169", 269), ("sch2:partIV/59", "151", 238)]
-def instr_334_internalRefs_4 : List (String × String × Nat) :=
-  [("sch2:partIV/60", "148", 234), ("sch2:partIV/60", "153", 243), ("sch2:partIV/60A", "148", 234), ("sch2:partIV/60B", "148", 234), ("sch2:partIV/60C", "148", 234), ("sch2:partIV/60D", "148", 234), ("sch2:partIV/60DA", "148", 234), ("sch2:partIV/60E", "148", 234), ("sch2:partIV/62", "97", 138), ("sch2:partIV/66", "235", 397), ("sch2:partIV/67", "150", 236), ("sch2:partIV/67", "151", 238), ("sch2:partIV/67", "152", 241), ("sch2:partIV/67", "153", 243), ("sch2:partIV/67", "233", 393), ("sch2:partIV/67A", "100B", 151), ("sch2:partIV/68", "151", 238), ("sch2:partIV/68", "153", 243), ("sch2:partIV/68", "155", 249), ("sch2:partIV/69", "150", 236), ("sch2:partIV/69", "151", 238), ("sch2:partIV/69", "152", 241), ("sch2:partIV/69", "153", 243), ("sch2:partIV/69", "233", 393), ("sch2:partIV/70", "148", 234), ("sch2:partIV/72", "150", 236), ("sch2:partIV/72", "151", 238), ("sch2:partIV/72", "152", 241), ("sch2:partIV/72", "153", 243), ("sch2:partIV/72", "233", 393), ("sch2:partIV/72AA", "152", 241), ("sch2:partIV/74", "22", 34), ("sch2:partIV/75", "22", 34), ("sch2:partIV/77", "148", 234), ("sch2:partIV/77", "153", 243), ("sch2:partIV/i", "150", 236), ("sch2:partIV/79A", "153", 243), ("sch2:partIV/91", "148", 234), ("sch2:partIV/92", "148", 234), ("sch2:partIV/93", "154", 246), ("sch2:partIV/95", "147", 232), ("sch2:partIV/95", "151", 238), ("sch2:partIV/95", "152", 241), ("sch2:partIV/95", "236A", 400), ("sch2:partIV/95", "236K", 408), ("sch2:partIV/95A", "236A", 400), ("sch2:partIV/96", "151", 238), ("sch2:partIV/96", "153", 243), ("sch2:partIV/96", "155", 249), ("sch2:partIV/96", "236C", 402), ("sch2:partIV/97", "236C", 402), ("sch2:partIV/97A", "37", 52), ("sch2:partIV/97A", "236C", 402), ("sch2:partIV/97A", "236K", 408), ("sch2:partIV/98", "148", 234), ("sch2:partIV/98", "148", 234), ("sch2:partIV/99", "148", 234), ("sch2:partIV/102", "231B", 391), ("sch2:partIV/102A", "233", 393), ("sch2:partIV/103", "7B", 14), ("sch2:partIV/104", "5A", 8), ("sch2:partIV/104A", "4C", 6), ("sch2:partIV/b", "116", 181), ("sch2:partIV/104B", "4C", 6), ("sch2:partIV/105A", "177", 283), ("sch2:partIV/105A", "214C", 349), ("sch2:partIV/105A", "177", 283), ("sch2:partIV/107", "111", 171), ("sch2:partIV/111", "48", 65), ("sch2:partIV/111A", "100BA", 152), ("sch2:partIV/111AB", "100BA", 152), ("sch2:partIV/111AC", "100BA", 152), ("sch2:partIV/113", "147", 232), ("sch2:partIV/114", "114", 176), ("sch2:partIV/114A", "114", 176), ("sch2:partIV/114A", "181", 287), ("sch2:partIV/115", "153", 243), ("sch2:partIV/116", "151", 238), ("sch2:partIV/119", "153", 243), ("sch2:partIV/121", "151", 238), ("sch2:partIV/122", "236", 399), ("sch2:partIV/123", "148", 234), ("sch2:partIV/124", "148", 234), ("sch3:partI", "22", 34), ("sch3:partI", "22", 34), ("sch3:partII", "23", 35), ("sch3:partII/1", "23", 35), ("sch3:partII/2", "23B", 37), ("sch3:partIII", "25", 39), ("sch3:partIII", "25", 39), ("sch4:6D", "4B", 5), ("sch4:6DA", "4C", 6), ("sch4:6DA", "99D", 148), ("sch5:partI/a", "22", 34), ("sch5:partI/a", "24", 38), ("sch5:partI/b", "22", 34), ("sch5:partI/b", "23", 35), ("sch5:partI/b", "24", 38), ("sch5:partI/c", "22", 34), ("sch5:partI/6", "57", 76), ("sch5:partI/8", "22", 34), ("sch5:partI/8", "23", 35), ("sch5:partI/4AA", "4B", 5), ("sch5:partI/4AB", "4C", 6), ("sch5:partI/4AC", "99D", 148), ("sch5:partII/2", "22", 34), ("sch5:partII/2A", "4B", 5), ("sch6:partI", "2", 1), ("sch6:partII/6", "165", 261), ("sch6:partII/6", "165", 261), ("sch6:partIII", "2", 1), ("sch6:partIII", "21", 33), ("sch7:1", "22", 34), ("sch7:1", "23", 35), ("sch7:1", "24", 38), ("sch7:1", "21", 33), ("sch7:1", "22", 34), ("sch7:1", "177", 283), ("sch7:4", "105", 161), ("sch7:5", "147", 232), ("sch7:5", "147", 232), ("sch7:7A", "113", 173), ("sch7:7A", "4B", 5), ("sch7:7A", "4B", 5), ("sch7:7A", "4C", 6), ("sch7:7A", "4C", 6), ("sch7:7A", "99D", 148), ("sch7:7F", "80", 120), ("sch7:8", "59B", 82), ("sch7:8", "59AA", 81), ("sch7:8A", "29", 43), ("sch7:8A", "29A", 44), ("sch8:1", "37A", 53), ("sch8:1", "100B", 151), ("sch8:1", "100B", 151), ("sch8:1", "37A", 53), ("sch8:1", "100B", 151), ("sch8:1", "4B", 5), ("sch8:2", "118", 184), ("sch8:2", "118", 184), ("sch8:4A", "4C", 6), ("sch8:4A", "4C", 6), ("sch8:6", "209", 339), ("sch9:partI/1", "99A", 145), ("sch9:partI/5", "2", 1), ("sch9:partI/5", "111", 171), ("sch9:partII/1", "99A", 145), ("sch9:partII/5", "114", 176), ("sch9:partII/6", "2", 1), ("sch9:partIII/2", "177", 283), ("sch9:partIII/2", "214C", 349), ("sch9:partIII/10", "153", 243), ("sch9:partIII/13", "116", 181), ("sch9:partIII/14", "122", 190), ("sch9:partIII/14", "122", 190), ("sch9:partIII/a", "118", 184), ("sch9:partIII/3", "113", 173), ("sch10:1", "231B", 391), ("sch10:1", "236K", 408), ("sch10:1", "236C", 402), ("sch10:1", "236G", 404), ("sch10:1", "236H", 405), ("sch10:2", "114", 176), ("sch10:3", "118", 184), ("sch10:3", "114", 176), ("sch10:3", "118", 184), ("sch10:3", "111", 171), ("sch10:3", "111", 171), ("sch10:3", "116", 181), ("sch10:3", "111", 171), ("sch10:3", "177", 283), ("sch10:3", "214C", 349), ("sch10:4", "120", 186), ("sch10:5", "182", 294), ("sch10:7", "182", 294), ("sch10:7", "191", 304), ("sch10:7", "165", 261), ("sch10:10", "149", 235), ("sch10:10", "151B", 240), ("sch10:10", "152", 241), ("sch10:10", "152", 241), ("sch10:10", "152", 241), ("sch10:10", "152", 241), ("sch10:10", "154", 246), ("sch10:10", "154A", 247), ("sch10:10", "231AB", 390), ("sch10:10", "234", 396), ("sch10:10", "236", 399), ("sch11:1", "100D", 154), ("sch11:3", "100D", 154), ("sch11:5", "147", 232), ("sch11:6", "100D", 154), ("sch11:7", "150", 236), ("sch11:7", "153", 243), ("sch11:7", "153", 243), ("sch11:7", "150", 236), ("sch11:7", "100D", 154), ("sch11:8", "111", 171), ("sch11:8", "100D", 154), ("sch11:8", "100D", 154)]
-def instr_334_internalRefs_5 : List (String × String × Nat) :=
-  [("sch11:10", "100D", 154), ("sch14:2", "177", 283), ("sch14:2", "214C", 349), ("sch14:8", "153", 243), ("sch14:9", "114C", 179)]
-def instr_334_internalRefs : List (String × String × Nat) :=
-  instr_334_internalRefs_0 ++ (instr_334_internalRefs_1 ++ (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)))))
-def instr_334_externalRefs_0 : List (String × String × Nat) :=
-  [("body:2", "ACT-XIX-2017", 113), ("body:2", "Insurance Ordinance, 2000", 962), ("body:2", "Non-Banking Finance Companies and Notified Entities Regulations, 2007", 962), ("body:2", "ORD-LVII-1962", 49), ("body:2", "Central Board of Revenue Act, 1924", 962), ("body:2", "ACT-IV-2007", 243), ("body:2", "ACT-IV-2007", 243), ("body:2", "ACT-VII-1925", 811), ("body:2", "Real Estate Investment Trust Regulations, 2015", 962), ("body:2", "ACT-XIX-2017", 113), ("body:2", "ORD-LI-2002", 200), ("body:2", "ACT-XIX-2017", 113), ("body:2", "ACT-XIX-2017", 113), ("body:2", "House Building Finance Corporation Act, 1952", 962), ("body:2", "Non- Banking Finance Companies and Notified Entities Regulation, 2007", 962), ("body:2", "ACT-VII-1990", 796), ("body:2", "Khyber Pakhtunkhwa Local Government Act, 2013", 962), ("body:2", "Sindh Local Government Act, 2013", 962), ("body:2", "ACT-X-2015", 370), ("body:2", "Punjab Local Government Act, 2019", 962), ("body:2", "ORD-XXXI-1980", 473), ("body:2", "ORD-XXXI-1980", 473), ("body:2", "ACT-XIX-2017", 113), ("body:2", "Insurance Ordinance, 2000", 962), ("body:2", "ACT-XIX-2017", 113), ("body:2", "ACT-II-1882", 882), ("body:2", "Real Estate Investment Trust Regulations, 2015", 962), ("body:2", "Real Estate Investment Trust Regulations, 2015", 962), ("body:2", "Income Tax Ordinance, 1979", 962), ("body:2", "ACT-XIX-2017", 113), ("body:21", "ACT-VII-1990", 796), ("body:28", "House Building Finance Corporation Act, 1952", 962), ("body:28", "House Building Finance Corporation (Issue and Redemption of Certificates) Regulations, 1982", 962), ("body:28", "ORD-XXXI-1980", 473), ("body:31", "ACT-XIX-2017", 113), ("body:40", "ORD-XVIII-1980", 961), ("body:42", "ACT-IX-1972", 175), ("body:42", "ACT-XX-1948", 885), ("body:44A", "ACT-XXXV-2022", 277), ("body:49", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:53", "Finance Act, 2015", 962), ("body:56A", "ACT-XIX-2017", 113), ("body:59AA", "ACT-XIX-2017", 113), ("body:59AA", "ACT-XIX-2017", 113), ("body:59B", "ACT-XIX-2017", 113), ("body:60", "ORD-XVIII-1980", 961), ("body:60A", "ORD-XXXVI-1971", 957), ("body:60B", "ACT-XII-1968", 114), ("body:64B", "ACT-XIX-2017", 113), ("body:64D", "ACT-VII-1990", 796), ("body:64D", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("body:80", "ACT-XIX-2017", 113), ("body:92", "ORD-X-1961", 87), ("body:92", "ACT-XIV-1966", 133), ("body:97A", "ACT-XIX-2017", 113), ("body:97A", "ORD-LVII-1962", 49), ("body:97A", "ACT-XIX-2017", 113), ("body:97A", "ORD-LVII-1962", 49), ("body:97A", "ACT-XIX-2017", 113), ("body:97A", "ORD-LVII-1962", 49), ("body:99A", "ACT-VII-1990", 796), ("body:100C", "ACT-XIX-2017", 113), ("body:100C", "Mussalman Waqf Validating Act, 1913", 962), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962), ("body:100D", "Tax Law (Amendment) Ordinance, 2020", 962), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962), ("body:100D", "ACT-XIX-2017", 113), ("body:100D", "ACT-XV-2017", 432), ("body:100D", "ACT-IX-1932", 674), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962), ("body:100D", "ACT-XXX-2018-2", 894), ("body:100D", "ACT-V-2017", 53), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962)]
-def instr_334_externalRefs_1 : List (String × String × Nat) :=
-  [("body:100D", "Tax Laws (Amendment) Ordinance, 2020", 962), ("body:107", "Freedom of Information Ordinance, 2002", 962), ("body:108B", "ACT-VII-1990", 796), ("body:108B", "ACT-VII-1990", 796), ("body:120B", "ACT-V-2019", 42), ("body:120B", "ACT-V-2019", 42), ("body:130", "Tax Laws (Amendment) Act, 2024", 962), ("body:130", "Ordinance or the Federal Public Service Commission Ordinance, 1977", 962), ("body:130", "ORD-X-1961", 87), ("body:130", "ORD-X-1961", 87), ("body:130", "ACT-XIV-1966", 133), ("body:132", "Tax Laws (Amendment) Act, 2024", 962), ("body:133", "ACT-V-1908", 108), ("body:133", "ACT-IX-1908", 431), ("body:133A", "Ordinance or the Limitation Act, 1908", 962), ("body:133A", "Finance Act, 2026", 962), ("body:134A", "ACT-VII-2023", 836), ("body:134A", "ORD-X-1961", 87), ("body:134A", "ACT-XIV-1966", 133), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "(Amendment) Act, 2026", 962), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:134A", "ACT-X-1897", 287), ("body:134A", "Income Tax (Amendment) Act, 2026", 962), ("body:138", "ACT-VII-1990", 796), ("body:138", "ACT-V-1908", 108), ("body:138A", "ACT-V-1908", 108), ("body:139", "ACT-XIX-2017", 113), ("body:148", "ACT-IV-1969", 150), ("body:148", "ACT-IV-1969", 150), ("body:148", "ACT-VII-1990", 796), ("body:148", "ACT-IV-1969", 150), ("body:151", "ORD-XVIII-1980", 961), ("body:153", "ACT-VII-1990", 796), ("body:154", "Export Processing Zone Authority Ordinance, 1980", 962), ("body:165", "ACT-XII-1992", 730), ("body:165", "ORD-LVII-1962", 49), ("body:165", "ACT-VII-1947", 276), ("body:165", "ACT-XXXIII-1956", 833), ("body:165A", "ORD-LVII-1962", 49), ("body:165A", "ACT-XII-1992", 730), ("body:165A", "ACT-VII-1947", 276), ("body:165A", "ACT-XXXIII-1956", 833), ("body:165AB", "ORD-LVII-1962", 49), ("body:165AB", "ACT-XXXIII-1956", 833), ("body:165AB", "ACT-XII-1992", 730), ("body:165B", "ORD-LVII-1962", 49), ("body:165B", "ACT-VII-1947", 276), ("body:171A", "ACT-III-2015", 800), ("body:172", "MussalmanWakf Validation Act, 1913", 962), ("body:175A", "ORD-VIII-2000", 502), ("body:175A", "ORD-XVIII-1979", 202), ("body:175AA", "ORD-LVII-1962", 49), ("body:176", "ACT-XIV-1966", 133), ("body:176", "ACT-V-1908", 108), ("body:177", "ORD-X-1961", 87), ("body:177", "ACT-XIV-1966", 133), ("body:177", "ACT-XIV-1966", 133), ("body:177", "ORD-X-1961", 87), ("body:177", "ACT-XIV-1966", 133), ("body:203", "ACT-IV-1969", 150), ("body:203", "ACT-V-1898", 109), ("body:203A", "ACT-V-1898", 109), ("body:203B", "ACT-V-1898", 109), ("body:203C", "ACT-V-1898", 109), ("body:203C", "ACT-V-1898", 109), ("body:203E", "ACT-V-1898", 109), ("body:203F", "ACT-V-1898", 109), ("body:203G", "ACT-V-1898", 109), ("body:203G", "ACT-V-1898", 109), ("body:203G", "ACT-V-1898", 109), ("body:204", "ACT-XLV-1860", 652), ("body:216", "PO-X-1984", 755), ("body:216", "ORD-XVIII-1999", 484), ("body:216", "ACT-VIII-1975", 251), ("body:216", "ACT-XXXIV-2017", 784), ("body:216", "ACT-XXX-2018-2", 894), ("body:216", "ACT-XXX-2018", 271), ("body:216", "ACT-V-2019", 42), ("body:216", "the Constitution", 962), ("body:216", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("body:216", "ACT-VII-1990", 796)]
-def instr_334_externalRefs_2 : List (String × String × Nat) :=
-  [("body:216", "Wealth Tax Act, 1963", 962), ("body:216", "ACT-IV-1969", 150), ("body:216", "ACT-II-1899", 829), ("body:216", "ACT-VII-1947", 276), ("body:216", "Securities and Exchange Ordinance, 1969", 962), ("body:216", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970", 962), ("body:216", "ACT-XIX-2017", 113), ("body:216", "ACT-XLII-1997", 801), ("body:216", "ACT-XLV-1860", 652), ("body:216", "ORD-XLV-1977", 257), ("body:216", "ORD-XXXV-2000", 220), ("body:216", "ACT-VII-2010", 27), ("body:216", "ORD-XVIII-1999", 484), ("body:216", "National Accountability Bureau Ordinance, 1999", 962), ("body:218", "ACT-V-1908", 108), ("body:218", "ACT-V-1908", 108), ("body:223", "ORD-X-1961", 87), ("body:223", "ACT-XIV-1966", 133), ("body:224", "ACT-XLV-1860", 652), ("body:224", "ACT-XLV-1860", 652), ("body:225", "ACT-XIX-2017", 113), ("body:238", "Income Tax Ordinance, 1979", 962), ("body:239", "Tax Laws (Amendment) Act, 2024", 962), ("body:239A", "ACT-IV-2007", 243), ("body:241", "Finance Act, 2017", 962), ("body:242", "Tax Laws (Second Amendment) Ordinance, 2021", 962), ("sch1:partI/divisionIII/c", "Real Estate Investment Trust Regulations, 2015", 962), ("sch1:partI/divisionIX/b", "ACT-VII-1990", 796), ("sch1:partI/divisionIX/b", "ACT-VII-1990", 796), ("sch1:partIII/divisionI/c", "Real Estate Investment Trust Regulations, 2015", 962), ("sch1:partIV/divisionXIV/2", "ACT-VII-1990", 796), ("sch2:partI/22", "ACT-XIX-1925", 734), ("sch2:partI/24", "Central Employee Benevolent Fund and Group Insurance Act, 1969", 962), ("sch2:partI/26", "ACT-XII-1968", 114), ("sch2:partI/40", "ACT-LVIII-1973", 551), ("sch2:partI/2", "ACT-XIX-2017", 113), ("sch2:partI/i", "ACT-XIX-1925", 734), ("sch2:partI/v", "ACT-XIV-1976", 204), ("sch2:partI/v", "Punjab Pension Fund Act, 2007", 962), ("sch2:partI/v", "Sindh Province Pension Fund Ordinance, 2002", 962), ("sch2:partI/v", "Punjab General Provident Investment Fund Act, 2009", 962), ("sch2:partI/1", "ACT-XXXI-1958", 671), ("sch2:partI/1", "ACT-XXXVII-2016", 167), ("sch2:partI/1", "ACT-XXVIII-1956", 354), ("sch2:partI/1", "ORD-IX-1971", 41), ("sch2:partI/65A", "ORD-XVIII-1979", 202), ("sch2:partI/99", "Real Estate Investment Trust Regulations, 2015", 962), ("sch2:partI/99A", "Real Estate Investment Trust Regulations, 2015", 962), ("sch2:partI/99C", "Private Funds Regulations, 2015", 962), ("sch2:partI/103D", "ACT-XVII-2021", 825), ("sch2:partI/126D", "ORD-IV-1980", 236), ("sch2:partI/126E", "ACT-XX-2012", 823), ("sch2:partI/a", "ACT-XVII-2021", 825), ("sch2:partI/b", "ACT-XVII-2021", 825), ("sch2:partI/c", "ACT-XVII-2021", 825), ("sch2:partI/a", "ACT-XIX-2017", 113), ("sch2:partI/a", "ACT-XIX-2017", 113), ("sch2:partI/145A", "Constitution (Twenty-fifth Amendment) Act, 2018", 962), ("sch2:partI/145A", "the Constitution", 962), ("sch2:partII/5AA", "ACT-XVIII-1944", 742), ("sch2:partII/5AB", "ACT-XVIII-1944", 742), ("sch2:partII/24C", "ACT-VII-1990", 796), ("sch2:partII/24C", "ACT-VII-1990", 796), ("sch2:partII/24D", "ACT-VII-1990", 796), ("sch2:partIII/a", "ACT-XIX-2017", 113)]
-def instr_334_externalRefs_3 : List (String × String × Nat) :=
-  [("sch2:partIII/i", "Finance Act, 2018", 962), ("sch2:partIV/v", "ACT-XXXVII-2016", 167), ("sch2:partIV/5", "ACT-IV-1969", 150), ("sch2:partIV/5", "ACT-VII-1990", 796), ("sch2:partIV/5", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/13", "ACT-IV-1969", 150), ("sch2:partIV/13", "ACT-VII-1990", 796), ("sch2:partIV/13", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/19", "ACT-VII-1990", 796), ("sch2:partIV/19", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/23", "ACT-IV-1969", 150), ("sch2:partIV/23", "ACT-VII-1990", 796), ("sch2:partIV/23", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/60", "ACT-IV-1969", 150), ("sch2:partIV/60", "ACT-VII-1990", 796), ("sch2:partIV/60", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/62", "ACT-IV-1969", 150), ("sch2:partIV/62", "ACT-VII-1990", 796), ("sch2:partIV/62", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/63", "ACT-IV-1969", 150), ("sch2:partIV/63", "ACT-VII-1990", 796), ("sch2:partIV/63", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/69", "ACT-IV-1969", 150), ("sch2:partIV/69", "ACT-VII-1990", 796), ("sch2:partIV/69", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/75", "ACT-IV-1969", 150), ("sch2:partIV/75", "ACT-VII-1990", 796), ("sch2:partIV/75", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/78", "ACT-IV-1969", 150), ("sch2:partIV/78", "ACT-VII-1990", 796), ("sch2:partIV/78", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/87", "ACT-IV-1969", 150), ("sch2:partIV/87", "ACT-VII-1990", 796), ("sch2:partIV/87", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/96", "ACT-IV-1969", 150), ("sch2:partIV/96", "ACT-VII-1990", 796), ("sch2:partIV/96", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/110", "ACT-IV-1969", 150), ("sch2:partIV/110", "ACT-VII-1990", 796), ("sch2:partIV/110", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/113", "ACT-IV-1969", 150), ("sch2:partIV/113", "ACT-VII-1990", 796), ("sch2:partIV/113", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/122", "ACT-IV-1969", 150), ("sch2:partIV/122", "ACT-VII-1990", 796), ("sch2:partIV/122", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/14", "ACT-IV-1969", 150), ("sch2:partIV/14", "ACT-VII-1990", 796), ("sch2:partIV/14", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/43", "ACT-IV-1969", 150), ("sch2:partIV/43", "ACT-VII-1990", 796), ("sch2:partIV/43", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/45", "ACT-IV-1969", 150), ("sch2:partIV/45", "ACT-VII-1990", 796), ("sch2:partIV/45", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/49", "ACT-IV-1969", 150), ("sch2:partIV/49", "ACT-VII-1990", 796), ("sch2:partIV/49", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/52", "ACT-IV-1969", 150), ("sch2:partIV/52", "ACT-VII-1990", 796), ("sch2:partIV/52", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/68", "ACT-IV-1969", 150), ("sch2:partIV/68", "ACT-VII-1990", 796), ("sch2:partIV/68", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/75", "ACT-IV-1969", 150), ("sch2:partIV/75", "ACT-VII-1990", 796), ("sch2:partIV/75", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/91", "ACT-IV-1969", 150), ("sch2:partIV/91", "ACT-VII-1990", 796), ("sch2:partIV/91", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/107", "ACT-IV-1969", 150), ("sch2:partIV/107", "ACT-VII-1990", 796), ("sch2:partIV/107", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("sch2:partIV/12P", "ACT-IV-1969", 150), ("sch2:partIV/19", "ACT-XIX-2017", 113), ("sch2:partIV/43C", "ACT-VII-1990", 796), ("sch2:partIV/43G", "ACT-XIV-2016", 284), ("sch2:partIV/47B", "Real Estate Investment Trust Regulations, 2015", 962), ("sch2:partIV/x", "ACT-IV-1969", 150), ("sch2:partIV/59", "ACT-XIX-2017", 113), ("sch2:partIV/60DA", "ACT-XVII-2021", 825), ("sch2:partIV/a", "ACT-XVII-2021", 825), ("sch2:partIV/b", "ACT-XVII-2021", 825), ("sch2:partIV/c", "ACT-XVII-2021", 825), ("sch2:partIV/67", "ACT-XXVIII-1956", 354), ("sch2:partIV/67A", "ACT-XXVIII-1956", 354), ("sch2:partIV/69", "ORD-IX-1971", 41), ("sch2:partIV/79A", "ACT-XVII-1996", 665), ("sch2:partIV/109A", "Constitution (Twenty-fifth Amendment) Act, 2018", 962), ("sch2:partIV/109A", "the Constitution", 962), ("sch2:partIV/110", "Constitution (Twenty-fifth Amendment) Act, 2018", 962)]
-def instr_334_externalRefs_4 : List (String × String × Nat) :=
-  [("sch2:partIV/110", "the Constitution", 962), ("sch4:1", "Insurance Ordinance, 2000", 962), ("sch4:2", "Insurance Ordinance, 2000", 962), ("sch4:2", "Insurance Ordinance, 2000", 962), ("sch4:5", "Insurance Ordinance, 2000", 962), ("sch4:5", "Insurance Ordinance, 2000", 962), ("sch4:7", "Insurance Ordinance, 2000", 962), ("sch4:7", "ACT-XLII-1997", 801), ("sch6:partI/15", "ACT-XIX-1925", 734), ("sch8:6", "ACT-XIX-2017", 113), ("sch9:partIII/16", "ACT-XXV-1997", 124), ("sch9:partIII/16", "ACT-XXVII-1997", 25), ("sch9:partIII/16", "ACT-VII-2010", 27), ("sch10:10", "Tax Laws (Second Amendment) Ordinance, 2022", 962)]
-def instr_334_externalRefs : List (String × String × Nat) :=
-  instr_334_externalRefs_0 ++ (instr_334_externalRefs_1 ++ (instr_334_externalRefs_2 ++ (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4))))
-def instr_334_defRefs : List (String × String × Nat) :=
-  []
-def instr_334 : Instr :=
-  { code := "ORD-XLIX-2001",
-    title := "Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",
-    year := 2001,
-    sections := instr_334_sections,
-    defs := instr_334_defs,
-    internalRefs := instr_334_internalRefs,
-    externalRefs := instr_334_externalRefs,
-    defRefs := instr_334_defRefs }
-def instr_334_internal_expected_0 : List (String × String) :=
-  []
-theorem instr_334_internal_0 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_0, [], []⟩ = instr_334_internal_expected_0 := by decide +kernel
-def instr_334_internal_expected_1 : List (String × String) :=
-  []
-theorem instr_334_internal_1 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_1, [], []⟩ = instr_334_internal_expected_1 := by decide +kernel
-def instr_334_internal_expected_2 : List (String × String) :=
-  []
-theorem instr_334_internal_2 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_2, [], []⟩ = instr_334_internal_expected_2 := by decide +kernel
-def instr_334_internal_expected_3 : List (String × String) :=
-  []
-theorem instr_334_internal_3 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_3, [], []⟩ = instr_334_internal_expected_3 := by decide +kernel
-def instr_334_internal_expected_4 : List (String × String) :=
-  []
-theorem instr_334_internal_4 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_4, [], []⟩ = instr_334_internal_expected_4 := by decide +kernel
-def instr_334_internal_expected_5 : List (String × String) :=
-  []
-theorem instr_334_internal_5 : internalFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_5, [], []⟩ = instr_334_internal_expected_5 := by decide +kernel
-theorem instr_334_internal : internalFaults instr_334 = instr_334_internal_expected_0 ++ (instr_334_internal_expected_1 ++ (instr_334_internal_expected_2 ++ (instr_334_internal_expected_3 ++ (instr_334_internal_expected_4 ++ (instr_334_internal_expected_5))))) :=
-  ((splitInternal instr_334 instr_334_sections instr_334_internalRefs_0 (instr_334_internalRefs_1 ++ (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))))) rfl rfl).trans
-    (appEq instr_334_internal_0 ((splitInternal (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_1 ++ (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)))), [], []⟩) instr_334_sections instr_334_internalRefs_1 (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)))) rfl rfl).trans
-    (appEq instr_334_internal_1 ((splitInternal (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))), [], []⟩) instr_334_sections instr_334_internalRefs_2 (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))) rfl rfl).trans
-    (appEq instr_334_internal_2 ((splitInternal (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)), [], []⟩) instr_334_sections instr_334_internalRefs_3 (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)) rfl rfl).trans
-    (appEq instr_334_internal_3 ((splitInternal (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_4 ++ (instr_334_internalRefs_5), [], []⟩) instr_334_sections instr_334_internalRefs_4 (instr_334_internalRefs_5) rfl rfl).trans
-    (appEq instr_334_internal_4 instr_334_internal_5))))))))))
-def instr_334_omitted_expected_0 : List (String × String) :=
-  [("body:65", "65D")]
-theorem instr_334_omitted_0 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_0, [], []⟩ = instr_334_omitted_expected_0 := by decide +kernel
-def instr_334_omitted_expected_1 : List (String × String) :=
-  [("body:113C", "65D")]
-theorem instr_334_omitted_1 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_1, [], []⟩ = instr_334_omitted_expected_1 := by decide +kernel
-def instr_334_omitted_expected_2 : List (String × String) :=
-  [("body:168", "152A"), ("body:169", "152A"), ("body:214E", "214D"), ("body:214E", "214D"), ("body:214E", "214D"), ("body:214E", "214D"), ("body:214E", "214D")]
-theorem instr_334_omitted_2 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_2, [], []⟩ = instr_334_omitted_expected_2 := by decide +kernel
-def instr_334_omitted_expected_3 : List (String × String) :=
-  []
-theorem instr_334_omitted_3 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_3, [], []⟩ = instr_334_omitted_expected_3 := by decide +kernel
-def instr_334_omitted_expected_4 : List (String × String) :=
-  []
-theorem instr_334_omitted_4 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_4, [], []⟩ = instr_334_omitted_expected_4 := by decide +kernel
-def instr_334_omitted_expected_5 : List (String × String) :=
-  []
-theorem instr_334_omitted_5 : omittedRefFaults ⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_5, [], []⟩ = instr_334_omitted_expected_5 := by decide +kernel
-theorem instr_334_omitted : omittedRefFaults instr_334 = instr_334_omitted_expected_0 ++ (instr_334_omitted_expected_1 ++ (instr_334_omitted_expected_2 ++ (instr_334_omitted_expected_3 ++ (instr_334_omitted_expected_4 ++ (instr_334_omitted_expected_5))))) :=
-  ((splitOmitted instr_334 instr_334_sections instr_334_internalRefs_0 (instr_334_internalRefs_1 ++ (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))))) rfl rfl).trans
-    (appEq instr_334_omitted_0 ((splitOmitted (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_1 ++ (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)))), [], []⟩) instr_334_sections instr_334_internalRefs_1 (instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)))) rfl rfl).trans
-    (appEq instr_334_omitted_1 ((splitOmitted (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_2 ++ (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))), [], []⟩) instr_334_sections instr_334_internalRefs_2 (instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5))) rfl rfl).trans
-    (appEq instr_334_omitted_2 ((splitOmitted (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_3 ++ (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)), [], []⟩) instr_334_sections instr_334_internalRefs_3 (instr_334_internalRefs_4 ++ (instr_334_internalRefs_5)) rfl rfl).trans
-    (appEq instr_334_omitted_3 ((splitOmitted (⟨"", "", 0, instr_334_sections, [], instr_334_internalRefs_4 ++ (instr_334_internalRefs_5), [], []⟩) instr_334_sections instr_334_internalRefs_4 (instr_334_internalRefs_5) rfl rfl).trans
-    (appEq instr_334_omitted_4 instr_334_omitted_5))))))))))
-def instr_334_external_expected_0 : List (String × String) :=
-  [("body:2", "Insurance Ordinance, 2000"), ("body:2", "Non-Banking Finance Companies and Notified Entities Regulations, 2007"), ("body:2", "Central Board of Revenue Act, 1924"), ("body:2", "Real Estate Investment Trust Regulations, 2015"), ("body:2", "House Building Finance Corporation Act, 1952"), ("body:2", "Non- Banking Finance Companies and Notified Entities Regulation, 2007"), ("body:2", "Khyber Pakhtunkhwa Local Government Act, 2013"), ("body:2", "Sindh Local Government Act, 2013"), ("body:2", "Punjab Local Government Act, 2019"), ("body:2", "Insurance Ordinance, 2000"), ("body:2", "Real Estate Investment Trust Regulations, 2015"), ("body:2", "Real Estate Investment Trust Regulations, 2015"), ("body:2", "Income Tax Ordinance, 1979"), ("body:28", "House Building Finance Corporation Act, 1952"), ("body:28", "House Building Finance Corporation (Issue and Redemption of Certificates) Regulations, 1982"), ("body:49", "the Constitution of the Islamic Republic of Pakistan"), ("body:53", "Finance Act, 2015"), ("body:100C", "Mussalman Waqf Validating Act, 1913"), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020"), ("body:100D", "Tax Law (Amendment) Ordinance, 2020"), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020"), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020"), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020"), ("body:100D", "Tax Laws (Amendment) Ordinance, 2020")]
-theorem instr_334_external_0 : externalFaults statuteIndex ⟨"", "", 0, [], [], [], instr_334_externalRefs_0, []⟩ = instr_334_external_expected_0 := by decide +kernel
-def instr_334_external_expected_1 : List (String × String) :=
-  [("body:100D", "Tax Laws (Amendment) Ordinance, 2020"), ("body:107", "Freedom of Information Ordinance, 2002"), ("body:130", "Tax Laws (Amendment) Act, 2024"), ("body:130", "Ordinance or the Federal Public Service Commission Ordinance, 1977"), ("body:132", "Tax Laws (Amendment) Act, 2024"), ("body:133A", "Ordinance or the Limitation Act, 1908"), ("body:133A", "Finance Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "(Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:134A", "Income Tax (Amendment) Act, 2026"), ("body:154", "Export Processing Zone Authority Ordinance, 1980"), ("body:172", "MussalmanWakf Validation Act, 1913"), ("body:216", "the Constitution")]
-theorem instr_334_external_1 : externalFaults statuteIndex ⟨"", "", 0, [], [], [], instr_334_externalRefs_1, []⟩ = instr_334_external_expected_1 := by decide +kernel
-def instr_334_external_expected_2 : List (String × String) :=
-  [("body:216", "Wealth Tax Act, 1963"), ("body:216", "Securities and Exchange Ordinance, 1969"), ("body:216", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970"), ("body:216", "National Accountability Bureau Ordinance, 1999"), ("body:238", "Income Tax Ordinance, 1979"), ("body:239", "Tax Laws (Amendment) Act, 2024"), ("body:241", "Finance Act, 2017"), ("body:242", "Tax Laws (Second Amendment) Ordinance, 2021"), ("sch1:partI/divisionIII/c", "Real Estate Investment Trust Regulations, 2015"), ("sch1:partIII/divisionI/c", "Real Estate Investment Trust Regulations, 2015"), ("sch2:partI/24", "Central Employee Benevolent Fund and Group Insurance Act, 1969"), ("sch2:partI/v", "Punjab Pension Fund Act, 2007"), ("sch2:partI/v", "Sindh Province Pension Fund Ordinance, 2002"), ("sch2:partI/v", "Punjab General Provident Investment Fund Act, 2009"), ("sch2:partI/99", "Real Estate Investment Trust Regulations, 2015"), ("sch2:partI/99A", "Real Estate Investment Trust Regulations, 2015"), ("sch2:partI/99C", "Private Funds Regulations, 2015"), ("sch2:partI/145A", "Constitution (Twenty-fifth Amendment) Act, 2018"), ("sch2:partI/145A", "the Constitution")]
-theorem instr_334_external_2 : externalFaults statuteIndex ⟨"", "", 0, [], [], [], instr_334_externalRefs_2, []⟩ = instr_334_external_expected_2 := by decide +kernel
-def instr_334_external_expected_3 : List (String × String) :=
-  [("sch2:partIII/i", "Finance Act, 2018"), ("sch2:partIV/47B", "Real Estate Investment Trust Regulations, 2015"), ("sch2:partIV/109A", "Constitution (Twenty-fifth Amendment) Act, 2018"), ("sch2:partIV/109A", "the Constitution"), ("sch2:partIV/110", "Constitution (Twenty-fifth Amendment) Act, 2018")]
-theorem instr_334_external_3 : externalFaults statuteIndex ⟨"", "", 0, [], [], [], instr_334_externalRefs_3, []⟩ = instr_334_external_expected_3 := by decide +kernel
-def instr_334_external_expected_4 : List (String × String) :=
-  [("sch2:partIV/110", "the Constitution"), ("sch4:1", "Insurance Ordinance, 2000"), ("sch4:2", "Insurance Ordinance, 2000"), ("sch4:2", "Insurance Ordinance, 2000"), ("sch4:5", "Insurance Ordinance, 2000"), ("sch4:5", "Insurance Ordinance, 2000"), ("sch4:7", "Insurance Ordinance, 2000"), ("sch10:10", "Tax Laws (Second Amendment) Ordinance, 2022")]
-theorem instr_334_external_4 : externalFaults statuteIndex ⟨"", "", 0, [], [], [], instr_334_externalRefs_4, []⟩ = instr_334_external_expected_4 := by decide +kernel
-theorem instr_334_external : externalFaults statuteIndex instr_334 = instr_334_external_expected_0 ++ (instr_334_external_expected_1 ++ (instr_334_external_expected_2 ++ (instr_334_external_expected_3 ++ (instr_334_external_expected_4)))) :=
-  ((splitExternal statuteIndex instr_334 instr_334_externalRefs_0 (instr_334_externalRefs_1 ++ (instr_334_externalRefs_2 ++ (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4)))) rfl).trans
-    (appEq instr_334_external_0 ((splitExternal statuteIndex (⟨"", "", 0, [], [], [], instr_334_externalRefs_1 ++ (instr_334_externalRefs_2 ++ (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4))), []⟩) instr_334_externalRefs_1 (instr_334_externalRefs_2 ++ (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4))) rfl).trans
-    (appEq instr_334_external_1 ((splitExternal statuteIndex (⟨"", "", 0, [], [], [], instr_334_externalRefs_2 ++ (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4)), []⟩) instr_334_externalRefs_2 (instr_334_externalRefs_3 ++ (instr_334_externalRefs_4)) rfl).trans
-    (appEq instr_334_external_2 ((splitExternal statuteIndex (⟨"", "", 0, [], [], [], instr_334_externalRefs_3 ++ (instr_334_externalRefs_4), []⟩) instr_334_externalRefs_3 (instr_334_externalRefs_4) rfl).trans
-    (appEq instr_334_external_3 instr_334_external_4))))))))
-theorem instr_334_defrefs : defRefFaults instr_334 = [] := by decide +kernel
+private theorem splitMissingSection (i : Instr) (S : List Section) (a b : List InternalRef)
+    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
+    internalMissingSectionFaults i = internalMissingSectionFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
+      internalMissingSectionFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
+  subst hs; unfold internalMissingSectionFaults; rw [h]; exact PkLaw.filterMap_append _ a b
 
--- ACT-XII-1963: Indecent Advertisements prohibition Act, 1963
-def instr_335_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "scl:(i)", "scl:(ii)", "cl:(d)", "def:advertisement", "def:indecent", "def:taking any part in the publication of any advertisement", "def:public place"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["scl:(i)", "scl:(ii)"] },
-   { ctx := "body", label := "4", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "5", omitted := false, subs := [] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "expl", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "7", omitted := false, subs := [] },
-   { ctx := "body", label := "8", omitted := false, subs := [] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "11", omitted := false, subs := [] },
-   { ctx := "body", label := "12", omitted := false, subs := [] },
-   { ctx := "body", label := "13", omitted := false, subs := [] },
-   { ctx := "body", label := "14", omitted := false, subs := [] }]
-def instr_335_defs : List String :=
-  ["advertisement", "indecent", "taking any part in the publication of any advertisement", "public place"]
-def instr_335_internalRefs : List (String × String × Nat) :=
-  [("body:9", "5", 4), ("body:12", "3", 2)]
-def instr_335_externalRefs : List (String × String × Nat) :=
-  [("body:9", "ACT-XLV-1860", 652)]
-def instr_335_defRefs : List (String × String × Nat) :=
-  []
-def instr_335 : Instr :=
-  { code := "ACT-XII-1963",
-    title := "Indecent Advertisements prohibition Act, 1963",
-    year := 1963,
-    sections := instr_335_sections,
-    defs := instr_335_defs,
-    internalRefs := instr_335_internalRefs,
-    externalRefs := instr_335_externalRefs,
-    defRefs := instr_335_defRefs }
-theorem instr_335_internal : internalFaults instr_335 = [] := by decide +kernel
-theorem instr_335_omitted : omittedRefFaults instr_335 = [] := by decide +kernel
-theorem instr_335_external : externalFaults statuteIndex instr_335 = [] := by decide +kernel
-theorem instr_335_defrefs : defRefFaults instr_335 = [] := by decide +kernel
+private theorem splitOmittedSection (i : Instr) (S : List Section) (a b : List InternalRef)
+    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
+    internalOmittedSectionFaults i = internalOmittedSectionFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
+      internalOmittedSectionFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
+  subst hs; unfold internalOmittedSectionFaults; rw [h]; exact PkLaw.filterMap_append _ a b
 
--- ACT-XXII-1992: Indus River System Authority Act, 1992
-def instr_336_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "def:Authority", "def:Chairman", "def:member", "def:prescribed", "def:rules", "def:Water Accord"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "4", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "prov", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)"] },
-   { ctx := "body", label := "5", omitted := false, subs := [] },
-   { ctx := "body", label := "6", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "expl", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)"] },
-   { ctx := "body", label := "10", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "11", omitted := false, subs := [] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "13", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "14", omitted := false, subs := [] },
-   { ctx := "body", label := "15", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "16", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "17", omitted := false, subs := [] },
-   { ctx := "body", label := "18", omitted := false, subs := [] },
-   { ctx := "body", label := "19", omitted := false, subs := [] },
-   { ctx := "body", label := "20", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "21", omitted := false, subs := [] },
-   { ctx := "body", label := "22", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] }]
-def instr_336_defs : List String :=
-  ["Authority", "Chairman", "member", "prescribed", "rules", "Water Accord"]
-def instr_336_internalRefs : List (String × String × Nat) :=
-  [("body:2", "3", 2)]
-def instr_336_externalRefs : List (String × String × Nat) :=
-  [("body:13", "ACT-XLV-1860", 652)]
-def instr_336_defRefs : List (String × String × Nat) :=
+private theorem splitMissingSub (i : Instr) (S : List Section) (a b : List InternalRef)
+    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
+    internalMissingSubFaults i = internalMissingSubFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
+      internalMissingSubFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
+  subst hs; unfold internalMissingSubFaults; rw [h]; exact PkLaw.filterMap_append _ a b
+
+private theorem splitOmittedSub (i : Instr) (S : List Section) (a b : List InternalRef)
+    (hs : i.sections = S) (h : i.internalRefs = a ++ b) :
+    internalOmittedSubFaults i = internalOmittedSubFaults ⟨"", "", 0, S, [], a, [], []⟩ ++
+      internalOmittedSubFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
+  subst hs; unfold internalOmittedSubFaults; rw [h]; exact PkLaw.filterMap_append _ a b
+
+-- ACT-IV-1969: Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)
+def instr_151_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:adjudicating authority", .inForce⟩, ⟨"ai", .inForce⟩, ⟨"def:advance ruling", .inForce⟩, ⟨"aa", .inForce⟩, ⟨"def:agent", .inForce⟩, ⟨"aaa", .inForce⟩, ⟨"def:appellate tribunal", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:appropriate officer", .inForce⟩, ⟨"bb", .inForce⟩, ⟨"def:assessment", .inForce⟩, ⟨"bba", .inForce⟩, ⟨"def:audit", .inForce⟩, ⟨"bbb", .inForce⟩, ⟨"def:baggage", .inForce⟩, ⟨"bbc", .inForce⟩, ⟨"def:bordering and coastal areas", .inForce⟩, ⟨"c", .omitted⟩, ⟨"d", .omitted⟩, ⟨"e", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"ea", .inForce⟩, ⟨"def:carrier", .inForce⟩, ⟨"eb", .inForce⟩, ⟨"def:Cargo Tracking System", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:coastal goods", .inForce⟩, ⟨"fa", .inForce⟩, ⟨"def:Collector", .inForce⟩, ⟨"ff", .inForce⟩, ⟨"def:controlled delivery", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:conveyance", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:customs-airport", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:customs-area", .inForce⟩, ⟨"i/ia", .inForce⟩, ⟨"def:Customs Computerized System", .inForce⟩, ⟨"i/ib", .inForce⟩, ⟨"ic", .inForce⟩, ⟨"def:Customs controls", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:customs-port", .inForce⟩, ⟨"jj", .omitted⟩, ⟨"k", .inForce⟩, ⟨"def:customs-station", .inForce⟩, ⟨"kk", .inForce⟩, ⟨"kka", .inForce⟩, ⟨"def:documents", .inForce⟩, ⟨"kka/i", .inForce⟩, ⟨"kka/ii", .inForce⟩, ⟨"kka/iii", .inForce⟩, ⟨"kka/iv", .inForce⟩, ⟨"def:e-bilty", .inForce⟩, ⟨"kkb", .inForce⟩, ⟨"def:electronic duty drawback filing and payment system", .inForce⟩, ⟨"def:electronic assessment", .inForce⟩, ⟨"kkd", .inForce⟩, ⟨"def:essential commodities", .inForce⟩, ⟨"kkk", .inForce⟩, ⟨"def:export manifest", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:goods", .inForce⟩, ⟨"l/i", .inForce⟩, ⟨"l/ii", .inForce⟩, ⟨"l/iii", .inForce⟩, ⟨"l/iv", .inForce⟩, ⟨"la", .inForce⟩, ⟨"def:goods declaration", .inForce⟩, ⟨"lb", .inForce⟩, ⟨"def:import manifest", .inForce⟩, ⟨"def:KIBOR", .inForce⟩, ⟨"m", .omitted⟩, ⟨"n", .inForce⟩, ⟨"na", .inForce⟩, ⟨"def:nuclear material", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:officer of customs", .inForce⟩, ⟨"oa", .inForce⟩, ⟨"def:other government agencies", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:Pakistan customs-waters", .inForce⟩, ⟨"pa", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"pb", .inForce⟩, ⟨"def:Pakistan Single Window", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:person-in-charge", .inForce⟩, ⟨"q/i", .inForce⟩, ⟨"q/ii", .inForce⟩, ⟨"q/iii", .inForce⟩, ⟨"q/iv", .inForce⟩, ⟨"qa", .inForce⟩, ⟨"def:principal", .inForce⟩, ⟨"qaa", .inForce⟩, ⟨"def:radioactive material", .inForce⟩, ⟨"def:Risk Management System", .inForce⟩, ⟨"qc", .inForce⟩, ⟨"def:Risk Management Committee", .inForce⟩, ⟨"r", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"rr", .inForce⟩, ⟨"def:seize", .inForce⟩, ⟨"rrr", .inForce⟩, ⟨"def:Selectivity Criteria", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:smuggle", .inForce⟩, ⟨"s/i", .inForce⟩, ⟨"s/ii", .inForce⟩, ⟨"s/iii", .inForce⟩, ⟨"s/iv", .inForce⟩, ⟨"ss", .inForce⟩, ⟨"def:Special Judge", .inForce⟩, ⟨"sss", .inForce⟩, ⟨"def:Special Appellate Court", .inForce⟩, ⟨"ssss", .inForce⟩, ⟨"def:surcharge", .inForce⟩, ⟨"sa", .inForce⟩, ⟨"def:trade controls", .inForce⟩, ⟨"sb", .inForce⟩, ⟨"def:un-authorized access", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:warehouse", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:warehousing station", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:wharf", .inForce⟩, ⟨"w", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:default", .inForce⟩, ⟨"y", .inForce⟩, ⟨"def:defaulter", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "3A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3AA", .inForce, []⟩,
+   ⟨"body", "3AAA", .inForce, []⟩,
+   ⟨"body", "3B", .inForce, []⟩,
+   ⟨"body", "3BB", .inForce, []⟩,
+   ⟨"body", "3BBB", .inForce, []⟩,
+   ⟨"body", "3C", .inForce, []⟩,
+   ⟨"body", "3CC", .inForce, []⟩,
+   ⟨"body", "3CCA", .inForce, []⟩,
+   ⟨"body", "3CCB", .inForce, []⟩,
+   ⟨"body", "3CCC", .inForce, []⟩,
+   ⟨"body", "3CCD", .inForce, []⟩,
+   ⟨"body", "3CCE", .inForce, []⟩,
+   ⟨"body", "3D", .inForce, []⟩,
+   ⟨"body", "3DDD", .inForce, []⟩,
+   ⟨"body", "3E", .inForce, []⟩,
+   ⟨"body", "3F", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"prov", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "8A", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "12A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "14A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1A", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩]⟩,
+   ⟨"body", "18A", .inForce, [⟨"prov", .inForce⟩]⟩]
+def instr_151_sections_1 : List Section :=
+  [⟨"body", "18C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "18D", .inForce, []⟩,
+   ⟨"body", "18E", .inForce, []⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "19A", .inForce, []⟩,
+   ⟨"body", "19B", .inForce, []⟩,
+   ⟨"body", "19C", .inForce, []⟩,
+   ⟨"body", "20", .omitted, []⟩,
+   ⟨"body", "21", .inForce, [⟨"a", .inForce⟩, ⟨"ab", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "21A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"b/iv", .inForce⟩, ⟨"b/v", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "22A", .inForce, []⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/a/i", .inForce⟩, ⟨"2/a/ii", .inForce⟩, ⟨"2/a/iii", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/b/i", .inForce⟩, ⟨"2/b/ii", .inForce⟩, ⟨"2/b/iii", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/c/i", .inForce⟩, ⟨"2/c/ii", .inForce⟩, ⟨"2/c/iii", .inForce⟩, ⟨"2/c/iv", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩, ⟨"3/b/iii", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/a/i", .inForce⟩, ⟨"7/a/ii", .inForce⟩, ⟨"7/a/iii", .omitted⟩, ⟨"7/a/iv", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩, ⟨"13/a", .inForce⟩, ⟨"13/b", .inForce⟩, ⟨"13/c", .inForce⟩, ⟨"13/d", .inForce⟩, ⟨"13/d/iv", .inForce⟩, ⟨"13/e", .inForce⟩, ⟨"13/f", .inForce⟩, ⟨"13/g", .inForce⟩, ⟨"14", .omitted⟩, ⟨"15", .inForce⟩, ⟨"15/a", .inForce⟩, ⟨"15/b", .inForce⟩, ⟨"15/c", .inForce⟩, ⟨"15/d", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "25A", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2A", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "25AA", .inForce, []⟩,
+   ⟨"body", "25B", .omitted, []⟩,
+   ⟨"body", "25C", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "25D", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1A", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "26A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/b/i", .inForce⟩, ⟨"2/b/ii", .inForce⟩, ⟨"2/b/iii", .inForce⟩]⟩,
+   ⟨"body", "26B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "27A", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "30A", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .omitted⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "31A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3A", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩]⟩,
+   ⟨"body", "32A", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/ca", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "32B", .inForce, []⟩,
+   ⟨"body", "32C", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3A", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, []⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, []⟩]
+def instr_151_sections_2 : List Section :=
+  [⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/a/i", .inForce⟩, ⟨"2/a/ii", .inForce⟩, ⟨"2/a/iii", .inForce⟩, ⟨"2/a/iv", .inForce⟩, ⟨"2/a/v", .inForce⟩, ⟨"2/a/vi", .inForce⟩, ⟨"2/a/vii", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩]⟩,
+   ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "44", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .omitted⟩]⟩,
+   ⟨"body", "46", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "47", .inForce, []⟩,
+   ⟨"body", "48", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "49", .inForce, []⟩,
+   ⟨"body", "50", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "51", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "52", .inForce, []⟩,
+   ⟨"body", "53", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "54", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "56", .inForce, []⟩,
+   ⟨"body", "57", .inForce, []⟩,
+   ⟨"body", "58", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "59", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "60", .inForce, []⟩,
+   ⟨"body", "61", .inForce, []⟩,
+   ⟨"body", "62", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "63", .inForce, []⟩,
+   ⟨"body", "64", .inForce, []⟩,
+   ⟨"body", "65", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "66", .inForce, []⟩,
+   ⟨"body", "67", .inForce, []⟩,
+   ⟨"body", "68", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "69", .inForce, []⟩,
+   ⟨"body", "70", .inForce, []⟩,
+   ⟨"body", "71", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "72", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "72A", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "73", .inForce, []⟩,
+   ⟨"body", "74", .inForce, []⟩,
+   ⟨"body", "75", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "76", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "77", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "78", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "79", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/aa", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "79A", .omitted, []⟩,
+   ⟨"body", "80", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"6/e", .inForce⟩]⟩,
+   ⟨"body", "80A", .omitted, []⟩,
+   ⟨"body", "80B", .inForce, []⟩,
+   ⟨"body", "81", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "81A", .omitted, []⟩,
+   ⟨"body", "82", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "82A", .inForce, []⟩,
+   ⟨"body", "83", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "83A", .omitted, []⟩,
+   ⟨"body", "83B", .inForce, []⟩,
+   ⟨"body", "83C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩]⟩,
+   ⟨"body", "84", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "85", .inForce, []⟩,
+   ⟨"body", "86", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "87", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "88", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "89", .inForce, []⟩,
+   ⟨"body", "90", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "91", .inForce, []⟩,
+   ⟨"body", "92", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "93", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "94", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "95", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "96", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "97", .inForce, []⟩]
+def instr_151_sections_3 : List Section :=
+  [⟨"body", "98", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"aa", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "99", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "100", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "101", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "102", .inForce, []⟩,
+   ⟨"body", "103", .inForce, []⟩,
+   ⟨"body", "104", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "105", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "106", .inForce, []⟩,
+   ⟨"body", "107", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "108", .inForce, []⟩,
+   ⟨"body", "109", .inForce, []⟩,
+   ⟨"body", "110", .inForce, []⟩,
+   ⟨"body", "111", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "112", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "113", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "114", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "115", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "116", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "117", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "118", .inForce, []⟩,
+   ⟨"body", "119", .inForce, []⟩,
+   ⟨"body", "120", .inForce, []⟩,
+   ⟨"body", "121", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "122", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "123", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "124", .inForce, []⟩,
+   ⟨"body", "125", .inForce, []⟩,
+   ⟨"body", "126", .inForce, []⟩,
+   ⟨"body", "127", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "128", .inForce, []⟩,
+   ⟨"body", "129", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "129A", .inForce, []⟩,
+   ⟨"body", "130", .inForce, []⟩,
+   ⟨"body", "131", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "131A", .omitted, []⟩,
+   ⟨"body", "132", .inForce, []⟩,
+   ⟨"body", "133", .inForce, []⟩,
+   ⟨"body", "134", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "135", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "136", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "137", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "138", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "139", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "140", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "141", .inForce, []⟩,
+   ⟨"body", "142", .inForce, []⟩,
+   ⟨"body", "143", .inForce, []⟩,
+   ⟨"body", "144", .inForce, []⟩,
+   ⟨"body", "145", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "146", .inForce, []⟩,
+   ⟨"body", "147", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "148", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "149", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "150", .inForce, []⟩,
+   ⟨"body", "151", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "152", .inForce, []⟩,
+   ⟨"body", "153", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "154", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "155", .inForce, []⟩,
+   ⟨"body", "155A", .inForce, []⟩,
+   ⟨"body", "155B", .inForce, []⟩,
+   ⟨"body", "155C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "155D", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "155E", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "155F", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "155G", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "155H", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "155I", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩]⟩,
+   ⟨"body", "155J", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "155K", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "155L", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "155M", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "155N", .inForce, []⟩,
+   ⟨"body", "155O", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "155P", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "155Q", .inForce, []⟩,
+   ⟨"body", "155R", .inForce, [⟨"prov", .inForce⟩]⟩]
+def instr_151_sections_4 : List Section :=
+  [⟨"body", "156", .inForce, [⟨"1", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"1/i/a", .inForce⟩, ⟨"1/i/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/i/c", .inForce⟩, ⟨"1/i/d", .inForce⟩, ⟨"1/i/e", .inForce⟩, ⟨"1/ii/a", .inForce⟩, ⟨"1/ii/b", .inForce⟩, ⟨"1/ii/c", .inForce⟩, ⟨"1/ii/d", .inForce⟩, ⟨"1/ii/e", .inForce⟩, ⟨"1/v/a", .inForce⟩, ⟨"1/v/a/i", .inForce⟩, ⟨"1/v/b", .inForce⟩, ⟨"1/v/b/i", .inForce⟩, ⟨"1/v/c", .inForce⟩, ⟨"1/v/c/i", .inForce⟩, ⟨"1/iv/d", .inForce⟩, ⟨"1/iv/d/i", .inForce⟩, ⟨"1/vi/a", .inForce⟩, ⟨"1/vi/b", .inForce⟩, ⟨"1/vi/c", .inForce⟩, ⟨"1/vi/d", .inForce⟩, ⟨"1/vi/d/i", .inForce⟩, ⟨"1/ii/f", .inForce⟩, ⟨"1/iii/a", .inForce⟩, ⟨"1/iii/b", .inForce⟩, ⟨"1/iii/c", .inForce⟩, ⟨"1/iii/d", .inForce⟩, ⟨"1/iii/e", .inForce⟩, ⟨"1/iii/f", .inForce⟩, ⟨"1/iii/g", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/b/i", .inForce⟩, ⟨"2/b/ii", .inForce⟩, ⟨"2/b/iii", .inForce⟩, ⟨"2/b/iv", .inForce⟩, ⟨"2/b/v", .inForce⟩, ⟨"2/b/vi", .inForce⟩, ⟨"2/b/vii", .inForce⟩, ⟨"2/b/viii", .inForce⟩, ⟨"2/b/ix", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "156A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "157", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "158", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "159", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "160", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "161", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩, ⟨"14", .inForce⟩, ⟨"15", .inForce⟩, ⟨"16", .inForce⟩]⟩,
+   ⟨"body", "162", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "163", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "164", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "165", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "166", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "167", .inForce, []⟩,
+   ⟨"body", "168", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "169", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "170", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "170A", .inForce, []⟩,
+   ⟨"body", "171", .inForce, []⟩,
+   ⟨"body", "172", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "173", .inForce, []⟩,
+   ⟨"body", "174", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "175", .inForce, []⟩,
+   ⟨"body", "176", .inForce, []⟩,
+   ⟨"body", "177", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "178", .inForce, []⟩,
+   ⟨"body", "179", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"1/iv", .omitted⟩, ⟨"1/v", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "179A", .omitted, []⟩,
+   ⟨"body", "180", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "181", .inForce, [⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "182", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "183", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "184", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩]⟩,
+   ⟨"body", "185", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "185A", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "185B", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "185C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "185E", .inForce, []⟩,
+   ⟨"body", "185F", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "185G", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "186", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "187", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "187A", .inForce, []⟩,
+   ⟨"body", "188", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩]⟩]
+def instr_151_sections_5 : List Section :=
+  [⟨"body", "189", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "190", .inForce, []⟩,
+   ⟨"body", "191", .inForce, []⟩,
+   ⟨"body", "192", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "193", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "193A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2A", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "194", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "194A", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/e/i", .inForce⟩, ⟨"1/e/ii", .inForce⟩, ⟨"1/e/iii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "194B", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "194C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "195", .inForce, [⟨"1A", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "195A", .omitted, []⟩,
+   ⟨"body", "195B", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "195C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/c/i", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/c/ii", .inForce⟩, ⟨"3/c/iii", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩, ⟨"14", .inForce⟩, ⟨"15", .inForce⟩]⟩,
+   ⟨"body", "196", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
+   ⟨"body", "196H", .inForce, []⟩,
+   ⟨"body", "196I", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩]⟩,
+   ⟨"body", "196J", .inForce, [⟨"a", .inForce⟩, ⟨"def:Appointed day", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:High Court", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Chairman", .inForce⟩]⟩,
+   ⟨"body", "197", .inForce, []⟩,
+   ⟨"body", "198", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "199", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "200", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "201", .inForce, [⟨"1", .inForce⟩, ⟨"1A", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "202", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3A", .inForce⟩, ⟨"3B", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "202A", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "202B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "203", .inForce, []⟩,
+   ⟨"body", "203A", .inForce, []⟩,
+   ⟨"body", "204", .inForce, []⟩,
+   ⟨"body", "205", .inForce, []⟩,
+   ⟨"body", "206", .inForce, []⟩,
+   ⟨"body", "207", .inForce, []⟩,
+   ⟨"body", "208", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "209", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "210", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "211", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "211A", .inForce, []⟩,
+   ⟨"body", "212", .inForce, []⟩,
+   ⟨"body", "212A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩]⟩,
+   ⟨"body", "212B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"2/iii", .omitted⟩, ⟨"2/iv", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "213", .inForce, []⟩,
+   ⟨"body", "214", .inForce, []⟩,
+   ⟨"body", "215", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "216", .inForce, []⟩,
+   ⟨"body", "217", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "218", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "219", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3A", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "219A", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "220", .omitted, []⟩]
+def instr_151_sections_6 : List Section :=
+  [⟨"body", "221", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "221A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "222", .inForce, []⟩,
+   ⟨"body", "223", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "224", .inForce, []⟩,
+   ⟨"body", "225", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "226", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"sch3", "1", .inForce, []⟩,
+   ⟨"sch3", "2", .inForce, []⟩,
+   ⟨"sch3", "3", .inForce, []⟩,
+   ⟨"sch3", "4", .inForce, []⟩,
+   ⟨"sch3", "5", .inForce, []⟩,
+   ⟨"sch3", "6", .inForce, []⟩,
+   ⟨"sch3", "7", .inForce, []⟩,
+   ⟨"sch3", "8", .inForce, []⟩,
+   ⟨"sch3", "9", .inForce, []⟩,
+   ⟨"sch3", "10", .inForce, []⟩,
+   ⟨"sch3", "11", .inForce, []⟩,
+   ⟨"sch3", "12", .inForce, []⟩,
+   ⟨"sch3", "13", .inForce, []⟩,
+   ⟨"sch3", "14", .inForce, []⟩,
+   ⟨"sch3", "15", .inForce, []⟩,
+   ⟨"sch3", "16", .inForce, []⟩,
+   ⟨"sch3", "17", .inForce, []⟩,
+   ⟨"sch3", "18", .inForce, []⟩,
+   ⟨"sch3", "19", .inForce, []⟩,
+   ⟨"sch3", "20", .inForce, []⟩,
+   ⟨"sch3", "21", .inForce, []⟩,
+   ⟨"sch3", "22", .inForce, []⟩,
+   ⟨"sch3", "22A", .inForce, []⟩,
+   ⟨"sch3", "22B", .inForce, []⟩,
+   ⟨"sch3", "22C", .inForce, []⟩,
+   ⟨"sch3", "23", .inForce, []⟩,
+   ⟨"sch5", "1", .inForce, []⟩]
+def instr_151_sections : List Section :=
+  instr_151_sections_0 ++ (instr_151_sections_1 ++ (instr_151_sections_2 ++ (instr_151_sections_3 ++ (instr_151_sections_4 ++ (instr_151_sections_5 ++ (instr_151_sections_6))))))
+def instr_151_defs : List String :=
+  ["adjudicating authority", "advance ruling", "agent", "appellate tribunal", "appropriate officer", "assessment", "audit", "baggage", "bordering and coastal areas", "Board", "carrier", "Cargo Tracking System", "coastal goods", "Collector", "controlled delivery", "conveyance", "customs-airport", "customs-area", "Customs Computerized System", "Customs controls", "customs-port", "customs-station", "documents", "e-bilty", "electronic duty drawback filing and payment system", "electronic assessment", "essential commodities", "export manifest", "goods", "goods declaration", "import manifest", "KIBOR", "nuclear material", "officer of customs", "other government agencies", "Pakistan customs-waters", "person", "Pakistan Single Window", "person-in-charge", "principal", "radioactive material", "Risk Management System", "Risk Management Committee", "rules", "seize", "Selectivity Criteria", "smuggle", "Special Judge", "Special Appellate Court", "surcharge", "trade controls", "un-authorized access", "warehouse", "warehousing station", "wharf", "default", "defaulter", "Appointed day", "High Court", "Chairman"]
+def instr_151_internalRefs_0 : List InternalRef :=
+  [⟨"body:2", "207", "", 299, 0⟩, ⟨"body:2", "208", "", 300, 3⟩, ⟨"body:2", "194", "", 274, 9⟩, ⟨"body:2", "211", "", 303, 2⟩, ⟨"body:2", "3", "", 2, 7⟩, ⟨"body:2", "3", "", 2, 7⟩, ⟨"body:2", "2", "s", 1, 107⟩, ⟨"body:2", "9", "", 25, 5⟩, ⟨"body:2", "10", "", 26, 2⟩, ⟨"body:2", "9", "", 25, 5⟩, ⟨"body:2", "9", "", 25, 5⟩, ⟨"body:2", "53", "2", 93, 2⟩, ⟨"body:2", "79", "", 120, 8⟩, ⟨"body:2", "104", "", 153, 3⟩, ⟨"body:2", "43", "", 83, 4⟩, ⟨"body:2", "44", "", 84, 2⟩, ⟨"body:2", "3", "", 2, 7⟩, ⟨"body:2", "9", "", 25, 5⟩, ⟨"body:2", "10", "", 26, 2⟩, ⟨"body:2", "185", "", 257, 4⟩, ⟨"body:2", "21A", "", 47, 2⟩, ⟨"body:2", "83", "", 129, 3⟩, ⟨"body:2", "86", "", 135, 5⟩, ⟨"body:2", "98", "", 147, 8⟩, ⟨"body:2", "202A", "", 292, 1⟩, ⟨"body:2", "12", "", 28, 5⟩, ⟨"body:2", "13", "", 30, 5⟩, ⟨"body:2", "11", "", 27, 0⟩, ⟨"body:2", "10", "b", 26, 1⟩, ⟨"body:2", "202", "2", 291, 4⟩, ⟨"body:2", "2", "w", 1, 129⟩, ⟨"body:3F", "3F", "1", 19, 0⟩, ⟨"body:4", "3", "", 2, 7⟩, ⟨"body:6", "156", "1", 225, 0⟩, ⟨"body:6", "9", "", 25, 5⟩, ⟨"body:6", "6", "1", 21, 0⟩, ⟨"body:12", "12", "3", 28, 3⟩, ⟨"body:12A", "12A", "3", 29, 3⟩, ⟨"body:13", "13", "3", 30, 3⟩, ⟨"body:15", "179", "", 250, 12⟩, ⟨"body:17", "15", "", 33, 9⟩, ⟨"body:17", "16", "", 34, 0⟩, ⟨"body:18", "25", "", 52, 73⟩, ⟨"body:18", "25A", "", 53, 6⟩, ⟨"body:18", "25", "", 52, 73⟩, ⟨"body:18", "25A", "", 53, 6⟩, ⟨"body:18", "18", "1", 36, 0⟩, ⟨"body:18", "18", "3", 36, 6⟩, ⟨"body:18", "18", "1", 36, 0⟩, ⟨"body:18", "18", "1", 36, 0⟩, ⟨"body:18", "18", "5", 36, 10⟩, ⟨"body:18", "18", "1", 36, 0⟩, ⟨"body:18", "18", "3", 36, 6⟩, ⟨"body:18C", "18C", "1", 38, 0⟩, ⟨"body:18C", "18C", "3", 38, 2⟩, ⟨"body:18C", "18C", "1", 38, 0⟩, ⟨"body:18C", "18C", "1", 38, 0⟩, ⟨"body:18C", "18C", "2", 38, 1⟩, ⟨"body:19", "19", "1", 41, 0⟩, ⟨"body:19", "19", "1", 41, 0⟩, ⟨"body:19", "19", "4", 41, 3⟩, ⟨"body:21", "18", "", 36, 15⟩, ⟨"body:21", "18A", "", 37, 1⟩, ⟨"body:21", "21", "c", 46, 3⟩, ⟨"body:21A", "21A", "1", 47, 0⟩, ⟨"body:25", "18", "3", 36, 6⟩, ⟨"body:25", "131", "", 181, 7⟩, ⟨"body:25", "25", "2", 52, 10⟩, ⟨"body:25", "25", "3", 52, 27⟩, ⟨"body:25", "25", "2/b", 52, 15⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "8", 52, 49⟩, ⟨"body:25", "25", "2", 52, 10⟩, ⟨"body:25", "25", "3/a", 52, 28⟩, ⟨"body:25", "25", "3/b", 52, 29⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "5/a", 52, 35⟩, ⟨"body:25", "25", "2/a", 52, 11⟩, ⟨"body:25", "25", "5", 52, 34⟩, ⟨"body:25", "25", "13/c", 52, 60⟩, ⟨"body:25", "25", "13/d", 52, 61⟩, ⟨"body:25", "25", "13/e", 52, 63⟩, ⟨"body:25", "25", "13/f", 52, 64⟩, ⟨"body:25", "25", "6/c", 52, 40⟩, ⟨"body:25", "25", "5", 52, 34⟩, ⟨"body:25", "25", "6", 52, 39⟩, ⟨"body:25", "25", "7/a", 52, 42⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "2/a", 52, 11⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "5", 52, 34⟩, ⟨"body:25", "25", "6", 52, 39⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "8", 52, 49⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "5", 52, 34⟩, ⟨"body:25", "25", "6", 52, 39⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "8", 52, 49⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "5", 52, 34⟩, ⟨"body:25", "25", "6", 52, 39⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "8", 52, 49⟩, ⟨"body:25", "25", "9", 52, 53⟩, ⟨"body:25", "25", "7", 52, 41⟩, ⟨"body:25", "25", "8", 52, 49⟩, ⟨"body:25A", "25", "", 52, 73⟩, ⟨"body:25A", "25", "", 52, 73⟩, ⟨"body:25A", "79", "", 120, 8⟩, ⟨"body:25A", "131", "", 181, 7⟩, ⟨"body:25A", "25A", "1", 53, 0⟩, ⟨"body:25A", "25A", "1", 53, 0⟩, ⟨"body:25A", "25A", "1", 53, 0⟩, ⟨"body:25A", "25A", "1", 53, 0⟩, ⟨"body:25A", "25A", "2A", 53, 3⟩, ⟨"body:25AA", "219A", "1/b", 315, 2⟩, ⟨"body:25C", "25", "", 52, 73⟩, ⟨"body:25C", "25A", "", 53, 6⟩, ⟨"body:25C", "25C", "1/ii", 56, 2⟩, ⟨"body:25C", "25C", "1", 56, 0⟩, ⟨"body:25C", "25C", "2", 56, 4⟩, ⟨"body:25D", "25A", "", 53, 6⟩, ⟨"body:26A", "26A", "2/a", 59, 2⟩, ⟨"body:26B", "26B", "1", 60, 0⟩, ⟨"body:27", "27", "2", 61, 1⟩, ⟨"body:29", "88", "", 137, 5⟩, ⟨"body:30", "79", "", 120, 8⟩, ⟨"body:30", "104", "", 153, 3⟩, ⟨"body:30", "104", "", 153, 3⟩, ⟨"body:30", "104", "", 153, 3⟩, ⟨"body:30A", "155A", "", 207, 0⟩, ⟨"body:31", "131", "", 181, 7⟩, ⟨"body:31A", "30", "", 65, 4⟩, ⟨"body:31A", "18", "", 36, 15⟩, ⟨"body:31A", "30", "", 65, 4⟩, ⟨"body:31A", "30A", "", 66, 4⟩, ⟨"body:31A", "31", "", 67, 1⟩, ⟨"body:32", "81", "", 125, 7⟩, ⟨"body:32", "32", "3", 69, 5⟩, ⟨"body:32", "32", "2", 69, 4⟩, ⟨"body:32", "32", "3", 69, 5⟩, ⟨"body:32", "32", "3A", 69, 7⟩, ⟨"body:32A", "32A", "1/a", 70, 1⟩, ⟨"body:32A", "32A", "1/b", 70, 2⟩, ⟨"body:32A", "32A", "1/c", 70, 3⟩, ⟨"body:32A", "32A", "1/ca", 70, 4⟩, ⟨"body:32A", "32A", "1", 70, 0⟩, ⟨"body:32A", "32A", "1", 70, 0⟩, ⟨"body:32B", "32", "", 69, 15⟩, ⟨"body:32B", "32A", "", 70, 10⟩, ⟨"body:33", "81", "", 125, 7⟩, ⟨"body:35", "131", "", 181, 7⟩, ⟨"body:36", "35", "", 75, 4⟩, ⟨"body:42", "42", "1", 82, 0⟩, ⟨"body:42", "42", "1", 82, 0⟩, ⟨"body:42", "42", "1", 82, 0⟩, ⟨"body:42", "42", "2", 82, 1⟩, ⟨"body:43", "43", "3", 83, 2⟩, ⟨"body:45", "43", "", 83, 4⟩, ⟨"body:45", "44", "", 84, 2⟩, ⟨"body:46", "43", "", 83, 4⟩, ⟨"body:46", "44", "", 84, 2⟩, ⟨"body:49", "47", "", 87, 0⟩, ⟨"body:53", "45", "", 85, 4⟩, ⟨"body:53", "54", "", 94, 3⟩, ⟨"body:55", "53", "", 93, 7⟩, ⟨"body:55", "54", "", 94, 3⟩, ⟨"body:55", "156", "1", 225, 0⟩, ⟨"body:55", "156", "1", 225, 0⟩, ⟨"body:55", "55", "1/d", 95, 6⟩, ⟨"body:55", "55", "1/e", 95, 7⟩, ⟨"body:57", "55", "", 95, 9⟩, ⟨"body:57", "56", "", 96, 0⟩, ⟨"body:57", "53", "", 93, 7⟩, ⟨"body:57", "54", "", 94, 3⟩, ⟨"body:59", "44", "", 84, 2⟩, ⟨"body:59", "52", "", 92, 0⟩, ⟨"body:59", "54", "", 94, 3⟩, ⟨"body:64", "67", "", 107, 0⟩, ⟨"body:66", "67", "", 107, 0⟩, ⟨"body:66", "10", "b", 26, 1⟩, ⟨"body:67", "64", "", 104, 0⟩, ⟨"body:67", "66", "", 106, 0⟩, ⟨"body:74", "44", "", 84, 2⟩, ⟨"body:74", "48", "", 88, 2⟩, ⟨"body:77", "76", "", 117, 4⟩, ⟨"body:78", "74", "", 115, 0⟩, ⟨"body:78", "76", "", 117, 4⟩, ⟨"body:78", "77", "", 118, 2⟩, ⟨"body:78", "47", "", 87, 0⟩, ⟨"body:78", "49", "", 89, 0⟩, ⟨"body:78", "76", "", 117, 4⟩, ⟨"body:78", "82", "", 127, 6⟩, ⟨"body:78", "78", "1/a", 119, 1⟩, ⟨"body:78", "78", "1/b", 119, 2⟩]
+def instr_151_internalRefs_1 : List InternalRef :=
+  [⟨"body:78", "78", "1/c", 119, 3⟩, ⟨"body:80", "79", "", 120, 8⟩, ⟨"body:81", "79", "", 120, 8⟩, ⟨"body:81", "25A", "", 53, 6⟩, ⟨"body:81", "25D", "", 57, 1⟩, ⟨"body:81", "81", "2", 125, 2⟩, ⟨"body:81", "81", "3", 125, 3⟩, ⟨"body:81", "81", "4", 125, 4⟩, ⟨"body:82", "179", "", 250, 12⟩, ⟨"body:82", "193", "", 272, 4⟩, ⟨"body:82", "194", "", 274, 9⟩, ⟨"body:82", "196", "", 282, 11⟩, ⟨"body:82", "201", "", 290, 10⟩, ⟨"body:82", "201", "", 290, 10⟩, ⟨"body:83", "80", "", 122, 12⟩, ⟨"body:86", "80", "", 122, 12⟩, ⟨"body:86", "81", "", 125, 7⟩, ⟨"body:86", "109", "", 158, 0⟩, ⟨"body:87", "85", "", 134, 0⟩, ⟨"body:87", "86", "", 135, 5⟩, ⟨"body:89", "94", "", 143, 7⟩, ⟨"body:90", "90", "2", 139, 1⟩, ⟨"body:96", "201", "", 290, 10⟩, ⟨"body:98", "98", "1", 147, 8⟩, ⟨"body:99", "98", "", 147, 8⟩, ⟨"body:100", "98", "", 147, 8⟩, ⟨"body:101", "100", "", 149, 2⟩, ⟨"body:104", "98", "", 147, 8⟩, ⟨"body:105", "98", "", 147, 8⟩, ⟨"body:106", "98", "", 147, 8⟩, ⟨"body:108", "80", "", 122, 12⟩, ⟨"body:108", "27", "2", 61, 1⟩, ⟨"body:109", "86", "", 135, 5⟩, ⟨"body:111", "97", "", 146, 0⟩, ⟨"body:111", "98", "", 147, 8⟩, ⟨"body:111", "86", "", 135, 5⟩, ⟨"body:111", "94", "", 143, 7⟩, ⟨"body:111", "95", "", 144, 5⟩, ⟨"body:111", "115", "", 164, 1⟩, ⟨"body:111", "94", "", 143, 7⟩, ⟨"body:112", "86", "", 135, 5⟩, ⟨"body:112", "201", "", 290, 10⟩, ⟨"body:114", "113", "", 162, 3⟩, ⟨"body:115", "86", "", 135, 5⟩, ⟨"body:116", "110", "", 159, 0⟩, ⟨"body:119", "112", "", 161, 2⟩, ⟨"body:121", "15", "", 33, 9⟩, ⟨"body:123", "121", "2", 170, 2⟩, ⟨"body:123", "121", "1", 170, 0⟩, ⟨"body:127", "15", "", 33, 9⟩, ⟨"body:130", "10", "b", 26, 1⟩, ⟨"body:130", "50", "", 90, 4⟩, ⟨"body:131", "131", "1/a", 181, 1⟩, ⟨"body:131", "131", "1/b", 181, 2⟩, ⟨"body:131", "131", "1/a", 181, 1⟩, ⟨"body:131", "131", "1/b", 181, 2⟩, ⟨"body:131", "131", "1/c", 181, 3⟩, ⟨"body:133", "25", "", 52, 73⟩, ⟨"body:136", "135", "", 186, 3⟩, ⟨"body:138", "79", "", 120, 8⟩, ⟨"body:139", "2", "s", 1, 107⟩, ⟨"body:139", "139", "1", 190, 0⟩, ⟨"body:139", "139", "2", 190, 2⟩, ⟨"body:140", "139", "", 190, 4⟩, ⟨"body:142", "139", "", 190, 4⟩, ⟨"body:143", "139", "", 190, 4⟩, ⟨"body:145", "144", "", 195, 0⟩, ⟨"body:149", "148", "", 199, 1⟩, ⟨"body:149", "149", "1", 200, 0⟩, ⟨"body:150", "149", "", 200, 2⟩, ⟨"body:152", "9", "", 25, 5⟩, ⟨"body:154", "64", "", 104, 0⟩, ⟨"body:154", "65", "", 105, 3⟩, ⟨"body:154", "66", "", 106, 0⟩, ⟨"body:154", "48", "", 88, 2⟩, ⟨"body:154", "60", "", 100, 0⟩, ⟨"body:154", "78", "", 119, 7⟩, ⟨"body:155D", "155D", "1", 210, 0⟩, ⟨"body:155E", "155E", "1", 211, 0⟩, ⟨"body:155F", "155C", "3", 209, 2⟩, ⟨"body:155F", "155D", "3", 210, 2⟩, ⟨"body:155G", "155G", "1", 213, 0⟩, ⟨"body:155M", "155M", "1/a", 219, 1⟩, ⟨"body:155M", "155M", "1/a", 219, 1⟩, ⟨"body:155O", "155O", "1", 221, 0⟩, ⟨"body:155R", "29", "", 64, 0⟩, ⟨"body:156", "9", "", 25, 5⟩, ⟨"body:156", "9", "c", 25, 2⟩, ⟨"body:156", "9", "c", 25, 2⟩, ⟨"body:156", "10", "b", 26, 1⟩, ⟨"body:156", "9", "", 25, 5⟩, ⟨"body:156", "9", "", 25, 5⟩, ⟨"body:156", "14", "", 31, 0⟩, ⟨"body:156", "28", "", 63, 0⟩, ⟨"body:156", "32", "", 69, 15⟩, ⟨"body:156", "32A", "", 70, 10⟩, ⟨"body:156", "39", "", 79, 3⟩, ⟨"body:156", "43", "", 83, 4⟩, ⟨"body:156", "43", "", 83, 4⟩, ⟨"body:156", "46", "", 86, 1⟩, ⟨"body:156", "23", "", 50, 0⟩, ⟨"body:156", "47", "", 87, 0⟩, ⟨"body:156", "49", "", 89, 0⟩, ⟨"body:156", "26", "", 58, 9⟩, ⟨"body:156", "48", "", 88, 2⟩, ⟨"body:156", "51", "", 91, 2⟩, ⟨"body:156", "52", "", 92, 0⟩, ⟨"body:156", "60", "", 100, 0⟩, ⟨"body:156", "64", "", 104, 0⟩, ⟨"body:156", "65", "", 105, 3⟩, ⟨"body:156", "68", "", 108, 5⟩, ⟨"body:156", "68", "", 108, 5⟩, ⟨"body:156", "70", "", 110, 0⟩, ⟨"body:156", "38", "", 78, 2⟩, ⟨"body:156", "72", "", 112, 2⟩, ⟨"body:156", "92", "", 141, 2⟩, ⟨"body:156", "94", "", 143, 7⟩, ⟨"body:156", "56", "", 96, 0⟩, ⟨"body:156", "127", "", 176, 2⟩, ⟨"body:156", "129", "", 178, 1⟩, ⟨"body:156", "129A", "", 179, 0⟩, ⟨"body:156", "131", "", 181, 7⟩, ⟨"body:156", "134", "", 185, 3⟩, ⟨"body:156", "68", "", 108, 5⟩, ⟨"body:156", "135", "", 186, 3⟩, ⟨"body:156", "136", "", 187, 2⟩, ⟨"body:156", "137", "", 188, 2⟩, ⟨"body:156", "136", "", 187, 2⟩, ⟨"body:156", "147", "", 198, 2⟩, ⟨"body:156", "148", "", 199, 1⟩, ⟨"body:156", "170", "", 240, 2⟩, ⟨"body:156", "83", "", 129, 3⟩, ⟨"body:156", "131", "", 181, 7⟩, ⟨"body:156", "207", "", 299, 0⟩, ⟨"body:156", "211", "", 303, 2⟩, ⟨"body:156", "189", "", 268, 3⟩, ⟨"body:156", "2", "s", 1, 107⟩, ⟨"body:156", "156", "1", 225, 0⟩, ⟨"body:156", "156", "3", 225, 52⟩, ⟨"body:156", "156", "1/i", 225, 3⟩, ⟨"body:156", "156", "1", 225, 0⟩, ⟨"body:156A", "217", "", 312, 2⟩, ⟨"body:156A", "3", "", 2, 7⟩, ⟨"body:156A", "3DDD", "", 17, 0⟩, ⟨"body:156A", "156A", "1", 226, 0⟩, ⟨"body:156A", "156A", "1", 226, 0⟩, ⟨"body:158", "158", "1", 228, 0⟩, ⟨"body:159", "158", "", 228, 2⟩, ⟨"body:159", "158", "", 228, 2⟩, ⟨"body:160", "158", "", 228, 2⟩, ⟨"body:161", "161", "3", 231, 2⟩, ⟨"body:161", "161", "4", 231, 3⟩, ⟨"body:161", "161", "4", 231, 3⟩, ⟨"body:161", "161", "5", 231, 4⟩, ⟨"body:161", "161", "6", 231, 6⟩, ⟨"body:161", "161", "3", 231, 2⟩, ⟨"body:161", "161", "12", 231, 12⟩, ⟨"body:161", "161", "8", 231, 8⟩, ⟨"body:161", "161", "10", 231, 10⟩, ⟨"body:161", "161", "1", 231, 0⟩, ⟨"body:161", "161", "2", 231, 1⟩, ⟨"body:161", "161", "4", 231, 3⟩, ⟨"body:163", "162", "", 232, 2⟩, ⟨"body:163", "163", "1", 233, 0⟩, ⟨"body:163", "163", "4/a", 233, 4⟩, ⟨"body:163", "163", "4", 233, 3⟩, ⟨"body:163", "163", "1", 233, 0⟩, ⟨"body:163", "163", "2", 233, 1⟩, ⟨"body:163", "163", "5", 233, 7⟩, ⟨"body:163", "163", "4", 233, 3⟩, ⟨"body:164", "164", "1", 234, 0⟩, ⟨"body:164", "164", "1", 234, 0⟩, ⟨"body:165", "165", "1", 235, 0⟩, ⟨"body:167", "161", "", 231, 17⟩, ⟨"body:168", "180", "", 252, 3⟩, ⟨"body:168", "181", "", 253, 2⟩, ⟨"body:168", "168", "1", 238, 0⟩, ⟨"body:168", "168", "2", 238, 1⟩, ⟨"body:168", "168", "3", 238, 3⟩, ⟨"body:169", "168", "", 238, 5⟩, ⟨"body:169", "179", "", 250, 12⟩, ⟨"body:169", "193", "", 272, 4⟩, ⟨"body:169", "194A", "", 275, 15⟩, ⟨"body:169", "201", "", 290, 10⟩, ⟨"body:169", "201", "", 290, 10⟩, ⟨"body:172", "172", "3", 243, 4⟩, ⟨"body:173", "172", "3", 243, 4⟩, ⟨"body:174", "83", "", 129, 3⟩, ⟨"body:174", "131", "", 181, 7⟩, ⟨"body:174", "9", "c", 25, 2⟩, ⟨"body:179", "2", "s", 1, 107⟩, ⟨"body:179", "179", "2", 250, 8⟩, ⟨"body:179", "179", "1", 250, 0⟩, ⟨"body:181", "15", "", 33, 9⟩, ⟨"body:181", "16", "", 34, 0⟩, ⟨"body:183", "14", "", 31, 0⟩, ⟨"body:185", "185", "1", 257, 0⟩, ⟨"body:185", "185", "2", 257, 1⟩, ⟨"body:185A", "185A", "1/a", 258, 1⟩, ⟨"body:185A", "185A", "1/c", 258, 10⟩]
+def instr_151_internalRefs_2 : List InternalRef :=
+  [⟨"body:185A", "185A", "3", 258, 5⟩, ⟨"body:185C", "185C", "1", 260, 0⟩, ⟨"body:187A", "182", "", 254, 1⟩, ⟨"body:189", "189", "1", 268, 0⟩, ⟨"body:189", "189", "1", 268, 0⟩, ⟨"body:189", "189", "2", 268, 1⟩, ⟨"body:192", "192", "1", 271, 0⟩, ⟨"body:193", "33", "", 73, 7⟩, ⟨"body:193", "79", "", 120, 8⟩, ⟨"body:193", "80", "", 122, 12⟩, ⟨"body:193A", "32", "", 69, 15⟩, ⟨"body:194", "219", "", 314, 6⟩, ⟨"body:194", "194", "3/a", 274, 4⟩, ⟨"body:194", "194", "3/b", 274, 5⟩, ⟨"body:194", "194", "3/c", 274, 6⟩, ⟨"body:194", "194", "2", 274, 1⟩, ⟨"body:194", "194", "2", 274, 1⟩, ⟨"body:194A", "179", "", 250, 12⟩, ⟨"body:194A", "193", "", 272, 4⟩, ⟨"body:194A", "195", "", 278, 4⟩, ⟨"body:194A", "25D", "", 57, 1⟩, ⟨"body:194A", "181", "", 253, 2⟩, ⟨"body:194A", "194A", "1", 275, 0⟩, ⟨"body:194A", "194A", "3", 275, 11⟩, ⟨"body:194A", "194A", "1", 275, 0⟩, ⟨"body:194A", "194A", "2", 275, 10⟩, ⟨"body:194B", "196", "", 282, 11⟩, ⟨"body:194C", "181", "", 253, 2⟩, ⟨"body:194C", "194C", "3", 277, 2⟩, ⟨"body:194C", "194C", "4", 277, 6⟩, ⟨"body:195", "195", "1", 278, 4⟩, ⟨"body:195", "195", "1", 278, 4⟩, ⟨"body:195", "195", "1", 278, 4⟩, ⟨"body:195C", "195C", "1", 281, 0⟩, ⟨"body:195C", "195C", "1", 281, 0⟩, ⟨"body:195C", "195C", "2", 281, 1⟩, ⟨"body:195C", "195C", "3", 281, 2⟩, ⟨"body:195C", "195C", "3", 281, 2⟩, ⟨"body:195C", "195C", "5", 281, 11⟩, ⟨"body:195C", "195C", "7", 281, 13⟩, ⟨"body:195C", "195C", "7", 281, 13⟩, ⟨"body:195C", "195C", "1", 281, 0⟩, ⟨"body:195C", "195C", "5", 281, 11⟩, ⟨"body:195C", "195C", "5", 281, 11⟩, ⟨"body:195C", "195C", "3/b", 281, 4⟩, ⟨"body:196I", "193", "", 272, 4⟩, ⟨"body:196I", "195", "", 278, 4⟩, ⟨"body:196I", "196", "", 282, 11⟩, ⟨"body:196I", "181", "", 253, 2⟩, ⟨"body:201", "201", "1", 290, 0⟩, ⟨"body:202", "202", "1", 291, 0⟩, ⟨"body:202", "202", "2", 291, 4⟩, ⟨"body:202", "202", "3", 291, 5⟩, ⟨"body:202", "202", "3", 291, 5⟩, ⟨"body:202", "202", "1", 291, 0⟩, ⟨"body:202", "202", "3", 291, 5⟩, ⟨"body:203A", "18D", "", 39, 0⟩, ⟨"body:208", "207", "", 299, 0⟩, ⟨"body:208", "207", "", 299, 0⟩, ⟨"body:208", "155C", "", 209, 4⟩, ⟨"body:208", "208", "2", 300, 1⟩, ⟨"body:209", "207", "", 299, 0⟩, ⟨"body:209", "208", "", 300, 3⟩, ⟨"body:209", "208", "2", 300, 1⟩, ⟨"body:209", "208", "1", 300, 0⟩, ⟨"body:211", "211", "1", 303, 2⟩, ⟨"body:211", "211", "1", 303, 2⟩, ⟨"body:212B", "212B", "2", 307, 1⟩, ⟨"body:212B", "212B", "1", 307, 0⟩, ⟨"body:212B", "212B", "1", 307, 0⟩, ⟨"body:212B", "212B", "1", 307, 0⟩, ⟨"body:215", "215", "a", 310, 0⟩, ⟨"sch3:9", "212", "", 305, 0⟩, ⟨"sch3:10", "93", "", 142, 2⟩, ⟨"sch3:10", "94", "", 143, 7⟩, ⟨"sch3:13", "138", "", 189, 2⟩, ⟨"sch3:20", "176", "", 247, 0⟩, ⟨"sch3:22", "212", "", 305, 0⟩]
+def instr_151_internalRefs : List InternalRef :=
+  instr_151_internalRefs_0 ++ (instr_151_internalRefs_1 ++ (instr_151_internalRefs_2))
+def instr_151_externalRefs : List (String × String × Nat) :=
+  [("body:2", "Central Board of Revenue Act, 1924", 962), ("body:2", "ACT-IV-2007", 243), ("body:2", "ORD-III-2001", 647), ("body:2", "ACT-III-2021", 660), ("body:2", "ACT-III-2021", 660), ("body:2", "ORD-III-2001", 647), ("body:2", "ACT-III-2021", 660), ("body:2", "ACT-III-2021", 660), ("body:3A", "ACT-VII-2010", 27), ("body:15", "ACT-XLV-1860", 652), ("body:15", "ORD-XXXIV-1962", 128), ("body:15", "ORD-XLIX-2000", 769), ("body:15", "ORD-XLV-2000", 768), ("body:15", "ORD-LXI-2000", 676), ("body:15", "ORD-XIX-2001", 866), ("body:15", "ORD-XXXIV-1962", 128), ("body:15", "ORD-XLV-2000", 768), ("body:15", "ORD-LXI-2000", 676), ("body:15", "ORD-XXXIV-1962", 128), ("body:15", "Designs of Integrated Circuits Ordinance, 2000", 962), ("body:15", "ORD-LXI-2000", 676), ("body:15", "ORD-XIX-2001", 866), ("body:18A", "PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026", 248), ("body:19", "Finance Act, 2015", 962), ("body:25", "ACT-V-1898", 109), ("body:156", "ACT-V-2010", 495), ("body:156", "ACT-V-2010", 495), ("body:156", "Window Act, 2021", 962), ("body:161", "ACT-V-1898", 109), ("body:161", "ACT-V-1898", 109), ("body:162", "ACT-V-1898", 109), ("body:163", "ACT-V-1898", 109), ("body:165", "ACT-V-1898", 109), ("body:166", "ACT-V-1908", 108), ("body:166", "ACT-XLV-1860", 652), ("body:172", "West Pakistan Press and Publication Ordinance, 1963", 962), ("body:172", "ACT-XLV-1860", 652), ("body:173", "ACT-V-1898", 109), ("body:173", "ACT-V-1898", 109), ("body:179", "Finance Act, 2006", 962), ("body:184", "ACT-V-1898", 109), ("body:185A", "ACT-V-1898", 109), ("body:185B", "ACT-XXV-1997", 124), ("body:185B", "ACT-V-1898", 109), ("body:185C", "ACT-V-1898", 109), ("body:185C", "ACT-V-1898", 109), ("body:185F", "ACT-V-1898", 109), ("body:185G", "ACT-V-1898", 109), ("body:194", "ORD-XLV-1977", 257), ("body:194", "Finance Act, 2024", 962), ("body:194C", "ACT-V-1908", 108), ("body:194C", "ACT-XLV-1860", 652), ("body:194C", "ACT-V-1898", 109), ("body:194C", "ACT-V-1898", 109), ("body:196", "ACT-V-1908", 108), ("body:196", "ACT-IX-1908", 431), ("body:202", "ACT-V-1908", 108), ("body:221", "ACT-X-1897", 287), ("body:221", "ACT-X-1897", 287), ("body:221A", "Finance Act, 2017", 962), ("body:221A", "Finance Act, 2018", 962), ("body:221A", "Finance Act, 2017", 962), ("body:221A", "Finance Act, 2018", 962)]
+def instr_151_defRefs : List (String × String × Nat) :=
   []
-def instr_336 : Instr :=
-  { code := "ACT-XXII-1992",
-    title := "Indus River System Authority Act, 1992",
+def instr_151 : Instr :=
+  { code := "ACT-IV-1969",
+    title := "Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",
+    year := 1969,
+    sections := instr_151_sections,
+    defs := instr_151_defs,
+    internalRefs := instr_151_internalRefs,
+    externalRefs := instr_151_externalRefs,
+    defRefs := instr_151_defRefs }
+def instr_151_missing_sec_expected_0 : List (String × String) :=
+  []
+theorem instr_151_missing_sec_0 : internalMissingSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_0, [], []⟩ = instr_151_missing_sec_expected_0 := by decide +kernel
+def instr_151_missing_sec_expected_1 : List (String × String) :=
+  []
+theorem instr_151_missing_sec_1 : internalMissingSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1, [], []⟩ = instr_151_missing_sec_expected_1 := by decide +kernel
+def instr_151_missing_sec_expected_2 : List (String × String) :=
+  []
+theorem instr_151_missing_sec_2 : internalMissingSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_2, [], []⟩ = instr_151_missing_sec_expected_2 := by decide +kernel
+theorem instr_151_missing_sec : internalMissingSectionFaults instr_151 = instr_151_missing_sec_expected_0 ++ (instr_151_missing_sec_expected_1 ++ (instr_151_missing_sec_expected_2)) :=
+  ((splitMissingSection instr_151 instr_151_sections instr_151_internalRefs_0 (instr_151_internalRefs_1 ++ (instr_151_internalRefs_2)) rfl rfl).trans
+    (appEq instr_151_missing_sec_0 ((splitMissingSection (⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1 ++ (instr_151_internalRefs_2), [], []⟩) instr_151_sections instr_151_internalRefs_1 (instr_151_internalRefs_2) rfl rfl).trans
+    (appEq instr_151_missing_sec_1 instr_151_missing_sec_2))))
+def instr_151_omitted_sec_expected_0 : List (String × String) :=
+  []
+theorem instr_151_omitted_sec_0 : internalOmittedSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_0, [], []⟩ = instr_151_omitted_sec_expected_0 := by decide +kernel
+def instr_151_omitted_sec_expected_1 : List (String × String) :=
+  []
+theorem instr_151_omitted_sec_1 : internalOmittedSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1, [], []⟩ = instr_151_omitted_sec_expected_1 := by decide +kernel
+def instr_151_omitted_sec_expected_2 : List (String × String) :=
+  []
+theorem instr_151_omitted_sec_2 : internalOmittedSectionFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_2, [], []⟩ = instr_151_omitted_sec_expected_2 := by decide +kernel
+theorem instr_151_omitted_sec : internalOmittedSectionFaults instr_151 = instr_151_omitted_sec_expected_0 ++ (instr_151_omitted_sec_expected_1 ++ (instr_151_omitted_sec_expected_2)) :=
+  ((splitOmittedSection instr_151 instr_151_sections instr_151_internalRefs_0 (instr_151_internalRefs_1 ++ (instr_151_internalRefs_2)) rfl rfl).trans
+    (appEq instr_151_omitted_sec_0 ((splitOmittedSection (⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1 ++ (instr_151_internalRefs_2), [], []⟩) instr_151_sections instr_151_internalRefs_1 (instr_151_internalRefs_2) rfl rfl).trans
+    (appEq instr_151_omitted_sec_1 instr_151_omitted_sec_2))))
+def instr_151_missing_sub_expected_0 : List (String × String × String) :=
+  []
+theorem instr_151_missing_sub_0 : internalMissingSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_0, [], []⟩ = instr_151_missing_sub_expected_0 := by decide +kernel
+def instr_151_missing_sub_expected_1 : List (String × String × String) :=
+  [("body:98", "98", "1"), ("body:185A", "185A", "1/c")]
+theorem instr_151_missing_sub_1 : internalMissingSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1, [], []⟩ = instr_151_missing_sub_expected_1 := by decide +kernel
+def instr_151_missing_sub_expected_2 : List (String × String × String) :=
+  [("body:195", "195", "1"), ("body:195", "195", "1"), ("body:195", "195", "1"), ("body:211", "211", "1"), ("body:211", "211", "1")]
+theorem instr_151_missing_sub_2 : internalMissingSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_2, [], []⟩ = instr_151_missing_sub_expected_2 := by decide +kernel
+theorem instr_151_missing_sub : internalMissingSubFaults instr_151 = instr_151_missing_sub_expected_0 ++ (instr_151_missing_sub_expected_1 ++ (instr_151_missing_sub_expected_2)) :=
+  ((splitMissingSub instr_151 instr_151_sections instr_151_internalRefs_0 (instr_151_internalRefs_1 ++ (instr_151_internalRefs_2)) rfl rfl).trans
+    (appEq instr_151_missing_sub_0 ((splitMissingSub (⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1 ++ (instr_151_internalRefs_2), [], []⟩) instr_151_sections instr_151_internalRefs_1 (instr_151_internalRefs_2) rfl rfl).trans
+    (appEq instr_151_missing_sub_1 instr_151_missing_sub_2))))
+def instr_151_omitted_sub_expected_0 : List (String × String × String) :=
+  []
+theorem instr_151_omitted_sub_0 : internalOmittedSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_0, [], []⟩ = instr_151_omitted_sub_expected_0 := by decide +kernel
+def instr_151_omitted_sub_expected_1 : List (String × String × String) :=
+  []
+theorem instr_151_omitted_sub_1 : internalOmittedSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1, [], []⟩ = instr_151_omitted_sub_expected_1 := by decide +kernel
+def instr_151_omitted_sub_expected_2 : List (String × String × String) :=
+  []
+theorem instr_151_omitted_sub_2 : internalOmittedSubFaults ⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_2, [], []⟩ = instr_151_omitted_sub_expected_2 := by decide +kernel
+theorem instr_151_omitted_sub : internalOmittedSubFaults instr_151 = instr_151_omitted_sub_expected_0 ++ (instr_151_omitted_sub_expected_1 ++ (instr_151_omitted_sub_expected_2)) :=
+  ((splitOmittedSub instr_151 instr_151_sections instr_151_internalRefs_0 (instr_151_internalRefs_1 ++ (instr_151_internalRefs_2)) rfl rfl).trans
+    (appEq instr_151_omitted_sub_0 ((splitOmittedSub (⟨"", "", 0, instr_151_sections, [], instr_151_internalRefs_1 ++ (instr_151_internalRefs_2), [], []⟩) instr_151_sections instr_151_internalRefs_1 (instr_151_internalRefs_2) rfl rfl).trans
+    (appEq instr_151_omitted_sub_1 instr_151_omitted_sub_2))))
+theorem instr_151_external : externalFaults statuteIndex statuteIndexTree instr_151 = [("body:2", "Central Board of Revenue Act, 1924"), ("body:15", "Designs of Integrated Circuits Ordinance, 2000"), ("body:19", "Finance Act, 2015"), ("body:156", "Window Act, 2021"), ("body:172", "West Pakistan Press and Publication Ordinance, 1963"), ("body:179", "Finance Act, 2006"), ("body:194", "Finance Act, 2024"), ("body:221A", "Finance Act, 2017"), ("body:221A", "Finance Act, 2018"), ("body:221A", "Finance Act, 2017"), ("body:221A", "Finance Act, 2018")] := by decide +kernel
+theorem instr_151_defrefs : defRefFaults instr_151 = [] := by decide +kernel
+theorem instr_151_dup_secs : duplicateSectionKeys instr_151 = [] := by decide +kernel
+def instr_151_dup_subs_expected_0 : List (String × String) := []
+theorem instr_151_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_0, [], [], [], []⟩ = instr_151_dup_subs_expected_0 := by decide +kernel
+def instr_151_dup_subs_expected_1 : List (String × String) := []
+theorem instr_151_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_1, [], [], [], []⟩ = instr_151_dup_subs_expected_1 := by decide +kernel
+def instr_151_dup_subs_expected_2 : List (String × String) := []
+theorem instr_151_dup_subs_2 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_2, [], [], [], []⟩ = instr_151_dup_subs_expected_2 := by decide +kernel
+def instr_151_dup_subs_expected_3 : List (String × String) := []
+theorem instr_151_dup_subs_3 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_3, [], [], [], []⟩ = instr_151_dup_subs_expected_3 := by decide +kernel
+def instr_151_dup_subs_expected_4 : List (String × String) := []
+theorem instr_151_dup_subs_4 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_4, [], [], [], []⟩ = instr_151_dup_subs_expected_4 := by decide +kernel
+def instr_151_dup_subs_expected_5 : List (String × String) := []
+theorem instr_151_dup_subs_5 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_5, [], [], [], []⟩ = instr_151_dup_subs_expected_5 := by decide +kernel
+def instr_151_dup_subs_expected_6 : List (String × String) := []
+theorem instr_151_dup_subs_6 : duplicateSubPaths ⟨"", "", 0, instr_151_sections_6, [], [], [], []⟩ = instr_151_dup_subs_expected_6 := by decide +kernel
+theorem instr_151_dup_subs : duplicateSubPaths instr_151 = instr_151_dup_subs_expected_0 ++ (instr_151_dup_subs_expected_1 ++ (instr_151_dup_subs_expected_2 ++ (instr_151_dup_subs_expected_3 ++ (instr_151_dup_subs_expected_4 ++ (instr_151_dup_subs_expected_5 ++ (instr_151_dup_subs_expected_6)))))) := ((splitDupSub instr_151_sections_0 (instr_151_sections_1 ++ (instr_151_sections_2 ++ (instr_151_sections_3 ++ (instr_151_sections_4 ++ (instr_151_sections_5 ++ (instr_151_sections_6))))))).trans (appEq instr_151_dup_subs_0 ((splitDupSub instr_151_sections_1 (instr_151_sections_2 ++ (instr_151_sections_3 ++ (instr_151_sections_4 ++ (instr_151_sections_5 ++ (instr_151_sections_6)))))).trans (appEq instr_151_dup_subs_1 ((splitDupSub instr_151_sections_2 (instr_151_sections_3 ++ (instr_151_sections_4 ++ (instr_151_sections_5 ++ (instr_151_sections_6))))).trans (appEq instr_151_dup_subs_2 ((splitDupSub instr_151_sections_3 (instr_151_sections_4 ++ (instr_151_sections_5 ++ (instr_151_sections_6)))).trans (appEq instr_151_dup_subs_3 ((splitDupSub instr_151_sections_4 (instr_151_sections_5 ++ (instr_151_sections_6))).trans (appEq instr_151_dup_subs_4 ((splitDupSub instr_151_sections_5 (instr_151_sections_6)).trans (appEq instr_151_dup_subs_5 instr_151_dup_subs_6))))))))))))
+theorem instr_151_body_gaps : bodySectionGaps instr_151 = [5] := by decide +kernel
+
+-- ACT-X-1938: Cutchi Memons Act, 1938
+def instr_152_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, []⟩]
+def instr_152_defs : List String :=
+  []
+def instr_152_internalRefs : List InternalRef :=
+  [⟨"body:2", "3", "", 2, 0⟩]
+def instr_152_externalRefs : List (String × String × Nat) :=
+  []
+def instr_152_defRefs : List (String × String × Nat) :=
+  []
+def instr_152 : Instr :=
+  { code := "ACT-X-1938",
+    title := "Cutchi Memons Act, 1938",
+    year := 1938,
+    sections := instr_152_sections,
+    defs := instr_152_defs,
+    internalRefs := instr_152_internalRefs,
+    externalRefs := instr_152_externalRefs,
+    defRefs := instr_152_defRefs }
+theorem instr_152_missing_sec : internalMissingSectionFaults instr_152 = [] := by decide +kernel
+theorem instr_152_omitted_sec : internalOmittedSectionFaults instr_152 = [] := by decide +kernel
+theorem instr_152_missing_sub : internalMissingSubFaults instr_152 = [] := by decide +kernel
+theorem instr_152_omitted_sub : internalOmittedSubFaults instr_152 = [] := by decide +kernel
+theorem instr_152_external : externalFaults statuteIndex statuteIndexTree instr_152 = [] := by decide +kernel
+theorem instr_152_defrefs : defRefFaults instr_152 = [] := by decide +kernel
+theorem instr_152_dup_secs : duplicateSectionKeys instr_152 = [] := by decide +kernel
+theorem instr_152_dup_subs : duplicateSubPaths instr_152 = [] := by decide +kernel
+theorem instr_152_body_gaps : bodySectionGaps instr_152 = [] := by decide +kernel
+
+-- ACT-XVIII-1992: Cutting of Trees (Prohibition) Act, 1992
+def instr_153_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:authorised officer", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:field", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:first zone", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:second zone", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:tree", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, []⟩]
+def instr_153_defs : List String :=
+  ["authorised officer", "field", "first zone", "second zone", "tree"]
+def instr_153_internalRefs : List InternalRef :=
+  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:8", "2", "", 1, 10⟩]
+def instr_153_externalRefs : List (String × String × Nat) :=
+  [("body:11", "Cutting of Trees (Prohibition) Act, 1975", 962)]
+def instr_153_defRefs : List (String × String × Nat) :=
+  []
+def instr_153 : Instr :=
+  { code := "ACT-XVIII-1992",
+    title := "Cutting of Trees (Prohibition) Act, 1992",
     year := 1992,
-    sections := instr_336_sections,
-    defs := instr_336_defs,
-    internalRefs := instr_336_internalRefs,
-    externalRefs := instr_336_externalRefs,
-    defRefs := instr_336_defRefs }
-theorem instr_336_internal : internalFaults instr_336 = [] := by decide +kernel
-theorem instr_336_omitted : omittedRefFaults instr_336 = [] := by decide +kernel
-theorem instr_336_external : externalFaults statuteIndex instr_336 = [] := by decide +kernel
-theorem instr_336_defrefs : defRefFaults instr_336 = [] := by decide +kernel
+    sections := instr_153_sections,
+    defs := instr_153_defs,
+    internalRefs := instr_153_internalRefs,
+    externalRefs := instr_153_externalRefs,
+    defRefs := instr_153_defRefs }
+theorem instr_153_missing_sec : internalMissingSectionFaults instr_153 = [] := by decide +kernel
+theorem instr_153_omitted_sec : internalOmittedSectionFaults instr_153 = [] := by decide +kernel
+theorem instr_153_missing_sub : internalMissingSubFaults instr_153 = [] := by decide +kernel
+theorem instr_153_omitted_sub : internalOmittedSubFaults instr_153 = [] := by decide +kernel
+theorem instr_153_external : externalFaults statuteIndex statuteIndexTree instr_153 = [("body:11", "Cutting of Trees (Prohibition) Act, 1975")] := by decide +kernel
+theorem instr_153_defrefs : defRefFaults instr_153 = [] := by decide +kernel
+theorem instr_153_dup_secs : duplicateSectionKeys instr_153 = [] := by decide +kernel
+theorem instr_153_dup_subs : duplicateSubPaths instr_153 = [] := by decide +kernel
+theorem instr_153_body_gaps : bodySectionGaps instr_153 = [] := by decide +kernel
 
--- ORD-VI-1968: Industrial and Commercial Employment (Standing Orders) Ordinance, 1968
-def instr_337_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "cl:(a)", "cl:(c)", "prov"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(bb)", "cl:(c)", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(d)", "cl:(e)", "cl:(f)", "scl:(iv)", "expl", "scl:(v)", "cl:(g)", "cl:(h)", "def:collective agreement", "def:commercial establishment", "def:construction industry", "def:employer", "def:go-slow", "def:Government", "def:industrial establishment", "def:Contractor", "def:Standing Orders", "def:trade union", "def:workman"] },
-   { ctx := "body", label := "3", omitted := false, subs := [] },
-   { ctx := "body", label := "4", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "5", omitted := false, subs := [] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "7A", omitted := true, subs := [] },
-   { ctx := "body", label := "8", omitted := false, subs := [] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "sch1", label := "1", omitted := false, subs := ["cl:(a)", "ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)"] },
-   { ctx := "sch1", label := "2", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "sch1", label := "2A", omitted := false, subs := [] },
-   { ctx := "sch1", label := "3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "8", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "sch1", label := "9", omitted := true, subs := [] },
-   { ctx := "sch1", label := "10", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "sch1", label := "10A", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "sch1", label := "10B", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "sch1", label := "10C", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)", "expl", "cl:(c)"] },
-   { ctx := "sch1", label := "11", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "sch1", label := "11A", omitted := false, subs := ["expl"] },
-   { ctx := "sch1", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "prov", "ss:(7)", "cl:(g)", "ss:(9)", "expl"] },
-   { ctx := "sch1", label := "13", omitted := false, subs := [] },
-   { ctx := "sch1", label := "14", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "14A", omitted := false, subs := ["prov"] },
-   { ctx := "sch1", label := "15", omitted := false, subs := ["ss:(1)", "scl:(i)", "scl:(ii)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "scl:(iii)", "scl:(iv)", "ss:(3)", "cl:(f)", "cl:(g)", "cl:(h)", "cl:(j)", "cl:(k)", "cl:(l)", "ss:(4)", "prov", "ss:(5)"] },
-   { ctx := "sch1", label := "16", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "sch1", label := "17", omitted := true, subs := [] },
-   { ctx := "sch1", label := "18", omitted := true, subs := [] },
-   { ctx := "sch1", label := "19", omitted := false, subs := [] },
-   { ctx := "sch1", label := "20", omitted := false, subs := [] }]
-def instr_337_defs : List String :=
-  ["collective agreement", "commercial establishment", "construction industry", "employer", "go-slow", "Government", "industrial establishment", "Contractor", "Standing Orders", "trade union", "workman"]
-def instr_337_internalRefs : List (String × String × Nat) :=
-  [("body:2", "4", 3), ("body:7", "4", 3)]
-def instr_337_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XXV-1934", 240), ("body:2", "ACT-IV-1936", 678), ("body:2", "ACT-XXV-1934", 240), ("body:2", "ACT-IX-1890", 762), ("body:2", "Industrial Relations Ordinance, 1969", 962), ("body:6", "ACT-IV-1923", 469), ("body:6", "ACT-XXV-1934", 240), ("body:6", "Industrial Relations Ordinance, 1969", 962), ("body:6", "ACT-XLV-1860", 652), ("body:7", "Industrial Relations Ordinance, 1969", 962), ("body:10", "Industrial and Commercial Employment (Standing Orders) Ordinance, 1960", 962), ("sch1:1", "Apprenticeship Ordinance, 1962", 962), ("sch1:7", "ACT-IV-1936", 678), ("sch1:8", "ACT-XXV-1934", 240), ("sch1:10B", "Workman's Compensation Act, 1923", 962), ("sch1:10B", "ACT-VIII-1923", 958), ("sch1:10B", "ACT-VIII-1923", 958), ("sch1:10C", "Industrial Relations Ordinance, 1969", 962), ("sch1:10C", "ORD-VII-1965", 522), ("sch1:10C", "Companies Act, 1913", 962), ("sch1:10C", "Wages Act, 1936", 962), ("sch1:11A", "Industrial Relations Ordinance, 1969", 962), ("sch1:12", "Industrial Relations Ordinance, 1969", 962), ("sch1:12", "Industrial Relations Ordinance, 1969", 962), ("sch1:12", "ORD-XLIX-2001", 333), ("sch1:12", "ACT-VIII-1923", 958), ("sch1:12", "ACT-VIII-1923", 958), ("sch1:14", "ACT-XXV-1934", 240), ("sch1:15", "ACT-IV-1936", 678), ("sch1:15", "ACT-IV-1936", 678), ("sch1:15", "ACT-IV-1936", 678), ("sch1:15", "Industrial Relations Ordinance, 1969", 962), ("sch1:16", "West Pakistan Urban Rent Restriction Ordinance, 1959", 962)]
-def instr_337_defRefs : List (String × String × Nat) :=
+-- ACT-VI-2026: Daanish Schools Authority Act, 2026
+def instr_154_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Administration", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Chairperson", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:destitute child", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Vice-Chairperson", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Daanish School", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Executive Committee", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:governing body", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:member", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Managing Director", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:student", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:teacher", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, [⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"9/a", .inForce⟩, ⟨"9/b", .inForce⟩, ⟨"9/c", .inForce⟩, ⟨"9/d", .inForce⟩, ⟨"9/e", .inForce⟩, ⟨"9/f", .inForce⟩, ⟨"9/g", .inForce⟩, ⟨"9/h", .inForce⟩, ⟨"9/i", .inForce⟩, ⟨"9/j", .inForce⟩, ⟨"9/k", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"1/s", .inForce⟩, ⟨"1/t", .inForce⟩, ⟨"1/u", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/w", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"1/y", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, []⟩,
+   ⟨"body", "20", .inForce, []⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, []⟩]
+def instr_154_defs : List String :=
+  ["Administration", "Authority", "Chairperson", "destitute child", "Vice-Chairperson", "Daanish School", "Executive Committee", "Fund", "governing body", "Government", "member", "Managing Director", "prescribed", "rules", "regulations", "student", "teacher"]
+def instr_154_internalRefs : List InternalRef :=
+  [⟨"body:2", "3", "", 2, 3⟩, ⟨"body:2", "7", "", 6, 4⟩, ⟨"body:2", "13", "", 12, 3⟩, ⟨"body:2", "9", "", 8, 9⟩, ⟨"body:2", "6", "", 5, 4⟩, ⟨"body:5", "5", "3", 4, 31⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:20", "19", "", 18, 0⟩]
+def instr_154_externalRefs : List (String × String × Nat) :=
+  [("body:14", "the Constitution", 962), ("body:14", "ORD-X-1961", 87), ("body:14", "ACT-V-2019-2", 743), ("body:16", "ACT-XLV-1860", 652)]
+def instr_154_defRefs : List (String × String × Nat) :=
   []
-def instr_337 : Instr :=
-  { code := "ORD-VI-1968",
-    title := "Industrial and Commercial Employment (Standing Orders) Ordinance, 1968",
-    year := 1968,
-    sections := instr_337_sections,
-    defs := instr_337_defs,
-    internalRefs := instr_337_internalRefs,
-    externalRefs := instr_337_externalRefs,
-    defRefs := instr_337_defRefs }
-theorem instr_337_internal : internalFaults instr_337 = [] := by decide +kernel
-theorem instr_337_omitted : omittedRefFaults instr_337 = [] := by decide +kernel
-theorem instr_337_external : externalFaults statuteIndex instr_337 = [("body:2", "Industrial Relations Ordinance, 1969"), ("body:6", "Industrial Relations Ordinance, 1969"), ("body:7", "Industrial Relations Ordinance, 1969"), ("body:10", "Industrial and Commercial Employment (Standing Orders) Ordinance, 1960"), ("sch1:1", "Apprenticeship Ordinance, 1962"), ("sch1:10B", "Workman's Compensation Act, 1923"), ("sch1:10C", "Industrial Relations Ordinance, 1969"), ("sch1:10C", "Companies Act, 1913"), ("sch1:10C", "Wages Act, 1936"), ("sch1:11A", "Industrial Relations Ordinance, 1969"), ("sch1:12", "Industrial Relations Ordinance, 1969"), ("sch1:12", "Industrial Relations Ordinance, 1969"), ("sch1:15", "Industrial Relations Ordinance, 1969"), ("sch1:16", "West Pakistan Urban Rent Restriction Ordinance, 1959")] := by decide +kernel
-theorem instr_337_defrefs : defRefFaults instr_337 = [] := by decide +kernel
+def instr_154 : Instr :=
+  { code := "ACT-VI-2026",
+    title := "Daanish Schools Authority Act, 2026",
+    year := 2026,
+    sections := instr_154_sections,
+    defs := instr_154_defs,
+    internalRefs := instr_154_internalRefs,
+    externalRefs := instr_154_externalRefs,
+    defRefs := instr_154_defRefs }
+theorem instr_154_missing_sec : internalMissingSectionFaults instr_154 = [] := by decide +kernel
+theorem instr_154_omitted_sec : internalOmittedSectionFaults instr_154 = [] := by decide +kernel
+theorem instr_154_missing_sub : internalMissingSubFaults instr_154 = [("body:5", "5", "3")] := by decide +kernel
+theorem instr_154_omitted_sub : internalOmittedSubFaults instr_154 = [] := by decide +kernel
+theorem instr_154_external : externalFaults statuteIndex statuteIndexTree instr_154 = [("body:14", "the Constitution")] := by decide +kernel
+theorem instr_154_defrefs : defRefFaults instr_154 = [] := by decide +kernel
+theorem instr_154_dup_secs : duplicateSectionKeys instr_154 = [] := by decide +kernel
+theorem instr_154_dup_subs : duplicateSubPaths instr_154 = [] := by decide +kernel
+theorem instr_154_body_gaps : bodySectionGaps instr_154 = [] := by decide +kernel
 
--- ACT-XII-2011: Industrial Development Bank of Pakistan (Reorganization and Conversion) Act, 2011
-def instr_338_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "def:assets", "def:Company", "def:contracts", "def:IDBP", "def:liabilities", "def:order", "def:proceedings", "def:rules", "def:transfer", "def:undertakings"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "4", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "5", omitted := false, subs := ["ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "8", omitted := false, subs := [] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "11", omitted := false, subs := [] },
-   { ctx := "body", label := "12", omitted := false, subs := [] },
-   { ctx := "body", label := "13", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "14", omitted := false, subs := ["ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "15", omitted := false, subs := [] }]
-def instr_338_defs : List String :=
-  ["assets", "Company", "contracts", "IDBP", "liabilities", "order", "proceedings", "rules", "transfer", "undertakings"]
-def instr_338_internalRefs : List (String × String × Nat) :=
-  [("body:2", "3", 2), ("body:2", "5", 4), ("body:2", "5", 4), ("body:14", "3", 2), ("body:14", "8", 7), ("body:14", "6", 5)]
-def instr_338_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Industrial Development Bank of Pakistan Ordinance, 1961", 962), ("body:3", "Companies Ordinance, 1984", 962), ("body:4", "ACT-XXXIII-1956", 833), ("body:4", "ORD-LVII-1962", 49), ("body:4", "ORD-LVII-1962", 49), ("body:5", "Companies Ordinance, 1984", 962), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961", 962), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961", 962), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961", 962), ("body:8", "Industrial Development Bank of Pakistan Ordinance, 1961", 962), ("body:14", "Industrial Development Bank of Pakistan Ordinance, 1961", 962)]
-def instr_338_defRefs : List (String × String × Nat) :=
+-- ACT-XXII-2026: Daanish University Islamabad Act, 2026
+def instr_155_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"def:Academic Council", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"def:Chancellor", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:Constituent College", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"def:Dean", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"def:Department", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"def:Emergency Committee", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:Faculty", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"def:Pro-Rector", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"def:Registrar", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"def:Regulations", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"def:Rector", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"def:Review Panel", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"def:Rules", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"def:Search Committee", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"def:Senate", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"def:Schedule", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"def:Statutes", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"def:Teacher", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"def:University", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"x", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"xxvii", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/b/iv", .inForce⟩, ⟨"1/b/v", .inForce⟩, ⟨"1/b/vi", .inForce⟩, ⟨"1/b/vii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩, ⟨"3/h", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/j", .inForce⟩, ⟨"3/k", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/n/i", .inForce⟩, ⟨"1/n/ii", .inForce⟩, ⟨"1/n/iii", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, []⟩]
+def instr_155_sections_1 : List Section :=
+  [⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"6/e", .inForce⟩, ⟨"6/f", .inForce⟩, ⟨"6/g", .inForce⟩, ⟨"6/h", .inForce⟩, ⟨"6/i", .inForce⟩, ⟨"6/j", .inForce⟩, ⟨"6/k", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, []⟩,
+   ⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, []⟩,
+   ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, []⟩,
+   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "43", .inForce, []⟩,
+   ⟨"body", "44", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"a/iv", .inForce⟩, ⟨"a/v", .inForce⟩, ⟨"a/vi", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩, ⟨"d/iii", .inForce⟩, ⟨"d/iv", .inForce⟩, ⟨"d/v", .inForce⟩]⟩,
+   ⟨"sch1", "2", .inForce, [⟨"i", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩]⟩,
+   ⟨"sch1", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"sch1", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"2/iii", .inForce⟩, ⟨"2/iv", .inForce⟩]⟩,
+   ⟨"sch1", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"sch1", "6", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"sch1", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"sch1", "8", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"vii/a", .inForce⟩, ⟨"vii/b", .inForce⟩, ⟨"vii/c", .inForce⟩, ⟨"vii/d", .inForce⟩, ⟨"vii/e", .inForce⟩, ⟨"vii/f", .inForce⟩]⟩,
+   ⟨"sch1", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩]
+def instr_155_sections : List Section :=
+  instr_155_sections_0 ++ (instr_155_sections_1)
+def instr_155_defs : List String :=
+  ["Academic Council", "Authority", "Chancellor", "Commission", "Constituent College", "Dean", "Department", "Director", "Emergency Committee", "Faculty", "Fund", "Government", "prescribed", "Pro-Rector", "Registrar", "Regulations", "Rector", "Review Panel", "Rules", "Search Committee", "Senate", "Schedule", "Statutes", "Teacher", "University"]
+def instr_155_internalRefs : List InternalRef :=
+  [⟨"body:2", "24", "", 23, 5⟩, ⟨"body:2", "19", "", 18, 14⟩, ⟨"body:2", "12", "4", 11, 3⟩, ⟨"body:2", "31", "", 30, 0⟩, ⟨"body:2", "24", "", 23, 5⟩, ⟨"body:24", "24", "1", 23, 0⟩, ⟨"body:28", "6", "1", 5, 0⟩, ⟨"body:44", "27", "", 26, 13⟩]
+def instr_155_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ORD-LIII-2002", 311), ("body:20", "Punjab Trust Act, 2020", 962), ("body:33", "ORD-XXII-2002", 751), ("body:33", "Procurement Regulatory Authority Ordinance 2002", 962)]
+def instr_155_defRefs : List (String × String × Nat) :=
   []
-def instr_338 : Instr :=
-  { code := "ACT-XII-2011",
-    title := "Industrial Development Bank of Pakistan (Reorganization and Conversion) Act, 2011",
-    year := 2011,
-    sections := instr_338_sections,
-    defs := instr_338_defs,
-    internalRefs := instr_338_internalRefs,
-    externalRefs := instr_338_externalRefs,
-    defRefs := instr_338_defRefs }
-theorem instr_338_internal : internalFaults instr_338 = [] := by decide +kernel
-theorem instr_338_omitted : omittedRefFaults instr_338 = [] := by decide +kernel
-theorem instr_338_external : externalFaults statuteIndex instr_338 = [("body:2", "Industrial Development Bank of Pakistan Ordinance, 1961"), ("body:3", "Companies Ordinance, 1984"), ("body:5", "Companies Ordinance, 1984"), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961"), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961"), ("body:7", "Industrial Development Bank of Pakistan Ordinance, 1961"), ("body:8", "Industrial Development Bank of Pakistan Ordinance, 1961"), ("body:14", "Industrial Development Bank of Pakistan Ordinance, 1961")] := by decide +kernel
-theorem instr_338_defrefs : defRefFaults instr_338 = [] := by decide +kernel
+def instr_155 : Instr :=
+  { code := "ACT-XXII-2026",
+    title := "Daanish University Islamabad Act, 2026",
+    year := 2026,
+    sections := instr_155_sections,
+    defs := instr_155_defs,
+    internalRefs := instr_155_internalRefs,
+    externalRefs := instr_155_externalRefs,
+    defRefs := instr_155_defRefs }
+theorem instr_155_missing_sec : internalMissingSectionFaults instr_155 = [] := by decide +kernel
+theorem instr_155_omitted_sec : internalOmittedSectionFaults instr_155 = [] := by decide +kernel
+theorem instr_155_missing_sub : internalMissingSubFaults instr_155 = [] := by decide +kernel
+theorem instr_155_omitted_sub : internalOmittedSubFaults instr_155 = [] := by decide +kernel
+theorem instr_155_external : externalFaults statuteIndex statuteIndexTree instr_155 = [("body:20", "Punjab Trust Act, 2020"), ("body:33", "Procurement Regulatory Authority Ordinance 2002")] := by decide +kernel
+theorem instr_155_defrefs : defRefFaults instr_155 = [] := by decide +kernel
+theorem instr_155_dup_secs : duplicateSectionKeys instr_155 = [] := by decide +kernel
+def instr_155_dup_subs_expected_0 : List (String × String) := []
+theorem instr_155_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_155_sections_0, [], [], [], []⟩ = instr_155_dup_subs_expected_0 := by decide +kernel
+def instr_155_dup_subs_expected_1 : List (String × String) := []
+theorem instr_155_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_155_sections_1, [], [], [], []⟩ = instr_155_dup_subs_expected_1 := by decide +kernel
+theorem instr_155_dup_subs : duplicateSubPaths instr_155 = instr_155_dup_subs_expected_0 ++ (instr_155_dup_subs_expected_1) := ((splitDupSub instr_155_sections_0 (instr_155_sections_1)).trans (appEq instr_155_dup_subs_0 instr_155_dup_subs_1))
+theorem instr_155_body_gaps : bodySectionGaps instr_155 = [] := by decide +kernel
 
--- ACT-X-2012: Industrial Relations Act, 2012
-def instr_339_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(4)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "expl", "cl:(e)", "scl:(x)", "cl:(xi)", "cl:(xii)", "cl:(xiii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(xx)", "cl:(xxi)", "cl:(xxii)", "cl:(xxiv)", "cl:(xxv)", "cl:(xxvi)", "cl:(xxix)", "scl:(xxx)", "cl:(xxxi)", "def:arbitrator", "def:award", "def:Full Bench", "def:collective bargaining unit", "def:Commission", "def:conciliation proceedings", "def:Conciliator", "def:establishment", "def:executive", "def:Government", "def:Group of establishments", "def:illegal lock-out", "def:illegal strike", "def:industrial dispute", "def:industry", "def:industry-wise trade union", "def:inspector", "def:Labour Court", "def:lock-out", "def:organization", "def:prescribed", "def:public utility service", "def:registered trade union", "def:Registrar", "def:regulations", "def:settlement", "def:strike", "def:trade union", "def:trans-provincial", "def:workman"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["cl:(a)", "prov", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "4", omitted := false, subs := [] },
-   { ctx := "body", label := "5", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "6", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["cl:(a)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)", "ss:(2)", "expl"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "11", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "12", omitted := false, subs := [] },
-   { ctx := "body", label := "13", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "14", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "15", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "16", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "17", omitted := false, subs := [] },
-   { ctx := "body", label := "18", omitted := false, subs := [] },
-   { ctx := "body", label := "19", omitted := false, subs := [] },
-   { ctx := "body", label := "19", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "ss:(3)", "cl:(a)", "cl:(b)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(10)", "ss:(11)", "ss:(12)", "ss:(13)"] },
-   { ctx := "body", label := "20", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)"] },
-   { ctx := "body", label := "21", omitted := false, subs := [] },
-   { ctx := "body", label := "22", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "23", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "24", omitted := false, subs := [] },
-   { ctx := "body", label := "25", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "26", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "27", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "28", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "prov"] },
-   { ctx := "body", label := "29", omitted := false, subs := [] },
-   { ctx := "body", label := "30", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "31", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "scl:(i)", "scl:(ii)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "cl:(j)", "ss:(2)"] },
-   { ctx := "body", label := "32", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "expl", "ss:(2)"] },
-   { ctx := "body", label := "33", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "prov", "ss:(5)", "ss:(6)", "ss:(7)", "cl:(a)", "cl:(b)", "ss:(8)", "ss:(9)", "ss:(10)"] },
-   { ctx := "body", label := "34", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "35", omitted := false, subs := ["ss:(1)", "ss:(2)", "scl:(xxx)", "ss:(3)"] },
-   { ctx := "body", label := "36", omitted := false, subs := [] },
-   { ctx := "body", label := "37", omitted := false, subs := [] },
-   { ctx := "body", label := "38", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "39", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "40", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "41", omitted := false, subs := [] },
-   { ctx := "body", label := "42", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "43", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)"] },
-   { ctx := "body", label := "44", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)", "prov"] },
-   { ctx := "body", label := "45", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "46", omitted := false, subs := [] },
-   { ctx := "body", label := "47", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "48", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "49", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "50", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "prov", "ss:(4)"] },
-   { ctx := "body", label := "51", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "52", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "53", omitted := false, subs := [] },
-   { ctx := "body", label := "53", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "54", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "scl:(i)", "scl:(ii)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "cl:(j)"] },
-   { ctx := "body", label := "55", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "cl:(c)", "cl:(d)", "prov", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "56", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "prov", "ss:(2)", "expl"] },
-   { ctx := "body", label := "57", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)", "prov", "expl"] },
-   { ctx := "body", label := "58", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "59", omitted := false, subs := [] },
-   { ctx := "body", label := "60", omitted := false, subs := [] },
-   { ctx := "body", label := "61", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "62", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "prov", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "63", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "64", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "65", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "66", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)"] },
-   { ctx := "body", label := "67", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "68", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "69", omitted := false, subs := [] },
-   { ctx := "body", label := "70", omitted := false, subs := [] },
-   { ctx := "body", label := "71", omitted := false, subs := [] },
-   { ctx := "body", label := "72", omitted := false, subs := [] },
-   { ctx := "body", label := "73", omitted := false, subs := [] },
-   { ctx := "body", label := "74", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "75", omitted := false, subs := [] },
-   { ctx := "body", label := "76", omitted := false, subs := [] },
-   { ctx := "body", label := "77", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "78", omitted := false, subs := [] },
-   { ctx := "body", label := "79", omitted := false, subs := [] },
-   { ctx := "body", label := "80", omitted := false, subs := [] },
-   { ctx := "body", label := "81", omitted := false, subs := [] },
-   { ctx := "body", label := "82", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "83", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "84", omitted := false, subs := [] },
-   { ctx := "body", label := "85", omitted := false, subs := [] },
-   { ctx := "body", label := "86", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "87", omitted := false, subs := [] },
-   { ctx := "body", label := "88", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "89", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "90", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "91", omitted := false, subs := [] },
-   { ctx := "sch1", label := "1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "8", omitted := false, subs := [] }]
-def instr_339_defs : List String :=
-  ["arbitrator", "award", "Full Bench", "collective bargaining unit", "Commission", "conciliation proceedings", "Conciliator", "establishment", "executive", "Government", "Group of establishments", "illegal lock-out", "illegal strike", "industrial dispute", "industry", "industry-wise trade union", "inspector", "Labour Court", "lock-out", "organization", "prescribed", "public utility service", "registered trade union", "Registrar", "regulations", "settlement", "strike", "trade union", "trans-provincial", "workman"]
-def instr_339_internalRefs : List (String × String × Nat) :=
-  [("body:2", "40", 40), ("body:2", "19", 18), ("body:2", "53", 53), ("body:2", "36", 36), ("body:2", "62", 63), ("body:2", "4", 3), ("body:9", "7", 6), ("body:9", "8", 7), ("body:10", "9", 8), ("body:11", "18", 17), ("body:24", "33", 33), ("body:27", "35", 35), ("body:30", "27", 27), ("body:30", "28", 28), ("body:31", "41", 41), ("body:32", "19", 18), ("body:35", "2", 1), ("body:37", "35", 35), ("body:39", "35", 35), ("body:39", "40", 40), ("body:39", "42", 42), ("body:39", "60", 61), ("body:39", "42", 42), ("body:39", "45", 45), ("body:39", "42", 42), ("body:39", "45", 45), ("body:39", "34", 34), ("body:39", "42", 42), ("body:41", "35", 35), ("body:42", "40", 40), ("body:42", "41", 41), ("body:43", "46", 46), ("body:43", "34", 34), ("body:43", "42", 42), ("body:43", "45", 45), ("body:43", "61", 62), ("body:43", "44", 44), ("body:45", "42", 42), ("body:49", "40", 40), ("body:49", "54", 55), ("body:49", "57", 58), ("body:49", "21", 21), ("body:49", "31", 31), ("body:54", "67", 68), ("body:54", "31", 31), ("body:54", "32", 32), ("body:54", "33", 33), ("body:54", "33", 33), ("body:54", "66", 67), ("body:54", "33", 33), ("body:61", "33", 33), ("body:61", "55", 56), ("body:62", "19", 18), ("body:62", "19", 18), ("body:62", "19", 18), ("body:62", "19", 18), ("body:67", "17", 16), ("body:67", "31", 31), ("body:67", "32", 32), ("body:67", "32", 32), ("body:67", "47", 47), ("body:71", "64", 65), ("body:73", "29", 29), ("body:74", "27", 27), ("body:74", "28", 28), ("body:74", "27", 27), ("body:74", "28", 28)]
-def instr_339_externalRefs : List (String × String × Nat) :=
-  [("body:13", "ACT-XXI-1860", 819), ("body:13", "Cooperative Societies Act, 1925", 962), ("body:13", "Companies Act, 1984", 962), ("body:18", "ACT-XLV-1860", 652), ("body:19", "ACT-XXV-1934", 240), ("body:19", "ACT-XXV-1934", 240), ("body:20", "ACT-XII-1968", 114), ("body:28", "Companies Act, 1984", 962), ("body:29", "ACT-XXV-1934", 240), ("body:30", "ACT-XLV-1860", 652), ("body:31", "A of the Industrial and Commercial Employment (Standing Orders) Act, 1968", 962), ("body:44", "ACT-V-1908", 108), ("body:63", "ACT-XLV-1860", 652), ("body:76", "ACT-V-1898", 109), ("body:81", "ACT-XLV-1860", 652), ("body:84", "ACT-XLV-1860", 652), ("body:85", "ACT-IX-1908", 431), ("body:88", "Industrial Relations Act, 2008", 962)]
-def instr_339_defRefs : List (String × String × Nat) :=
+-- ACT-V-1953: Dangerous Cargoes Act, 1953
+def instr_156_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:dangerous cargoes", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Fortress Commander", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩]
+def instr_156_defs : List String :=
+  ["dangerous cargoes", "Fortress Commander"]
+def instr_156_internalRefs : List InternalRef :=
   []
-def instr_339 : Instr :=
-  { code := "ACT-X-2012",
-    title := "Industrial Relations Act, 2012",
-    year := 2012,
-    sections := instr_339_sections,
-    defs := instr_339_defs,
-    internalRefs := instr_339_internalRefs,
-    externalRefs := instr_339_externalRefs,
-    defRefs := instr_339_defRefs }
-theorem instr_339_internal : internalFaults instr_339 = [] := by decide +kernel
-theorem instr_339_omitted : omittedRefFaults instr_339 = [] := by decide +kernel
-theorem instr_339_external : externalFaults statuteIndex instr_339 = [("body:13", "Cooperative Societies Act, 1925"), ("body:13", "Companies Act, 1984"), ("body:28", "Companies Act, 1984"), ("body:31", "A of the Industrial and Commercial Employment (Standing Orders) Act, 1968"), ("body:88", "Industrial Relations Act, 2008")] := by decide +kernel
-theorem instr_339_defrefs : defRefFaults instr_339 = [] := by decide +kernel
+def instr_156_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-XXX-1934", 682), ("body:11", "Evidence Act, 1872", 962)]
+def instr_156_defRefs : List (String × String × Nat) :=
+  []
+def instr_156 : Instr :=
+  { code := "ACT-V-1953",
+    title := "Dangerous Cargoes Act, 1953",
+    year := 1953,
+    sections := instr_156_sections,
+    defs := instr_156_defs,
+    internalRefs := instr_156_internalRefs,
+    externalRefs := instr_156_externalRefs,
+    defRefs := instr_156_defRefs }
+theorem instr_156_missing_sec : internalMissingSectionFaults instr_156 = [] := by decide +kernel
+theorem instr_156_omitted_sec : internalOmittedSectionFaults instr_156 = [] := by decide +kernel
+theorem instr_156_missing_sub : internalMissingSubFaults instr_156 = [] := by decide +kernel
+theorem instr_156_omitted_sub : internalOmittedSubFaults instr_156 = [] := by decide +kernel
+theorem instr_156_external : externalFaults statuteIndex statuteIndexTree instr_156 = [("body:11", "Evidence Act, 1872")] := by decide +kernel
+theorem instr_156_defrefs : defRefFaults instr_156 = [] := by decide +kernel
+theorem instr_156_dup_secs : duplicateSectionKeys instr_156 = ["body:8"] := by decide +kernel
+theorem instr_156_dup_subs : duplicateSubPaths instr_156 = [] := by decide +kernel
+theorem instr_156_body_gaps : bodySectionGaps instr_156 = [] := by decide +kernel
 
--- ACT-XIX-1942: Industrial Statistics Act, 1942
-def instr_340_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["def:prescribed", "def:appropriate Government"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "scl:(x)", "cl:(xi)", "ss:(2)"] },
-   { ctx := "body", label := "4", omitted := false, subs := [] },
-   { ctx := "body", label := "5", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "6", omitted := false, subs := [] },
-   { ctx := "body", label := "7", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "11", omitted := true, subs := [] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)"] }]
-def instr_340_defs : List String :=
-  ["prescribed", "appropriate Government"]
-def instr_340_internalRefs : List (String × String × Nat) :=
-  [("body:8", "6", 5), ("body:10", "8", 7), ("body:10", "9", 8), ("body:12", "6", 5)]
-def instr_340_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XXV-1934", 240), ("body:7", "ACT-XLV-1860", 652), ("body:9", "ACT-XLV-1860", 652)]
-def instr_340_defRefs : List (String × String × Nat) :=
+-- ACT-V-2013: Dar-ul-Madina International University Islamabad Act, 2013
+def instr_157_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"def:Academic Council", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"def:Affiliated institution", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:Board of trustees", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"def:Chancellor", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"def:College", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"def:Constituent college", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:Controller", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"def:Dean", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"def:Department", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"def:Executive Committee", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"def:Faculty", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"def:Institute", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"def:Officer", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"def:Patron", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"def:Professor emeritus", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"def:Principal", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"def:Registrar", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"def:Selection committee", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"def:Shariah Advisory Committee", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"def:Trust", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"def:teacher", .inForce⟩, ⟨"xxix", .inForce⟩, ⟨"def:University", .inForce⟩, ⟨"xxx", .inForce⟩, ⟨"def:University Teacher", .inForce⟩, ⟨"xxxi", .inForce⟩, ⟨"def:Vice-Chancellor", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"x", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"xxix", .inForce⟩, ⟨"xxx", .inForce⟩, ⟨"xxxi", .inForce⟩, ⟨"xxxii", .inForce⟩, ⟨"xxxiii", .inForce⟩, ⟨"xxxiv", .inForce⟩, ⟨"xxxv", .inForce⟩, ⟨"xxxvi", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"4/f", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"a/iv", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"b/iv", .inForce⟩, ⟨"b/v", .inForce⟩, ⟨"b/vi", .inForce⟩, ⟨"b/vii", .inForce⟩, ⟨"b/viii", .inForce⟩, ⟨"b/ix", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, []⟩]
+def instr_157_sections_1 : List Section :=
+  [⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/n/i", .inForce⟩, ⟨"2/n/ii", .inForce⟩, ⟨"2/n/iii", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩, ⟨"2/r", .inForce⟩, ⟨"2/s", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"2/u", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, []⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩]
+def instr_157_sections : List Section :=
+  instr_157_sections_0 ++ (instr_157_sections_1)
+def instr_157_defs : List String :=
+  ["Academic Council", "Affiliated institution", "Authority", "Board", "Board of trustees", "Chancellor", "College", "Commission", "Constituent college", "Controller", "Dean", "Department", "Director", "Executive Committee", "Faculty", "Government", "Institute", "Officer", "Patron", "prescribed", "Professor emeritus", "Principal", "Registrar", "Selection committee", "Shariah Advisory Committee", "rules", "Trust", "teacher", "University", "University Teacher", "Vice-Chancellor"]
+def instr_157_internalRefs : List InternalRef :=
+  [⟨"body:2", "18", "", 17, 15⟩, ⟨"body:10", "19", "", 18, 0⟩, ⟨"body:20", "25", "", 24, 14⟩, ⟨"body:20", "20", "1/e", 19, 6⟩, ⟨"body:20", "20", "1/f", 19, 7⟩, ⟨"body:20", "20", "1/g", 19, 8⟩, ⟨"body:20", "20", "1/h", 19, 9⟩, ⟨"body:20", "20", "1", 19, 0⟩, ⟨"body:20", "20", "1/e", 19, 6⟩, ⟨"body:20", "20", "1/f", 19, 7⟩, ⟨"body:21", "27", "", 26, 0⟩, ⟨"body:21", "28", "", 27, 0⟩, ⟨"body:22", "25", "", 24, 14⟩, ⟨"body:22", "22", "1/c", 21, 3⟩, ⟨"body:24", "25", "", 24, 14⟩, ⟨"body:26", "19", "", 18, 0⟩, ⟨"body:26", "22", "", 21, 13⟩, ⟨"body:26", "24", "", 23, 14⟩, ⟨"body:29", "29", "1/a", 28, 1⟩, ⟨"body:29", "29", "1/i", 28, 9⟩, ⟨"body:30", "6", "1", 5, 0⟩, ⟨"body:30", "30", "1/g", 29, 7⟩, ⟨"body:30", "30", "1/i", 29, 9⟩]
+def instr_157_externalRefs : List (String × String × Nat) :=
+  [("body:23", "ACT-II-1882", 882)]
+def instr_157_defRefs : List (String × String × Nat) :=
   []
-def instr_340 : Instr :=
-  { code := "ACT-XIX-1942",
-    title := "Industrial Statistics Act, 1942",
-    year := 1942,
-    sections := instr_340_sections,
-    defs := instr_340_defs,
-    internalRefs := instr_340_internalRefs,
-    externalRefs := instr_340_externalRefs,
-    defRefs := instr_340_defRefs }
-theorem instr_340_internal : internalFaults instr_340 = [] := by decide +kernel
-theorem instr_340_omitted : omittedRefFaults instr_340 = [] := by decide +kernel
-theorem instr_340_external : externalFaults statuteIndex instr_340 = [] := by decide +kernel
-theorem instr_340_defrefs : defRefFaults instr_340 = [] := by decide +kernel
+def instr_157 : Instr :=
+  { code := "ACT-V-2013",
+    title := "Dar-ul-Madina International University Islamabad Act, 2013",
+    year := 2013,
+    sections := instr_157_sections,
+    defs := instr_157_defs,
+    internalRefs := instr_157_internalRefs,
+    externalRefs := instr_157_externalRefs,
+    defRefs := instr_157_defRefs }
+theorem instr_157_missing_sec : internalMissingSectionFaults instr_157 = [] := by decide +kernel
+theorem instr_157_omitted_sec : internalOmittedSectionFaults instr_157 = [] := by decide +kernel
+theorem instr_157_missing_sub : internalMissingSubFaults instr_157 = [] := by decide +kernel
+theorem instr_157_omitted_sub : internalOmittedSubFaults instr_157 = [] := by decide +kernel
+theorem instr_157_external : externalFaults statuteIndex statuteIndexTree instr_157 = [] := by decide +kernel
+theorem instr_157_defrefs : defRefFaults instr_157 = [] := by decide +kernel
+theorem instr_157_dup_secs : duplicateSectionKeys instr_157 = [] := by decide +kernel
+def instr_157_dup_subs_expected_0 : List (String × String) := []
+theorem instr_157_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_157_sections_0, [], [], [], []⟩ = instr_157_dup_subs_expected_0 := by decide +kernel
+def instr_157_dup_subs_expected_1 : List (String × String) := []
+theorem instr_157_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_157_sections_1, [], [], [], []⟩ = instr_157_dup_subs_expected_1 := by decide +kernel
+theorem instr_157_dup_subs : duplicateSubPaths instr_157 = instr_157_dup_subs_expected_0 ++ (instr_157_dup_subs_expected_1) := ((splitDupSub instr_157_sections_0 (instr_157_sections_1)).trans (appEq instr_157_dup_subs_0 instr_157_dup_subs_1))
+theorem instr_157_body_gaps : bodySectionGaps instr_157 = [] := by decide +kernel
 
--- ACT-XII-2004: Injured Persons (Medical Aid) Act, 2004
-def instr_341_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "def:doctor", "def:Government", "def:hospital", "def:injured person"] },
-   { ctx := "body", label := "3", omitted := false, subs := [] },
-   { ctx := "body", label := "4", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "5", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "11", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "13", omitted := false, subs := [] },
-   { ctx := "body", label := "14", omitted := false, subs := [] }]
-def instr_341_defs : List String :=
-  ["doctor", "Government", "hospital", "injured person"]
-def instr_341_internalRefs : List (String × String × Nat) :=
-  [("body:2", "7", 6), ("body:13", "11", 10)]
-def instr_341_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Medical and Dental Council Ordinance 1962", 962), ("body:11", "Medical and Dental Council Ordinance, 1962", 962)]
-def instr_341_defRefs : List (String × String × Nat) :=
+-- ACT-XXVIII-2023: Day Care Centres Act, 2023
+def instr_158_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:day care", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩]
+def instr_158_defs : List String :=
+  ["Code", "day care"]
+def instr_158_internalRefs : List InternalRef :=
   []
-def instr_341 : Instr :=
-  { code := "ACT-XII-2004",
-    title := "Injured Persons (Medical Aid) Act, 2004",
-    year := 2004,
-    sections := instr_341_sections,
-    defs := instr_341_defs,
-    internalRefs := instr_341_internalRefs,
-    externalRefs := instr_341_externalRefs,
-    defRefs := instr_341_defRefs }
-theorem instr_341_internal : internalFaults instr_341 = [] := by decide +kernel
-theorem instr_341_omitted : omittedRefFaults instr_341 = [] := by decide +kernel
-theorem instr_341_external : externalFaults statuteIndex instr_341 = [("body:2", "Medical and Dental Council Ordinance 1962"), ("body:11", "Medical and Dental Council Ordinance, 1962")] := by decide +kernel
-theorem instr_341_defrefs : defRefFaults instr_341 = [] := by decide +kernel
+def instr_158_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XXI-1860", 819)]
+def instr_158_defRefs : List (String × String × Nat) :=
+  []
+def instr_158 : Instr :=
+  { code := "ACT-XXVIII-2023",
+    title := "Day Care Centres Act, 2023",
+    year := 2023,
+    sections := instr_158_sections,
+    defs := instr_158_defs,
+    internalRefs := instr_158_internalRefs,
+    externalRefs := instr_158_externalRefs,
+    defRefs := instr_158_defRefs }
+theorem instr_158_missing_sec : internalMissingSectionFaults instr_158 = [] := by decide +kernel
+theorem instr_158_omitted_sec : internalOmittedSectionFaults instr_158 = [] := by decide +kernel
+theorem instr_158_missing_sub : internalMissingSubFaults instr_158 = [] := by decide +kernel
+theorem instr_158_omitted_sub : internalOmittedSubFaults instr_158 = [] := by decide +kernel
+theorem instr_158_external : externalFaults statuteIndex statuteIndexTree instr_158 = [] := by decide +kernel
+theorem instr_158_defrefs : defRefFaults instr_158 = [] := by decide +kernel
+theorem instr_158_dup_secs : duplicateSectionKeys instr_158 = [] := by decide +kernel
+theorem instr_158_dup_subs : duplicateSubPaths instr_158 = [] := by decide +kernel
+theorem instr_158_body_gaps : bodySectionGaps instr_158 = [] := by decide +kernel
 
--- ACT-I-1917: Inland Mechanically Propelled Vessels Act, 1917
-def instr_342_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "def:mechanically propelled vessel", "def:inland water", "def:passenger", "def:prescribed", "def:registrar", "def:survey", "def:surveyor", "def:voyage"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "4", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "5", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "6", omitted := false, subs := [] },
-   { ctx := "body", label := "7", omitted := false, subs := ["cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "ss:(3)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "10", omitted := false, subs := [] },
-   { ctx := "body", label := "10A", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "11", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "12", omitted := false, subs := [] },
-   { ctx := "body", label := "13", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "14", omitted := false, subs := [] },
-   { ctx := "body", label := "15", omitted := false, subs := [] },
-   { ctx := "body", label := "16", omitted := false, subs := [] },
-   { ctx := "body", label := "17", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "18", omitted := false, subs := [] },
-   { ctx := "body", label := "19", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)"] },
-   { ctx := "body", label := "19A", omitted := false, subs := ["cl:(b)"] },
-   { ctx := "body", label := "19B", omitted := false, subs := [] },
-   { ctx := "body", label := "19C", omitted := false, subs := [] },
-   { ctx := "body", label := "19D", omitted := false, subs := [] },
-   { ctx := "body", label := "19E", omitted := false, subs := [] },
-   { ctx := "body", label := "19F", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "19G", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "19H", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "19I", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "19J", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "19K", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "19L", omitted := false, subs := [] },
-   { ctx := "body", label := "19M", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "19N", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "19O", omitted := false, subs := [] },
-   { ctx := "body", label := "19P", omitted := false, subs := [] },
-   { ctx := "body", label := "19Q", omitted := false, subs := [] },
-   { ctx := "body", label := "19R", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "20", omitted := false, subs := [] },
-   { ctx := "body", label := "21", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "22", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "22A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "23", omitted := false, subs := [] },
-   { ctx := "body", label := "24", omitted := false, subs := [] },
-   { ctx := "body", label := "25", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "26", omitted := false, subs := ["cl:(a)", "cl:(b)", "prov"] },
-   { ctx := "body", label := "27", omitted := false, subs := ["cl:(a)", "cl:(b)", "prov"] },
-   { ctx := "body", label := "28", omitted := false, subs := ["cl:(a)", "cl:(b)", "scl:(i)", "scl:(ii)", "prov"] },
-   { ctx := "body", label := "29", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "30", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "30A", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "31", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "32", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "33", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "34", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "35", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "36", omitted := false, subs := [] },
-   { ctx := "body", label := "37", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "38", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "39", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "40", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "41", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "42", omitted := false, subs := [] },
-   { ctx := "body", label := "43", omitted := false, subs := [] },
-   { ctx := "body", label := "44", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "45", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "prov"] },
-   { ctx := "body", label := "46", omitted := false, subs := [] },
-   { ctx := "body", label := "47", omitted := false, subs := [] },
-   { ctx := "body", label := "48", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "49", omitted := false, subs := [] },
-   { ctx := "body", label := "50", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "scl:(i)", "scl:(ii)", "scl:(iii)"] },
-   { ctx := "body", label := "51", omitted := false, subs := [] },
-   { ctx := "body", label := "52", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "ss:(3)"] },
-   { ctx := "body", label := "53", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "54", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "body", label := "54A", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "54AA", omitted := false, subs := [] },
-   { ctx := "body", label := "54B", omitted := false, subs := [] },
-   { ctx := "body", label := "55", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "56", omitted := false, subs := [] },
-   { ctx := "body", label := "57", omitted := false, subs := [] },
-   { ctx := "body", label := "58", omitted := false, subs := [] },
-   { ctx := "body", label := "59", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "60", omitted := false, subs := [] },
-   { ctx := "body", label := "61", omitted := false, subs := [] },
-   { ctx := "body", label := "62", omitted := false, subs := [] },
-   { ctx := "body", label := "63", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "64", omitted := false, subs := [] },
-   { ctx := "body", label := "65", omitted := false, subs := [] },
-   { ctx := "body", label := "66", omitted := false, subs := [] },
-   { ctx := "body", label := "67", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "68", omitted := false, subs := [] },
-   { ctx := "body", label := "69", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "70", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "71", omitted := false, subs := [] },
-   { ctx := "body", label := "72", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "73", omitted := true, subs := [] },
-   { ctx := "body", label := "74", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "74A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "74B", omitted := false, subs := ["scl:(i)", "scl:(ii)"] },
-   { ctx := "body", label := "74C", omitted := false, subs := [] },
-   { ctx := "body", label := "74D", omitted := false, subs := ["cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "74E", omitted := false, subs := [] },
-   { ctx := "body", label := "75", omitted := true, subs := [] }]
-def instr_342_defs : List String :=
-  ["mechanically propelled vessel", "inland water", "passenger", "prescribed", "registrar", "survey", "surveyor", "voyage"]
-def instr_342_internalRefs : List (String × String × Nat) :=
-  [("body:8", "7", 6), ("body:9", "8", 7), ("body:9", "8", 7), ("body:9", "7", 6), ("body:9", "7", 6), ("body:13", "10A", 10), ("body:15", "10A", 10), ("body:17", "7", 6), ("body:18", "16", 16), ("body:18", "17", 17), ("body:19", "7", 6), ("body:19", "9", 8), ("body:19", "19A", 20), ("body:19", "19B", 21), ("body:19A", "3", 2), ("body:19F", "3", 2), ("body:19H", "3", 2), ("body:19J", "3", 2), ("body:19K", "3", 2), ("body:19Q", "2", 1), ("body:22A", "21", 39), ("body:22A", "22", 40), ("body:22A", "21", 39), ("body:22A", "22", 40), ("body:22A", "26", 45), ("body:24", "23", 42), ("body:25", "22A", 41), ("body:26", "25", 44), ("body:26", "25", 44), ("body:27", "26", 45), ("body:27", "26", 45), ("body:29", "23", 42), ("body:30", "22", 40), ("body:30", "23", 42), ("body:30A", "22A", 41), ("body:30A", "23", 42), ("body:33", "32", 52), ("body:34", "33", 53), ("body:34", "32", 52), ("body:35", "33", 53), ("body:35", "33", 53), ("body:41", "40", 60), ("body:45", "34", 54), ("body:45", "35", 55), ("body:51", "50", 70), ("body:55", "3", 2), ("body:55", "3", 2), ("body:56", "10", 9), ("body:57", "14", 14), ("body:61", "46", 66), ("body:62", "50", 70), ("body:65", "53", 73), ("body:69", "6", 5), ("body:72", "31", 51), ("body:74E", "54A", 75), ("body:74E", "74B", 99), ("body:74E", "74D", 101)]
-def instr_342_externalRefs : List (String × String × Nat) :=
-  [("body:4", "ACT-XLV-1860", 652), ("body:25", "Merchant Shipping Act, 1894", 962), ("body:25", "Merchant Shipping Act, 1923", 962), ("body:28", "Merchant Shipping Act, 1923", 962), ("body:28", "Merchant Shipping Act, 1923", 962), ("body:39", "ACT-XLV-1860", 652), ("body:44", "ACT-XLV-1860", 652), ("body:53", "ACT-V-1898", 109), ("body:72", "Posts Act, 1908", 962)]
-def instr_342_defRefs : List (String × String × Nat) :=
+-- ACT-XLIII-1975: Decorations Act, 1975
+def instr_159_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:academic distinction", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:decorations", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:gallantry", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:meritorious service in the Armed Forces", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "7", .omitted, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, []⟩,
+   ⟨"sch1", "6", .inForce, []⟩,
+   ⟨"sch1", "7", .inForce, []⟩,
+   ⟨"sch1", "8", .inForce, []⟩,
+   ⟨"sch1", "9", .inForce, []⟩,
+   ⟨"sch1", "10", .inForce, []⟩,
+   ⟨"sch1", "11", .inForce, []⟩,
+   ⟨"sch1", "12", .inForce, []⟩,
+   ⟨"sch1", "13", .inForce, []⟩,
+   ⟨"sch1", "14", .inForce, []⟩,
+   ⟨"sch1", "15", .inForce, []⟩,
+   ⟨"sch1", "16", .inForce, []⟩,
+   ⟨"sch1", "17", .inForce, []⟩,
+   ⟨"sch1", "18", .inForce, []⟩,
+   ⟨"sch1", "19", .inForce, []⟩,
+   ⟨"sch1", "20", .inForce, []⟩,
+   ⟨"sch1", "21", .inForce, []⟩,
+   ⟨"sch1", "22", .inForce, []⟩,
+   ⟨"sch1", "23", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, [⟨"5A", .inForce⟩]⟩,
+   ⟨"sch1", "6", .inForce, [⟨"7", .inForce⟩]⟩,
+   ⟨"sch1", "24", .inForce, []⟩,
+   ⟨"sch1", "25", .inForce, []⟩,
+   ⟨"sch1", "26", .inForce, []⟩,
+   ⟨"sch1", "27", .inForce, []⟩]
+def instr_159_defs : List String :=
+  ["academic distinction", "decorations", "gallantry", "meritorious service in the Armed Forces"]
+def instr_159_internalRefs : List InternalRef :=
+  [⟨"body:2", "3", "", 2, 4⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:6", "5", "", 4, 3⟩]
+def instr_159_externalRefs : List (String × String × Nat) :=
   []
-def instr_342 : Instr :=
-  { code := "ACT-I-1917",
-    title := "Inland Mechanically Propelled Vessels Act, 1917",
+def instr_159_defRefs : List (String × String × Nat) :=
+  []
+def instr_159 : Instr :=
+  { code := "ACT-XLIII-1975",
+    title := "Decorations Act, 1975",
+    year := 1975,
+    sections := instr_159_sections,
+    defs := instr_159_defs,
+    internalRefs := instr_159_internalRefs,
+    externalRefs := instr_159_externalRefs,
+    defRefs := instr_159_defRefs }
+theorem instr_159_missing_sec : internalMissingSectionFaults instr_159 = [] := by decide +kernel
+theorem instr_159_omitted_sec : internalOmittedSectionFaults instr_159 = [] := by decide +kernel
+theorem instr_159_missing_sub : internalMissingSubFaults instr_159 = [] := by decide +kernel
+theorem instr_159_omitted_sub : internalOmittedSubFaults instr_159 = [] := by decide +kernel
+theorem instr_159_external : externalFaults statuteIndex statuteIndexTree instr_159 = [] := by decide +kernel
+theorem instr_159_defrefs : defRefFaults instr_159 = [] := by decide +kernel
+theorem instr_159_dup_secs : duplicateSectionKeys instr_159 = ["sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:5", "sch1:6"] := by decide +kernel
+theorem instr_159_dup_subs : duplicateSubPaths instr_159 = [] := by decide +kernel
+theorem instr_159_body_gaps : bodySectionGaps instr_159 = [] := by decide +kernel
+
+-- ORD-LVI-2002: Defamation Ordinance, 2002
+def instr_160_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"b", .inForce⟩, ⟨"def:broadcasting", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"bb", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:editor", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:newspaper", .inForce⟩, ⟨"dd", .inForce⟩, ⟨"def:originator", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:publication", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:publisher", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩]
+def instr_160_defs : List String :=
+  ["broadcasting", "Court", "editor", "newspaper", "originator", "publication", "publisher"]
+def instr_160_internalRefs : List InternalRef :=
+  []
+def instr_160_externalRefs : List (String × String × Nat) :=
+  [("body:10", "ACT-V-1908", 108), ("body:10", "PO-X-1984", 755)]
+def instr_160_defRefs : List (String × String × Nat) :=
+  []
+def instr_160 : Instr :=
+  { code := "ORD-LVI-2002",
+    title := "Defamation Ordinance, 2002",
+    year := 2002,
+    sections := instr_160_sections,
+    defs := instr_160_defs,
+    internalRefs := instr_160_internalRefs,
+    externalRefs := instr_160_externalRefs,
+    defRefs := instr_160_defRefs }
+theorem instr_160_missing_sec : internalMissingSectionFaults instr_160 = [] := by decide +kernel
+theorem instr_160_omitted_sec : internalOmittedSectionFaults instr_160 = [] := by decide +kernel
+theorem instr_160_missing_sub : internalMissingSubFaults instr_160 = [] := by decide +kernel
+theorem instr_160_omitted_sub : internalOmittedSubFaults instr_160 = [] := by decide +kernel
+theorem instr_160_external : externalFaults statuteIndex statuteIndexTree instr_160 = [] := by decide +kernel
+theorem instr_160_defrefs : defRefFaults instr_160 = [] := by decide +kernel
+theorem instr_160_dup_secs : duplicateSectionKeys instr_160 = [] := by decide +kernel
+theorem instr_160_dup_subs : duplicateSubPaths instr_160 = [] := by decide +kernel
+theorem instr_160_body_gaps : bodySectionGaps instr_160 = [] := by decide +kernel
+
+-- ACT-XII-2013: Defence Housing Authority Islamabad Act, 2013
+def instr_161_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Administrator", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Executive Board", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Governing Body", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:member", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:President", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:project", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:scheme", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Secretary", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:specified area", .inForce⟩, ⟨"n", .omitted⟩, ⟨"o", .inForce⟩, ⟨"def:welfare and rehabilitation activities", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/ja", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, []⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, []⟩]
+def instr_161_defs : List String :=
+  ["Administrator", "Authority", "Chairman", "Executive Board", "Governing Body", "Government", "member", "prescribed", "President", "project", "scheme", "Secretary", "specified area", "welfare and rehabilitation activities"]
+def instr_161_internalRefs : List InternalRef :=
+  [⟨"body:2", "8", "", 7, 2⟩, ⟨"body:2", "3", "", 2, 6⟩, ⟨"body:2", "4", "", 3, 12⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:18", "18", "1", 17, 0⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:20", "20", "1", 19, 0⟩, ⟨"body:22", "22", "1", 21, 0⟩, ⟨"body:23", "17", "", 16, 0⟩, ⟨"body:23", "18", "", 17, 2⟩, ⟨"body:23", "19", "", 18, 2⟩, ⟨"body:23", "22", "", 21, 12⟩]
+def instr_161_externalRefs : List (String × String × Nat) :=
+  [("body:22", "Defence Housing Authority Islamabad Ordinance, 2010", 962)]
+def instr_161_defRefs : List (String × String × Nat) :=
+  []
+def instr_161 : Instr :=
+  { code := "ACT-XII-2013",
+    title := "Defence Housing Authority Islamabad Act, 2013",
+    year := 2013,
+    sections := instr_161_sections,
+    defs := instr_161_defs,
+    internalRefs := instr_161_internalRefs,
+    externalRefs := instr_161_externalRefs,
+    defRefs := instr_161_defRefs }
+theorem instr_161_missing_sec : internalMissingSectionFaults instr_161 = [] := by decide +kernel
+theorem instr_161_omitted_sec : internalOmittedSectionFaults instr_161 = [] := by decide +kernel
+theorem instr_161_missing_sub : internalMissingSubFaults instr_161 = [] := by decide +kernel
+theorem instr_161_omitted_sub : internalOmittedSubFaults instr_161 = [] := by decide +kernel
+theorem instr_161_external : externalFaults statuteIndex statuteIndexTree instr_161 = [("body:22", "Defence Housing Authority Islamabad Ordinance, 2010")] := by decide +kernel
+theorem instr_161_defrefs : defRefFaults instr_161 = [] := by decide +kernel
+theorem instr_161_dup_secs : duplicateSectionKeys instr_161 = [] := by decide +kernel
+theorem instr_161_dup_subs : duplicateSubPaths instr_161 = [] := by decide +kernel
+theorem instr_161_body_gaps : bodySectionGaps instr_161 = [] := by decide +kernel
+
+-- ORD-IV-2026: Defence Industrial Production and Regulatory Authority of Pakistan Ordinance, 2026
+def instr_162_sections : List Section :=
+  []
+def instr_162_defs : List String :=
+  []
+def instr_162_internalRefs : List InternalRef :=
+  []
+def instr_162_externalRefs : List (String × String × Nat) :=
+  []
+def instr_162_defRefs : List (String × String × Nat) :=
+  []
+def instr_162 : Instr :=
+  { code := "ORD-IV-2026",
+    title := "Defence Industrial Production and Regulatory Authority of Pakistan Ordinance, 2026",
+    year := 2026,
+    sections := instr_162_sections,
+    defs := instr_162_defs,
+    internalRefs := instr_162_internalRefs,
+    externalRefs := instr_162_externalRefs,
+    defRefs := instr_162_defRefs }
+theorem instr_162_missing_sec : internalMissingSectionFaults instr_162 = [] := by decide +kernel
+theorem instr_162_omitted_sec : internalOmittedSectionFaults instr_162 = [] := by decide +kernel
+theorem instr_162_missing_sub : internalMissingSubFaults instr_162 = [] := by decide +kernel
+theorem instr_162_omitted_sub : internalOmittedSubFaults instr_162 = [] := by decide +kernel
+theorem instr_162_external : externalFaults statuteIndex statuteIndexTree instr_162 = [] := by decide +kernel
+theorem instr_162_defrefs : defRefFaults instr_162 = [] := by decide +kernel
+theorem instr_162_dup_secs : duplicateSectionKeys instr_162 = [] := by decide +kernel
+theorem instr_162_dup_subs : duplicateSubPaths instr_162 = [] := by decide +kernel
+theorem instr_162_body_gaps : bodySectionGaps instr_162 = [] := by decide +kernel
+
+-- ORD-XIX-1969: Defence Services (Inquiry) (Special Provisions) Ordinance, 1969
+def instr_163_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:board of inquiry", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:unit", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩]
+def instr_163_defs : List String :=
+  ["board of inquiry", "unit"]
+def instr_163_internalRefs : List InternalRef :=
+  [⟨"body:4", "3", "", 2, 2⟩, ⟨"body:5", "5", "2", 4, 1⟩, ⟨"body:5", "5", "3/a", 4, 3⟩, ⟨"body:5", "5", "2", 4, 1⟩, ⟨"body:5", "5", "3/b", 4, 4⟩]
+def instr_163_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-XXXIX-1952", 584), ("body:2", "ACT-VI-1953", 578), ("body:2", "ORD-XXXV-1961", 646), ("body:2", "ORD-XXXV-1961", 646)]
+def instr_163_defRefs : List (String × String × Nat) :=
+  []
+def instr_163 : Instr :=
+  { code := "ORD-XIX-1969",
+    title := "Defence Services (Inquiry) (Special Provisions) Ordinance, 1969",
+    year := 1969,
+    sections := instr_163_sections,
+    defs := instr_163_defs,
+    internalRefs := instr_163_internalRefs,
+    externalRefs := instr_163_externalRefs,
+    defRefs := instr_163_defRefs }
+theorem instr_163_missing_sec : internalMissingSectionFaults instr_163 = [] := by decide +kernel
+theorem instr_163_omitted_sec : internalOmittedSectionFaults instr_163 = [] := by decide +kernel
+theorem instr_163_missing_sub : internalMissingSubFaults instr_163 = [] := by decide +kernel
+theorem instr_163_omitted_sub : internalOmittedSubFaults instr_163 = [] := by decide +kernel
+theorem instr_163_external : externalFaults statuteIndex statuteIndexTree instr_163 = [] := by decide +kernel
+theorem instr_163_defrefs : defRefFaults instr_163 = [] := by decide +kernel
+theorem instr_163_dup_secs : duplicateSectionKeys instr_163 = [] := by decide +kernel
+theorem instr_163_dup_subs : duplicateSubPaths instr_163 = [] := by decide +kernel
+theorem instr_163_body_gaps : bodySectionGaps instr_163 = [] := by decide +kernel
+
+-- ACT-XLVII-2026: Defense Forces of Pakistan Act, 2026
+def instr_164_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩]
+def instr_164_defs : List String :=
+  []
+def instr_164_internalRefs : List InternalRef :=
+  []
+def instr_164_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-XXXIX-1952", 584), ("body:2", "ACT-VI-1953", 578), ("body:2", "Pakistan Navy Ordinance, 1967", 962), ("body:2", "ACT-II-1924", 65), ("body:4", "the Constitution", 962)]
+def instr_164_defRefs : List (String × String × Nat) :=
+  []
+def instr_164 : Instr :=
+  { code := "ACT-XLVII-2026",
+    title := "Defense Forces of Pakistan Act, 2026",
+    year := 2026,
+    sections := instr_164_sections,
+    defs := instr_164_defs,
+    internalRefs := instr_164_internalRefs,
+    externalRefs := instr_164_externalRefs,
+    defRefs := instr_164_defRefs }
+theorem instr_164_missing_sec : internalMissingSectionFaults instr_164 = [] := by decide +kernel
+theorem instr_164_omitted_sec : internalOmittedSectionFaults instr_164 = [] := by decide +kernel
+theorem instr_164_missing_sub : internalMissingSubFaults instr_164 = [] := by decide +kernel
+theorem instr_164_omitted_sub : internalOmittedSubFaults instr_164 = [] := by decide +kernel
+theorem instr_164_external : externalFaults statuteIndex statuteIndexTree instr_164 = [("body:2", "Pakistan Navy Ordinance, 1967"), ("body:4", "the Constitution")] := by decide +kernel
+theorem instr_164_defrefs : defRefFaults instr_164 = [] := by decide +kernel
+theorem instr_164_dup_secs : duplicateSectionKeys instr_164 = [] := by decide +kernel
+theorem instr_164_dup_subs : duplicateSubPaths instr_164 = [] := by decide +kernel
+theorem instr_164_body_gaps : bodySectionGaps instr_164 = [] := by decide +kernel
+
+-- ACT-XXIII-2010: Degree Awarding Status to Dawood College of Engineering and Technology, Karachi Act, 2010
+def instr_165_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Academic Council", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Campus", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Chancellor", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:College", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:teacher", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Dean", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:Department", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Faculty", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Principal", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:Pro-Chancellor", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:Representation Committee", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:Search Committee", .inForce⟩, ⟨"r", .inForce⟩, ⟨"def:Senate", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:Syndicate", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"x", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"xxviii/xxvix", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5/b", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/b/iv", .inForce⟩, ⟨"1/b/v", .inForce⟩, ⟨"1/b/vi", .inForce⟩, ⟨"1/b/vii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/n/i", .inForce⟩, ⟨"2/n/ii", .inForce⟩, ⟨"2/n/iii", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"3", .inForce⟩]⟩]
+def instr_165_sections_1 : List Section :=
+  [⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩, ⟨"2/r", .inForce⟩, ⟨"2/s", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"2/u", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, []⟩,
+   ⟨"body", "33", .inForce, []⟩,
+   ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "43", .inForce, []⟩,
+   ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩]⟩]
+def instr_165_sections : List Section :=
+  instr_165_sections_0 ++ (instr_165_sections_1)
+def instr_165_defs : List String :=
+  ["Academic Council", "Authority", "Campus", "Chancellor", "College", "teacher", "Commission", "Dean", "Department", "Director", "Faculty", "Government", "prescribed", "Principal", "Pro-Chancellor", "Representation Committee", "Search Committee", "Senate", "rules", "Syndicate"]
+def instr_165_internalRefs : List InternalRef :=
+  [⟨"body:2", "22", "", 21, 13⟩, ⟨"body:2", "17", "", 16, 14⟩, ⟨"body:2", "24", "", 23, 14⟩, ⟨"body:2", "13", "", 12, 8⟩, ⟨"body:3", "17", "", 16, 14⟩, ⟨"body:8", "19", "", 18, 22⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:18", "24", "", 23, 14⟩, ⟨"body:18", "18", "1/f", 17, 6⟩, ⟨"body:18", "18", "1/i", 17, 9⟩, ⟨"body:18", "18", "1", 17, 0⟩, ⟨"body:18", "18", "1/f", 17, 6⟩, ⟨"body:18", "18", "1/i", 17, 9⟩, ⟨"body:18", "18", "1/h", 17, 8⟩, ⟨"body:18", "18", "1/f", 17, 6⟩, ⟨"body:18", "18", "1/g", 17, 7⟩, ⟨"body:19", "26", "", 25, 18⟩, ⟨"body:19", "27", "", 26, 13⟩, ⟨"body:22", "24", "", 23, 14⟩, ⟨"body:24", "18", "", 17, 20⟩, ⟨"body:24", "20", "", 19, 11⟩, ⟨"body:24", "22", "", 21, 13⟩, ⟨"body:26", "26", "1/a", 25, 1⟩, ⟨"body:26", "26", "1/k", 25, 11⟩, ⟨"body:27", "6", "1", 5, 0⟩, ⟨"body:27", "27", "1/g", 26, 7⟩, ⟨"body:27", "27", "1/i", 26, 9⟩, ⟨"body:40", "26", "", 25, 18⟩, ⟨"body:40", "27", "", 26, 13⟩, ⟨"body:45", "45", "1", 44, 0⟩]
+def instr_165_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ORD-LIII-2002", 311), ("body:21", "Trusts Act, 1882", 962), ("body:34", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:35", "ACT-XIX-1925", 734)]
+def instr_165_defRefs : List (String × String × Nat) :=
+  []
+def instr_165 : Instr :=
+  { code := "ACT-XXIII-2010",
+    title := "Degree Awarding Status to Dawood College of Engineering and Technology, Karachi Act, 2010",
+    year := 2010,
+    sections := instr_165_sections,
+    defs := instr_165_defs,
+    internalRefs := instr_165_internalRefs,
+    externalRefs := instr_165_externalRefs,
+    defRefs := instr_165_defRefs }
+theorem instr_165_missing_sec : internalMissingSectionFaults instr_165 = [] := by decide +kernel
+theorem instr_165_omitted_sec : internalOmittedSectionFaults instr_165 = [] := by decide +kernel
+theorem instr_165_missing_sub : internalMissingSubFaults instr_165 = [] := by decide +kernel
+theorem instr_165_omitted_sub : internalOmittedSubFaults instr_165 = [] := by decide +kernel
+theorem instr_165_external : externalFaults statuteIndex statuteIndexTree instr_165 = [("body:21", "Trusts Act, 1882"), ("body:34", "the Constitution of the Islamic Republic of Pakistan")] := by decide +kernel
+theorem instr_165_defrefs : defRefFaults instr_165 = [] := by decide +kernel
+theorem instr_165_dup_secs : duplicateSectionKeys instr_165 = [] := by decide +kernel
+def instr_165_dup_subs_expected_0 : List (String × String) := []
+theorem instr_165_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_165_sections_0, [], [], [], []⟩ = instr_165_dup_subs_expected_0 := by decide +kernel
+def instr_165_dup_subs_expected_1 : List (String × String) := []
+theorem instr_165_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_165_sections_1, [], [], [], []⟩ = instr_165_dup_subs_expected_1 := by decide +kernel
+theorem instr_165_dup_subs : duplicateSubPaths instr_165 = instr_165_dup_subs_expected_0 ++ (instr_165_dup_subs_expected_1) := ((splitDupSub instr_165_sections_0 (instr_165_sections_1)).trans (appEq instr_165_dup_subs_0 instr_165_dup_subs_1))
+theorem instr_165_body_gaps : bodySectionGaps instr_165 = [] := by decide +kernel
+
+-- ACT-XVII-1879: Dekkhan Agriculturists Relief Act, 1879
+def instr_166_sections : List Section :=
+  [⟨"body", "1", .inForce, []⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "2A", .repealed, []⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/w", .inForce⟩, ⟨"3/x", .inForce⟩, ⟨"3/y", .inForce⟩, ⟨"3/z", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "8", .repealed, []⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "10A", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "13A", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "14", .repealed, []⟩,
+   ⟨"body", "15", .repealed, []⟩,
+   ⟨"body", "15A", .inForce, []⟩,
+   ⟨"body", "15AA", .inForce, []⟩,
+   ⟨"body", "15B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "15C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "15D", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, []⟩,
+   ⟨"body", "18", .inForce, []⟩,
+   ⟨"body", "19", .repealed, []⟩,
+   ⟨"body", "20", .inForce, []⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, []⟩,
+   ⟨"body", "22A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, []⟩,
+   ⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, []⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, []⟩,
+   ⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, []⟩,
+   ⟨"body", "33", .inForce, []⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, [⟨"x", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, []⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, []⟩,
+   ⟨"body", "42", .inForce, []⟩,
+   ⟨"body", "43", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, []⟩,
+   ⟨"body", "46", .inForce, []⟩,
+   ⟨"body", "47", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "48", .inForce, []⟩,
+   ⟨"body", "48A", .repealed, []⟩,
+   ⟨"body", "49", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "50", .inForce, []⟩,
+   ⟨"body", "51", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "52", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "53", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "54", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "55", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "56", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "57", .inForce, []⟩,
+   ⟨"body", "58", .inForce, []⟩,
+   ⟨"body", "59", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "60", .inForce, []⟩,
+   ⟨"body", "61", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "62", .inForce, []⟩,
+   ⟨"body", "63", .inForce, []⟩,
+   ⟨"body", "63A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "64", .inForce, []⟩,
+   ⟨"body", "65", .inForce, []⟩,
+   ⟨"body", "66", .inForce, []⟩,
+   ⟨"body", "67", .inForce, []⟩,
+   ⟨"body", "68", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "69", .inForce, []⟩,
+   ⟨"body", "70", .inForce, []⟩,
+   ⟨"body", "71", .inForce, []⟩,
+   ⟨"body", "71A", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "72", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩]⟩,
+   ⟨"body", "73", .repealed, []⟩,
+   ⟨"body", "73A", .inForce, []⟩,
+   ⟨"body", "74", .inForce, []⟩,
+   ⟨"body", "74A", .inForce, []⟩,
+   ⟨"body", "75", .inForce, []⟩,
+   ⟨"body", "76", .inForce, []⟩]
+def instr_166_defs : List String :=
+  []
+def instr_166_internalRefs : List InternalRef :=
+  [⟨"body:1", "11", "", 12, 0⟩, ⟨"body:1", "56", "", 65, 1⟩, ⟨"body:1", "60", "", 69, 0⟩, ⟨"body:1", "62", "", 71, 0⟩, ⟨"body:2", "69", "", 79, 0⟩, ⟨"body:4", "3", "b", 3, 1⟩, ⟨"body:5", "28", "", 36, 0⟩, ⟨"body:11", "3", "3/w", 3, 5⟩, ⟨"body:12", "3", "3/w", 3, 5⟩, ⟨"body:12", "3", "3/y", 3, 7⟩, ⟨"body:12", "3", "3/z", 3, 8⟩, ⟨"body:13", "12", "", 13, 0⟩, ⟨"body:13A", "13", "", 14, 7⟩, ⟨"body:15A", "3", "3/z", 3, 8⟩, ⟨"body:15B", "3", "3/y", 3, 7⟩, ⟨"body:15B", "3", "3/z", 3, 8⟩, ⟨"body:15C", "3", "3/y", 3, 7⟩, ⟨"body:15D", "15B", "", 20, 4⟩, ⟨"body:15D", "15D", "3", 22, 2⟩, ⟨"body:17", "16", "", 23, 0⟩, ⟨"body:18", "16", "", 23, 0⟩, ⟨"body:20", "19", "", 26, 0⟩, ⟨"body:22", "29", "", 37, 1⟩, ⟨"body:22", "31", "", 39, 0⟩, ⟨"body:26", "25", "", 33, 0⟩, ⟨"body:28", "12", "", 13, 0⟩, ⟨"body:28", "12", "", 13, 0⟩, ⟨"body:28", "15", "", 17, 0⟩, ⟨"body:31", "29", "", 37, 1⟩, ⟨"body:31", "30", "", 38, 0⟩, ⟨"body:35", "3", "", 3, 9⟩, ⟨"body:35", "35", "w", 43, 2⟩, ⟨"body:35", "35", "x", 43, 0⟩, ⟨"body:44", "46", "", 54, 0⟩, ⟨"body:47", "46", "", 54, 0⟩, ⟨"body:48", "39", "", 47, 0⟩, ⟨"body:48", "46", "", 54, 0⟩, ⟨"body:51", "44", "", 52, 5⟩, ⟨"body:52", "51", "", 60, 3⟩, ⟨"body:53", "52", "", 61, 3⟩, ⟨"body:54", "52", "", 61, 3⟩, ⟨"body:57", "56", "", 65, 1⟩, ⟨"body:63A", "57", "", 66, 0⟩, ⟨"body:63A", "59", "", 68, 4⟩, ⟨"body:64", "58", "", 67, 0⟩, ⟨"body:66", "64", "", 74, 0⟩, ⟨"body:66", "65", "", 75, 0⟩, ⟨"body:67", "64", "", 74, 0⟩, ⟨"body:67", "65", "", 75, 0⟩, ⟨"body:67", "66", "", 76, 0⟩, ⟨"body:71A", "13", "", 14, 7⟩, ⟨"body:72", "3", "3/w", 3, 5⟩, ⟨"body:73A", "22", "", 29, 0⟩, ⟨"body:73A", "29", "", 37, 1⟩, ⟨"body:74A", "2", "", 1, 2⟩, ⟨"body:74A", "21", "", 28, 0⟩]
+def instr_166_externalRefs : List (String × String × Nat) :=
+  [("body:10A", "Evidence Act, 1872", 962), ("body:10A", "ACT-XVI-1908", 770), ("body:11", "ACT-V-1908", 108), ("body:22A", "ACT-V-1908", 108), ("body:22A", "ACT-V-1908", 108), ("body:24", "ACT-V-1908", 108), ("body:24", "ACT-V-1908", 108), ("body:30", "ACT-V-1908", 108), ("body:33", "ACT-V-1908", 108), ("body:36", "ACT-V-1908", 108), ("body:40", "ACT-XLV-1860", 652), ("body:54", "ACT-V-1908", 108), ("body:56", "Registration Act, 1877", 962), ("body:60", "Registration Act, 1877", 962), ("body:63A", "Registration Act, 1877", 962), ("body:63A", "Registration Act, 1877", 962), ("body:71", "ACT-V-1908", 108), ("body:72", "Indian Limitation Act, 1877", 962), ("body:74", "ACT-V-1908", 108), ("body:74A", "Co-operative Credit Societies Act, 1904", 962)]
+def instr_166_defRefs : List (String × String × Nat) :=
+  []
+def instr_166 : Instr :=
+  { code := "ACT-XVII-1879",
+    title := "Dekkhan Agriculturists Relief Act, 1879",
+    year := 1879,
+    sections := instr_166_sections,
+    defs := instr_166_defs,
+    internalRefs := instr_166_internalRefs,
+    externalRefs := instr_166_externalRefs,
+    defRefs := instr_166_defRefs }
+theorem instr_166_missing_sec : internalMissingSectionFaults instr_166 = [] := by decide +kernel
+theorem instr_166_omitted_sec : internalOmittedSectionFaults instr_166 = [("body:20", "19"), ("body:28", "15")] := by decide +kernel
+theorem instr_166_missing_sub : internalMissingSubFaults instr_166 = [("body:35", "35", "w")] := by decide +kernel
+theorem instr_166_omitted_sub : internalOmittedSubFaults instr_166 = [] := by decide +kernel
+theorem instr_166_external : externalFaults statuteIndex statuteIndexTree instr_166 = [("body:10A", "Evidence Act, 1872"), ("body:56", "Registration Act, 1877"), ("body:60", "Registration Act, 1877"), ("body:63A", "Registration Act, 1877"), ("body:63A", "Registration Act, 1877"), ("body:72", "Indian Limitation Act, 1877"), ("body:74A", "Co-operative Credit Societies Act, 1904")] := by decide +kernel
+theorem instr_166_defrefs : defRefFaults instr_166 = [] := by decide +kernel
+theorem instr_166_dup_secs : duplicateSectionKeys instr_166 = [] := by decide +kernel
+theorem instr_166_dup_subs : duplicateSubPaths instr_166 = [] := by decide +kernel
+theorem instr_166_body_gaps : bodySectionGaps instr_166 = [] := by decide +kernel
+
+-- ACT-XXXIV-1974: Delimitation of Constituencies Act, 1974
+def instr_167_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Article", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"ba", .inForce⟩, ⟨"def:local government", .inForce⟩, ⟨"bb", .inForce⟩, ⟨"def:local government law", .inForce⟩, ⟨"bc", .inForce⟩, ⟨"def:council", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:population", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "3A", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "10A", .inForce, []⟩,
+   ⟨"body", "10B", .inForce, []⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩]
+def instr_167_defs : List String :=
+  ["Article", "Commission", "local government", "local government law", "council", "population"]
+def instr_167_internalRefs : List InternalRef :=
+  [⟨"body:5", "5", "1", 5, 0⟩, ⟨"body:8", "7", "", 7, 3⟩, ⟨"body:8", "7", "", 7, 3⟩, ⟨"body:8", "8", "4", 8, 5⟩, ⟨"body:10", "10", "1", 10, 0⟩, ⟨"body:10", "10", "1", 10, 0⟩, ⟨"body:10A", "10A", "3", 11, 0⟩]
+def instr_167_externalRefs : List (String × String × Nat) :=
+  [("body:2", "the constitution of the Islamic Republic of Pakistan", 962), ("body:2", "the Constitution", 962), ("body:3", "the Constitution", 962), ("body:7", "the Constitution", 962)]
+def instr_167_defRefs : List (String × String × Nat) :=
+  []
+def instr_167 : Instr :=
+  { code := "ACT-XXXIV-1974",
+    title := "Delimitation of Constituencies Act, 1974",
+    year := 1974,
+    sections := instr_167_sections,
+    defs := instr_167_defs,
+    internalRefs := instr_167_internalRefs,
+    externalRefs := instr_167_externalRefs,
+    defRefs := instr_167_defRefs }
+theorem instr_167_missing_sec : internalMissingSectionFaults instr_167 = [] := by decide +kernel
+theorem instr_167_omitted_sec : internalOmittedSectionFaults instr_167 = [] := by decide +kernel
+theorem instr_167_missing_sub : internalMissingSubFaults instr_167 = [("body:10A", "10A", "3")] := by decide +kernel
+theorem instr_167_omitted_sub : internalOmittedSubFaults instr_167 = [] := by decide +kernel
+theorem instr_167_external : externalFaults statuteIndex statuteIndexTree instr_167 = [("body:2", "the constitution of the Islamic Republic of Pakistan"), ("body:2", "the Constitution"), ("body:3", "the Constitution"), ("body:7", "the Constitution")] := by decide +kernel
+theorem instr_167_defrefs : defRefFaults instr_167 = [] := by decide +kernel
+theorem instr_167_dup_secs : duplicateSectionKeys instr_167 = [] := by decide +kernel
+theorem instr_167_dup_subs : duplicateSubPaths instr_167 = [] := by decide +kernel
+theorem instr_167_body_gaps : bodySectionGaps instr_167 = [] := by decide +kernel
+
+-- ACT-XXXVII-2016: Deposit Protection Corporation Act, 2016
+def instr_168_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"ba", .inForce⟩, ⟨"def:bridge institution", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"da", .inForce⟩, ⟨"def:eligible depositors", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Corporation", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:failed institution", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Governor", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Managing Director", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:member institution", .inForce⟩, ⟨"la", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:protected deposit", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:seal", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:State Bank", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "5A", .inForce, []⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"o", .inForce⟩, ⟨"p", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .omitted⟩, ⟨"1A", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/ba", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"8/d", .inForce⟩, ⟨"8/e", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "22A", .inForce, []⟩,
+   ⟨"body", "22B", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "22C", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "25A", .inForce, []⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, []⟩]
+def instr_168_sections_1 : List Section :=
+  [⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, []⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, []⟩]
+def instr_168_sections : List Section :=
+  instr_168_sections_0 ++ (instr_168_sections_1)
+def instr_168_defs : List String :=
+  ["Board", "bridge institution", "Chairman", "Director", "eligible depositors", "Corporation", "failed institution", "Governor", "Managing Director", "member institution", "prescribed", "protected deposit", "regulations", "rules", "seal", "State Bank"]
+def instr_168_internalRefs : List InternalRef :=
+  [⟨"body:2", "8", "1", 8, 0⟩, ⟨"body:2", "3", "1", 2, 0⟩, ⟨"body:2", "21", "1", 21, 3⟩, ⟨"body:2", "12", "", 12, 5⟩, ⟨"body:2", "7", "", 7, 4⟩, ⟨"body:7", "21", "1", 21, 3⟩, ⟨"body:7", "7", "1", 7, 0⟩, ⟨"body:8", "21", "1", 21, 3⟩, ⟨"body:8", "8", "1/b", 8, 2⟩, ⟨"body:8", "8", "1/c", 8, 3⟩, ⟨"body:8", "8", "1/d", 8, 4⟩, ⟨"body:9", "19", "", 19, 5⟩, ⟨"body:9", "9", "2", 9, 1⟩, ⟨"body:10", "10", "2/b", 10, 3⟩, ⟨"body:14", "13", "", 13, 7⟩, ⟨"body:15", "15", "1", 15, 0⟩, ⟨"body:18", "18", "1/a", 18, 1⟩, ⟨"body:18", "18", "1/b", 18, 2⟩, ⟨"body:22", "21", "1", 21, 3⟩, ⟨"body:22B", "21", "", 21, 21⟩, ⟨"body:22B", "22B", "1", 24, 0⟩, ⟨"body:22C", "21", "2", 21, 0⟩, ⟨"body:24", "24", "3", 27, 2⟩, ⟨"body:24", "24", "4", 27, 3⟩, ⟨"body:29", "29", "1", 33, 0⟩, ⟨"body:29", "29", "2", 33, 1⟩, ⟨"body:33", "33", "3", 37, 2⟩, ⟨"body:34", "34", "1", 38, 0⟩, ⟨"body:35", "35", "1", 39, 0⟩]
+def instr_168_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ORD-LVII-1962", 49), ("body:2", "ORD-LVII-1962", 49), ("body:2", "ORD-LVII-1962", 49), ("body:2", "ACT-XXXIII-1956", 833), ("body:5A", "ACT-XXXIII-1956", 833), ("body:5A", "ORD-LV-2001", 467), ("body:8", "ACT-XIX-2017", 113), ("body:8", "ACT-VII-2010", 27), ("body:13", "Companies Ordinance, 1984", 962), ("body:13", "ORD-LVII-1962", 49), ("body:21", "ORD-LVII-1962", 49), ("body:21", "ORD-LVII-1962", 49), ("body:22", "ACT-XIX-2017", 113), ("body:22", "ORD-LVII-1962", 49), ("body:22A", "ORD-LVII-1962", 49), ("body:22B", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:22C", "ORD-LVII-1962", 49), ("body:24", "ORD-X-1961", 87), ("body:27", "ACT-V-1908", 108), ("body:28", "ACT-XLV-1860", 652), ("body:31", "Wealth Tax Act, 1963", 962), ("body:31", "ORD-XLIX-2001", 333), ("body:31", "ACT-II-1899", 829), ("body:39", "ACT-XIX-1974", 51)]
+def instr_168_defRefs : List (String × String × Nat) :=
+  []
+def instr_168 : Instr :=
+  { code := "ACT-XXXVII-2016",
+    title := "Deposit Protection Corporation Act, 2016",
+    year := 2016,
+    sections := instr_168_sections,
+    defs := instr_168_defs,
+    internalRefs := instr_168_internalRefs,
+    externalRefs := instr_168_externalRefs,
+    defRefs := instr_168_defRefs }
+theorem instr_168_missing_sec : internalMissingSectionFaults instr_168 = [] := by decide +kernel
+theorem instr_168_omitted_sec : internalOmittedSectionFaults instr_168 = [] := by decide +kernel
+theorem instr_168_missing_sub : internalMissingSubFaults instr_168 = [] := by decide +kernel
+theorem instr_168_omitted_sub : internalOmittedSubFaults instr_168 = [] := by decide +kernel
+theorem instr_168_external : externalFaults statuteIndex statuteIndexTree instr_168 = [("body:13", "Companies Ordinance, 1984"), ("body:31", "Wealth Tax Act, 1963")] := by decide +kernel
+theorem instr_168_defrefs : defRefFaults instr_168 = [] := by decide +kernel
+theorem instr_168_dup_secs : duplicateSectionKeys instr_168 = [] := by decide +kernel
+def instr_168_dup_subs_expected_0 : List (String × String) := []
+theorem instr_168_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_168_sections_0, [], [], [], []⟩ = instr_168_dup_subs_expected_0 := by decide +kernel
+def instr_168_dup_subs_expected_1 : List (String × String) := []
+theorem instr_168_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_168_sections_1, [], [], [], []⟩ = instr_168_dup_subs_expected_1 := by decide +kernel
+theorem instr_168_dup_subs : duplicateSubPaths instr_168 = instr_168_dup_subs_expected_0 ++ (instr_168_dup_subs_expected_1) := ((splitDupSub instr_168_sections_0 (instr_168_sections_1)).trans (appEq instr_168_dup_subs_0 instr_168_dup_subs_1))
+theorem instr_168_body_gaps : bodySectionGaps instr_168 = [] := by decide +kernel
+
+-- ACT-LXXXIII-1975: Deputy Chairman and Deputy Speaker (Salaries, Allowances and Privileges) Act, 1975
+def instr_169_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Assembly", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Deputy Chairman", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Deputy Speaker", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:official residence", .inForce⟩, ⟨"h", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1A", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "8A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"4/f", .inForce⟩, ⟨"4/g", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, []⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "17A", .inForce, []⟩,
+   ⟨"body", "18", .inForce, []⟩,
+   ⟨"body", "19", .inForce, []⟩,
+   ⟨"body", "19A", .inForce, []⟩,
+   ⟨"body", "19B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .omitted, []⟩]
+def instr_169_defs : List String :=
+  ["Assembly", "Deputy Chairman", "Deputy Speaker", "official residence"]
+def instr_169_internalRefs : List InternalRef :=
+  [⟨"body:9", "10", "", 10, 4⟩, ⟨"body:9", "10", "", 10, 4⟩, ⟨"body:9", "9", "4/e", 9, 17⟩, ⟨"body:9", "9", "4/f", 9, 18⟩, ⟨"body:10", "10", "1", 10, 0⟩, ⟨"body:10", "10", "2/a", 10, 2⟩, ⟨"body:14", "14", "2", 14, 0⟩, ⟨"body:16", "16", "2", 16, 1⟩, ⟨"body:16", "16", "2", 16, 1⟩]
+def instr_169_externalRefs : List (String × String × Nat) :=
+  [("body:2", "the Constitution", 962), ("body:2", "the Constitution", 962), ("body:2", "the Constitution of the Islamic Republic of Pakistan", 962)]
+def instr_169_defRefs : List (String × String × Nat) :=
+  []
+def instr_169 : Instr :=
+  { code := "ACT-LXXXIII-1975",
+    title := "Deputy Chairman and Deputy Speaker (Salaries, Allowances and Privileges) Act, 1975",
+    year := 1975,
+    sections := instr_169_sections,
+    defs := instr_169_defs,
+    internalRefs := instr_169_internalRefs,
+    externalRefs := instr_169_externalRefs,
+    defRefs := instr_169_defRefs }
+theorem instr_169_missing_sec : internalMissingSectionFaults instr_169 = [] := by decide +kernel
+theorem instr_169_omitted_sec : internalOmittedSectionFaults instr_169 = [] := by decide +kernel
+theorem instr_169_missing_sub : internalMissingSubFaults instr_169 = [] := by decide +kernel
+theorem instr_169_omitted_sub : internalOmittedSubFaults instr_169 = [] := by decide +kernel
+theorem instr_169_external : externalFaults statuteIndex statuteIndexTree instr_169 = [("body:2", "the Constitution"), ("body:2", "the Constitution"), ("body:2", "the Constitution of the Islamic Republic of Pakistan")] := by decide +kernel
+theorem instr_169_defrefs : defRefFaults instr_169 = [] := by decide +kernel
+theorem instr_169_dup_secs : duplicateSectionKeys instr_169 = [] := by decide +kernel
+theorem instr_169_dup_subs : duplicateSubPaths instr_169 = [] := by decide +kernel
+theorem instr_169_body_gaps : bodySectionGaps instr_169 = [] := by decide +kernel
+
+-- ACT-V-1917: Destruction of Record Act, 1917
+def instr_170_sections : List Section :=
+  [⟨"body", "1", .inForce, []⟩,
+   ⟨"body", "2", .repealed, []⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/c/i", .inForce⟩, ⟨"2/c/ii", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩]
+def instr_170_defs : List String :=
+  []
+def instr_170_internalRefs : List InternalRef :=
+  []
+def instr_170_externalRefs : List (String × String × Nat) :=
+  [("body:4", "Destruction of Records Act, 1879", 962), ("body:6", "Repealing Act, 1927", 962), ("body:6", "Repealing Act, 1927", 962)]
+def instr_170_defRefs : List (String × String × Nat) :=
+  []
+def instr_170 : Instr :=
+  { code := "ACT-V-1917",
+    title := "Destruction of Record Act, 1917",
     year := 1917,
-    sections := instr_342_sections,
-    defs := instr_342_defs,
-    internalRefs := instr_342_internalRefs,
-    externalRefs := instr_342_externalRefs,
-    defRefs := instr_342_defRefs }
-theorem instr_342_internal : internalFaults instr_342 = [] := by decide +kernel
-theorem instr_342_omitted : omittedRefFaults instr_342 = [] := by decide +kernel
-theorem instr_342_external : externalFaults statuteIndex instr_342 = [("body:25", "Merchant Shipping Act, 1894"), ("body:25", "Merchant Shipping Act, 1923"), ("body:28", "Merchant Shipping Act, 1923"), ("body:28", "Merchant Shipping Act, 1923"), ("body:72", "Posts Act, 1908")] := by decide +kernel
-theorem instr_342_defrefs : defRefFaults instr_342 = [] := by decide +kernel
+    sections := instr_170_sections,
+    defs := instr_170_defs,
+    internalRefs := instr_170_internalRefs,
+    externalRefs := instr_170_externalRefs,
+    defRefs := instr_170_defRefs }
+theorem instr_170_missing_sec : internalMissingSectionFaults instr_170 = [] := by decide +kernel
+theorem instr_170_omitted_sec : internalOmittedSectionFaults instr_170 = [] := by decide +kernel
+theorem instr_170_missing_sub : internalMissingSubFaults instr_170 = [] := by decide +kernel
+theorem instr_170_omitted_sub : internalOmittedSubFaults instr_170 = [] := by decide +kernel
+theorem instr_170_external : externalFaults statuteIndex statuteIndexTree instr_170 = [("body:4", "Destruction of Records Act, 1879"), ("body:6", "Repealing Act, 1927"), ("body:6", "Repealing Act, 1927")] := by decide +kernel
+theorem instr_170_defrefs : defRefFaults instr_170 = [] := by decide +kernel
+theorem instr_170_dup_secs : duplicateSectionKeys instr_170 = [] := by decide +kernel
+theorem instr_170_dup_subs : duplicateSubPaths instr_170 = [] := by decide +kernel
+theorem instr_170_body_gaps : bodySectionGaps instr_170 = [] := by decide +kernel
 
--- ACT-III-1909: Insolvancy (Karachi Division) Act,1909
-def instr_343_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(bbb)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "def:creditor", "def:debt", "def:debtor", "def:limits of the ordinary civil jurisdiction", "def:official assignee", "def:prescribed", "def:property", "def:rules", "def:secured creditor", "def:the Court", "def:transfer of property"] },
-   { ctx := "body", label := "3", omitted := false, subs := [] },
-   { ctx := "body", label := "4", omitted := false, subs := [] },
-   { ctx := "body", label := "5", omitted := false, subs := [] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(3)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "scl:(i)", "scl:(ii)", "cl:(iiii)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "expl"] },
-   { ctx := "body", label := "10", omitted := false, subs := ["expl"] },
-   { ctx := "body", label := "11", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "13", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "14", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "15", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)"] },
-   { ctx := "body", label := "16", omitted := false, subs := [] },
-   { ctx := "body", label := "17", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "18", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "18A", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "19", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "20", omitted := false, subs := [] },
-   { ctx := "body", label := "21", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "22", omitted := false, subs := [] },
-   { ctx := "body", label := "23", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "24", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "25", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "26", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "27", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)"] },
-   { ctx := "body", label := "28", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "29", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "30", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "31", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "32", omitted := false, subs := [] },
-   { ctx := "body", label := "33", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "34", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)"] },
-   { ctx := "body", label := "35", omitted := false, subs := [] },
-   { ctx := "body", label := "36", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "37", omitted := false, subs := [] },
-   { ctx := "body", label := "38", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "39", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "40", omitted := false, subs := [] },
-   { ctx := "body", label := "41", omitted := false, subs := [] },
-   { ctx := "body", label := "42", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "43", omitted := false, subs := [] },
-   { ctx := "body", label := "44", omitted := false, subs := ["ss:(1)"] },
-   { ctx := "body", label := "45", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "46", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "prov", "expl"] },
-   { ctx := "body", label := "47", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "48", omitted := false, subs := [] },
-   { ctx := "body", label := "49", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)"] },
-   { ctx := "body", label := "50", omitted := false, subs := [] },
-   { ctx := "body", label := "51", omitted := false, subs := ["cl:(a)", "cl:(b)", "prov"] },
-   { ctx := "body", label := "52", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)", "cl:(c)", "prov"] },
-   { ctx := "body", label := "53", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "54", omitted := false, subs := [] },
-   { ctx := "body", label := "55", omitted := false, subs := [] },
-   { ctx := "body", label := "56", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "57", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov"] },
-   { ctx := "body", label := "58", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "59", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "60", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "61", omitted := false, subs := [] },
-   { ctx := "body", label := "62", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "63", omitted := false, subs := [] },
-   { ctx := "body", label := "64", omitted := false, subs := [] },
-   { ctx := "body", label := "65", omitted := false, subs := [] },
-   { ctx := "body", label := "66", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "67", omitted := false, subs := [] },
-   { ctx := "body", label := "68", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "ss:(2)"] },
-   { ctx := "body", label := "69", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "70", omitted := false, subs := [] },
-   { ctx := "body", label := "71", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(2)"] },
-   { ctx := "body", label := "72", omitted := false, subs := [] },
-   { ctx := "body", label := "73", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "74", omitted := false, subs := [] },
-   { ctx := "body", label := "75", omitted := false, subs := ["ss:(2)"] },
-   { ctx := "body", label := "76", omitted := false, subs := [] },
-   { ctx := "body", label := "77", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "78", omitted := false, subs := [] },
-   { ctx := "body", label := "79", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)"] },
-   { ctx := "body", label := "80", omitted := false, subs := [] },
-   { ctx := "body", label := "81", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "82", omitted := false, subs := [] },
-   { ctx := "body", label := "83", omitted := false, subs := [] },
-   { ctx := "body", label := "84", omitted := false, subs := [] },
-   { ctx := "body", label := "85", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "86", omitted := false, subs := [] },
-   { ctx := "body", label := "87", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "88", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "89", omitted := false, subs := [] },
-   { ctx := "body", label := "90", omitted := false, subs := ["ss:(1)", "prov", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "91", omitted := false, subs := [] },
-   { ctx := "body", label := "92", omitted := false, subs := [] },
-   { ctx := "body", label := "93", omitted := false, subs := [] },
-   { ctx := "body", label := "94", omitted := false, subs := [] },
-   { ctx := "body", label := "95", omitted := false, subs := [] },
-   { ctx := "body", label := "96", omitted := false, subs := [] },
-   { ctx := "body", label := "97", omitted := false, subs := [] },
-   { ctx := "body", label := "98", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "99", omitted := false, subs := ["prov", "ss:(2)"] },
-   { ctx := "body", label := "100", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "101", omitted := false, subs := [] },
-   { ctx := "body", label := "102", omitted := false, subs := [] },
-   { ctx := "body", label := "103", omitted := false, subs := ["cl:(a)", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(b)", "ss:(1)", "cl:(c)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "104", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "105", omitted := false, subs := [] },
-   { ctx := "body", label := "106", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "107", omitted := false, subs := [] },
-   { ctx := "body", label := "108", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "109", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "110", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "111", omitted := false, subs := [] },
-   { ctx := "body", label := "112", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(kk)", "cl:(l)", "cl:(m)", "cl:(n)", "cl:(o)", "cl:(p)", "cl:(q)", "cl:(r)", "cl:(s)"] },
-   { ctx := "body", label := "113", omitted := false, subs := [] },
-   { ctx := "body", label := "114", omitted := false, subs := [] },
-   { ctx := "body", label := "115", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "116", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "117", omitted := false, subs := ["cl:(a)", "scl:(i)", "scl:(ii)", "cl:(b)", "cl:(c)", "cl:(d)"] },
-   { ctx := "body", label := "118", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "119", omitted := true, subs := [] },
-   { ctx := "body", label := "120", omitted := false, subs := [] },
-   { ctx := "body", label := "121", omitted := true, subs := [] },
-   { ctx := "body", label := "122", omitted := false, subs := [] },
-   { ctx := "body", label := "123", omitted := false, subs := ["prov"] },
-   { ctx := "body", label := "124", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "125", omitted := false, subs := [] },
-   { ctx := "body", label := "126", omitted := false, subs := [] },
-   { ctx := "body", label := "127", omitted := true, subs := [] },
-   { ctx := "sch1", label := "1", omitted := false, subs := [] },
-   { ctx := "sch1", label := "2", omitted := false, subs := [] },
-   { ctx := "sch1", label := "3", omitted := false, subs := [] },
-   { ctx := "sch1", label := "4", omitted := false, subs := [] },
-   { ctx := "sch1", label := "5", omitted := false, subs := [] },
-   { ctx := "sch1", label := "6", omitted := false, subs := [] },
-   { ctx := "sch1", label := "7", omitted := false, subs := [] },
-   { ctx := "sch1", label := "8", omitted := false, subs := [] },
-   { ctx := "sch1", label := "9", omitted := false, subs := [] },
-   { ctx := "sch1", label := "10", omitted := false, subs := [] },
-   { ctx := "sch1", label := "11", omitted := false, subs := [] },
-   { ctx := "sch1", label := "12", omitted := false, subs := [] },
-   { ctx := "sch1", label := "13", omitted := false, subs := [] },
-   { ctx := "sch1", label := "14", omitted := false, subs := [] },
-   { ctx := "sch1", label := "15", omitted := false, subs := [] },
-   { ctx := "sch1", label := "16", omitted := false, subs := [] },
-   { ctx := "sch1", label := "17", omitted := false, subs := [] },
-   { ctx := "sch1", label := "18", omitted := false, subs := [] },
-   { ctx := "sch1", label := "19", omitted := false, subs := [] },
-   { ctx := "sch1", label := "20", omitted := false, subs := [] },
-   { ctx := "sch1", label := "21", omitted := false, subs := [] },
-   { ctx := "sch1", label := "22", omitted := false, subs := [] },
-   { ctx := "sch2", label := "1", omitted := false, subs := [] },
-   { ctx := "sch2", label := "2", omitted := false, subs := [] },
-   { ctx := "sch2", label := "3", omitted := false, subs := [] },
-   { ctx := "sch2", label := "4", omitted := false, subs := [] },
-   { ctx := "sch2", label := "5", omitted := false, subs := [] },
-   { ctx := "sch2", label := "6", omitted := false, subs := [] },
-   { ctx := "sch2", label := "7", omitted := false, subs := [] },
-   { ctx := "sch2", label := "8", omitted := false, subs := [] },
-   { ctx := "sch2", label := "9", omitted := false, subs := [] },
-   { ctx := "sch2", label := "10", omitted := false, subs := [] },
-   { ctx := "sch2", label := "11", omitted := false, subs := [] },
-   { ctx := "sch2", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)", "prov"] },
-   { ctx := "sch2", label := "13", omitted := false, subs := [] },
-   { ctx := "sch2", label := "14", omitted := false, subs := [] },
-   { ctx := "sch2", label := "15", omitted := false, subs := [] },
-   { ctx := "sch2", label := "16", omitted := false, subs := [] },
-   { ctx := "sch2", label := "17", omitted := false, subs := [] },
-   { ctx := "sch2", label := "18", omitted := false, subs := [] },
-   { ctx := "sch2", label := "19", omitted := false, subs := [] },
-   { ctx := "sch2", label := "20", omitted := false, subs := [] },
-   { ctx := "sch2", label := "21", omitted := false, subs := [] },
-   { ctx := "sch2", label := "22", omitted := false, subs := [] },
-   { ctx := "sch2", label := "23", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "ss:(2)"] },
-   { ctx := "sch2", label := "24", omitted := false, subs := [] },
-   { ctx := "sch2", label := "25", omitted := false, subs := [] },
-   { ctx := "sch2", label := "26", omitted := false, subs := [] },
-   { ctx := "sch2", label := "27", omitted := false, subs := [] }]
-def instr_343_defs : List String :=
-  ["creditor", "debt", "debtor", "limits of the ordinary civil jurisdiction", "official assignee", "prescribed", "property", "rules", "secured creditor", "the Court", "transfer of property"]
-def instr_343_internalRefs : List (String × String × Nat) :=
-  [("body:6", "36", 36), ("body:7", "36", 36), ("body:8", "6", 5), ("body:8", "4", 3), ("body:30", "23", 23), ("body:37", "36", 36), ("body:38", "39", 39), ("body:41", "23", 23), ("body:64", "62", 62), ("body:77", "112", 112), ("body:101", "6", 5), ("body:103", "21", 21), ("body:104", "103", 103), ("body:104", "103", 103), ("body:105", "102", 102), ("body:105", "103", 103), ("body:109", "108", 108), ("body:110", "108", 108), ("body:110", "108", 108), ("body:110", "109", 109), ("body:111", "108", 108), ("body:111", "109", 109), ("body:111", "110", 110), ("body:123", "122", 122), ("body:123", "122", 122)]
-def instr_343_externalRefs : List (String × String × Nat) :=
-  [("body:14", "ACT-V-1920", 737), ("body:16", "ACT-V-1908", 108), ("body:36", "ACT-V-1908", 108), ("body:37", "ACT-V-1908", 108), ("body:39", "ACT-XLV-1860", 652), ("body:58", "ACT-V-1908", 108), ("body:79", "ACT-XLV-1860", 652), ("body:100", "ACT-V-1898", 109), ("body:104", "ACT-V-1898", 109), ("body:110", "ACT-III-1913", 6), ("body:117", "ACT-V-1908", 108), ("body:126", "ACT-V-1920", 737)]
-def instr_343_defRefs : List (String × String × Nat) :=
+-- ORD-XXVI-1979: Development of Industries (Federal Control) (Repeal) Ordinance, 1979
+def instr_171_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Act", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:commencing day", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Corporation", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:managed company", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, []⟩]
+def instr_171_defs : List String :=
+  ["Act", "commencing day", "Corporation", "managed company"]
+def instr_171_internalRefs : List InternalRef :=
+  [⟨"body:5", "4", "", 3, 2⟩, ⟨"body:5", "4", "", 3, 2⟩]
+def instr_171_externalRefs : List (String × String × Nat) :=
+  [("body:2", "Development of Industries (Federal Control) Act, 1972", 962), ("body:2", "Companies Act, 1913", 962), ("body:10", "Development of Industries (Federal Control) Act, 1972", 962)]
+def instr_171_defRefs : List (String × String × Nat) :=
   []
-def instr_343 : Instr :=
-  { code := "ACT-III-1909",
-    title := "Insolvancy (Karachi Division) Act,1909",
-    year := 1909,
-    sections := instr_343_sections,
-    defs := instr_343_defs,
-    internalRefs := instr_343_internalRefs,
-    externalRefs := instr_343_externalRefs,
-    defRefs := instr_343_defRefs }
-theorem instr_343_internal : internalFaults instr_343 = [] := by decide +kernel
-theorem instr_343_omitted : omittedRefFaults instr_343 = [] := by decide +kernel
-theorem instr_343_external : externalFaults statuteIndex instr_343 = [] := by decide +kernel
-theorem instr_343_defrefs : defRefFaults instr_343 = [] := by decide +kernel
+def instr_171 : Instr :=
+  { code := "ORD-XXVI-1979",
+    title := "Development of Industries (Federal Control) (Repeal) Ordinance, 1979",
+    year := 1979,
+    sections := instr_171_sections,
+    defs := instr_171_defs,
+    internalRefs := instr_171_internalRefs,
+    externalRefs := instr_171_externalRefs,
+    defRefs := instr_171_defRefs }
+theorem instr_171_missing_sec : internalMissingSectionFaults instr_171 = [] := by decide +kernel
+theorem instr_171_omitted_sec : internalOmittedSectionFaults instr_171 = [] := by decide +kernel
+theorem instr_171_missing_sub : internalMissingSubFaults instr_171 = [] := by decide +kernel
+theorem instr_171_omitted_sub : internalOmittedSubFaults instr_171 = [] := by decide +kernel
+theorem instr_171_external : externalFaults statuteIndex statuteIndexTree instr_171 = [("body:2", "Development of Industries (Federal Control) Act, 1972"), ("body:2", "Companies Act, 1913"), ("body:10", "Development of Industries (Federal Control) Act, 1972")] := by decide +kernel
+theorem instr_171_defrefs : defRefFaults instr_171 = [] := by decide +kernel
+theorem instr_171_dup_secs : duplicateSectionKeys instr_171 = [] := by decide +kernel
+theorem instr_171_dup_subs : duplicateSubPaths instr_171 = [] := by decide +kernel
+theorem instr_171_body_gaps : bodySectionGaps instr_171 = [] := by decide +kernel
 
--- ORD-XXXVII-1981: Inspection Agencies (Registration and Regulation) Ordinance, 1981
-def instr_344_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "def:Authority", "def:certificate of inspection", "def:Council", "def:Order", "def:prescribed", "def:registration", "def:rules"] },
-   { ctx := "body", label := "3", omitted := false, subs := [] },
-   { ctx := "body", label := "4", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "5", omitted := false, subs := [] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "7", omitted := false, subs := [] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "9", omitted := false, subs := [] },
-   { ctx := "body", label := "10", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "ss:(3)"] }]
-def instr_344_defs : List String :=
-  ["Authority", "certificate of inspection", "Council", "Order", "prescribed", "registration", "rules"]
-def instr_344_internalRefs : List (String × String × Nat) :=
-  [("body:2", "3", 2), ("body:2", "4", 3), ("body:7", "5", 4)]
-def instr_344_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Registration (Importers and Exporters) Order, 1952", 962), ("body:2", "ACT-XXXIX-1950", 332)]
-def instr_344_defRefs : List (String × String × Nat) :=
+-- ACT-XIII-1949: Development of Industries (Government Control) Act, 1949
+def instr_172_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:industry", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:specified", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:appropriate Government", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "3A", .inForce, []⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, []⟩,
+   ⟨"sch1", "6", .inForce, []⟩,
+   ⟨"sch1", "7", .inForce, []⟩,
+   ⟨"sch1", "8", .inForce, []⟩,
+   ⟨"sch1", "9", .inForce, []⟩,
+   ⟨"sch1", "10", .inForce, []⟩,
+   ⟨"sch1", "11", .inForce, []⟩,
+   ⟨"sch1", "12", .inForce, []⟩,
+   ⟨"sch1", "13", .inForce, []⟩,
+   ⟨"sch1", "14", .inForce, []⟩,
+   ⟨"sch1", "15", .inForce, []⟩,
+   ⟨"sch1", "16", .inForce, []⟩,
+   ⟨"sch1", "17", .inForce, []⟩,
+   ⟨"sch1", "18", .inForce, []⟩,
+   ⟨"sch1", "19", .inForce, []⟩,
+   ⟨"sch1", "20", .inForce, []⟩,
+   ⟨"sch1", "21", .inForce, []⟩,
+   ⟨"sch1", "22", .inForce, []⟩,
+   ⟨"sch1", "23", .inForce, []⟩,
+   ⟨"sch1", "24", .inForce, []⟩,
+   ⟨"sch1", "25", .inForce, []⟩,
+   ⟨"sch1", "26", .inForce, []⟩,
+   ⟨"sch1", "27", .inForce, []⟩]
+def instr_172_defs : List String :=
+  ["industry", "specified", "appropriate Government"]
+def instr_172_internalRefs : List InternalRef :=
   []
-def instr_344 : Instr :=
-  { code := "ORD-XXXVII-1981",
-    title := "Inspection Agencies (Registration and Regulation) Ordinance, 1981",
+def instr_172_externalRefs : List (String × String × Nat) :=
+  [("body:2", "the Constitution", 962), ("body:5", "ACT-X-1897", 287)]
+def instr_172_defRefs : List (String × String × Nat) :=
+  []
+def instr_172 : Instr :=
+  { code := "ACT-XIII-1949",
+    title := "Development of Industries (Government Control) Act, 1949",
+    year := 1949,
+    sections := instr_172_sections,
+    defs := instr_172_defs,
+    internalRefs := instr_172_internalRefs,
+    externalRefs := instr_172_externalRefs,
+    defRefs := instr_172_defRefs }
+theorem instr_172_missing_sec : internalMissingSectionFaults instr_172 = [] := by decide +kernel
+theorem instr_172_omitted_sec : internalOmittedSectionFaults instr_172 = [] := by decide +kernel
+theorem instr_172_missing_sub : internalMissingSubFaults instr_172 = [] := by decide +kernel
+theorem instr_172_omitted_sub : internalOmittedSubFaults instr_172 = [] := by decide +kernel
+theorem instr_172_external : externalFaults statuteIndex statuteIndexTree instr_172 = [("body:2", "the Constitution")] := by decide +kernel
+theorem instr_172_defrefs : defRefFaults instr_172 = [] := by decide +kernel
+theorem instr_172_dup_secs : duplicateSectionKeys instr_172 = [] := by decide +kernel
+theorem instr_172_dup_subs : duplicateSubPaths instr_172 = [] := by decide +kernel
+theorem instr_172_body_gaps : bodySectionGaps instr_172 = [] := by decide +kernel
+
+-- ACT-I-2025: Digital Nation Pakistan Act, 2025
+def instr_173_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Chairperson", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Committee", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Data Exchange Layer", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:data governance", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:digital citizen journeys", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:digital economy", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:digital Identity", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:digital governance", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:digital nation", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Digital Nation Fund", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:DPI", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:digital society", .inForce⟩, ⟨"o", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:digitalisation", .inForce⟩, ⟨"pa", .inForce⟩, ⟨"def:Division concerned", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:emerging technologies", .inForce⟩, ⟨"r", .inForce⟩, ⟨"def:implementation plan", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:Member", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:National Data Strategy", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:Masterplan", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"w", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"y", .inForce⟩, ⟨"def:sectoral plan", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, []⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, []⟩,
+   ⟨"body", "18", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"8/d", .inForce⟩, ⟨"1", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"14", .inForce⟩, ⟨"15", .inForce⟩, ⟨"15/a", .inForce⟩, ⟨"15/b", .inForce⟩, ⟨"15/c", .inForce⟩, ⟨"15/d", .inForce⟩, ⟨"15/e", .inForce⟩, ⟨"15/f", .inForce⟩, ⟨"15/g", .inForce⟩, ⟨"15/h", .inForce⟩, ⟨"15/i", .inForce⟩, ⟨"15/j", .inForce⟩, ⟨"15/k", .inForce⟩, ⟨"15/l", .inForce⟩, ⟨"15/m", .inForce⟩, ⟨"15/n", .inForce⟩, ⟨"15/o", .inForce⟩, ⟨"10/a", .inForce⟩, ⟨"10/b", .inForce⟩, ⟨"10/c", .inForce⟩, ⟨"10/d", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"4/f", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, []⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, []⟩,
+   ⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, []⟩,
+   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, []⟩]
+def instr_173_defs : List String :=
+  ["Authority", "Chairperson", "Commission", "Committee", "Data Exchange Layer", "data governance", "digital citizen journeys", "digital economy", "digital Identity", "digital governance", "digital nation", "Digital Nation Fund", "DPI", "digital society", "digitalisation", "Division concerned", "emerging technologies", "implementation plan", "Member", "National Data Strategy", "Masterplan", "prescribed", "regulations", "rules", "sectoral plan"]
+def instr_173_internalRefs : List InternalRef :=
+  [⟨"body:2", "6", "", 5, 0⟩, ⟨"body:2", "7", "", 6, 0⟩, ⟨"body:2", "3", "", 2, 2⟩, ⟨"body:2", "9", "", 8, 0⟩, ⟨"body:2", "13", "", 12, 0⟩, ⟨"body:2", "11", "", 10, 0⟩, ⟨"body:2", "7", "", 6, 0⟩, ⟨"body:2", "11", "", 10, 0⟩, ⟨"body:2", "11", "", 10, 0⟩, ⟨"body:18", "28", "", 27, 3⟩, ⟨"body:18", "18", "6", 17, 4⟩, ⟨"body:18", "18", "7", 17, 5⟩, ⟨"body:18", "18", "2", 17, 0⟩, ⟨"body:19", "19", "2", 18, 1⟩, ⟨"body:21", "21", "1", 20, 0⟩, ⟨"body:28", "28", "2", 27, 1⟩, ⟨"body:28", "28", "3", 27, 2⟩]
+def instr_173_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ORD-VIII-2000", 502), ("body:18", "ACT-V-2019-2", 743), ("body:18", "ACT-V-2019-2", 743), ("body:18", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:18", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:18", "ACT-V-2019-2", 743), ("body:21", "ACT-XLV-1860", 652), ("body:21", "ACT-LXXI-1973", 102), ("body:21", "ACT-LXXI-1973", 102)]
+def instr_173_defRefs : List (String × String × Nat) :=
+  []
+def instr_173 : Instr :=
+  { code := "ACT-I-2025",
+    title := "Digital Nation Pakistan Act, 2025",
+    year := 2025,
+    sections := instr_173_sections,
+    defs := instr_173_defs,
+    internalRefs := instr_173_internalRefs,
+    externalRefs := instr_173_externalRefs,
+    defRefs := instr_173_defRefs }
+theorem instr_173_missing_sec : internalMissingSectionFaults instr_173 = [] := by decide +kernel
+theorem instr_173_omitted_sec : internalOmittedSectionFaults instr_173 = [] := by decide +kernel
+theorem instr_173_missing_sub : internalMissingSubFaults instr_173 = [] := by decide +kernel
+theorem instr_173_omitted_sub : internalOmittedSubFaults instr_173 = [] := by decide +kernel
+theorem instr_173_external : externalFaults statuteIndex statuteIndexTree instr_173 = [("body:18", "the Constitution of the Islamic Republic of Pakistan"), ("body:18", "the Constitution of the Islamic Republic of Pakistan")] := by decide +kernel
+theorem instr_173_defrefs : defRefFaults instr_173 = [] := by decide +kernel
+theorem instr_173_dup_secs : duplicateSectionKeys instr_173 = [] := by decide +kernel
+theorem instr_173_dup_subs : duplicateSubPaths instr_173 = [] := by decide +kernel
+theorem instr_173_body_gaps : bodySectionGaps instr_173 = [] := by decide +kernel
+
+-- ACT-XIX-2025: Digital Presence Proceeds Tax Act, 2025
+def instr_174_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:digitally delivered services", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:e-commerce", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:e-store", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:online marketplace", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:payment Intermediary", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩]⟩]
+def instr_174_defs : List String :=
+  ["Authority", "Board", "digitally delivered services", "e-commerce", "e-store", "online marketplace", "payment Intermediary"]
+def instr_174_internalRefs : List InternalRef :=
+  [⟨"body:3", "4", "", 3, 5⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:5", "3", "", 2, 13⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:6", "3", "", 2, 13⟩, ⟨"body:7", "5", "", 4, 5⟩, ⟨"body:7", "5", "", 4, 5⟩, ⟨"body:7", "6", "", 5, 2⟩, ⟨"body:7", "5", "3", 4, 3⟩, ⟨"body:7", "6", "2", 5, 1⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:8", "5", "", 4, 5⟩, ⟨"body:8", "5", "", 4, 5⟩, ⟨"body:8", "6", "", 5, 2⟩, ⟨"body:8", "5", "", 4, 5⟩, ⟨"body:8", "6", "", 5, 2⟩, ⟨"body:8", "5", "", 4, 5⟩, ⟨"body:8", "6", "", 5, 2⟩, ⟨"body:10", "8", "", 7, 6⟩, ⟨"body:10", "9", "", 8, 0⟩, ⟨"body:11", "7", "", 6, 7⟩, ⟨"body:11", "6", "", 5, 2⟩, ⟨"body:15", "3", "2", 2, 1⟩]
+def instr_174_externalRefs : List (String × String × Nat) :=
+  [("body:2", "Central Board of Revenue Act, 1924", 962), ("body:2", "ACT-IV-2007", 243), ("body:2", "ACT-IV-2007", 243), ("body:7", "ORD-XLIX-2001", 333)]
+def instr_174_defRefs : List (String × String × Nat) :=
+  []
+def instr_174 : Instr :=
+  { code := "ACT-XIX-2025",
+    title := "Digital Presence Proceeds Tax Act, 2025",
+    year := 2025,
+    sections := instr_174_sections,
+    defs := instr_174_defs,
+    internalRefs := instr_174_internalRefs,
+    externalRefs := instr_174_externalRefs,
+    defRefs := instr_174_defRefs }
+theorem instr_174_missing_sec : internalMissingSectionFaults instr_174 = [] := by decide +kernel
+theorem instr_174_omitted_sec : internalOmittedSectionFaults instr_174 = [] := by decide +kernel
+theorem instr_174_missing_sub : internalMissingSubFaults instr_174 = [] := by decide +kernel
+theorem instr_174_omitted_sub : internalOmittedSubFaults instr_174 = [] := by decide +kernel
+theorem instr_174_external : externalFaults statuteIndex statuteIndexTree instr_174 = [("body:2", "Central Board of Revenue Act, 1924")] := by decide +kernel
+theorem instr_174_defrefs : defRefFaults instr_174 = [] := by decide +kernel
+theorem instr_174_dup_secs : duplicateSectionKeys instr_174 = [] := by decide +kernel
+theorem instr_174_dup_subs : duplicateSubPaths instr_174 = [] := by decide +kernel
+theorem instr_174_body_gaps : bodySectionGaps instr_174 = [] := by decide +kernel
+
+-- ACT-XXI-1948: Diplomatic and Consular Officers (Oaths and Fees) Act, 1948
+def instr_175_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:consular officer", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:diplomatic officer", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, []⟩]
+def instr_175_defs : List String :=
+  ["consular officer", "diplomatic officer"]
+def instr_175_internalRefs : List InternalRef :=
+  []
+def instr_175_externalRefs : List (String × String × Nat) :=
+  []
+def instr_175_defRefs : List (String × String × Nat) :=
+  []
+def instr_175 : Instr :=
+  { code := "ACT-XXI-1948",
+    title := "Diplomatic and Consular Officers (Oaths and Fees) Act, 1948",
+    year := 1948,
+    sections := instr_175_sections,
+    defs := instr_175_defs,
+    internalRefs := instr_175_internalRefs,
+    externalRefs := instr_175_externalRefs,
+    defRefs := instr_175_defRefs }
+theorem instr_175_missing_sec : internalMissingSectionFaults instr_175 = [] := by decide +kernel
+theorem instr_175_omitted_sec : internalOmittedSectionFaults instr_175 = [] := by decide +kernel
+theorem instr_175_missing_sub : internalMissingSubFaults instr_175 = [] := by decide +kernel
+theorem instr_175_omitted_sub : internalOmittedSubFaults instr_175 = [] := by decide +kernel
+theorem instr_175_external : externalFaults statuteIndex statuteIndexTree instr_175 = [] := by decide +kernel
+theorem instr_175_defrefs : defRefFaults instr_175 = [] := by decide +kernel
+theorem instr_175_dup_secs : duplicateSectionKeys instr_175 = [] := by decide +kernel
+theorem instr_175_dup_subs : duplicateSubPaths instr_175 = [] := by decide +kernel
+theorem instr_175_body_gaps : bodySectionGaps instr_175 = [] := by decide +kernel
+
+-- ACT-IX-1972: Diplomatic and Consular Privileges Act, 1972
+def instr_176_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, []⟩,
+   ⟨"sch1", "6", .inForce, []⟩,
+   ⟨"sch1", "7", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"sch1", "1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "36", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "29", .inForce, []⟩,
+   ⟨"sch1", "30", .inForce, []⟩,
+   ⟨"sch1", "31", .inForce, []⟩,
+   ⟨"sch1", "32", .inForce, []⟩,
+   ⟨"sch1", "33", .inForce, []⟩,
+   ⟨"sch1", "34", .inForce, []⟩,
+   ⟨"sch1", "35", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, []⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "5", .inForce, []⟩,
+   ⟨"sch2", "1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩]⟩,
+   ⟨"sch2", "2", .inForce, []⟩,
+   ⟨"sch2", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩]⟩,
+   ⟨"sch2", "1", .inForce, []⟩,
+   ⟨"sch2", "2", .inForce, []⟩,
+   ⟨"sch2", "3", .inForce, []⟩,
+   ⟨"sch2", "4", .inForce, []⟩,
+   ⟨"sch2", "1", .inForce, []⟩,
+   ⟨"sch2", "2", .inForce, []⟩,
+   ⟨"sch2", "sectionI", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"sch2", "sectionI/1", .inForce, []⟩,
+   ⟨"sch2", "sectionI/2", .inForce, []⟩,
+   ⟨"sch2", "sectionI/3", .inForce, []⟩,
+   ⟨"sch2", "sectionI/1", .inForce, []⟩,
+   ⟨"sch2", "sectionI/2", .inForce, []⟩,
+   ⟨"sch2", "sectionI/1", .inForce, []⟩,
+   ⟨"sch2", "sectionI/2", .inForce, []⟩,
+   ⟨"sch2", "sectionI/3", .inForce, []⟩,
+   ⟨"sch2", "sectionI/4", .inForce, []⟩,
+   ⟨"sch2", "sectionI/5", .inForce, []⟩,
+   ⟨"sch2", "sectionI/6", .inForce, []⟩,
+   ⟨"sch2", "sectionI/7", .inForce, []⟩,
+   ⟨"sch2", "sectionI/1", .inForce, []⟩,
+   ⟨"sch2", "sectionI/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/4", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/4", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/4", .inForce, []⟩,
+   ⟨"sch2", "sectionII/5", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/4", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/3", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩,
+   ⟨"sch2", "sectionII/4", .inForce, []⟩,
+   ⟨"sch2", "sectionII/1", .inForce, []⟩,
+   ⟨"sch2", "sectionII/2", .inForce, []⟩]
+def instr_176_defs : List String :=
+  []
+def instr_176_internalRefs : List InternalRef :=
+  []
+def instr_176_externalRefs : List (String × String × Nat) :=
+  [("body:6", "Diplomatic and Consular Privileges Ordinance, 1972", 962)]
+def instr_176_defRefs : List (String × String × Nat) :=
+  []
+def instr_176 : Instr :=
+  { code := "ACT-IX-1972",
+    title := "Diplomatic and Consular Privileges Act, 1972",
+    year := 1972,
+    sections := instr_176_sections,
+    defs := instr_176_defs,
+    internalRefs := instr_176_internalRefs,
+    externalRefs := instr_176_externalRefs,
+    defRefs := instr_176_defRefs }
+theorem instr_176_missing_sec : internalMissingSectionFaults instr_176 = [] := by decide +kernel
+theorem instr_176_omitted_sec : internalOmittedSectionFaults instr_176 = [] := by decide +kernel
+theorem instr_176_missing_sub : internalMissingSubFaults instr_176 = [] := by decide +kernel
+theorem instr_176_omitted_sub : internalOmittedSubFaults instr_176 = [] := by decide +kernel
+theorem instr_176_external : externalFaults statuteIndex statuteIndexTree instr_176 = [("body:6", "Diplomatic and Consular Privileges Ordinance, 1972")] := by decide +kernel
+theorem instr_176_defrefs : defRefFaults instr_176 = [] := by decide +kernel
+theorem instr_176_dup_secs : duplicateSectionKeys instr_176 = ["sch1:1", "sch1:2", "sch1:1", "sch1:2", "sch1:3", "sch1:1", "sch1:2", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:5", "sch1:1", "sch1:2", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:1", "sch1:2", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:1", "sch1:2", "sch1:3", "sch1:4", "sch1:5", "sch2:1", "sch2:2", "sch2:3", "sch2:1", "sch2:2", "sch2:sectionI/1", "sch2:sectionI/2", "sch2:sectionI/1", "sch2:sectionI/2", "sch2:sectionI/3", "sch2:sectionI/1", "sch2:sectionI/2", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/4", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/4", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/4", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/1", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/3", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/1", "sch2:sectionII/2", "sch2:sectionII/4", "sch2:sectionII/1", "sch2:sectionII/2"] := by decide +kernel
+theorem instr_176_dup_subs : duplicateSubPaths instr_176 = [] := by decide +kernel
+theorem instr_176_body_gaps : bodySectionGaps instr_176 = [] := by decide +kernel
+
+-- ACT-XXIX-1957: Diplomatic Immunities (Common wealth Countries Representatives), Act, 1957
+def instr_177_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:chief representative", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:envoy", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩]
+def instr_177_defs : List String :=
+  ["chief representative", "envoy", "prescribed"]
+def instr_177_internalRefs : List InternalRef :=
+  [⟨"body:4", "4", "2", 3, 4⟩, ⟨"body:7", "7", "1", 6, 0⟩]
+def instr_177_externalRefs : List (String × String × Nat) :=
+  []
+def instr_177_defRefs : List (String × String × Nat) :=
+  []
+def instr_177 : Instr :=
+  { code := "ACT-XXIX-1957",
+    title := "Diplomatic Immunities (Common wealth Countries Representatives), Act, 1957",
+    year := 1957,
+    sections := instr_177_sections,
+    defs := instr_177_defs,
+    internalRefs := instr_177_internalRefs,
+    externalRefs := instr_177_externalRefs,
+    defRefs := instr_177_defRefs }
+theorem instr_177_missing_sec : internalMissingSectionFaults instr_177 = [] := by decide +kernel
+theorem instr_177_omitted_sec : internalOmittedSectionFaults instr_177 = [] := by decide +kernel
+theorem instr_177_missing_sub : internalMissingSubFaults instr_177 = [] := by decide +kernel
+theorem instr_177_omitted_sub : internalOmittedSubFaults instr_177 = [] := by decide +kernel
+theorem instr_177_external : externalFaults statuteIndex statuteIndexTree instr_177 = [] := by decide +kernel
+theorem instr_177_defrefs : defRefFaults instr_177 = [] := by decide +kernel
+theorem instr_177_dup_secs : duplicateSectionKeys instr_177 = [] := by decide +kernel
+theorem instr_177_dup_subs : duplicateSubPaths instr_177 = [] := by decide +kernel
+theorem instr_177_body_gaps : bodySectionGaps instr_177 = [] := by decide +kernel
+
+-- ACT-II-1963: Diplomatic Immunities (Conferences with Common wealth Countries) Act, 1963
+def instr_178_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:envoy", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:list", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:official staff", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Secretary", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩]
+def instr_178_defs : List String :=
+  ["envoy", "list", "official staff", "Secretary"]
+def instr_178_internalRefs : List InternalRef :=
+  [⟨"body:2", "4", "", 3, 7⟩, ⟨"body:5", "5", "3", 4, 2⟩, ⟨"body:5", "5", "3", 4, 2⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:5", "5", "2", 4, 1⟩]
+def instr_178_externalRefs : List (String × String × Nat) :=
+  []
+def instr_178_defRefs : List (String × String × Nat) :=
+  []
+def instr_178 : Instr :=
+  { code := "ACT-II-1963",
+    title := "Diplomatic Immunities (Conferences with Common wealth Countries) Act, 1963",
+    year := 1963,
+    sections := instr_178_sections,
+    defs := instr_178_defs,
+    internalRefs := instr_178_internalRefs,
+    externalRefs := instr_178_externalRefs,
+    defRefs := instr_178_defRefs }
+theorem instr_178_missing_sec : internalMissingSectionFaults instr_178 = [] := by decide +kernel
+theorem instr_178_omitted_sec : internalOmittedSectionFaults instr_178 = [] := by decide +kernel
+theorem instr_178_missing_sub : internalMissingSubFaults instr_178 = [] := by decide +kernel
+theorem instr_178_omitted_sub : internalOmittedSubFaults instr_178 = [] := by decide +kernel
+theorem instr_178_external : externalFaults statuteIndex statuteIndexTree instr_178 = [] := by decide +kernel
+theorem instr_178_defrefs : defRefFaults instr_178 = [] := by decide +kernel
+theorem instr_178_dup_secs : duplicateSectionKeys instr_178 = [] := by decide +kernel
+theorem instr_178_dup_subs : duplicateSubPaths instr_178 = [] := by decide +kernel
+theorem instr_178_body_gaps : bodySectionGaps instr_178 = [] := by decide +kernel
+
+-- ORD-XL-1981: Disabled Persons (Employment and Rehabilitation) Ordinance, 1981
+def instr_179_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:disabled person", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:disease", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:employee", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:establishment", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Government establishment", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:National Council", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Provincial Council", .inForce⟩, ⟨"1", .inForce⟩, ⟨"def:Secretary", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, []⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, []⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩]
+def instr_179_defs : List String :=
+  ["Chairman", "disabled person", "disease", "employee", "establishment", "Fund", "Government establishment", "National Council", "prescribed", "Provincial Council", "Secretary"]
+def instr_179_internalRefs : List InternalRef :=
+  [⟨"body:2", "17", "", 16, 10⟩, ⟨"body:2", "3", "", 2, 16⟩, ⟨"body:2", "5", "", 4, 15⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:10", "12", "", 11, 5⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:11", "10", "", 9, 3⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:15", "15", "1", 14, 0⟩, ⟨"body:16", "15", "", 14, 2⟩, ⟨"body:17", "11", "", 10, 0⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:20", "11", "", 10, 0⟩, ⟨"body:22", "22", "1", 21, 0⟩]
+def instr_179_externalRefs : List (String × String × Nat) :=
+  []
+def instr_179_defRefs : List (String × String × Nat) :=
+  []
+def instr_179 : Instr :=
+  { code := "ORD-XL-1981",
+    title := "Disabled Persons (Employment and Rehabilitation) Ordinance, 1981",
     year := 1981,
-    sections := instr_344_sections,
-    defs := instr_344_defs,
-    internalRefs := instr_344_internalRefs,
-    externalRefs := instr_344_externalRefs,
-    defRefs := instr_344_defRefs }
-theorem instr_344_internal : internalFaults instr_344 = [] := by decide +kernel
-theorem instr_344_omitted : omittedRefFaults instr_344 = [] := by decide +kernel
-theorem instr_344_external : externalFaults statuteIndex instr_344 = [("body:2", "Registration (Importers and Exporters) Order, 1952")] := by decide +kernel
-theorem instr_344_defrefs : defRefFaults instr_344 = [] := by decide +kernel
+    sections := instr_179_sections,
+    defs := instr_179_defs,
+    internalRefs := instr_179_internalRefs,
+    externalRefs := instr_179_externalRefs,
+    defRefs := instr_179_defRefs }
+theorem instr_179_missing_sec : internalMissingSectionFaults instr_179 = [] := by decide +kernel
+theorem instr_179_omitted_sec : internalOmittedSectionFaults instr_179 = [] := by decide +kernel
+theorem instr_179_missing_sub : internalMissingSubFaults instr_179 = [] := by decide +kernel
+theorem instr_179_omitted_sub : internalOmittedSubFaults instr_179 = [] := by decide +kernel
+theorem instr_179_external : externalFaults statuteIndex statuteIndexTree instr_179 = [] := by decide +kernel
+theorem instr_179_defrefs : defRefFaults instr_179 = [] := by decide +kernel
+theorem instr_179_dup_secs : duplicateSectionKeys instr_179 = [] := by decide +kernel
+theorem instr_179_dup_subs : duplicateSubPaths instr_179 = [] := by decide +kernel
+theorem instr_179_body_gaps : bodySectionGaps instr_179 = [] := by decide +kernel
 
--- ACT-XXXI-2018: Institute For Art and Culture Act, 2018
-def instr_345_sections : List Section :=
-  [{ ctx := "body", label := "1", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "2", omitted := false, subs := ["scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(ix)", "scl:(x)", "cl:(xi)", "cl:(xii)", "cl:(xiii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(xx)", "cl:(xxi)", "cl:(xxii)", "cl:(xxiv)", "cl:(xxv)", "cl:(xxvi)", "def:Academic Council", "def:Authority", "def:Chancel or", "def:Commission", "def:constituent school", "def:Dean", "def:department", "def:Faculty", "def:Institute", "def:Institute Teacher", "def:Patron", "def:prescribed", "def:Principal", "def:Representation Committees", "def:Review Panel", "def:Search Committee", "def:Schedule", "def:School", "def:Senate", "def:Syndicate", "def:teachers", "def:Vice-Chancellor"] },
-   { ctx := "body", label := "3", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "4", omitted := false, subs := ["scl:(i)", "scl:(ii)", "scl:(iii)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "scl:(viii)", "scl:(ix)", "scl:(x)", "cl:(xi)", "cl:(xii)", "cl:(xiii)", "cl:(xiv)", "cl:(xv)", "cl:(xvi)", "cl:(xvii)", "cl:(xix)", "scl:(xx)", "cl:(xxi)", "cl:(xxii)", "cl:(xxiv)", "cl:(xxv)", "cl:(xxvi)", "cl:(xxix)", "scl:(xxx)"] },
-   { ctx := "body", label := "5", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "6", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "7", omitted := false, subs := ["cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)"] },
-   { ctx := "body", label := "8", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "9", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "ss:(3)", "ss:(4)"] },
-   { ctx := "body", label := "10", omitted := false, subs := ["ss:(2)", "ss:(3)", "cl:(a)", "prov", "cl:(b)"] },
-   { ctx := "body", label := "11", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "12", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "cl:(a)", "cl:(b)", "cl:(e)", "cl:(d)", "cl:(f)", "ss:(6)", "ss:(7)", "cl:(c)", "ss:(8)"] },
-   { ctx := "body", label := "13", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "prov", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "14", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "prov"] },
-   { ctx := "body", label := "15", omitted := false, subs := ["ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "16", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "prov"] },
-   { ctx := "body", label := "17", omitted := false, subs := ["ss:(1)", "cl:(a)", "scl:(i)", "scl:(ii)", "scl:(iii)", "cl:(b)", "scl:(iv)", "scl:(v)", "scl:(vi)", "scl:(vii)", "ss:(2)"] },
-   { ctx := "body", label := "18", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "ss:(2)", "ss:(3)", "prov", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)", "ss:(8)", "ss:(9)", "ss:(10)"] },
-   { ctx := "body", label := "19", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "prov", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(m)", "cl:(n)", "scl:(ii)", "cl:(o)", "ss:(3)"] },
-   { ctx := "body", label := "20", omitted := false, subs := [] },
-   { ctx := "body", label := "21", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "22", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)", "cl:(m)", "cl:(n)", "cl:(o)", "cl:(p)", "cl:(q)", "cl:(r)", "cl:(s)", "cl:(t)", "cl:(u)"] },
-   { ctx := "body", label := "23", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "ss:(2)", "prov", "ss:(3)", "ss:(4)", "ss:(5)"] },
-   { ctx := "body", label := "24", omitted := false, subs := ["ss:(1)", "ss:(2)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(l)"] },
-   { ctx := "body", label := "25", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "26", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "27", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "cl:(j)", "cl:(k)", "cl:(m)", "cl:(n)", "cl:(o)", "ss:(2)", "prov"] },
-   { ctx := "body", label := "28", omitted := false, subs := ["ss:(1)", "cl:(a)", "cl:(b)", "cl:(c)", "cl:(d)", "cl:(e)", "cl:(f)", "cl:(g)", "cl:(h)", "scl:(i)", "prov", "ss:(2)"] },
-   { ctx := "body", label := "29", omitted := false, subs := [] },
-   { ctx := "body", label := "30", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "31", omitted := false, subs := [] },
-   { ctx := "body", label := "32", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)", "ss:(4)", "ss:(5)", "ss:(6)", "ss:(7)"] },
-   { ctx := "body", label := "33", omitted := false, subs := [] },
-   { ctx := "body", label := "34", omitted := false, subs := [] },
-   { ctx := "body", label := "35", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "36", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "37", omitted := false, subs := ["ss:(1)", "ss:(2)"] },
-   { ctx := "body", label := "38", omitted := false, subs := [] },
-   { ctx := "body", label := "39", omitted := false, subs := [] },
-   { ctx := "body", label := "40", omitted := false, subs := [] },
-   { ctx := "body", label := "41", omitted := false, subs := [] },
-   { ctx := "body", label := "42", omitted := false, subs := [] },
-   { ctx := "body", label := "43", omitted := false, subs := ["ss:(1)", "ss:(2)", "ss:(3)"] },
-   { ctx := "body", label := "44", omitted := false, subs := [] },
-   { ctx := "body", label := "45", omitted := false, subs := ["ss:(1)", "ss:(2)"] }]
-def instr_345_defs : List String :=
-  ["Academic Council", "Authority", "Chancel or", "Commission", "constituent school", "Dean", "department", "Faculty", "Institute", "Institute Teacher", "Patron", "prescribed", "Principal", "Representation Committees", "Review Panel", "Search Committee", "Schedule", "School", "Senate", "Syndicate", "teachers", "Vice-Chancellor"]
-def instr_345_internalRefs : List (String × String × Nat) :=
-  [("body:2", "17", 16), ("body:2", "25", 24), ("body:3", "17", 16), ("body:18", "25", 24), ("body:19", "27", 26), ("body:19", "28", 27), ("body:21", "25", 24), ("body:23", "25", 24), ("body:25", "18", 17), ("body:25", "21", 20), ("body:25", "23", 22), ("body:28", "6", 5), ("body:41", "27", 26), ("body:41", "28", 27)]
-def instr_345_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ORD-LIII-2002", 311), ("body:3", "ORD-LIII-2002", 311), ("body:22", "Trusts Act, 1882", 962), ("body:36", "ACT-XIX-1925", 734)]
-def instr_345_defRefs : List (String × String × Nat) :=
+-- ACT-XXV-1972: Discontinuance of Medical Reimbursement Act, 1972
+def instr_180_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/i", .inForce⟩, ⟨"4/ii", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, []⟩]
+def instr_180_defs : List String :=
   []
-def instr_345 : Instr :=
-  { code := "ACT-XXXI-2018",
-    title := "Institute For Art and Culture Act, 2018",
-    year := 2018,
-    sections := instr_345_sections,
-    defs := instr_345_defs,
-    internalRefs := instr_345_internalRefs,
-    externalRefs := instr_345_externalRefs,
-    defRefs := instr_345_defRefs }
-theorem instr_345_internal : internalFaults instr_345 = [] := by decide +kernel
-theorem instr_345_omitted : omittedRefFaults instr_345 = [] := by decide +kernel
-theorem instr_345_external : externalFaults statuteIndex instr_345 = [("body:22", "Trusts Act, 1882")] := by decide +kernel
-theorem instr_345_defrefs : defRefFaults instr_345 = [] := by decide +kernel
+def instr_180_internalRefs : List InternalRef :=
+  [⟨"body:2", "3", "", 2, 0⟩]
+def instr_180_externalRefs : List (String × String × Nat) :=
+  []
+def instr_180_defRefs : List (String × String × Nat) :=
+  []
+def instr_180 : Instr :=
+  { code := "ACT-XXV-1972",
+    title := "Discontinuance of Medical Reimbursement Act, 1972",
+    year := 1972,
+    sections := instr_180_sections,
+    defs := instr_180_defs,
+    internalRefs := instr_180_internalRefs,
+    externalRefs := instr_180_externalRefs,
+    defRefs := instr_180_defRefs }
+theorem instr_180_missing_sec : internalMissingSectionFaults instr_180 = [] := by decide +kernel
+theorem instr_180_omitted_sec : internalOmittedSectionFaults instr_180 = [] := by decide +kernel
+theorem instr_180_missing_sub : internalMissingSubFaults instr_180 = [] := by decide +kernel
+theorem instr_180_omitted_sub : internalOmittedSubFaults instr_180 = [] := by decide +kernel
+theorem instr_180_external : externalFaults statuteIndex statuteIndexTree instr_180 = [] := by decide +kernel
+theorem instr_180_defrefs : defRefFaults instr_180 = [] := by decide +kernel
+theorem instr_180_dup_secs : duplicateSectionKeys instr_180 = [] := by decide +kernel
+theorem instr_180_dup_subs : duplicateSubPaths instr_180 = [] := by decide +kernel
+theorem instr_180_body_gaps : bodySectionGaps instr_180 = [] := by decide +kernel
+
+-- ACT-VIII-1939: Dissolution of Muslim Marriages Act, 1939
+def instr_181_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iia", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"viia", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"viii/a", .inForce⟩, ⟨"viii/b", .inForce⟩, ⟨"viii/c", .inForce⟩, ⟨"viii/d", .inForce⟩, ⟨"viii/e", .inForce⟩, ⟨"viii/f", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"ix/a", .inForce⟩, ⟨"ix/b", .inForce⟩, ⟨"ix/c", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩]
+def instr_181_defs : List String :=
+  []
+def instr_181_internalRefs : List InternalRef :=
+  [⟨"body:3", "2", "i", 1, 0⟩, ⟨"body:4", "2", "", 1, 22⟩]
+def instr_181_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ORD-VIII-1961", 479)]
+def instr_181_defRefs : List (String × String × Nat) :=
+  []
+def instr_181 : Instr :=
+  { code := "ACT-VIII-1939",
+    title := "Dissolution of Muslim Marriages Act, 1939",
+    year := 1939,
+    sections := instr_181_sections,
+    defs := instr_181_defs,
+    internalRefs := instr_181_internalRefs,
+    externalRefs := instr_181_externalRefs,
+    defRefs := instr_181_defRefs }
+theorem instr_181_missing_sec : internalMissingSectionFaults instr_181 = [] := by decide +kernel
+theorem instr_181_omitted_sec : internalOmittedSectionFaults instr_181 = [] := by decide +kernel
+theorem instr_181_missing_sub : internalMissingSubFaults instr_181 = [] := by decide +kernel
+theorem instr_181_omitted_sub : internalOmittedSubFaults instr_181 = [] := by decide +kernel
+theorem instr_181_external : externalFaults statuteIndex statuteIndexTree instr_181 = [] := by decide +kernel
+theorem instr_181_defrefs : defRefFaults instr_181 = [] := by decide +kernel
+theorem instr_181_dup_secs : duplicateSectionKeys instr_181 = [] := by decide +kernel
+theorem instr_181_dup_subs : duplicateSubPaths instr_181 = [] := by decide +kernel
+theorem instr_181_body_gaps : bodySectionGaps instr_181 = [] := by decide +kernel
+
+-- ORD-LIV-1962: Disturbed Areas (Special Powers) Ordinance, 1962
+def instr_182_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:disturbed area", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:officer of the Armed Forces", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:officer of the Civil Armed Forces", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩]
+def instr_182_defs : List String :=
+  ["disturbed area", "officer of the Armed Forces", "officer of the Civil Armed Forces"]
+def instr_182_internalRefs : List InternalRef :=
+  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "3", "", 2, 2⟩, ⟨"body:4", "4", "b", 3, 1⟩, ⟨"body:5", "3", "", 2, 2⟩, ⟨"body:5", "4", "", 3, 3⟩]
+def instr_182_externalRefs : List (String × String × Nat) :=
+  []
+def instr_182_defRefs : List (String × String × Nat) :=
+  []
+def instr_182 : Instr :=
+  { code := "ORD-LIV-1962",
+    title := "Disturbed Areas (Special Powers) Ordinance, 1962",
+    year := 1962,
+    sections := instr_182_sections,
+    defs := instr_182_defs,
+    internalRefs := instr_182_internalRefs,
+    externalRefs := instr_182_externalRefs,
+    defRefs := instr_182_defRefs }
+theorem instr_182_missing_sec : internalMissingSectionFaults instr_182 = [] := by decide +kernel
+theorem instr_182_omitted_sec : internalOmittedSectionFaults instr_182 = [] := by decide +kernel
+theorem instr_182_missing_sub : internalMissingSubFaults instr_182 = [] := by decide +kernel
+theorem instr_182_omitted_sub : internalOmittedSubFaults instr_182 = [] := by decide +kernel
+theorem instr_182_external : externalFaults statuteIndex statuteIndexTree instr_182 = [] := by decide +kernel
+theorem instr_182_defrefs : defRefFaults instr_182 = [] := by decide +kernel
+theorem instr_182_dup_secs : duplicateSectionKeys instr_182 = [] := by decide +kernel
+theorem instr_182_dup_subs : duplicateSubPaths instr_182 = [] := by decide +kernel
+theorem instr_182_body_gaps : bodySectionGaps instr_182 = [] := by decide +kernel
+
+-- ACT-IV-1869: Divorce Act,1869
+def instr_183_sections : List Section :=
+  [⟨"body", "1", .inForce, []⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, [⟨"2", .inForce⟩, ⟨"def:Court of Civil Judge", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:minor children", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:incestuous adultery", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:bigamy with adultery", .inForce⟩, ⟨"8", .inForce⟩, ⟨"def:marriage with another woman'", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"def:property", .inForce⟩]⟩,
+   ⟨"body", "4", .omitted, []⟩,
+   ⟨"body", "5", .omitted, []⟩,
+   ⟨"body", "6", .omitted, []⟩,
+   ⟨"body", "7", .omitted, []⟩,
+   ⟨"body", "8", .omitted, []⟩,
+   ⟨"body", "9", .omitted, []⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, []⟩,
+   ⟨"body", "16", .omitted, []⟩,
+   ⟨"body", "17", .omitted, []⟩,
+   ⟨"body", "17A", .omitted, []⟩,
+   ⟨"body", "18", .inForce, []⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "20", .omitted, []⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, []⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, []⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, []⟩,
+   ⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, []⟩,
+   ⟨"body", "33", .inForce, []⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, [⟨"prov", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "41", .inForce, []⟩,
+   ⟨"body", "42", .inForce, []⟩,
+   ⟨"body", "43", .inForce, []⟩,
+   ⟨"body", "44", .inForce, []⟩,
+   ⟨"body", "45", .inForce, []⟩,
+   ⟨"body", "46", .inForce, []⟩,
+   ⟨"body", "47", .inForce, []⟩,
+   ⟨"body", "48", .inForce, []⟩,
+   ⟨"body", "49", .inForce, []⟩,
+   ⟨"body", "50", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "51", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "52", .inForce, []⟩,
+   ⟨"body", "53", .inForce, []⟩,
+   ⟨"body", "54", .inForce, []⟩,
+   ⟨"body", "55", .inForce, []⟩,
+   ⟨"body", "56", .omitted, []⟩,
+   ⟨"body", "57", .inForce, []⟩,
+   ⟨"body", "58", .inForce, []⟩,
+   ⟨"body", "59", .inForce, []⟩,
+   ⟨"body", "60", .inForce, []⟩,
+   ⟨"body", "61", .inForce, []⟩,
+   ⟨"body", "62", .inForce, [⟨"prov", .inForce⟩]⟩]
+def instr_183_defs : List String :=
+  ["Court of Civil Judge", "Court", "minor children", "incestuous adultery", "bigamy with adultery", "marriage with another woman'", "property"]
+def instr_183_internalRefs : List InternalRef :=
+  [⟨"body:39", "34", "", 34, 0⟩, ⟨"body:61", "2", "", 1, 0⟩, ⟨"body:61", "10", "", 9, 0⟩, ⟨"body:62", "10", "", 9, 0⟩, ⟨"body:62", "34", "", 34, 0⟩, ⟨"body:62", "18", "", 18, 0⟩, ⟨"body:62", "22", "", 22, 0⟩, ⟨"body:62", "22", "", 22, 0⟩, ⟨"body:62", "24", "", 24, 1⟩, ⟨"body:62", "27", "", 27, 0⟩, ⟨"body:62", "36", "", 36, 1⟩, ⟨"body:62", "49", "", 49, 0⟩]
+def instr_183_externalRefs : List (String × String × Nat) :=
+  [("body:27", "Indian Succession Act, 1865", 962), ("body:45", "ACT-V-1908", 108), ("body:62", "ACT-V-1908", 108)]
+def instr_183_defRefs : List (String × String × Nat) :=
+  []
+def instr_183 : Instr :=
+  { code := "ACT-IV-1869",
+    title := "Divorce Act,1869",
+    year := 1869,
+    sections := instr_183_sections,
+    defs := instr_183_defs,
+    internalRefs := instr_183_internalRefs,
+    externalRefs := instr_183_externalRefs,
+    defRefs := instr_183_defRefs }
+theorem instr_183_missing_sec : internalMissingSectionFaults instr_183 = [] := by decide +kernel
+theorem instr_183_omitted_sec : internalOmittedSectionFaults instr_183 = [] := by decide +kernel
+theorem instr_183_missing_sub : internalMissingSubFaults instr_183 = [] := by decide +kernel
+theorem instr_183_omitted_sub : internalOmittedSubFaults instr_183 = [] := by decide +kernel
+theorem instr_183_external : externalFaults statuteIndex statuteIndexTree instr_183 = [("body:27", "Indian Succession Act, 1865")] := by decide +kernel
+theorem instr_183_defrefs : defRefFaults instr_183 = [] := by decide +kernel
+theorem instr_183_dup_secs : duplicateSectionKeys instr_183 = [] := by decide +kernel
+theorem instr_183_dup_subs : duplicateSubPaths instr_183 = [] := by decide +kernel
+theorem instr_183_body_gaps : bodySectionGaps instr_183 = [] := by decide +kernel
+
+-- ACT-XIX-1934: Dock Labourers Act, 1934
+def instr_184_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:the processes", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:worker", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"1/s", .inForce⟩, ⟨"1/t", .inForce⟩, ⟨"1/u", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/w", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, []⟩]
+def instr_184_defs : List String :=
+  ["the processes", "worker"]
+def instr_184_internalRefs : List InternalRef :=
+  [⟨"body:4", "6", "", 5, 2⟩, ⟨"body:4", "5", "", 4, 27⟩, ⟨"body:5", "8", "", 7, 0⟩, ⟨"body:5", "4", "c", 3, 2⟩, ⟨"body:7", "5", "", 4, 27⟩, ⟨"body:7", "6", "", 5, 2⟩, ⟨"body:9", "4", "", 3, 3⟩]
+def instr_184_externalRefs : List (String × String × Nat) :=
+  [("body:3", "ACT-XLV-1860", 652)]
+def instr_184_defRefs : List (String × String × Nat) :=
+  []
+def instr_184 : Instr :=
+  { code := "ACT-XIX-1934",
+    title := "Dock Labourers Act, 1934",
+    year := 1934,
+    sections := instr_184_sections,
+    defs := instr_184_defs,
+    internalRefs := instr_184_internalRefs,
+    externalRefs := instr_184_externalRefs,
+    defRefs := instr_184_defRefs }
+theorem instr_184_missing_sec : internalMissingSectionFaults instr_184 = [] := by decide +kernel
+theorem instr_184_omitted_sec : internalOmittedSectionFaults instr_184 = [] := by decide +kernel
+theorem instr_184_missing_sub : internalMissingSubFaults instr_184 = [] := by decide +kernel
+theorem instr_184_omitted_sub : internalOmittedSubFaults instr_184 = [] := by decide +kernel
+theorem instr_184_external : externalFaults statuteIndex statuteIndexTree instr_184 = [] := by decide +kernel
+theorem instr_184_defrefs : defRefFaults instr_184 = [] := by decide +kernel
+theorem instr_184_dup_secs : duplicateSectionKeys instr_184 = [] := by decide +kernel
+theorem instr_184_dup_subs : duplicateSubPaths instr_184 = [] := by decide +kernel
+theorem instr_184_body_gaps : bodySectionGaps instr_184 = [] := by decide +kernel
+
+-- ACT-IX-1974: Dock Workers (Regulation of Employment) Act, 1974
+def instr_185_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:cargo", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:dock worker", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:scheme", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "4", .omitted, []⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, []⟩]
+def instr_185_defs : List String :=
+  ["cargo", "dock worker", "scheme"]
+def instr_185_internalRefs : List InternalRef :=
+  [⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:5", "5", "2", 4, 1⟩, ⟨"body:6", "5", "1", 4, 0⟩, ⟨"body:6", "5", "2", 4, 1⟩]
+def instr_185_externalRefs : List (String × String × Nat) :=
+  [("body:7", "ACT-V-1898", 109), ("body:9", "Dock Workers (Regulation of Employment) Ordinance, 1973", 962)]
+def instr_185_defRefs : List (String × String × Nat) :=
+  []
+def instr_185 : Instr :=
+  { code := "ACT-IX-1974",
+    title := "Dock Workers (Regulation of Employment) Act, 1974",
+    year := 1974,
+    sections := instr_185_sections,
+    defs := instr_185_defs,
+    internalRefs := instr_185_internalRefs,
+    externalRefs := instr_185_externalRefs,
+    defRefs := instr_185_defRefs }
+theorem instr_185_missing_sec : internalMissingSectionFaults instr_185 = [] := by decide +kernel
+theorem instr_185_omitted_sec : internalOmittedSectionFaults instr_185 = [] := by decide +kernel
+theorem instr_185_missing_sub : internalMissingSubFaults instr_185 = [] := by decide +kernel
+theorem instr_185_omitted_sub : internalOmittedSubFaults instr_185 = [] := by decide +kernel
+theorem instr_185_external : externalFaults statuteIndex statuteIndexTree instr_185 = [("body:9", "Dock Workers (Regulation of Employment) Ordinance, 1973")] := by decide +kernel
+theorem instr_185_defrefs : defRefFaults instr_185 = [] := by decide +kernel
+theorem instr_185_dup_secs : duplicateSectionKeys instr_185 = [] := by decide +kernel
+theorem instr_185_dup_subs : duplicateSubPaths instr_185 = [] := by decide +kernel
+theorem instr_185_body_gaps : bodySectionGaps instr_185 = [] := by decide +kernel
+
+-- ACT-X-2026: Domestic Violence (Prevention and Protection) Act, 2026
+def instr_186_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:aggrieved person", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"def:child", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:Division concerned", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"def:domestic relationship", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"def:household", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"def:informer", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"def:monetary relief", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"def:notification", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"def:Penal code", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/xv", .inForce⟩, ⟨"def:Protection Committee", .inForce⟩, ⟨"1/xvi", .inForce⟩, ⟨"def:Protection Officer", .inForce⟩, ⟨"1/xvii", .inForce⟩, ⟨"def:Protection Order", .inForce⟩, ⟨"1/xviii", .inForce⟩, ⟨"def:respondent", .inForce⟩, ⟨"1/xix", .inForce⟩, ⟨"def:residence order", .inForce⟩, ⟨"1/xx", .inForce⟩, ⟨"def:Rules", .inForce⟩, ⟨"1/xxi", .inForce⟩, ⟨"def:service provider", .inForce⟩, ⟨"1/xxii", .inForce⟩, ⟨"def:vulnerable person", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"c/i", .inForce⟩, ⟨"c/ii", .inForce⟩, ⟨"c/iii", .inForce⟩, ⟨"c/iv", .inForce⟩, ⟨"c/v", .inForce⟩, ⟨"c/vi", .inForce⟩, ⟨"c/vii", .inForce⟩, ⟨"c/viii", .inForce⟩, ⟨"c/ix", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, []⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, []⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, []⟩]
+def instr_186_defs : List String :=
+  ["aggrieved person", "child", "Code", "Court", "Division concerned", "domestic relationship", "household", "Government", "informer", "monetary relief", "notification", "Penal code", "prescribed", "Protection Committee", "Protection Officer", "Protection Order", "respondent", "residence order", "Rules", "service provider", "vulnerable person"]
+def instr_186_internalRefs : List InternalRef :=
+  [⟨"body:2", "3", "", 2, 14⟩, ⟨"body:2", "9", "", 8, 8⟩, ⟨"body:2", "15", "", 14, 3⟩, ⟨"body:2", "19", "", 18, 3⟩, ⟨"body:2", "8", "", 7, 16⟩, ⟨"body:2", "9", "", 8, 8⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:7", "8", "", 7, 16⟩, ⟨"body:7", "9", "", 8, 8⟩, ⟨"body:7", "10", "", 9, 1⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:8", "8", "2", 7, 6⟩, ⟨"body:8", "8", "3", 7, 9⟩, ⟨"body:8", "8", "2", 7, 6⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:9", "9", "2", 8, 6⟩, ⟨"body:11", "7", "", 6, 2⟩, ⟨"body:11", "8", "", 7, 16⟩, ⟨"body:11", "10", "", 9, 1⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:11", "11", "2", 10, 1⟩, ⟨"body:13", "12", "", 11, 2⟩, ⟨"body:14", "14", "1", 13, 0⟩, ⟨"body:19", "24", "", 23, 0⟩, ⟨"body:20", "9", "", 8, 8⟩, ⟨"body:20", "10", "", 9, 1⟩]
+def instr_186_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-V-1898", 109), ("body:2", "Courts Act, 1964", 962), ("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:4", "ACT-XLV-1860", 652), ("body:10", "ACT-VIII-1890", 301)]
+def instr_186_defRefs : List (String × String × Nat) :=
+  []
+def instr_186 : Instr :=
+  { code := "ACT-X-2026",
+    title := "Domestic Violence (Prevention and Protection) Act, 2026",
+    year := 2026,
+    sections := instr_186_sections,
+    defs := instr_186_defs,
+    internalRefs := instr_186_internalRefs,
+    externalRefs := instr_186_externalRefs,
+    defRefs := instr_186_defRefs }
+theorem instr_186_missing_sec : internalMissingSectionFaults instr_186 = [] := by decide +kernel
+theorem instr_186_omitted_sec : internalOmittedSectionFaults instr_186 = [] := by decide +kernel
+theorem instr_186_missing_sub : internalMissingSubFaults instr_186 = [] := by decide +kernel
+theorem instr_186_omitted_sub : internalOmittedSubFaults instr_186 = [] := by decide +kernel
+theorem instr_186_external : externalFaults statuteIndex statuteIndexTree instr_186 = [("body:2", "Courts Act, 1964")] := by decide +kernel
+theorem instr_186_defrefs : defRefFaults instr_186 = [] := by decide +kernel
+theorem instr_186_dup_secs : duplicateSectionKeys instr_186 = [] := by decide +kernel
+theorem instr_186_dup_subs : duplicateSubPaths instr_186 = [] := by decide +kernel
+theorem instr_186_body_gaps : bodySectionGaps instr_186 = [] := by decide +kernel
+
+-- ACT-XX-1966: Dormant Funds (Administration) Act, 1966
+def instr_187_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩]
+def instr_187_defs : List String :=
+  []
+def instr_187_internalRefs : List InternalRef :=
+  []
+def instr_187_externalRefs : List (String × String × Nat) :=
+  []
+def instr_187_defRefs : List (String × String × Nat) :=
+  []
+def instr_187 : Instr :=
+  { code := "ACT-XX-1966",
+    title := "Dormant Funds (Administration) Act, 1966",
+    year := 1966,
+    sections := instr_187_sections,
+    defs := instr_187_defs,
+    internalRefs := instr_187_internalRefs,
+    externalRefs := instr_187_externalRefs,
+    defRefs := instr_187_defRefs }
+theorem instr_187_missing_sec : internalMissingSectionFaults instr_187 = [] := by decide +kernel
+theorem instr_187_omitted_sec : internalOmittedSectionFaults instr_187 = [] := by decide +kernel
+theorem instr_187_missing_sub : internalMissingSubFaults instr_187 = [] := by decide +kernel
+theorem instr_187_omitted_sub : internalOmittedSubFaults instr_187 = [] := by decide +kernel
+theorem instr_187_external : externalFaults statuteIndex statuteIndexTree instr_187 = [] := by decide +kernel
+theorem instr_187_defrefs : defRefFaults instr_187 = [] := by decide +kernel
+theorem instr_187_dup_secs : duplicateSectionKeys instr_187 = [] := by decide +kernel
+theorem instr_187_dup_subs : duplicateSubPaths instr_187 = [] := by decide +kernel
+theorem instr_187_body_gaps : bodySectionGaps instr_187 = [] := by decide +kernel
+
+-- ACT-V-1910: Dourine Act, 1910
+def instr_188_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:veterinary practitioner", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩]
+def instr_188_defs : List String :=
+  ["veterinary practitioner"]
+def instr_188_internalRefs : List InternalRef :=
+  [⟨"body:6", "5", "", 4, 3⟩, ⟨"body:7", "6", "", 5, 0⟩, ⟨"body:8", "5", "", 4, 3⟩, ⟨"body:9", "8", "", 7, 4⟩, ⟨"body:10", "9", "", 8, 2⟩, ⟨"body:10", "8", "", 7, 4⟩, ⟨"body:11", "10", "", 9, 2⟩, ⟨"body:12", "10", "", 9, 2⟩, ⟨"body:12", "11", "", 10, 2⟩, ⟨"body:14", "5", "", 4, 3⟩, ⟨"body:14", "8", "", 7, 4⟩, ⟨"body:15", "3", "", 2, 0⟩, ⟨"body:15", "5", "b", 4, 1⟩, ⟨"body:15", "5", "c", 4, 2⟩]
+def instr_188_externalRefs : List (String × String × Nat) :=
+  [("body:4", "ACT-XLV-1860", 652)]
+def instr_188_defRefs : List (String × String × Nat) :=
+  []
+def instr_188 : Instr :=
+  { code := "ACT-V-1910",
+    title := "Dourine Act, 1910",
+    year := 1910,
+    sections := instr_188_sections,
+    defs := instr_188_defs,
+    internalRefs := instr_188_internalRefs,
+    externalRefs := instr_188_externalRefs,
+    defRefs := instr_188_defRefs }
+theorem instr_188_missing_sec : internalMissingSectionFaults instr_188 = [] := by decide +kernel
+theorem instr_188_omitted_sec : internalOmittedSectionFaults instr_188 = [] := by decide +kernel
+theorem instr_188_missing_sub : internalMissingSubFaults instr_188 = [] := by decide +kernel
+theorem instr_188_omitted_sub : internalOmittedSubFaults instr_188 = [] := by decide +kernel
+theorem instr_188_external : externalFaults statuteIndex statuteIndexTree instr_188 = [] := by decide +kernel
+theorem instr_188_defrefs : defRefFaults instr_188 = [] := by decide +kernel
+theorem instr_188_dup_secs : duplicateSectionKeys instr_188 = [] := by decide +kernel
+theorem instr_188_dup_subs : duplicateSubPaths instr_188 = [] := by decide +kernel
+theorem instr_188_body_gaps : bodySectionGaps instr_188 = [] := by decide +kernel
+
+-- ACT-XLIII-1976: Dowry and Bridal Gifts (Restriction) Act, 1976
+def instr_189_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:bridal gift", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:dowry", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:marriage", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:parents", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:present", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:property", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Registrar", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"prov", .inForce⟩, ⟨"khandan", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .omitted, []⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8A", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .omitted, []⟩]
+def instr_189_defs : List String :=
+  ["bridal gift", "dowry", "marriage", "parents", "present", "property", "Registrar"]
+def instr_189_internalRefs : List InternalRef :=
+  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "3", "1", 2, 0⟩, ⟨"body:8", "3", "2", 2, 2⟩, ⟨"body:8", "8", "1", 7, 0⟩]
+def instr_189_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-XLV-1860", 652), ("body:2", "ORD-VIII-1961", 479), ("body:9", "ACT-XXXV-1964", 858), ("body:9", "ACT-V-1898", 109)]
+def instr_189_defRefs : List (String × String × Nat) :=
+  []
+def instr_189 : Instr :=
+  { code := "ACT-XLIII-1976",
+    title := "Dowry and Bridal Gifts (Restriction) Act, 1976",
+    year := 1976,
+    sections := instr_189_sections,
+    defs := instr_189_defs,
+    internalRefs := instr_189_internalRefs,
+    externalRefs := instr_189_externalRefs,
+    defRefs := instr_189_defRefs }
+theorem instr_189_missing_sec : internalMissingSectionFaults instr_189 = [] := by decide +kernel
+theorem instr_189_omitted_sec : internalOmittedSectionFaults instr_189 = [] := by decide +kernel
+theorem instr_189_missing_sub : internalMissingSubFaults instr_189 = [] := by decide +kernel
+theorem instr_189_omitted_sub : internalOmittedSubFaults instr_189 = [] := by decide +kernel
+theorem instr_189_external : externalFaults statuteIndex statuteIndexTree instr_189 = [] := by decide +kernel
+theorem instr_189_defrefs : defRefFaults instr_189 = [] := by decide +kernel
+theorem instr_189_dup_secs : duplicateSectionKeys instr_189 = [] := by decide +kernel
+theorem instr_189_dup_subs : duplicateSubPaths instr_189 = [] := by decide +kernel
+theorem instr_189_body_gaps : bodySectionGaps instr_189 = [] := by decide +kernel
+
+-- ACT-XIX-1876: Dramatic Performances Act, 1876
+def instr_190_sections : List Section :=
+  [⟨"body", "1", .inForce, []⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, []⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, []⟩,
+   ⟨"body", "11", .repealed, []⟩,
+   ⟨"body", "12", .inForce, []⟩]
+def instr_190_defs : List String :=
+  []
+def instr_190_internalRefs : List InternalRef :=
+  []
+def instr_190_externalRefs : List (String × String × Nat) :=
+  [("body:7", "ACT-XLV-1860", 652), ("body:9", "ACT-XLV-1860", 652)]
+def instr_190_defRefs : List (String × String × Nat) :=
+  []
+def instr_190 : Instr :=
+  { code := "ACT-XIX-1876",
+    title := "Dramatic Performances Act, 1876",
+    year := 1876,
+    sections := instr_190_sections,
+    defs := instr_190_defs,
+    internalRefs := instr_190_internalRefs,
+    externalRefs := instr_190_externalRefs,
+    defRefs := instr_190_defRefs }
+theorem instr_190_missing_sec : internalMissingSectionFaults instr_190 = [] := by decide +kernel
+theorem instr_190_omitted_sec : internalOmittedSectionFaults instr_190 = [] := by decide +kernel
+theorem instr_190_missing_sub : internalMissingSubFaults instr_190 = [] := by decide +kernel
+theorem instr_190_omitted_sub : internalOmittedSubFaults instr_190 = [] := by decide +kernel
+theorem instr_190_external : externalFaults statuteIndex statuteIndexTree instr_190 = [] := by decide +kernel
+theorem instr_190_defrefs : defRefFaults instr_190 = [] := by decide +kernel
+theorem instr_190_dup_secs : duplicateSectionKeys instr_190 = [] := by decide +kernel
+theorem instr_190_dup_subs : duplicateSubPaths instr_190 = [] := by decide +kernel
+theorem instr_190_body_gaps : bodySectionGaps instr_190 = [] := by decide +kernel
+
+-- ACT-XXI-2012: Drug Regulatory Authority Act, 2012
+def instr_191_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"def:Act", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"def:Alternative Medicine", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"def:Appellate Board", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:Biologicals", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"def:CEO", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"def:Chairperson", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"def:civil servant", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:decision", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"def:drug", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"def:fee", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"def:Inspector", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"def:Licensing Board", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"def:Medical Device", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"def:Medicated Cosmetics", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"def:Member", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"def:OTC", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"def:penalty", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"def:Pension Endowment Fund", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"def:pharmaceutical field", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"def:pharmacy services", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"def:pharmaceutical evaluation", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"def:pharmaceutical dossier", .inForce⟩, ⟨"xxix", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"xxx", .inForce⟩, ⟨"def:Prohibitions", .inForce⟩, ⟨"xxxi", .inForce⟩, ⟨"def:regulation", .inForce⟩, ⟨"xxxii", .inForce⟩, ⟨"def:Registration Board", .inForce⟩, ⟨"xxxiii", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"xxxiv", .inForce⟩, ⟨"def:Secretary", .inForce⟩, ⟨"xxxv", .inForce⟩, ⟨"def:Schedule", .inForce⟩, ⟨"xxxvi", .inForce⟩, ⟨"def:Therapeutic goods", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"c/i", .inForce⟩, ⟨"c/ii", .inForce⟩, ⟨"c/iii", .inForce⟩, ⟨"c/iv", .inForce⟩, ⟨"c/v", .inForce⟩, ⟨"c/vi", .inForce⟩, ⟨"c/vii", .inForce⟩, ⟨"c/viii", .inForce⟩, ⟨"c/ix", .inForce⟩, ⟨"c/x", .inForce⟩, ⟨"c/xi", .inForce⟩, ⟨"c/xii", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"o", .inForce⟩, ⟨"p", .inForce⟩, ⟨"q", .inForce⟩, ⟨"r", .inForce⟩, ⟨"s", .inForce⟩, ⟨"t", .inForce⟩, ⟨"u", .inForce⟩, ⟨"v", .inForce⟩, ⟨"w", .inForce⟩, ⟨"x", .inForce⟩, ⟨"y", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, []⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, []⟩]
+def instr_191_sections_1 : List Section :=
+  [⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, []⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, []⟩,
+   ⟨"body", "36", .inForce, []⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "41", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "42", .inForce, []⟩,
+   ⟨"sch1", "1", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/e/i", .inForce⟩, ⟨"1/e/ii", .inForce⟩, ⟨"1/e/iii", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"8/d", .inForce⟩, ⟨"8/e", .inForce⟩, ⟨"8/f", .inForce⟩, ⟨"8/g", .inForce⟩, ⟨"8/h", .inForce⟩]⟩,
+   ⟨"sch1", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"sch1", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"sch1", "4", .inForce, []⟩]
+def instr_191_sections : List Section :=
+  instr_191_sections_0 ++ (instr_191_sections_1)
+def instr_191_defs : List String :=
+  ["Act", "Alternative Medicine", "Appellate Board", "Authority", "Biologicals", "Board", "CEO", "Chairperson", "civil servant", "decision", "Director", "drug", "fee", "Fund", "Inspector", "Licensing Board", "Medical Device", "Medicated Cosmetics", "Member", "OTC", "penalty", "person", "Pension Endowment Fund", "pharmaceutical field", "pharmacy services", "pharmaceutical evaluation", "pharmaceutical dossier", "prescribed", "Prohibitions", "regulation", "Registration Board", "rules", "Secretary", "Schedule", "Therapeutic goods"]
+def instr_191_internalRefs : List InternalRef :=
+  [⟨"body:2", "12", "", 11, 2⟩, ⟨"body:2", "3", "", 2, 5⟩, ⟨"body:2", "9", "", 8, 16⟩, ⟨"body:2", "5", "", 4, 19⟩, ⟨"body:2", "19", "", 18, 12⟩, ⟨"body:2", "7", "", 6, 37⟩, ⟨"body:2", "7", "", 6, 37⟩, ⟨"body:9", "9", "3", 8, 12⟩, ⟨"body:9", "9", "1/j", 8, 10⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:13", "12", "", 11, 2⟩, ⟨"body:15", "3", "4", 2, 3⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:40", "40", "2", 39, 1⟩, ⟨"body:41", "41", "1", 40, 0⟩]
+def instr_191_externalRefs : List (String × String × Nat) :=
+  [("body:2", "ACT-XXXI-1976", 191), ("body:2", "ACT-LXXI-1973", 102), ("body:7", "ACT-XXXI-1976", 191), ("body:16", "ACT-LXXI-1973", 102), ("body:17", "ACT-XLV-1860", 652), ("body:22", "Chartered Accountants Act, 1961", 962), ("body:28", "ACT-XXXI-1976", 191), ("body:32", "ACT-XXXI-1976", 191), ("body:37", "ACT-LIII-1952", 608), ("body:40", "Drug Regulatory Agency of Pakistan Ordinance, 2012", 962), ("body:40", "Drug Regulatory Agency of Pakistan Ordinance, 2012", 962)]
+def instr_191_defRefs : List (String × String × Nat) :=
+  []
+def instr_191 : Instr :=
+  { code := "ACT-XXI-2012",
+    title := "Drug Regulatory Authority Act, 2012",
+    year := 2012,
+    sections := instr_191_sections,
+    defs := instr_191_defs,
+    internalRefs := instr_191_internalRefs,
+    externalRefs := instr_191_externalRefs,
+    defRefs := instr_191_defRefs }
+theorem instr_191_missing_sec : internalMissingSectionFaults instr_191 = [] := by decide +kernel
+theorem instr_191_omitted_sec : internalOmittedSectionFaults instr_191 = [] := by decide +kernel
+theorem instr_191_missing_sub : internalMissingSubFaults instr_191 = [] := by decide +kernel
+theorem instr_191_omitted_sub : internalOmittedSubFaults instr_191 = [] := by decide +kernel
+theorem instr_191_external : externalFaults statuteIndex statuteIndexTree instr_191 = [("body:22", "Chartered Accountants Act, 1961"), ("body:40", "Drug Regulatory Agency of Pakistan Ordinance, 2012"), ("body:40", "Drug Regulatory Agency of Pakistan Ordinance, 2012")] := by decide +kernel
+theorem instr_191_defrefs : defRefFaults instr_191 = [] := by decide +kernel
+theorem instr_191_dup_secs : duplicateSectionKeys instr_191 = [] := by decide +kernel
+def instr_191_dup_subs_expected_0 : List (String × String) := []
+theorem instr_191_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_191_sections_0, [], [], [], []⟩ = instr_191_dup_subs_expected_0 := by decide +kernel
+def instr_191_dup_subs_expected_1 : List (String × String) := []
+theorem instr_191_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_191_sections_1, [], [], [], []⟩ = instr_191_dup_subs_expected_1 := by decide +kernel
+theorem instr_191_dup_subs : duplicateSubPaths instr_191 = instr_191_dup_subs_expected_0 ++ (instr_191_dup_subs_expected_1) := ((splitDupSub instr_191_sections_0 (instr_191_sections_1)).trans (appEq instr_191_dup_subs_0 instr_191_dup_subs_1))
+theorem instr_191_body_gaps : bodySectionGaps instr_191 = [] := by decide +kernel
+
+-- ACT-XXXI-1976: Drugs Act, 1976
+def instr_192_sections_0 : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"def:adulterated drug", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"a/iv", .inForce⟩, ⟨"a/v", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Appellate Board", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:batch", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:batch number", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Central Licensing Board", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:counterfeit drug", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:drug", .inForce⟩, ⟨"g/i", .inForce⟩, ⟨"g/ii", .inForce⟩, ⟨"g/iii", .inForce⟩, ⟨"g/iv", .inForce⟩, ⟨"g/v", .inForce⟩, ⟨"g/vi", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:expiry date", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:expert", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:generic name", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Government Analyst", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Inspector", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:label", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:labelling", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:licensing authority", .inForce⟩, ⟨"r", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:misbranded drug", .inForce⟩, ⟨"s/i", .inForce⟩, ⟨"s/ii", .inForce⟩, ⟨"s/iii", .inForce⟩, ⟨"s/iv", .inForce⟩, ⟨"s/v", .inForce⟩, ⟨"s/vi", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:Provincial Quality Control Board", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:Registration Board", .inForce⟩, ⟨"w", .inForce⟩, ⟨"def:registered drug", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"y", .inForce⟩, ⟨"def:Drug Court", .inForce⟩, ⟨"z", .inForce⟩, ⟨"z/i", .inForce⟩, ⟨"z/ii", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"8/iii", .inForce⟩, ⟨"8/iii/za", .inForce⟩, ⟨"def:sell", .inForce⟩, ⟨"8/iii/zb", .inForce⟩, ⟨"def:spurious drug", .inForce⟩, ⟨"8/iii/zb/i", .inForce⟩, ⟨"8/ii", .inForce⟩, ⟨"8/iv", .inForce⟩, ⟨"8/iv/zc", .inForce⟩, ⟨"def:storage", .inForce⟩, ⟨"8/iv/zz", .inForce⟩, ⟨"def:sub-standard drug", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"11/a", .inForce⟩, ⟨"11/b", .inForce⟩, ⟨"11/c", .inForce⟩, ⟨"11/d", .inForce⟩, ⟨"12", .inForce⟩, ⟨"12/a", .inForce⟩, ⟨"12/b", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "9A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩, ⟨"5/h", .inForce⟩, ⟨"5/i", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "11A", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, []⟩,
+   ⟨"body", "16", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩, ⟨"3/iv", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, []⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/a/iv", .inForce⟩, ⟨"1/a/v", .inForce⟩, ⟨"1/a/vi", .inForce⟩, ⟨"1/a/vii", .inForce⟩, ⟨"1/a/viii", .inForce⟩, ⟨"1/a/ix", .inForce⟩, ⟨"1/a/x", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/i/i", .inForce⟩, ⟨"1/i/ii", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, []⟩]
+def instr_192_sections_1 : List Section :=
+  [⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, []⟩,
+   ⟨"body", "37", .inForce, []⟩,
+   ⟨"body", "38", .inForce, []⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "41", .inForce, []⟩,
+   ⟨"body", "42", .inForce, []⟩,
+   ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩, ⟨"2/r", .inForce⟩, ⟨"2/s", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"2/u", .inForce⟩, ⟨"2/v", .inForce⟩, ⟨"2/w", .inForce⟩, ⟨"2/x", .inForce⟩, ⟨"2/y", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"prov", .inForce⟩]⟩]
+def instr_192_sections : List Section :=
+  instr_192_sections_0 ++ (instr_192_sections_1)
+def instr_192_defs : List String :=
+  ["adulterated drug", "Appellate Board", "batch", "batch number", "Central Licensing Board", "counterfeit drug", "drug", "expiry date", "expert", "generic name", "Government Analyst", "Inspector", "label", "labelling", "licensing authority", "misbranded drug", "prescribed", "Provincial Quality Control Board", "Registration Board", "registered drug", "rules", "Drug Court", "sell", "spurious drug", "storage", "sub-standard drug"]
+def instr_192_internalRefs : List InternalRef :=
+  [⟨"body:3", "9", "", 8, 8⟩, ⟨"body:3", "5", "", 4, 5⟩, ⟨"body:3", "16", "", 17, 1⟩, ⟨"body:3", "17", "", 18, 1⟩, ⟨"body:3", "11", "", 11, 16⟩, ⟨"body:3", "7", "", 6, 21⟩, ⟨"body:3", "7", "", 6, 21⟩, ⟨"body:3", "31", "", 32, 9⟩, ⟨"body:3", "3", "g/i", 2, 19⟩, ⟨"body:3", "3", "g/ii", 2, 20⟩, ⟨"body:3", "3", "g/iii", 2, 21⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "2", 3, 1⟩, ⟨"body:5", "5", "4", 4, 3⟩, ⟨"body:7", "7", "4", 6, 4⟩, ⟨"body:9", "12", "", 13, 5⟩, ⟨"body:9", "9", "4", 8, 3⟩, ⟨"body:9A", "9A", "1", 9, 0⟩, ⟨"body:10", "10", "1", 10, 0⟩, ⟨"body:11", "11", "5", 11, 4⟩, ⟨"body:12", "12", "1", 13, 0⟩, ⟨"body:18", "19", "", 20, 14⟩, ⟨"body:18", "18", "1/f", 19, 6⟩, ⟨"body:18", "18", "1/g", 19, 8⟩, ⟨"body:18", "18", "1/h", 19, 9⟩, ⟨"body:18", "18", "1/i", 19, 10⟩, ⟨"body:18", "18", "1/j", 19, 11⟩, ⟨"body:19", "32", "3", 33, 3⟩, ⟨"body:19", "18", "", 19, 13⟩, ⟨"body:19", "30", "", 31, 8⟩, ⟨"body:22", "32", "3", 33, 3⟩, ⟨"body:22", "19", "3", 20, 3⟩, ⟨"body:22", "22", "1", 23, 0⟩, ⟨"body:22", "22", "4", 23, 7⟩, ⟨"body:22", "22", "5", 23, 8⟩, ⟨"body:23", "23", "1", 24, 0⟩, ⟨"body:26", "7", "6", 6, 6⟩, ⟨"body:27", "23", "", 24, 24⟩, ⟨"body:27", "27", "1", 28, 0⟩, ⟨"body:27", "27", "2", 28, 5⟩, ⟨"body:27", "27", "3", 28, 11⟩, ⟨"body:28", "27", "1", 28, 0⟩, ⟨"body:28", "27", "2", 28, 5⟩, ⟨"body:28", "27", "4", 28, 12⟩, ⟨"body:29", "27", "1", 28, 0⟩, ⟨"body:29", "29", "1", 30, 0⟩, ⟨"body:30", "19", "", 20, 14⟩, ⟨"body:30", "23", "1/h", 24, 18⟩, ⟨"body:30", "24", "", 25, 4⟩, ⟨"body:32", "23", "", 24, 24⟩, ⟨"body:32", "23", "", 24, 24⟩, ⟨"body:32", "32", "3/b", 33, 5⟩, ⟨"body:33", "27", "", 28, 13⟩, ⟨"body:43", "44", "", 45, 10⟩, ⟨"body:43", "14", "", 15, 0⟩, ⟨"body:43", "22", "", 23, 10⟩, ⟨"body:43", "33", "", 34, 2⟩]
+def instr_192_externalRefs : List (String × String × Nat) :=
+  [("body:2", "Dangerous Drugs Act, 1930", 962), ("body:18", "ACT-V-1908", 108), ("body:18", "ACT-V-1908", 108), ("body:18", "ACT-V-1898", 109), ("body:30", "ACT-V-1898", 109), ("body:31", "ACT-V-1898", 109), ("body:31", "ACT-V-1898", 109), ("body:31", "ACT-IX-1908", 431), ("body:31", "ACT-IX-1908", 431), ("body:33", "ACT-IV-1969", 150), ("body:37", "ACT-XLV-1860", 652), ("body:45", "Drugs Act, 1940", 962), ("body:45", "Drugs (Generic Names) Act, 1972", 962), ("body:45", "Drugs Ordinance, 1976", 962), ("body:45", "Drugs Act, 1940", 962), ("body:45", "Drugs Act, 1940", 962)]
+def instr_192_defRefs : List (String × String × Nat) :=
+  []
+def instr_192 : Instr :=
+  { code := "ACT-XXXI-1976",
+    title := "Drugs Act, 1976",
+    year := 1976,
+    sections := instr_192_sections,
+    defs := instr_192_defs,
+    internalRefs := instr_192_internalRefs,
+    externalRefs := instr_192_externalRefs,
+    defRefs := instr_192_defRefs }
+theorem instr_192_missing_sec : internalMissingSectionFaults instr_192 = [] := by decide +kernel
+theorem instr_192_omitted_sec : internalOmittedSectionFaults instr_192 = [] := by decide +kernel
+theorem instr_192_missing_sub : internalMissingSubFaults instr_192 = [] := by decide +kernel
+theorem instr_192_omitted_sub : internalOmittedSubFaults instr_192 = [] := by decide +kernel
+theorem instr_192_external : externalFaults statuteIndex statuteIndexTree instr_192 = [("body:2", "Dangerous Drugs Act, 1930"), ("body:45", "Drugs Act, 1940"), ("body:45", "Drugs (Generic Names) Act, 1972"), ("body:45", "Drugs Ordinance, 1976"), ("body:45", "Drugs Act, 1940"), ("body:45", "Drugs Act, 1940")] := by decide +kernel
+theorem instr_192_defrefs : defRefFaults instr_192 = [] := by decide +kernel
+theorem instr_192_dup_secs : duplicateSectionKeys instr_192 = [] := by decide +kernel
+def instr_192_dup_subs_expected_0 : List (String × String) := []
+theorem instr_192_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_192_sections_0, [], [], [], []⟩ = instr_192_dup_subs_expected_0 := by decide +kernel
+def instr_192_dup_subs_expected_1 : List (String × String) := []
+theorem instr_192_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_192_sections_1, [], [], [], []⟩ = instr_192_dup_subs_expected_1 := by decide +kernel
+theorem instr_192_dup_subs : duplicateSubPaths instr_192 = instr_192_dup_subs_expected_0 ++ (instr_192_dup_subs_expected_1) := ((splitDupSub instr_192_sections_0 (instr_192_sections_1)).trans (appEq instr_192_dup_subs_0 instr_192_dup_subs_1))
+theorem instr_192_body_gaps : bodySectionGaps instr_192 = [] := by decide +kernel
+
+-- ACT-XVII-1957: Drugs and Medicines (lndemnity) Act, 1957
+def instr_193_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, []⟩]
+def instr_193_defs : List String :=
+  []
+def instr_193_internalRefs : List InternalRef :=
+  []
+def instr_193_externalRefs : List (String × String × Nat) :=
+  []
+def instr_193_defRefs : List (String × String × Nat) :=
+  []
+def instr_193 : Instr :=
+  { code := "ACT-XVII-1957",
+    title := "Drugs and Medicines (lndemnity) Act, 1957",
+    year := 1957,
+    sections := instr_193_sections,
+    defs := instr_193_defs,
+    internalRefs := instr_193_internalRefs,
+    externalRefs := instr_193_externalRefs,
+    defRefs := instr_193_defRefs }
+theorem instr_193_missing_sec : internalMissingSectionFaults instr_193 = [] := by decide +kernel
+theorem instr_193_omitted_sec : internalOmittedSectionFaults instr_193 = [] := by decide +kernel
+theorem instr_193_missing_sub : internalMissingSubFaults instr_193 = [] := by decide +kernel
+theorem instr_193_omitted_sub : internalOmittedSubFaults instr_193 = [] := by decide +kernel
+theorem instr_193_external : externalFaults statuteIndex statuteIndexTree instr_193 = [] := by decide +kernel
+theorem instr_193_defrefs : defRefFaults instr_193 = [] := by decide +kernel
+theorem instr_193_dup_secs : duplicateSectionKeys instr_193 = [] := by decide +kernel
+theorem instr_193_dup_subs : duplicateSubPaths instr_193 = [] := by decide +kernel
+theorem instr_193_body_gaps : bodySectionGaps instr_193 = [] := by decide +kernel
+
+-- ACT-XXIV-2022: Dyslexia Special Measures Act, 2022
+def instr_194_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:associated disorders", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:child", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:dyslexia", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:special educator", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩]
+def instr_194_defs : List String :=
+  ["associated disorders", "child", "dyslexia", "Government", "rules", "special educator"]
+def instr_194_internalRefs : List InternalRef :=
+  []
+def instr_194_externalRefs : List (String × String × Nat) :=
+  []
+def instr_194_defRefs : List (String × String × Nat) :=
+  []
+def instr_194 : Instr :=
+  { code := "ACT-XXIV-2022",
+    title := "Dyslexia Special Measures Act, 2022",
+    year := 2022,
+    sections := instr_194_sections,
+    defs := instr_194_defs,
+    internalRefs := instr_194_internalRefs,
+    externalRefs := instr_194_externalRefs,
+    defRefs := instr_194_defRefs }
+theorem instr_194_missing_sec : internalMissingSectionFaults instr_194 = [] := by decide +kernel
+theorem instr_194_omitted_sec : internalOmittedSectionFaults instr_194 = [] := by decide +kernel
+theorem instr_194_missing_sub : internalMissingSubFaults instr_194 = [] := by decide +kernel
+theorem instr_194_omitted_sub : internalOmittedSubFaults instr_194 = [] := by decide +kernel
+theorem instr_194_external : externalFaults statuteIndex statuteIndexTree instr_194 = [] := by decide +kernel
+theorem instr_194_defrefs : defRefFaults instr_194 = [] := by decide +kernel
+theorem instr_194_dup_secs : duplicateSectionKeys instr_194 = [] := by decide +kernel
+theorem instr_194_dup_subs : duplicateSubPaths instr_194 = [] := by decide +kernel
+theorem instr_194_body_gaps : bodySectionGaps instr_194 = [] := by decide +kernel
+
+-- ACT-V-2011: Earthquake Reconstruction and Rehabilitation Authority Act, 2011
+def instr_195_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:affected areas", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Council", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Deputy Chairman", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:ECNEC", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:fund", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:rules", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, []⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, []⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, []⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, []⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, []⟩,
+   ⟨"body", "22", .inForce, []⟩,
+   ⟨"body", "23", .inForce, []⟩,
+   ⟨"body", "24", .inForce, []⟩,
+   ⟨"body", "25", .inForce, []⟩,
+   ⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, []⟩,
+   ⟨"body", "28", .inForce, []⟩,
+   ⟨"body", "29", .inForce, []⟩,
+   ⟨"body", "30", .inForce, []⟩,
+   ⟨"body", "31", .inForce, []⟩,
+   ⟨"body", "32", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩]
+def instr_195_defs : List String :=
+  ["affected areas", "Authority", "Board", "Chairman", "Council", "Deputy Chairman", "ECNEC", "fund", "regulations", "rules"]
+def instr_195_internalRefs : List InternalRef :=
+  [⟨"body:2", "12", "", 11, 16⟩, ⟨"body:2", "8", "", 7, 12⟩, ⟨"body:2", "15", "", 14, 4⟩, ⟨"body:12", "12", "2", 11, 1⟩, ⟨"body:13", "13", "1", 12, 0⟩]
+def instr_195_externalRefs : List (String × String × Nat) :=
+  [("body:19", "ORD-XLIX-2001", 333), ("body:24", "ACT-XLV-1860", 652), ("body:25", "Industrial Relations Ordinance, 2002", 962)]
+def instr_195_defRefs : List (String × String × Nat) :=
+  []
+def instr_195 : Instr :=
+  { code := "ACT-V-2011",
+    title := "Earthquake Reconstruction and Rehabilitation Authority Act, 2011",
+    year := 2011,
+    sections := instr_195_sections,
+    defs := instr_195_defs,
+    internalRefs := instr_195_internalRefs,
+    externalRefs := instr_195_externalRefs,
+    defRefs := instr_195_defRefs }
+theorem instr_195_missing_sec : internalMissingSectionFaults instr_195 = [] := by decide +kernel
+theorem instr_195_omitted_sec : internalOmittedSectionFaults instr_195 = [] := by decide +kernel
+theorem instr_195_missing_sub : internalMissingSubFaults instr_195 = [] := by decide +kernel
+theorem instr_195_omitted_sub : internalOmittedSubFaults instr_195 = [] := by decide +kernel
+theorem instr_195_external : externalFaults statuteIndex statuteIndexTree instr_195 = [("body:25", "Industrial Relations Ordinance, 2002")] := by decide +kernel
+theorem instr_195_defrefs : defRefFaults instr_195 = [] := by decide +kernel
+theorem instr_195_dup_secs : duplicateSectionKeys instr_195 = [] := by decide +kernel
+theorem instr_195_dup_subs : duplicateSubPaths instr_195 = [] := by decide +kernel
+theorem instr_195_body_gaps : bodySectionGaps instr_195 = [] := by decide +kernel
+
+-- ACT-V-1882: Easements Act, 1882
+def instr_196_sections : List Section :=
+  [⟨"body", "1", .inForce, []⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "3", .omitted, []⟩,
+   ⟨"body", "4", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, []⟩,
+   ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, []⟩,
+   ⟨"body", "15", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, []⟩,
+   ⟨"body", "17", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, []⟩,
+   ⟨"body", "20", .inForce, []⟩,
+   ⟨"body", "21", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, []⟩,
+   ⟨"body", "26", .inForce, []⟩,
+   ⟨"body", "27", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, []⟩,
+   ⟨"body", "33", .inForce, [⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "34", .inForce, []⟩,
+   ⟨"body", "35", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "36", .inForce, []⟩,
+   ⟨"body", "37", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "38", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, []⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, []⟩,
+   ⟨"body", "42", .inForce, []⟩,
+   ⟨"body", "43", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "44", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, []⟩,
+   ⟨"body", "46", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
+   ⟨"body", "47", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "48", .inForce, []⟩,
+   ⟨"body", "49", .inForce, []⟩,
+   ⟨"body", "50", .inForce, []⟩,
+   ⟨"body", "51", .inForce, [⟨"b", .inForce⟩]⟩,
+   ⟨"body", "52", .inForce, []⟩,
+   ⟨"body", "53", .inForce, []⟩,
+   ⟨"body", "54", .inForce, []⟩,
+   ⟨"body", "55", .inForce, []⟩,
+   ⟨"body", "56", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "57", .inForce, []⟩,
+   ⟨"body", "58", .inForce, []⟩,
+   ⟨"body", "59", .inForce, []⟩,
+   ⟨"body", "60", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "61", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "62", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩]⟩,
+   ⟨"body", "63", .inForce, []⟩,
+   ⟨"body", "64", .inForce, []⟩]
+def instr_196_defs : List String :=
+  []
+def instr_196_internalRefs : List InternalRef :=
+  [⟨"body:9", "8", "", 7, 4⟩, ⟨"body:10", "8", "", 7, 4⟩, ⟨"body:13", "13", "a", 12, 0⟩, ⟨"body:13", "13", "c", 12, 2⟩, ⟨"body:13", "13", "e", 12, 4⟩, ⟨"body:14", "13", "", 12, 14⟩, ⟨"body:17", "15", "", 14, 4⟩, ⟨"body:23", "22", "", 21, 2⟩, ⟨"body:33", "34", "", 33, 0⟩, ⟨"body:36", "24", "", 23, 6⟩, ⟨"body:37", "10", "", 9, 1⟩, ⟨"body:37", "10", "", 9, 1⟩, ⟨"body:44", "14", "", 13, 0⟩, ⟨"body:48", "47", "", 46, 4⟩, ⟨"body:50", "26", "", 25, 0⟩, ⟨"body:51", "45", "", 44, 0⟩, ⟨"body:51", "46", "", 45, 7⟩, ⟨"body:51", "47", "", 46, 4⟩]
+def instr_196_externalRefs : List (String × String × Nat) :=
+  [("body:13", "ACT-I-1894", 409), ("body:35", "ACT-I-1877", 826), ("body:35", "ACT-I-1877", 826), ("body:47", "ACT-XVI-1908", 770)]
+def instr_196_defRefs : List (String × String × Nat) :=
+  []
+def instr_196 : Instr :=
+  { code := "ACT-V-1882",
+    title := "Easements Act, 1882",
+    year := 1882,
+    sections := instr_196_sections,
+    defs := instr_196_defs,
+    internalRefs := instr_196_internalRefs,
+    externalRefs := instr_196_externalRefs,
+    defRefs := instr_196_defRefs }
+theorem instr_196_missing_sec : internalMissingSectionFaults instr_196 = [] := by decide +kernel
+theorem instr_196_omitted_sec : internalOmittedSectionFaults instr_196 = [] := by decide +kernel
+theorem instr_196_missing_sub : internalMissingSubFaults instr_196 = [] := by decide +kernel
+theorem instr_196_omitted_sub : internalOmittedSubFaults instr_196 = [] := by decide +kernel
+theorem instr_196_external : externalFaults statuteIndex statuteIndexTree instr_196 = [] := by decide +kernel
+theorem instr_196_defrefs : defRefFaults instr_196 = [] := by decide +kernel
+theorem instr_196_dup_secs : duplicateSectionKeys instr_196 = [] := by decide +kernel
+theorem instr_196_dup_subs : duplicateSubPaths instr_196 = [] := by decide +kernel
+theorem instr_196_body_gaps : bodySectionGaps instr_196 = [] := by decide +kernel
+
+-- ORD-XXIII-1981: Ehtram-e-Ramazan Ordinance, 1981
+def instr_197_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"def:public place", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, []⟩]
+def instr_197_defs : List String :=
+  ["public place"]
+def instr_197_internalRefs : List InternalRef :=
+  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:5", "4", "", 3, 2⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:8", "7", "2", 6, 1⟩, ⟨"body:9", "5", "a", 4, 0⟩, ⟨"body:9", "5", "b", 4, 1⟩, ⟨"body:9", "5", "c", 4, 2⟩, ⟨"body:9", "5", "d", 4, 3⟩, ⟨"body:9", "4", "", 3, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩]
+def instr_197_externalRefs : List (String × String × Nat) :=
+  [("body:7", "ACT-V-1898", 109), ("body:8", "ACT-V-1898", 109)]
+def instr_197_defRefs : List (String × String × Nat) :=
+  []
+def instr_197 : Instr :=
+  { code := "ORD-XXIII-1981",
+    title := "Ehtram-e-Ramazan Ordinance, 1981",
+    year := 1981,
+    sections := instr_197_sections,
+    defs := instr_197_defs,
+    internalRefs := instr_197_internalRefs,
+    externalRefs := instr_197_externalRefs,
+    defRefs := instr_197_defRefs }
+theorem instr_197_missing_sec : internalMissingSectionFaults instr_197 = [] := by decide +kernel
+theorem instr_197_omitted_sec : internalOmittedSectionFaults instr_197 = [] := by decide +kernel
+theorem instr_197_missing_sub : internalMissingSubFaults instr_197 = [] := by decide +kernel
+theorem instr_197_omitted_sub : internalOmittedSubFaults instr_197 = [] := by decide +kernel
+theorem instr_197_external : externalFaults statuteIndex statuteIndexTree instr_197 = [] := by decide +kernel
+theorem instr_197_defrefs : defRefFaults instr_197 = [] := by decide +kernel
+theorem instr_197_dup_secs : duplicateSectionKeys instr_197 = [] := by decide +kernel
+theorem instr_197_dup_subs : duplicateSubPaths instr_197 = [] := by decide +kernel
+theorem instr_197_body_gaps : bodySectionGaps instr_197 = [] := by decide +kernel
 
 end PkLaw.Gen
