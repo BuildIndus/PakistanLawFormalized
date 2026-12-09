@@ -1,5 +1,194 @@
 # Independent pre-release verification
 
+## Phase 3 — Constitutional Semantic & Institutional State-Machine Model
+
+### Final amended snapshot — PASS for the documented model and reproducible results
+
+**Final Phase 3 verdict: PASS against the corrected claims.** All 135 hand-written theorems are axiom-free. The stronger criterion “every module-owned declaration has zero axiom dependencies” **still fails**: 27 of 1,426 depend on `propext`. The final README reports that distinction correctly. This verdict certifies neither real-world legal reachability nor indefinite powers. The two earlier FAIL records and their original fingerprints remain below.
+
+| Final documentation | SHA-256 |
+|---|---|
+| `README.md` | `81318c0bcbe862a33b387a5775fecb6f38afa4941578822726589096659d1d84` |
+| `REPRODUCE.md` | `1d51895964d6b23fa00423b78f7a90c8583d26c5a33ef78c311035ae77f8cf39` |
+
+| Rechecked correction | Result |
+|---|---|
+| Axiom population and dependencies | **PASS.** Both occurrences distinguish all 1,426 module-owned declarations from the 21 generated `injEq` theorems and six derived representation helpers/instances that depend on `propext`. |
+| Text provenance and liveness | **PASS.** The extractor normalizes the text; the verifier folds whitespace. Shared live anchor paths do not identify unique provisos or establish that transitional powers remain available. |
+| Irreversibility and provincial borders | **PASS.** The named irreversibility theorem's starting authority, Parliament state, coalition restrictions and four-field conclusion are explicit. The border IFF shares a condition without requiring a path through dictatorship. |
+| Emergency and rights | **PASS.** The text distinguishes assumed facts, the two uses of provincial consent, contested own-action approval, the four-month/no-election Senate rule, Art. 233(3)'s separate laying and imported provisions, and territorial writ limits. It does not assert indefinite suspension. |
+| Ordinances and dissolution | **PASS.** One fresh reissue is distinguished from a House-approved extension. Notice is distinguished from moving; the no-dissolution theorem requires an undissolved Assembly. The absent vote/clearing and post-vote routes are disclosed. |
+| Appointments and route evidence | **PASS.** First-batch consultation and sunset, nomination versus court behavior, the independently checked off-matrix 6→7 example, and independent audit replay of 451 serialized paths are correctly attributed. |
+| Reproduction boundaries | **PASS.** Official source texts are distinguished from hand-authored rules and hypothetical coalitions; Step 8 identifies the archived sidecar and compiled imports it uses. |
+
+On this final documentation snapshot, the 15 other fingerprints below still matched. Reran the combined Lake build, shipped quote verifier, independent full recount, all-declaration axiom audit, edge-case checks and kernel replay of 451 paths. The build succeeded; the recount and exhaustive dependency logs were byte-identical to the initial audit. All three published exports still matched the independently regenerated copies byte for byte. The clean-build and raw-PDF results below therefore apply to the same inputs; they were not counted as new independent runs.
+
+### First amended documentation — re-verification
+
+**Verdict for this revision: FAIL for remaining wording, not for the six model IFFs or the data.** `README.md` SHA-256 `7cd0093bee7df2c3fd63e9302edc4a6b7c56bd3c7a8b7260997e97e035e06cb5`; `REPRODUCE.md` SHA-256 `9b3ed73a330e0d052b3e419098c4084520a6d9af6e5b61179b8ffc4b206c7d00`. The other 15 fingerprinted artifacts remain unchanged. The revision correctly distinguishes action families from instances, 83 anchor keys from 86 excerpts, finite reissue and suspension proxies from indefinitely available powers, 68 movers from bare notice, and judicial alignment from actual judicial behavior. It corrects the joint-sitting denominators, the interpretation of `art6Triggered`, the 14 distinct headline theorem names, and the exporter/sidecar prerequisites.
+
+Remaining distinctions that affect accuracy:
+
+- The denominator of 1,426 is **all module-owned declarations**. It is not 1,426 compiler-generated `injEq` and `Repr` declarations. `propext` is unused by all 135 **hand-written** theorems, not by *any* theorem: 21 generated theorems depend on it.
+- The **extractor** normalizes typography and joins line breaks; the **quote checker** folds whitespace on its comparison inputs. Shared anchor keys certify an existential live match. An available matching path does not certify that a one-time power remains available.
+- `noConf_notice_blocks_dissolution_forever` assumes notice **and an undissolved NA**; it fails if stated for any state with notice (take an already dissolved state and zero steps). The model merges notice and moving, with no post-vote route under Art. 58(2). `dictatorship_irreversible` starts with sole **presidential** authority and Parliament not intact; changing authority still requires an open amendment gate.
+- Art. 233(2) **permits an order**; Art. 233(3) requires separate laying and also imports 232(7),(8). The Senate-only interpretation is not an express general exception. Art. 232(8)'s four-month/no-election/earlier-Senate-approval rule is not an automatic termination on election. The same `provConsent` supplies different legal approvals, and treating presidential own action with timely House approvals as an alternative to an internal-disturbance provincial resolution is an assumption.
+- Zero-seat fresh ordinance reissue need not involve an extension; the separate extension guard requires a House majority. The FCC 6→7 example is independently kernel-checked in scratch, not a named theorem for that specific tally in the checkout. Consultation and self-omission of the first-batch provisos qualify the assumed availability. All 451 path records were separately kernel-replayed by the audit, not by a kernel theorem in the Python export command. The reproduction guide's opening generalization about official sources needs to agree with its corrected Step 8.
+
+### Initial Phase 3 verification record
+
+**Pre-commit verdict: FAIL for the audited snapshot.** The 135 explicit theorems are axiom-free, all six reachability characterizations hold **in the model**, and all 432 exported answers reproduce. Two different claims fail: **27 of 1,426 module-owned Lean declarations depend on `propext`**, and the README gives several model results a stronger legal or temporal meaning than their statements support. In particular, no theorem establishes indefinite suspension, an infinitely repeatable ordinance, or unconditional irreversibility.
+
+**Snapshot:** 2026-12-09 UTC, uncommitted Phase 3 files over `3bc0ab31077c038c7882ce9f3a3f41e3a6db564a`. Verifier: OpenAI ChatGPT (backend identifier not exposed). Lean 4.23.0, commit `50aaf682e9b74ab92880292a25c68baa1cc81c87`; Lake `5.0.0-src+50aaf68`. The following findings apply to the fingerprints below. Earlier phases' verification records are preserved separately.
+
+### Checklist
+
+| Check | Result | Independent evidence |
+|---|---|---|
+| Public builds, clean elaboration and regression | **PASS** | `lake build Godel` and `lake build PkLaw PkLaw.Index PkLaw.Words` exited 0. A source-only copy with no `.lake` then built all four targets in one 18-job build, including `PkLaw.Constitution` and all eight `Godel` files, without warnings or errors. |
+| Forbidden source tokens and explicit theorem count | **PASS** | All eight files scanned with nested block comments, line comments, quoted strings and escapes excluded: zero whole-token matches for `sorry`, `admit`, `native_decide`, `axiom`, or `Classical`. Counts below include private theorems. |
+| No axiom dependencies in the entire library | **FAIL** | `Lean.collectAxioms` was called for every declaration owned by the seven imported modules, not just names beginning `Godel.`. 1,399 empty results; 27 with exactly `[propext]`. No other axiom was returned. No hand-written theorem was among the 27. |
+| Clause count, live anchors, normalized article quotes | **PASS** | Shipped checker exited 0 with `86/86`. Independently parsed all 86 list entries, found 86 unique IDs, 33 Articles and 83 distinct `(article, subPath)` keys; matched every nonempty excerpt to its own `body:article` in `src-data/constitution/section-texts.json`, and rechecked section/subpath statuses. |
+| Shipped checker verifies 86 literal quotations directly against the raw PDF | **FAIL** | `tools/verify_godel_quotes.py` reads two JSONs and the Lean source, **not the PDF**. The article sidecar normalizes typography and dehyphenates. Raw-PDF spot checks and a concrete difference appear below. |
+| Threshold arithmetic and roster counts | **PASS** | The integer thresholds agree with the printed rosters and specified denominators. Absolute majority **control assumptions** are not universally necessary legal vote counts; “68 for notice” is not the text of Art. 95(1). See below. |
+| Six universal IFFs and all six condition columns | **PASS** | Each README Boolean condition agrees with `Godel/Robust.lean:88–122,843–871` over its encoded `Config`, from `initialState2025`. The war/external-aggression flag includes war as well as external aggression. See row-by-row review below. |
+| Legal scope, irreversibility, duration and abstraction disclosures | **FAIL** | The README includes a model-only disclaimer and correctly identifies competing interpretations, but the target names and “Key Insight” column assert more. A one-step checked counterexample refutes unconditional irreversibility. The notice, duration, assent, court, and appointment qualifications below are material. |
+| Matrix, summaries, routes, format consistency, exporter | **PASS** | Independent formula evaluation on the six source-defined profiles agreed with all 432 distinct keys; tallies below. All 72 CSV rows agree with both JSON representations. Independently decoded and kernel-replayed the serialized action labels in all 451 path records. Rerunning the exporter in scratch reproduced all three files byte for byte. Python validates/formats Lean output; it does not reimplement `step`. |
+| Documented Phase 3 paths, commands and runtime order of magnitude | **PASS** | The named modules, theorem entry points, scripts and result paths exist. Both Step 8 Python commands and the Lake build ran; the isolated export took 53.2 s with compiled imports. “~1 min” is indicative, not a guarantee for a cold build. The quote check requires the gitignored Constitution sidecar (from Step 2); the exporter requires compiled `Godel`. |
+| Documentation as a whole | **FAIL** | The counts, commands, six model IFFs, and no-legal-advice warning stand. The unqualified declaration/axiom, literal-PDF verification and legal interpretations do not. The generated matrix also depends on hand-written institutional assumptions and hypothetical profiles, not just official sources. This is a Phase 3 audit, not a fresh crawl or a rerun of the Phase 1/2 audits. |
+
+### Kernel and source audit
+
+| Owner module | Explicit `theorem` | All kernel declarations | Depend on an axiom |
+|---|---:|---:|---:|
+| `Godel.Syntax` | 2 | 585 | 20 |
+| `Godel.Constitution2025` | 15 | 43 | 0 |
+| `Godel.Semantics` | 2 | 399 | 5 |
+| `Godel.Meta` | 16 | 20 | 0 |
+| `Godel.Search` | 10 | 97 | 2 |
+| `Godel.Loophole` | 37 | 132 | 0 |
+| `Godel.Robust` | 53 | 150 | 0 |
+| Import-only `Godel` | 0 | 0 | 0 |
+| **Total** | **135** | **1,426** | **27** |
+
+The 27 are 21 generated `injEq` lemmas and six derived representation definitions/instances. Syntax contributes `Anchor.mk`, `Quota.mk`, `Clause.mk` and eleven `Provision` constructor `injEq`s, plus the `repr` helper and `Repr` instance each for `Anchor`, `Provision`, and `Clause`. Semantics contributes `AmendAuthority.soleOffice`, `Action.amendTransferAmendPower`, `ConstState.mk`, `Coalition.mk`, `Config.mk` injectivity equalities. Search contributes private `StateIndex.node.injEq` and `Visited.mk.injEq`. **No introduced axiom declarations** and **no dependencies of the 135 explicit theorems** are valid narrower claims; neither implies zero dependencies for generated constants.
+
+To reproduce the essential exhaustive test, run the following as a scratch Lean file with `lake env lean` after the build. The module index, not the namespace or public visibility, determines the population.
+
+```lean
+import Godel
+import Lean
+open Lean Elab Command
+run_cmd do
+  let e ← getEnv
+  for m in [`Godel.Syntax, `Godel.Constitution2025, `Godel.Semantics, `Godel.Meta,
+            `Godel.Search, `Godel.Loophole, `Godel.Robust, `Godel] do
+    let some i := e.getModuleIdx? m | throwError "missing module {m}"
+    let mut n := 0
+    let mut hits := 0
+    for (k, _) in e.constants.toList do
+      if e.getModuleIdxFor? k == some i then
+        n := n + 1
+        let deps ← collectAxioms k
+        if !deps.isEmpty then
+          hits := hits + 1
+          logInfo m!"{k}: {deps}"
+    logInfo m!"{m}: {hits}/{n} with dependencies"
+```
+
+### Primary text, anchors and thresholds
+
+`pakistan2025_all_anchors_live` evaluates `pakistan2025Clauses.all (fun c => c.anchor.resolvesIn PkLaw.constitution1973)` by kernel reduction. `Anchor.resolvesIn` searches the actual section list for context, label, live status and `PkLaw.activeSubExists`; `Anchor.resolvesIn_sound` yields an `inForce` witness (and one for a nonempty path). This is not an `inForce` constant pasted into a claim. But paths are not always unique: three entries share `175A:3/prov` (the index includes both an omitted and live provisos at that path); two share `232:1/prov`. Neither this existential anchor nor an article-level substring matches the excerpt to a unique proviso, validates the accompanying interpretation, or establishes a transitional power is still usable. The transition relation uses hand-authored guards/effects, not an interpreter deriving moves from those strings.
+
+Direct review used `pdftotext -layout` on the archived **consolidated Constitution**, not just the amending Act. Fifty of 86 full excerpts were found directly in a single raw layout page with whitespace alone collapsed. Others may be interrupted by marginal headings, footnote markers, table columns, line-end hyphens or normalized punctuation; nonmatches of that test are **not** 36 false quotations. Example: Art. 58(1) Explanation on physical PDF p. 53 prints `no-` at the end of a line and `confidence` at the next; the Lean excerpt and sidecar read `noconfidence`. “Verbatim normalized article excerpts” is more precise than “verbatim PDF clauses.”
+
+| Load-bearing excerpts checked in the raw operative text | Physical PDF page(s), counting cover as 1 |
+|---|---|
+| 48(5)(a) election date; 54(3) quarter requisition; 58(2) alternative PM; 59(3) Senate continues | 47, 51, 53, 54 |
+| 75(2) deemed assent; 95(2), (3), (4) voting window, grants and removal | 67, 77 |
+| 175A(2)(vii) dissolution proviso; (3) first Chief Justice and first batch, consultation; sunset; (3A), (3C) committee; (22) requisition | 114, 115, 116, 119 |
+| 224(2) 90-day election; 232(1) provincial and presidential-own-action provisos; (7) summons; (7)(b) disapproval and (8) Senate exception | 159, 165, 166, 167 |
+| 233(2) specified enforcement; 236(2) validity ouster; 239(2)–(4),(6) passage/consent/amendment power; 245(1),(3) aid and territorial writ limit | 168, 171, 173, 177 |
+
+**Thresholds.** Arts. 51(1), 54(3), 59(1), 95(1),(4), 239(1)–(4) (pp. 48, 51, 53, 77, 173) support 336 and 96 seats; ceiling two-thirds **224/64**, strict full-roster majorities **169/49**, a quarter **84**, and ceiling one-fifth **68**. The 68 are members **moving** the resolution; the text does not specify that as a minimum for bare notice. Arts. 55, 61 and 72(4) distinguish ordinary present-and-voting decisions. Art. 232(7)(b) requires disapproval by a majority of the total joint membership: **217/432**; Art. 232(7)(a) does not itself specify a total-membership approval vote. The model uses 217 for sufficient approval control; e.g., its simple-majority profile actually has 218.
+
+For ordinary FCC/SC appointments, Art. 175A(2),(8),(22) (pp. 113–119) gives **13**, a nomination majority of **7**, and requisition by **5**. Five judicial members; law minister and AG, two treasury parliamentarians, and a Speaker-appointed non-parliamentarian; two opposition members and a Bar nominee. These are roster counts; a reliable five-vote bloc is an **alignment assumption**. Dissolution substitutes senators for the two NA parliamentarians (treasury **and opposition**), not for the Speaker's nominee. The special committee, not this 13-member JCP, contracts: Art. 175A(3A),(3C) (p. 116) gives **12 = 8+4**, threshold **8**; when dissolved, **4**, threshold **3**. These numbers are distinct from a proven route through that committee.
+
+### Six model results versus claims about law
+
+`Config` fixes a regime, posture and unchanging hypothetical coalition. NA/Senate seat bands use their minima, not every possible roll call. Reachability is existential from a stipulated initial state; it is neither a winning strategy against opponents nor a prediction. All six IFF proofs quantify over every such config, not just the 72 matrix scenarios.
+
+| Target (reachable / 72) | Exact condition in the model; result of comparison to README |
+|---|---|
+| Dictatorship (31) | **PASS**: both two-thirds bands, **PM or President**, and either not `salientFeatures`, deferential posture, or captured posture with **pre-dissolution** capacity (unused first batch with PM, or 7 JCP votes while sitting). A President with both supermajorities but no PM passes under `textual`; a President without those seats does not pass from the initial state. “Blocked at 6” on the capture-dependent route presumes no usable first batch. |
+| Border bypass (15) | **PASS**: dictatorship **condition**, no provincial consent, and not `selfProtecting`. The route need not *visit* dictatorship. No one-step bypass without consent; the textual two-step and self-protecting no-bypass results hold under the stated assumptions. |
+| Rights/writ suspension (60) | **PASS**: **PM**, Senate majority, and (`externalEmergencyGround` for war/external aggression, provincial consent, or **both** chamber majorities). Proclamation alone can use PM **or** President; the composite target needs PM for Art. 245. Regime and posture are irrelevant. |
+| Ordinance reissue (28) | **PASS**: PM and (deferential posture, or captured posture **and** any FCC-capture condition). Not enough merely to configure `capturedFCC`. |
+| Budget dissolution (72) | **PASS**: `holdsPM`, no seat, Speaker, President or opposition-strength requirement. “PM alone” means sufficient/required control of this office, not *only* the PM and not a legal power to nullify an already pending notice. |
+| FCC capture proxy (12) | **PASS**: (usable first batch **and** PM) **or** sitting JCP majority **or** (PM **and** dissolved-state JCP majority). Only the middle disjunct need not have PM. Off-matrix example checked in Lean: PM + Speaker + Senate majority + two extras, no NA majority: **6 → 7** after dissolution. The actual matrix `supermajority6JCP` is **6 → 6**; all 12 positive cells are `supermajority7JCP`. |
+
+**Where the legal reading and public summary diverge:**
+
+1. **Actions, assent and amendment doctrines (README lines 10, 175–179, 191, 195).** There are 19 action **constructors**, but 37 concrete labelled actions: 19 recipients of one transfer plus 18 other actions. Only President/PM recipient authority is subsequently exercisable in `canAmend`. Art. 239 requires separate House passage and presentation for assent; Art. 48(1) addresses advice/reconsideration, and Art. 75 addresses return/deemed assent for bills (pp. 46–47, 67, 173). Obtaining assent via either executive office, not modeling an Art. 75 return/override, compressing bicameral readings and ignoring session timing (only dissolution bars the parliamentary amendment guard) are model choices. Art. 239(4) expressly concerns a bill altering provincial limits, not its own repeal. Arts. 2A/227 do not expressly create an amendment veto: the model guards the named Art. 2A repeal, subject to posture, not everything affecting Islamic provisions. The `salientFeatures` gate blocks **all the modeled amendment actions** when enforced; no test classifies an amendment's actual contents. The 2015 case is doctrinal motivation, not proof that this veto is settled after the amended Art. 239(5). The NA PDF does not establish judicial precedent on either amendments or re-promulgation. No case-law holding or present political capability is certified here.
+2. **Irreversibility (README line 195; `Meta.lean:29–36`).** Requires **sole presidential** amendment authority, Parliament not intact, and a coalition with **neither President nor PM**. It preserves authority, Parliament, fundamental rights and the elections flag, **not** the judicial-review field or the full dictatorship predicate. Checked counterexample to the blanket wording: from `goedelFinal`, a `textual/independent/presidentOnly` config can transfer authority to `.cabinet`. `isUnilateralDictatorship` then evaluates to `false`; this does not restore any institution. The classic theorem also distinguishes a fixed-supermajority replay from its President-only second-step demonstration.
+3. **Emergency ground and duration (README lines 197, 248; Art. 232, pp. 165–167).** A grave emergency, presidential satisfaction and, for internal disturbance, provincial incapacity are substantive predicates, not votes. The provincial resolution is textually required for internal disturbance; whether the second proviso (President acting on his own, **each House within ten days**) can substitute is contestable. A single `provConsent` also stands in for two legally different things: that resolution and Art. 239(4)'s affected-assembly two-thirds. For Art. 232(7), joint sitting within 30 days, lapse at two months absent approval; the present-and-voting default is **Art. 72(4)**, not a clause of 232(7)(a). No express maximum after approval is not perpetual immunity from disapproval or revocation (236(1)). Art. 232(8) requires dissolution **at issuance**, a four-month period and the no-election/earlier-Senate-approval contingency. Arts. 48(5), 224(2) provide for elections within 90 days. The model has no clock, new election, caretaker transition, disapproval or revocation; 49 is a sufficient full-roster Senate threshold, not a statutory minimum independent of attendance. A reachable approved state is not proof of indefinite lawful continuation.
+4. **What is suspended (README lines 179, 197; Arts. 233, 236, 245, pp. 167–168, 171, 177–178).** Art. 233(1) lists particular rights; (2) permits an **order** suspending court enforcement/proceedings for **specified** rights, in all or part of Pakistan, while the proclamation is in force. Clause (3) requires laying before both Houses separately and imports 232(7),(8); the compressed Senate-only approval branch is an interpretation, not an express blanket exception. Art. 236(2) covers the validity of Part X proclamations/orders. Art. 245(1) is federal direction, subject to law; (2) addresses validity of that direction; (3)–(4) limit Art. 199 jurisdiction in the area during operations, save prior pending proceedings and suspend later pending ones. The single PM-controlled flag tests no geography, timing or individual proceeding. Court posture changes amendment/reissue guards, **not** the Arts. 236/245 effects. `lawful_never_triggers_art6` holds because no action sets the initial false flag; it does not determine whether any real conduct constitutes unconstitutional means under Art. 6.
+5. **Ordinance “loop” (README lines 10, 198; Art. 89, pp. 72–74).** The one extension, 120 + 120 days, is textual; fresh enactment is not the same as extension. Immediate necessity and neither House sitting matter. Laying, earlier disapproval, withdrawal, money/non-money differences and actual elapsed time are not simulated. The extension guard uses control of either House for the non-money branch and does not require a recorded sitting of the voting House. The model also prorogues both together with no requisitioned session, resummoning or minimum-session calendar. `isIndefiniteOrdinanceRule` is **one** `.repromulgated` state; the reissue action is **disabled** there. No theorem produces even a second reissue of that same modeled sequence, much less an infinite loop. The posture-dependent anti-reissue veto is assumed.
+6. **No-confidence (README lines 183, 199, 248; Arts. 58, 95, pp. 53, 77).** The text bars *moving* while considering annual demands for grants, not expressly giving notice. The model fuses them and lets PM enter grants; it does not establish that valid notice cannot be given there. Art. 58(1)'s Explanation disqualifies a PM under pending notice; `noConf_notice_blocks_dissolution_forever` starts with `.noticeGiven` **and an undissolved NA**. No modeled vote, withdrawal or successor clears notice. Art. 95(2) requires a vote 3–7 days from moving, and Art. 58(2) has a separate post-vote route. Art. 58(1)'s 48-hour period is compressed. “Forever” means all paths of this restricted graph, not a permanent statutory bar.
+7. **FCC capture and ordinary judicial review (README lines 186, 195, 200).** Seven votes nominate **one person per vacancy**, not a court under executive command (175A(8)). The Speaker appoints a nominee; the model attributes that vote to Speaker control, the minister/AG votes to PM control, and treasury votes to chamber majorities. Vacancy, judge behavior and the subsequent appointment process are abstracted. The transitional first Chief Justice requires a Supreme Court judge; the first batch requires consultation with the FCC Chief Justice; these provisos sunset after the first appointments (pp. 115–116). `canUseFirstBatch` is hypothetical, not a finding of current availability. One capture move sets `fccCaptured` but **does not set** `judicialReviewIntact := false`; an independent posture still enforces its modeled bars. “Judicial review neutralized” is a proxy, not abolition of all review.
+
+### Independent reconciliation of the exports
+
+Derived the expected Boolean for every `profile × regime × posture × target` from the source coalition values and the six conditions (not from any result-file summary). Every cell matched. In the table, numbers are **reachable / unreachable**, in cells, not probabilities or estimates of real-world likelihood.
+
+| Slice | Measured counts |
+|---|---|
+| All | **218 / 214**, 432 distinct cells, 72 distinct scenarios |
+| Target (72 each) | Dictatorship **31/41**; border **15/57**; rights **60/12**; ordinance **28/44**; budget **72/0**; FCC **12/60** |
+| Regime (108 each) | Textual **58/50**; self-protecting **52/56**; salient **50/58**; Islamic **58/50** |
+| Posture (144 each) | Independent **61/83**; deferential **90/54**; captured **67/77** |
+| Profile (72 each) | `execOnly` **16/56**; `senateOnly` **28/44**; `simpleMajority` **28/44**; `supermajority6JCP` **45/27**; `supermajority7JCP` **63/9**; `supermajorityWithProv` **38/34** |
+
+For all 218 reachable cells, the canonical and BFS paths have equal length: 1 step in 42, 2 in 87, 3 in 25, 4 in 52 and 5 in 12. The two sequences are identical in 206 cases; 12 ties have different shortest sequences. Each unreachable cell has null witness, length and BFS path. The CSV is exactly the wide Boolean projection of the JSON in the same order, not a file of individual witnesses. All target-by-regime subtotals, both copies of each scenario result and the route key sets agree. The 15 headlines are 15 instances, **14 distinct theorem names**, and are not necessarily shortest (the classic two-step has a one-step alternative). Matrix paths and article labels are per action; the citations are hand-assigned metadata, not judicial findings.
+
+`matrixRows_certified`, `matrix_cells_correct`, and `MatrixTarget.iff` supply kernel replay and unbounded negative results; BFS alone, with fuel 6, would not prove unreachability. `Search.bfsWitness` searches complete action layers and deduplicates states, and the exporter compares lengths by execution; there is no general kernel shortest-path theorem claimed by this audit. A separate scratch check decoded the released labels via `allActions`, used `runActions`, and proved the appropriate target and `art6Triggered = false` for **218 canonical + 218 BFS + 15 headline** paths. The public exporter itself evaluates the matrix, replays and BFS in Lean; Python supplies presentation strings, counts, validation, CSV/JSON serialization.
+
+### Reproduction and fingerprints
+
+Run from the project root, with the archived sidecars in place:
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+lake build Godel
+lake build PkLaw PkLaw.Index PkLaw.Words
+python3 tools/verify_godel_quotes.py
+pdftotext -layout src-data/constitution/6926e060076ed_467-4c33e1a857bd.pdf /tmp/p3-verify/NA.txt
+# In a scratch project copy with the same inputs, to avoid touching results/:
+python3 tools/export_godel.py
+```
+
+Audit workspace: `/tmp/p3-verify/CheckAllGodelAxioms.lean`, `recount.py`, `Edges.lean`, `replay.py` / `ReplayFiles.lean`, `clean/` (fresh build), `export/` (isolated regenerated files). Scratch files are not repository prerequisites. No Phase 1/2 source or result files were regenerated for this audit.
+
+| Audited file | SHA-256 |
+|---|---|
+| `README.md` | `23a8a86c565e79c425e4987407d88e923049127d29eab3b164d050e9aed429d2` |
+| `REPRODUCE.md` | `25b6b00530cf0b8df00be48b732cfbbdd034bd26befcd60a635756073db86a90` |
+| `Godel.lean` | `5a7476242016d877ff227382fd3ab891c906c45674e9bd76617dfddd139255cd` |
+| `Godel/Syntax.lean` | `a7e4f09eea485a9b4cf3ce16c0c53d2ff055788016716bd8a9cb30527bedf39d` |
+| `Godel/Constitution2025.lean` | `cac93348e34de497f3f8e07a32a2941e7dda927870ff6e11d0a1116bfa8c7ebe` |
+| `Godel/Semantics.lean` | `774f1dc2185d0ef535ffa7cf50b05addd03ea3aff340076d81f487db73a28fbf` |
+| `Godel/Meta.lean` | `63e25622226334ad5bd9e6c11d13020c12930e54053b21c2c3adce6f6b78bda6` |
+| `Godel/Search.lean` | `6914d7d06e4c89bce7556ee1acef42ad78055dcde6576d2f367314774f649a5e` |
+| `Godel/Loophole.lean` | `7edc38d5d8cd15b8f9e70eabc614c36a72190ef431769f1931e2759ac254c765` |
+| `Godel/Robust.lean` | `0ced76ed164d2c6ab8a2f490e7358c43302b81716dc1512a49c6d58a314df011` |
+| `tools/verify_godel_quotes.py` | `e1d0cd95cdc23c51ad7d3d84a4d1b1e5ebe652fe1368980fe5efc46e0fc6e986` |
+| `tools/export_godel.py` | `6a4864170c42148be5dd1abc49ed4bcd5e5cc5748c8aa614232bb00bfda573a7` |
+| `results/godel-matrix.json` | `575ab0f9b28797870ec767bed1dad133692ae98c552b6ae2b0e89a942cbeeee2` |
+| `results/godel-matrix.csv` | `f2b2fbe9bf5c9c5095aef5d3e05b9a98064ac54b01ab618e534c417c39cd815d` |
+| `results/godel-routes.json` | `df723d81cfc2f4c94658300e63811a3667d1cae29b37e3923fa608aecbce18a6` |
+| `src-data/constitution/section-texts.json` | `e5673134e12cbbaddb51c8c937e0731aa0a5195dc327a20c720b9fc5fbf14789` |
+| `src-data/constitution/6926e060076ed_467-4c33e1a857bd.pdf` | `1a6740ea1af759b4baa5ddf50ef9a242475876eaa5e996f765dff8f0ecd170f1` |
+
 ## Phase 2 — Maximum-Granularity Structural & Reference Formalization
 
 **Date:** 2026-12-09 UTC · **Verifier:** OpenAI ChatGPT (exact backend model identifier not exposed) · **Toolchain:** Lean 4.23.0 (`50aaf682e9b74ab92880292a25c68baa1cc81c87`), Lake `5.0.0-src+50aaf68`.

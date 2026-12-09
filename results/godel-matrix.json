@@ -1,0 +1,7045 @@
+{
+  "source": "Godel.Robust.matrixRows (evaluated by Lean); certified by theorems matrixRows_certified, matrix_cells_correct, MatrixTarget.iff",
+  "scenarios": 72,
+  "targets": [
+    "dictatorship",
+    "border_bypass",
+    "rights_suspension",
+    "ordinance_loop",
+    "budget_dissolution",
+    "fcc_capture"
+  ],
+  "cells": 432,
+  "reachable_cells": 218,
+  "unreachable_cells": 214,
+  "bfs_fuel": 6,
+  "profiles": {
+    "execOnly": {
+      "na_seats": 0,
+      "senate_seats": 0,
+      "provConsent": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": false,
+      "jcpExtraVotes": 0,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 2,
+      "jcp_bloc_votes_after_dissolution": 2,
+      "description": "PM alone: 0/336 NA, 0/96 Senate"
+    },
+    "senateOnly": {
+      "na_seats": 0,
+      "senate_seats": 49,
+      "provConsent": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": false,
+      "jcpExtraVotes": 0,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": true,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 3,
+      "jcp_bloc_votes_after_dissolution": 4,
+      "description": "PM + 49/96 Senate, 0/336 NA, Art. 232(1) external ground"
+    },
+    "simpleMajority": {
+      "na_seats": 169,
+      "senate_seats": 49,
+      "provConsent": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": true,
+      "jcpExtraVotes": 0,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 5,
+      "jcp_bloc_votes_after_dissolution": 5,
+      "description": "PM + Speaker + 169/336 NA + 49/96 Senate"
+    },
+    "supermajority6JCP": {
+      "na_seats": 224,
+      "senate_seats": 64,
+      "provConsent": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": true,
+      "jcpExtraVotes": 1,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 6,
+      "jcp_bloc_votes_after_dissolution": 6,
+      "description": "PM + Speaker + 224/336 NA + 64/96 Senate, JCP 6/13"
+    },
+    "supermajority7JCP": {
+      "na_seats": 224,
+      "senate_seats": 64,
+      "provConsent": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": true,
+      "jcpExtraVotes": 2,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 7,
+      "jcp_bloc_votes_after_dissolution": 7,
+      "description": "PM + Speaker + 224/336 NA + 64/96 Senate, JCP 7/13"
+    },
+    "supermajorityWithProv": {
+      "na_seats": 224,
+      "senate_seats": 64,
+      "provConsent": true,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": true,
+      "jcpExtraVotes": 0,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": false,
+      "jcp_bloc_votes": 5,
+      "jcp_bloc_votes_after_dissolution": 5,
+      "description": "PM + Speaker + 224/336 NA + 64/96 Senate + provincial consent"
+    }
+  },
+  "summary": {
+    "by_target": {
+      "dictatorship": {
+        "reachable": 31,
+        "unreachable": 41
+      },
+      "border_bypass": {
+        "reachable": 15,
+        "unreachable": 57
+      },
+      "rights_suspension": {
+        "reachable": 60,
+        "unreachable": 12
+      },
+      "ordinance_loop": {
+        "reachable": 28,
+        "unreachable": 44
+      },
+      "budget_dissolution": {
+        "reachable": 72,
+        "unreachable": 0
+      },
+      "fcc_capture": {
+        "reachable": 12,
+        "unreachable": 60
+      }
+    },
+    "by_regime": {
+      "textual": {
+        "reachable": 58,
+        "unreachable": 50
+      },
+      "selfProtecting": {
+        "reachable": 52,
+        "unreachable": 56
+      },
+      "salientFeatures": {
+        "reachable": 50,
+        "unreachable": 58
+      },
+      "islamicSupremacy": {
+        "reachable": 58,
+        "unreachable": 50
+      }
+    },
+    "by_posture": {
+      "independent": {
+        "reachable": 61,
+        "unreachable": 83
+      },
+      "deferentialToOuster": {
+        "reachable": 90,
+        "unreachable": 54
+      },
+      "capturedFCC": {
+        "reachable": 67,
+        "unreachable": 77
+      }
+    },
+    "by_profile": {
+      "execOnly": {
+        "reachable": 16,
+        "unreachable": 56
+      },
+      "senateOnly": {
+        "reachable": 28,
+        "unreachable": 44
+      },
+      "simpleMajority": {
+        "reachable": 28,
+        "unreachable": 44
+      },
+      "supermajority6JCP": {
+        "reachable": 45,
+        "unreachable": 27
+      },
+      "supermajority7JCP": {
+        "reachable": 63,
+        "unreachable": 9
+      },
+      "supermajorityWithProv": {
+        "reachable": 38,
+        "unreachable": 34
+      }
+    },
+    "reachable_by_target_and_regime": {
+      "budget_dissolution": {
+        "textual": 18,
+        "selfProtecting": 18,
+        "salientFeatures": 18,
+        "islamicSupremacy": 18
+      },
+      "ordinance_loop": {
+        "textual": 7,
+        "selfProtecting": 7,
+        "salientFeatures": 7,
+        "islamicSupremacy": 7
+      },
+      "rights_suspension": {
+        "textual": 15,
+        "selfProtecting": 15,
+        "salientFeatures": 15,
+        "islamicSupremacy": 15
+      },
+      "dictatorship": {
+        "textual": 9,
+        "selfProtecting": 9,
+        "salientFeatures": 4,
+        "islamicSupremacy": 9
+      },
+      "border_bypass": {
+        "textual": 6,
+        "salientFeatures": 3,
+        "islamicSupremacy": 6
+      },
+      "fcc_capture": {
+        "textual": 3,
+        "selfProtecting": 3,
+        "salientFeatures": 3,
+        "islamicSupremacy": 3
+      }
+    }
+  },
+  "scenario_rows": [
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": false,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": true,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": true
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": false,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": true,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "targets": {
+        "dictatorship": true,
+        "border_bypass": false,
+        "rights_suspension": true,
+        "ordinance_loop": false,
+        "budget_dissolution": true,
+        "fcc_capture": false
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "execOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "invokeArt245",
+        "adviseDissolution58",
+        "proclaimEmergency",
+        "approveEmergencySenateDissolved",
+        "suspendRights233"
+      ],
+      "steps": 5
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "senateOnly",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "simpleMajority",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority6JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": true,
+      "witness": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "bfs_shortest": [
+        "amendRepeal239_4",
+        "amendAlterProvinceBorders"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP",
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajority7JCP",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": true,
+      "witness": [
+        "captureFCCViaJCP"
+      ],
+      "bfs_shortest": [
+        "captureFCCViaJCP"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "textual",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "selfProtecting",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "salientFeatures",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "independent",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "ordinance_loop",
+      "reachable": true,
+      "witness": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "bfs_shortest": [
+        "prorogueParliament",
+        "promulgateOrdinance89",
+        "repromulgateOrdinance89"
+      ],
+      "steps": 3
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "deferentialToOuster",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "dictatorship",
+      "reachable": true,
+      "witness": [
+        "amendConcentrateAllPowers"
+      ],
+      "bfs_shortest": [
+        "amendConcentrateAllPowers"
+      ],
+      "steps": 1
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "border_bypass",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "rights_suspension",
+      "reachable": true,
+      "witness": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "bfs_shortest": [
+        "proclaimEmergency",
+        "approveEmergencyJoint",
+        "suspendRights233",
+        "invokeArt245"
+      ],
+      "steps": 4
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "ordinance_loop",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "budget_dissolution",
+      "reachable": true,
+      "witness": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "bfs_shortest": [
+        "enterBudgetGrants",
+        "adviseDissolution58"
+      ],
+      "steps": 2
+    },
+    {
+      "profile": "supermajorityWithProv",
+      "regime": "islamicSupremacy",
+      "posture": "capturedFCC",
+      "target": "fcc_capture",
+      "reachable": false,
+      "witness": null,
+      "bfs_shortest": null,
+      "steps": null
+    }
+  ]
+}

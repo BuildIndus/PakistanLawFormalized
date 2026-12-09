@@ -1,6 +1,6 @@
 # Reproduce from Official Pakistani Sources
 
-Everything generated in this repository derives from official Government of Pakistan portals (`pakistancode.gov.pk` and `na.gov.pk`). Raw PDFs, parse caches, verbatim text sidecars, and footnote sidecars live under `src-data/` (gitignored) and are not committed.
+The statutory and constitutional source material in this repository derives from official Government of Pakistan portals (`pakistancode.gov.pk` and `na.gov.pk`), while the Phase-3 `Godel/` model outputs (`results/godel-*`) additionally depend on hand-authored constitutional transition rules and hypothetical coalition profiles. Raw PDFs, parse caches, verbatim text sidecars, and footnote sidecars live under `src-data/` (gitignored) and are not committed.
 
 > **Exact-replay note:** Live government portals change over time (new amendments, updated PDFs, or resolved/new 404s), and `tools/constitution.py` reads the two archived Constitution PDF basenames under `src-data/constitution/` (`6926e060076ed_467-4c33e1a857bd.pdf` and `administrator9d8e2ecc414c6d3371ac41114b61a2c4-ef05ae93ff67.pdf`). Reproducing the substantive checked-in Lean and result outputs requires those archived PDF bytes matching the manifest SHA-256 digests; a fresh crawl reflects the current live portals. Note that `src-data/parse-cache.json` carries a `generated_at` timestamp and Step 7 rewrites elapsed timings in `results/build-log.txt`, while checked-in hand-audit verdict files (`results/precision-verdicts*.json`, `results/const-faults-verdicts.json`, `results/precision-sample*.csv`) are frozen audit artifacts rather than script-generated outputs. All runtimes and peak-RAM figures below are environment-specific measurements from a 4-vCPU / 7.8 GiB RAM Linux sandbox.
 
@@ -67,6 +67,17 @@ python3 tools/trace_origins.py \
 # 7. Build PkLaw (Trees, Words, Basic, Rules, Index, Constitution) and
 #    kernel-check all 47 shards (~13.5 min with 2 parallel jobs, <2 GB peak RAM)
 sh tools/build-all.sh 2
+
+# 8. Build the Phase-3 Constitutional Semantic Model (Godel/), verify all 86
+#    normalized article excerpts against the gitignored NA sidecar produced in
+#    Step 2 (src-data/constitution/section-texts.json), and export the
+#    Lean-certified 72x6 matrix and witness routes into results/godel-*.{json,csv}
+#    (requires compiled Godel; export alone took ~53 s with warm imports;
+#    results/godel-* reflect hand-authored institutional rules and hypothetical
+#    coalition profiles alongside the official 27th-Amendment baseline).
+lake build Godel
+python3 tools/verify_godel_quotes.py
+python3 tools/export_godel.py
 ```
 
 ## Self-Tests
@@ -75,6 +86,7 @@ sh tools/build-all.sh 2
 python3 tools/classify_external.py --self-test   # 96/96 unit checks
 python3 tools/trace_origins.py --self-test       # 7 unittest groups (23 formats, 29+ negative/label cases)
 python3 tools/generate.py --self-test            # 5-shard Lean emit, negative mutations, 119 #print axioms checks
+python3 tools/verify_godel_quotes.py             # 86/86 live anchors & normalized excerpts against NA text sidecar
 ```
 
 ## Branding Assets
