@@ -111,7 +111,7 @@
     "source_code": "ACT-XXIII-2023",
     "site": "body:5",
     "target_section": "184",
-    "target_sub": "",
+    "target_sub": "3",
     "fault_kind": "omitted_section",
     "verdict": "TP",
     "note": "Act PDF p.2: s.5 'an order has been made under-clause (3) of Article 184 of the Constitution'. Const. NA PDF p.126: '184. [Original Jurisdiction of Supreme Court.] Omitted by the Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025), s.29'; pakistancode PDF ToC '184. [Omitted]'. Genuine stale ref to omitted Article. (Outside the PDFs: this Act was reportedly struck down by the Supreme Court in Aug 2023; the PDF carries no such note.)"

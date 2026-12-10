@@ -880,7 +880,8 @@ def pinpoints(text):
         elif TAIL_THEREOF.match(after):
             d["tail"] = "thereof"
         elif TAIL_CLAUSE_ANAPHOR.match(after):
-            d["tail"] = "clause-anaphor"
+            mc = TAIL_CLAUSE_ANAPHOR.match(after)
+            d["tail"], d["tail_text"] = "clause-anaphor", squash(mc.group(0))
         elif TAIL_ANAPHOR.match(after):
             d["tail"] = "anaphor"
         elif TAIL_OTHER.match(after):
@@ -976,7 +977,8 @@ def site_refs(site, text, own=None):
             at = chain["start"] if (chain is not None and k == 0) else m.start()
             if not seqs:
                 refs.append({"site": site, "target": lab, "ds": [], "form": "article", "occ": occ,
-                             "raw": m.group(0), "context": ctx, "at": at, "sentence": sentence_of(at)})
+                             "raw": m.group(0), "context": ctx, "at": at, "sentence": sentence_of(at),
+                             "range": re.search(r"\bto\b", m.group(0)) is not None})
             for ds in seqs:
                 refs.append({"site": site, "target": lab, "ds": ds, "form": "pinpoint", "occ": occ,
                              "raw": raw, "context": ctx, "at": at, "sentence": sentence_of(at),
@@ -1016,7 +1018,7 @@ def site_refs(site, text, own=None):
         if seqs and is_clause_no(seqs[0][0]):
             last_clause = (target, seqs[0][0])
         raw = c["chain"] + {"this": " of this Article", "thereof": " thereof",
-                            "clause-anaphor": " of the aforesaid clause"}.get(c["tail"], "")
+                            "clause-anaphor": " " + c.get("tail_text", "of the aforesaid clause")}.get(c["tail"], "")
         for ds in seqs:
             refs.append({"site": site, "target": target, "ds": ds, "form": form, "occ": None,
                          "raw": raw, "context": ctx, "at": c["start"], "sentence": sent,
@@ -1072,17 +1074,29 @@ def parse_na(doc):
     for k, (i, lab) in enumerate(heads):
         j = heads[k + 1][0] if k + 1 < len(heads) else i_annex
         lines = stream[i:j]
-        # Drop Part / Chapter headings and lone bold heading lines.
-        keep = []
-        for L in lines:
+        # Drop trailing Part / Chapter heading banners (bold lines immediately
+        # before the next Article), while preserving interior bold table lines
+        # such as Art. 51(3) and Art. 106(1) seat-allocation headers/totals.
+        end_idx = len(lines)
+        while end_idx > 1:
+            L = lines[end_idx - 1]
             t = squash(L.text)
-            if L is not lines[0] and all(bold(s) or not s["text"].strip() for s in L.spans):
-                continue
+            is_bold_line = all(bold(s) or not s["text"].strip() for s in L.spans)
+            is_banner = re.fullmatch(r"(PART [IVXL]+|CHAPTER\s.*|[-_]+)", t, re.I) is not None
+            is_smallcaps_hdr = any(7.9 < s["size"] < 8.5 and s["text"].strip() for s in L.spans) and heading_like(L)
+            if is_bold_line or is_banner or is_smallcaps_hdr:
+                end_idx -= 1
+            else:
+                break
+        keep = []
+        for L in lines[:end_idx]:
+            t = squash(L.text)
             if re.fullmatch(r"(PART [IVXL]+|CHAPTER\s.*|[-_]+)", t, re.I):
                 continue
-            # wrapped small-caps Chapter headings ("AND ELECTION COMMISSION")
+            # wrapped small-caps Chapter headings ("AND ELECTION COMMISSION"): all uppercase, no digits
+            letters_only = re.sub(r"[^A-Za-z]", "", t)
             if L is not lines[0] and any(7.9 < s["size"] < 8.5 and s["text"].strip() for s in L.spans) \
-                    and heading_like(L):
+                    and heading_like(L) and letters_only.isupper() and not re.search(r"\d", t):
                 continue
             if re.fullmatch(r"\s*(\*\s*)+", t):
                 keep.append(L)
@@ -1178,7 +1192,7 @@ def parse_schedule(n, lines, footnote=None):
     if n == 3:
         starts = []
         for i, L in enumerate(body):
-            if re.match(r"^\[\s*Articles?\b", squash(L.text)):
+            if re.match(r"^\[\s*Articles?\b", squash(L.text), re.I):
                 j = i
                 while j - 1 >= 0 and heading_like(body[j - 1]) and not DASHES.match(body[j - 1].text) \
                         and squash(body[j - 1].text) not in ("THIRD SCHEDULE",):
@@ -1285,9 +1299,17 @@ def parse_pc(doc):
     arts = []
     for k, (i, lab) in enumerate(heads):
         j = heads[k + 1][0] if k + 1 < len(heads) else i_annex
-        text = join_lines(stream[i:j])
-        text = re.sub(r"^\[?\s*%s\s*[.,]\s*" % re.escape(lab), "", text)
-        arts.append({"label": lab, "text": text, "page": stream[i].page})
+        span_lines = stream[i:j]
+        pieces, page_starts, cur_len = [], [], 0
+        for idx_l, L in enumerate(span_lines):
+            piece = squash(L.text)
+            if idx_l == 0:
+                piece = re.sub(r"^\[?\s*%s\s*[.,]\s*" % re.escape(lab), "", piece)
+            page_starts.append((cur_len, L.page))
+            pieces.append(piece)
+            cur_len += len(piece) + 1
+        text = " ".join(pieces)
+        arts.append({"label": lab, "text": text, "page": stream[i].page, "starts": page_starts})
     return contents, sched, arts
 
 
@@ -1364,7 +1386,7 @@ FAULT_VERDICTS = {
         "editions print it unchanged."),
     ("missing_sub", "body:271", "51", "2A"): (
         "genuine, stale cross-reference (spent transitional provision)",
-        "Art. 271(1)(ii) and the proviso to Art. 271(1) (NA p200, PC p139): 'the persons to be elected ... to "
+        "Art. 271(1)(a)(ii) and Art. 271(1)(b) (NA p199-200, PC p139): 'the persons to be elected ... to "
         "fill the seats referred to in clause (2A) of Article 51' and '[, or to be elected to the additional "
         "seats referred to in clause (2A) of Article 51,]'. Art. 51 (NA p48-50, PC p33-34) prints no clause (2A) "
         "in either edition: NA prints (1), (2), (3), an elision row for the expired (3A), (4), (5), (6); PC "
@@ -1393,11 +1415,21 @@ FAULT_VERDICTS = {
         "clause (3) but left the cross-reference to it in clause (1)."),
     ("omitted_sub", "body:272", "59", "1/b"): (
         "genuine, stale cross-reference (spent transitional provision)",
-        "Art. 272(1)(a) (NA p201, PC p140): 'the provisions of Article 59 shall have effect as if, in paragraph "
+        "Art. 272(a) (NA p201, PC p140): 'the provisions of Article 59 shall have effect as if, in paragraph "
         "(a) of clause (1) thereof, for the word \"fourteen\" the word \"ten\" and in paragraph (b) of that "
         "clause for the word \"five\" the word \"three\", were substituted'. 'that clause' is clause (1) of "
         "Article 59, whose paragraph (b) the Twenty-fifth Amdt., 2018, s. 4 omitted (NA p53 footnote 4; PC p37). "
         "Art. 272 concerns the first Senate."),
+}
+
+FAULT_EXPECTED_COUNTS = {
+    ("omitted_section", "body:267B", "152A", ""): 1,
+    ("missing_sub", "body:203H", "203B", "1"): 1,
+    ("missing_sub", "body:271", "51", "2A"): 2,
+    ("omitted_sub", "body:59", "59", "1/b"): 1,
+    ("omitted_sub", "body:59", "59", "3/b"): 1,
+    ("omitted_sub", "body:183", "183", "3"): 1,
+    ("omitted_sub", "body:272", "59", "1/b"): 1,
 }
 
 
@@ -1486,18 +1518,51 @@ def pc_designations(text):
     return sorted(live), sorted(dead)
 
 
-def pc_context(text, raw):
-    """The Pakistan Code wording around the first occurrence of raw."""
+def pc_context_and_page(pcs, raw, nth=0):
+    """The Pakistan Code wording and physical 1-based page around the nth occurrence of raw."""
+    text = pcs["text"]
     probe = squash(raw)[:40]
-    i = text.find(probe)
-    if i < 0:
-        return None
-    return squash(text[max(0, i - 70):i + len(raw) + 70])
+    start = 0
+    pos = -1
+    for _ in range(nth + 1):
+        pos = text.find(probe, start)
+        if pos < 0:
+            break
+        start = pos + max(1, len(probe))
+    if pos < 0:
+        return None, pcs["page"] + 1
+    ctx = squash(text[max(0, pos - 70):pos + len(raw) + 70])
+    starts = pcs.get("starts") or []
+    pgs = [pg for off, pg in starts if off <= pos]
+    page = (pgs[-1] + 1) if pgs else (pcs["page"] + 1)
+    return ctx, page
+
+
+def verify_manifest_digests(na_path, pc_path):
+    """Fail-closed SHA-256 verification of NA and PC PDFs against src-data/constitution/manifest.json."""
+    manifest_path = os.path.join(SRC, "manifest.json")
+    if not os.path.isfile(manifest_path):
+        sys.exit("Missing Constitution manifest: %s" % manifest_path)
+    m = json.load(open(manifest_path, encoding="utf-8"))
+    expected = {
+        os.path.basename(d["pdf_file"]): d["sha256"]
+        for d in m.get("documents", [])
+        if d.get("pdf_file") and d.get("sha256")
+    }
+    for name, path in ((NA_PDF, na_path), (PC_PDF, pc_path)):
+        if name not in expected:
+            sys.exit("Constitution manifest %s missing SHA-256 entry for %s" % (manifest_path, name))
+        if not os.path.isfile(path):
+            sys.exit("Missing Constitution PDF: %s" % path)
+        actual = sha256(path)
+        if actual != expected[name]:
+            sys.exit("SHA-256 mismatch for %s: expected %s (manifest.json), got %s" % (name, expected[name], actual))
 
 
 def main():
     na_path = os.path.join(SRC, NA_PDF)
     pc_path = os.path.join(SRC, PC_PDF)
+    verify_manifest_digests(na_path, pc_path)
     na_doc = fitz.open(na_path)
     na = parse_na(na_doc)
     contents = na["contents"]
@@ -1619,6 +1684,16 @@ def main():
                 subs, ctxs, slog, _ = assign_paths(events, na["footnote"], "sch%d:%s" % (n, en["label"]))
             else:
                 txt = join_lines(en["lines"])
+                if n == 3:
+                    # Normalize NA small-caps oath authority brackets ("[ArTIClES 175D, 178 AND 194]")
+                    # so Article citations inside the authority header are captured cleanly.
+                    txt = re.sub(
+                        r"\[\s*Articles?\b([^\]]*)\]",
+                        lambda m: "[" + ("Articles" if m.group(0).lower().lstrip("[ ").startswith("articles") else "Article")
+                        + re.sub(r"\bAND\b", "and", m.group(1)) + "]",
+                        txt,
+                        flags=re.I,
+                    )
             sections.append({"ctx": "sch%d" % n, "label": en["label"], "status": "inForce",
                              "subs": subs, "ctxs": ctxs, "sub_log": slog,
                              "text": txt, "pdf_page_index": en["lines"][0].page})
@@ -1700,7 +1775,8 @@ def main():
                 live = [k for k in hits if tsec["subs"][k]["status"] == "inForce"]
                 subpos = (live or hits or [len(tsec["subs"])])[0]
             st_ = [pg for o, pg in (x.get("starts") or []) if o <= r["at"]] if x else []
-            refs.append(dict(r, targetLabel=r["target"], targetSub=sub, secPos=pos, subPos=subpos,
+            target_ctx = r["site"].split(":", 1)[0] if r["form"] == "bare" else "body"
+            refs.append(dict(r, targetCtx=target_ctx, targetLabel=r["target"], targetSub=sub, secPos=pos, subPos=subpos,
                              resolution=how, NA_pdf_page=(st_[-1] + 1) if st_ else None))
     for r in refs:
         for k in ("ds", "at", "target", "sentence", "via"):
@@ -1708,23 +1784,23 @@ def main():
 
     # Python mirror of the Lean checkers in PkLaw/Basic.lean (the kernel
     # re-checks every list in PkLaw/Constitution.lean).
-    def resolve_active(r):
-        p_ = sections[r["secPos"]] if r["secPos"] < len(sections) else None
-        if p_ is not None and p_["label"] == r["targetLabel"] and p_["status"] == "inForce":
-            return p_
-        return next((x for x in sections if x["label"] == r["targetLabel"] and x["status"] == "inForce"), None)
+    def sec_matches(x, r):
+        return (not r["targetCtx"] or x["ctx"] == r["targetCtx"]) and x["label"] == r["targetLabel"]
 
-    def has_sec(lab):
-        return any(x["label"] == lab for x in sections)
+    def active_matches(r):
+        return [x for x in sections if sec_matches(x, r) and x["status"] == "inForce"]
+
+    def has_sec(r):
+        return any(sec_matches(x, r) for x in sections)
 
     def sub_status(r):
-        t = resolve_active(r)
-        st = [u["status"] for u in t["subs"] if u["path"] == r["targetSub"]]
+        acts = active_matches(r)
+        st = [u["status"] for x in acts for u in x["subs"] if u["path"] == r["targetSub"]]
         return "missing" if not st else ("inForce" if "inForce" in st else st[0])
 
-    missing_sec = [r for r in refs if not has_sec(r["targetLabel"])]
-    omitted_sec = [r for r in refs if has_sec(r["targetLabel"]) and resolve_active(r) is None]
-    sub_refs = [r for r in refs if r["targetSub"] and resolve_active(r) is not None]
+    missing_sec = [r for r in refs if not has_sec(r)]
+    omitted_sec = [r for r in refs if has_sec(r) and not active_matches(r)]
+    sub_refs = [r for r in refs if r["targetSub"] and active_matches(r)]
     missing_sub = [r for r in sub_refs if sub_status(r) == "missing"]
     omitted_sub = [r for r in sub_refs if sub_status(r) in ("omitted", "repealed")]
 
@@ -1788,34 +1864,41 @@ def main():
             sub_diffs.append({"article": lab, "pc_elided_not_in_NA_omitted": missing_dead})
 
     # Evidence for every fault: the citing text in both editions.
-    def evidence(r):
+    seen_fault_occ = {}
+    def evidence(kind, r):
         site_ctx, lab = r["site"].split(":", 1)
         pcs = pc_by.get(lab) if site_ctx == "body" else None
         t = na_by.get(r["targetLabel"])
+        occ_key = (kind, r["site"], r["raw"])
+        nth = seen_fault_occ.get(occ_key, 0)
+        seen_fault_occ[occ_key] = nth + 1
+        pc_ctx, pc_pg = pc_context_and_page(pcs, r["raw"], nth=nth) if pcs else (None, None)
         return {
             "NA_pdf_page": r.get("NA_pdf_page"),
             "NA_context": r["context"],
-            "PC_pdf_page": pcs["page"] + 1 if pcs else None,
-            "PC_context": pc_context(pcs["text"], r["raw"]) if pcs else None,
+            "PC_pdf_page": pc_pg,
+            "PC_context": pc_ctx,
             "target_subs": [u["path"] for u in t["subs"]] if t else None,
             "target_note": next((u.get("note") for u in (t["subs"] if t else [])
                                  if u["path"] == r["targetSub"] and u.get("note")), None),
             "target_status_note": t.get("omission_note") if t else None,
         }
+    key_counts = {}
     for kind, rs in (("missing_section", missing_sec), ("omitted_section", omitted_sec),
                      ("missing_sub", missing_sub), ("omitted_sub", omitted_sub)):
         for r in rs:
-            r["evidence"] = evidence(r)
+            r["evidence"] = evidence(kind, r)
             key = (kind, r["site"], r["targetLabel"], r["targetSub"])
             if key not in FAULT_VERDICTS:
                 sys.exit("unverified %s fault %r: check it against both PDFs and add it to FAULT_VERDICTS" % (kind, key))
+            key_counts[key] = key_counts.get(key, 0) + 1
             r["verdict"], r["verification"] = FAULT_VERDICTS[key]
-    used = {(k, r["site"], r["targetLabel"], r["targetSub"]) for k, rs in (
-        ("missing_section", missing_sec), ("omitted_section", omitted_sec), ("missing_sub", missing_sub),
-        ("omitted_sub", omitted_sub)) for r in rs}
+    used = set(key_counts)
     stale = sorted(set(FAULT_VERDICTS) - used)
     if stale:
         sys.exit("FAULT_VERDICTS entries no longer reported: %r" % stale)
+    if key_counts != FAULT_EXPECTED_COUNTS:
+        sys.exit("fault occurrence multiplicity changed: expected %r, got %r" % (FAULT_EXPECTED_COUNTS, key_counts))
 
     cross = {
         "pc_contents_entries": len(pc_contents),
@@ -1940,16 +2023,19 @@ def main():
     certs = text_certificates(sections, missing_sub, omitted_sub)
     doc["text_certificates"] = certs
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(doc, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    os.makedirs(os.path.dirname(OUT_TEXTS), exist_ok=True)
     texts = {"generator": "tools/constitution.py", "source": "src-data/constitution/" + NA_PDF,
+             "source_sha256": doc["sources"]["primary"]["sha256"],
              "note": "Operative text as extracted (footnotes, running heads and marginal notes removed); "
                      "keys are 'ctx:label' as in PkLaw/Constitution.lean.",
              "frontmatter": pre_text,
              "sections": {"%s:%s" % (x["ctx"], x["label"]): x["text"] for x in sections if x["text"]}}
     with open(OUT_TEXTS, "w", encoding="utf-8") as f:
         json.dump(texts, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    doc["sources"]["primary"]["sidecar_sha256"] = sha256(OUT_TEXTS)
+    with open(OUT_JSON, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
 
     write_lean(sections, defs, refs, missing_sec, omitted_sec, missing_sub, omitted_sub, dups, summary, certs)
@@ -2014,8 +2100,9 @@ def write_lean(sections, defs, refs, missing_sec, omitted_sec, missing_sub, omit
             lean_str(x["ctx"]), lean_str(x["label"]), status(x["status"]), subs)
 
     def ref(r):
-        return "⟨%s, %s, %s, %d, %d⟩" % (lean_str(r["site"]), lean_str(r["targetLabel"]),
-                                         lean_str(r["targetSub"]), r["secPos"], r["subPos"])
+        return "⟨%s, %s, %s, %d, %d, %s⟩" % (lean_str(r["site"]), lean_str(r["targetLabel"]),
+                                             lean_str(r["targetSub"]), r["secPos"], r["subPos"],
+                                             lean_str(r.get("targetCtx", "body")))
 
     def pair(r):
         return "(%s, %s)" % (lean_str(r["site"]), lean_str(r["targetLabel"]))
@@ -2061,6 +2148,7 @@ def write_lean(sections, defs, refs, missing_sec, omitted_sec, missing_sub, omit
         "namespace PkLaw",
         "",
         "set_option Elab.async false",
+        "set_option maxRecDepth 20000",
         "",
     ]
     names = []

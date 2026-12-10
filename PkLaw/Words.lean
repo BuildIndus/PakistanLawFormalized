@@ -11,9 +11,11 @@ def occurs (needle : List Char) : List Char → Bool
   | [] => leads needle []
   | c :: cs => leads needle (c :: cs) || occurs needle cs
 
-/-- PDF text boundaries include common whitespace and nonbreaking spaces. -/
+/-- PDF text boundaries include common ASCII and Unicode whitespace. -/
 def isBoundaryWhitespace (c : Char) : Bool :=
-  c.isWhitespace || c == '\x0b' || c == '\x0c' || c == '\u00a0'
+  let n := c.toNat
+  c.isWhitespace || n == 0x0b || n == 0x0c || n == 0x85 || n == 0xa0 ||
+    (0x2000 ≤ n && n ≤ 0x200a) || n == 0x2028 || n == 0x2029 || n == 0x202f || n == 0x3000
 
 private def atBoundary (needles : List (List Char)) : Bool → List Char → Bool
   | b, [] => b && needles.any (fun needle => leads needle [])
@@ -46,10 +48,13 @@ def printsSubDesig (d text : String) : Bool :=
 
 private def sectionHeadingForms (xs : List Char) : List (List Char) :=
   [xs ++ ['.'], '(' :: xs ++ [')', '.'], '[' :: xs ++ ['.'],
-    '[' :: '(' :: xs ++ [')', '.'], '*' :: xs ++ ['.']]
+    '[' :: xs ++ [' ', '.'], '[' :: '(' :: xs ++ [')', '.'],
+    '*' :: xs ++ ['.'], '.' :: xs ++ ['.'], xs ++ [':'],
+    xs ++ ['(', '1', ')', '.']]
 
-/-- Check plain, parenthesized, bracketed, and asterisk-prefixed section
-headings at the start of the text or after whitespace. -/
+/-- Check plain, parenthesized, bracketed, spaced-bracket, dotted, colon,
+glued-subsection, and asterisk-prefixed section headings at the start of the
+text or after whitespace. -/
 def printsSecDesig (lab text : String) : Bool :=
   atBoundary (sectionHeadingForms lab.toList) true text.toList
 

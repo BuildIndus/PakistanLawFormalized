@@ -28,13 +28,17 @@ structure Section where
   subs : List SubEntry
   deriving DecidableEq, Repr, Inhabited
 
-/-- Positions are zero-based hints; an empty `targetSub` denotes the whole section. -/
+/-- Positions are zero-based performance hints only; soundness bridges are
+hint-independent. `targetCtx` scopes matching to a structural namespace
+(e.g. `"body"` or `"sch1"`); `""` matches any context. An empty `targetSub`
+denotes the whole section. -/
 structure InternalRef where
   site : String
   targetLabel : String
   targetSub : String
   secPos : Nat
   subPos : Nat
+  targetCtx : String := ""
   deriving DecidableEq, Repr, Inhabited
 
 structure Instr where
@@ -78,17 +82,32 @@ def labels (i : Instr) : List String := i.sections.map (·.label)
 def sectionKeys (i : Instr) : List String :=
   i.sections.map fun s => s.ctx ++ ":" ++ s.label
 
+def sectionMatches (ctx lab : String) (s : Section) : Bool :=
+  (ctx == "" || s.ctx == ctx) && s.label == lab
+
+def sectionExistsIn (xs : List Section) (ctx lab : String) : Bool :=
+  xs.any (fun s => sectionMatches ctx lab s)
+
+def activeSectionExistsIn (xs : List Section) (ctx lab : String) : Bool :=
+  xs.any (fun s => sectionMatches ctx lab s && s.status.isLive)
+
 def sectionExists (i : Instr) (lab : String) : Bool :=
-  i.sections.any (fun s => s.label == lab)
+  sectionExistsIn i.sections "" lab
 
 def activeSectionExists (i : Instr) (lab : String) : Bool :=
-  i.sections.any (fun s => s.label == lab && s.status.isLive)
+  activeSectionExistsIn i.sections "" lab
 
 def subExists (s : Section) (p : String) : Bool :=
   p == "" || s.subs.any (fun u => u.path == p)
 
 def activeSubExists (s : Section) (p : String) : Bool :=
   p == "" || s.subs.any (fun u => u.path == p && u.status.isLive)
+
+def subExistsIn (xs : List Section) (ctx lab p : String) : Bool :=
+  xs.any (fun s => sectionMatches ctx lab s && s.status.isLive && subExists s p)
+
+def activeSubExistsIn (xs : List Section) (ctx lab p : String) : Bool :=
+  xs.any (fun s => sectionMatches ctx lab s && s.status.isLive && activeSubExists s p)
 
 private def matchesAt (xs : List α) (pos : Nat) (p : α → Bool) : Bool :=
   match lookupAt xs pos with
@@ -98,36 +117,35 @@ private def matchesAt (xs : List α) (pos : Nat) (p : α → Bool) : Bool :=
 private def existsAtOrAnywhere (xs : List α) (pos : Nat) (p : α → Bool) : Bool :=
   matchesAt xs pos p || xs.any p
 
+private def nestedExistsAtOrAnywhere (xs : List Section) (secPos subPos : Nat)
+    (p : Section → Bool) (q : SubEntry → Bool) : Bool :=
+  matchesAt xs secPos (fun s => p s && existsAtOrAnywhere s.subs subPos q) ||
+  xs.any (fun s => p s && s.subs.any q)
+
 private def isMissingSection (xs : List Section) (r : InternalRef) : Bool :=
-  !existsAtOrAnywhere xs r.secPos (fun s => s.label == r.targetLabel)
+  !existsAtOrAnywhere xs r.secPos (fun s => sectionMatches r.targetCtx r.targetLabel s)
 
 private def isOmittedSection (xs : List Section) (r : InternalRef) : Bool :=
-  !existsAtOrAnywhere xs r.secPos (fun s => s.label == r.targetLabel && s.status.isLive) &&
-  existsAtOrAnywhere xs r.secPos (fun s => s.label == r.targetLabel)
-
-/-- A matching active hint selects the section occurrence. If the hint is
-stale, use the first active occurrence with the requested label. -/
-def resolveActiveSection (xs : List Section) (r : InternalRef) : Option Section :=
-  let p := fun s : Section => s.label == r.targetLabel && s.status.isLive
-  match lookupAt xs r.secPos with
-  | some s => if p s then some s else xs.find? p
-  | none => xs.find? p
+  !existsAtOrAnywhere xs r.secPos (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive) &&
+  existsAtOrAnywhere xs r.secPos (fun s => sectionMatches r.targetCtx r.targetLabel s)
 
 private def isMissingSub (xs : List Section) (r : InternalRef) : Bool :=
   if r.targetSub == "" then false
   else
-    match resolveActiveSection xs r with
-    | none => false
-    | some s => !existsAtOrAnywhere s.subs r.subPos (fun u => u.path == r.targetSub)
+    existsAtOrAnywhere xs r.secPos (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive) &&
+    !nestedExistsAtOrAnywhere xs r.secPos r.subPos
+      (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive)
+      (fun u => u.path == r.targetSub)
 
 private def isOmittedSub (xs : List Section) (r : InternalRef) : Bool :=
   if r.targetSub == "" then false
   else
-    match resolveActiveSection xs r with
-    | none => false
-    | some s =>
-      !existsAtOrAnywhere s.subs r.subPos (fun u => u.path == r.targetSub && u.status.isLive) &&
-      existsAtOrAnywhere s.subs r.subPos (fun u => u.path == r.targetSub)
+    !nestedExistsAtOrAnywhere xs r.secPos r.subPos
+      (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive)
+      (fun u => u.path == r.targetSub && u.status.isLive) &&
+    nestedExistsAtOrAnywhere xs r.secPos r.subPos
+      (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive)
+      (fun u => u.path == r.targetSub)
 
 def internalMissingSectionFaults (i : Instr) : List (String × String) :=
   i.internalRefs.filterMap fun r =>
@@ -210,7 +228,9 @@ private def scanBodyLabels : List Section → Nat → Nat → Nat → List Nat
     else scanBodyLabels ss count hi bits
 
 /-- List missing whole-number body labels strictly between 1 and the
-maximum. A bounded bitset records printed numbers in one pass. -/
+maximum. A bounded bitset records printed numbers in one pass; instruments
+with fewer than 2 numeric body labels or any numeric body label `> 700`
+return `[]`. -/
 def bodySectionGaps (i : Instr) : List Nat :=
   scanBodyLabels i.sections 0 0 0
 
@@ -222,6 +242,7 @@ structure CrossRef where
   targetSub : String
   secPos : Nat
   subPos : Nat
+  targetCtx : String := ""
   deriving DecidableEq, Repr, Inhabited
 
 structure TargetDoc where
@@ -230,7 +251,7 @@ structure TargetDoc where
   deriving DecidableEq, Repr, Inhabited
 
 private def CrossRef.asInternal (r : CrossRef) : InternalRef :=
-  ⟨r.site, r.targetLabel, r.targetSub, r.secPos, r.subPos⟩
+  ⟨r.site, r.targetLabel, r.targetSub, r.secPos, r.subPos, r.targetCtx⟩
 
 private def crossSectionFaults (check : List Section → InternalRef → Bool)
     (target : TargetDoc) (refs : List CrossRef) : List (String × String × String) :=
@@ -271,32 +292,19 @@ private theorem existsAtOrAnywhere_eq_any (xs : List α) (pos : Nat) (p : α →
     | true =>
       exact (any_of_mem (lookupAt_mem he) hp).symm
 
-private theorem found_spec {xs : List α} {p : α → Bool} {x : α}
-    (h : xs.find? p = some x) : x ∈ xs ∧ p x = true := by
-  induction xs with
-  | nil => exact Option.noConfusion h
-  | cons y ys ih =>
-    rw [List.find?] at h
-    split at h
-    next hp =>
-      cases Option.some.inj h
-      exact ⟨.head _, hp⟩
-    · exact ⟨.tail _ (ih h).1, (ih h).2⟩
-
-/-- Resolving a subdivision's section never invents an occurrence or a live status. -/
-theorem resolveActiveSection_sound {xs : List Section} {r : InternalRef} {s : Section}
-    (h : resolveActiveSection xs r = some s) :
-    s ∈ xs ∧ (s.label == r.targetLabel && s.status.isLive) = true := by
-  unfold resolveActiveSection at h
-  split at h
-  next t ht =>
-    dsimp only at h
-    split at h
-    next hp =>
-      cases Option.some.inj h
-      exact ⟨lookupAt_mem ht, hp⟩
-    · exact found_spec h
-  · exact found_spec h
+private theorem nestedExistsAtOrAnywhere_eq_any (xs : List Section) (secPos subPos : Nat)
+    (p : Section → Bool) (q : SubEntry → Bool) :
+    nestedExistsAtOrAnywhere xs secPos subPos p q = xs.any (fun s => p s && s.subs.any q) := by
+  unfold nestedExistsAtOrAnywhere matchesAt
+  cases he : lookupAt xs secPos with
+  | none => rfl
+  | some a =>
+    change ((p a && existsAtOrAnywhere a.subs subPos q) || xs.any (fun s => p s && s.subs.any q)) =
+      xs.any (fun s => p s && s.subs.any q)
+    rw [existsAtOrAnywhere_eq_any]
+    cases hp : p a && a.subs.any q with
+    | false => rfl
+    | true => exact (any_of_mem (lookupAt_mem he) hp).symm
 
 private theorem not_true_iff {b : Bool} : (!b) = true ↔ b = false := by
   cases b
@@ -370,16 +378,23 @@ private theorem mem_faults_iff (rs : List α) (check : α → Bool) (emit : α �
   · rintro ⟨r, hm, he, hc⟩
     exact ⟨r, hm, by rw [if_pos hc, he]⟩
 
-private theorem missingSection_spec (i : Instr) (r : InternalRef) :
-    isMissingSection i.sections r = true ↔ sectionExists i r.targetLabel = false := by
-  unfold isMissingSection sectionExists
+private theorem list_any_ext {xs : List α} {p q : α → Bool} (h : ∀ x, p x = q x) :
+    xs.any p = xs.any q := by
+  induction xs with
+  | nil => rfl
+  | cons y ys ih => rw [List.any, List.any, h y, ih]
+
+private theorem missingSection_spec (xs : List Section) (r : InternalRef) :
+    isMissingSection xs r = true ↔ sectionExistsIn xs r.targetCtx r.targetLabel = false := by
+  unfold isMissingSection sectionExistsIn
   rw [existsAtOrAnywhere_eq_any]
   exact not_true_iff
 
-private theorem omittedSection_spec (i : Instr) (r : InternalRef) :
-    isOmittedSection i.sections r = true ↔
-      sectionExists i r.targetLabel = true ∧ activeSectionExists i r.targetLabel = false := by
-  unfold isOmittedSection sectionExists activeSectionExists
+private theorem omittedSection_spec (xs : List Section) (r : InternalRef) :
+    isOmittedSection xs r = true ↔
+      sectionExistsIn xs r.targetCtx r.targetLabel = true ∧
+      activeSectionExistsIn xs r.targetCtx r.targetLabel = false := by
+  unfold isOmittedSection sectionExistsIn activeSectionExistsIn
   rw [existsAtOrAnywhere_eq_any, existsAtOrAnywhere_eq_any]
   exact ⟨fun h =>
     let h := and_true_iff.mp h
@@ -388,83 +403,94 @@ private theorem omittedSection_spec (i : Instr) (r : InternalRef) :
 
 private theorem missingSub_spec (xs : List Section) (r : InternalRef) :
     isMissingSub xs r = true ↔
-      r.targetSub ≠ "" ∧ ∃ s, resolveActiveSection xs r = some s ∧ subExists s r.targetSub = false := by
-  unfold isMissingSub
+      r.targetSub ≠ "" ∧
+      activeSectionExistsIn xs r.targetCtx r.targetLabel = true ∧
+      subExistsIn xs r.targetCtx r.targetLabel r.targetSub = false := by
+  unfold isMissingSub activeSectionExistsIn subExistsIn
   cases he : r.targetSub == "" with
   | true =>
     rw [if_pos rfl]
     exact ⟨fun h => Bool.noConfusion h, fun ⟨h, _⟩ => False.elim (h (beq_iff_eq.mp he))⟩
   | false =>
-    rw [if_neg Bool.false_ne_true]
-    cases ht : resolveActiveSection xs r with
-    | none =>
-      exact ⟨fun h => Bool.noConfusion h, fun ⟨_, _, h, _⟩ => Option.noConfusion h⟩
-    | some s =>
-      change (!existsAtOrAnywhere s.subs r.subPos _) = true ↔ _
-      rw [existsAtOrAnywhere_eq_any]
-      constructor
-      · intro h
-        exact ⟨bool_once_iff_ne.mp he, s, rfl, by
-          unfold subExists
-          rw [he]
-          exact not_true_iff.mp h⟩
-      · rintro ⟨_, s', hs, h⟩
-        cases Option.some.inj hs
-        unfold subExists at h
-        rw [he] at h
-        exact not_true_iff.mpr h
+    rw [if_neg Bool.false_ne_true, existsAtOrAnywhere_eq_any, nestedExistsAtOrAnywhere_eq_any]
+    have hsub : xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+        s.subs.any (fun u => u.path == r.targetSub)) =
+        xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+          subExists s r.targetSub) := by
+      apply list_any_ext
+      intro s
+      unfold subExists
+      rw [he]
+      rfl
+    rw [hsub]
+    constructor
+    · intro h
+      have hp := and_true_iff.mp h
+      exact ⟨bool_once_iff_ne.mp he, hp.1, not_true_iff.mp hp.2⟩
+    · rintro ⟨_, ha, hm⟩
+      exact and_true_iff.mpr ⟨ha, not_true_iff.mpr hm⟩
 
 private theorem omittedSub_spec (xs : List Section) (r : InternalRef) :
-    isOmittedSub xs r = true ↔ r.targetSub ≠ "" ∧ ∃ s,
-      resolveActiveSection xs r = some s ∧ subExists s r.targetSub = true ∧
-      activeSubExists s r.targetSub = false := by
-  unfold isOmittedSub
+    isOmittedSub xs r = true ↔
+      r.targetSub ≠ "" ∧
+      subExistsIn xs r.targetCtx r.targetLabel r.targetSub = true ∧
+      activeSubExistsIn xs r.targetCtx r.targetLabel r.targetSub = false := by
+  unfold isOmittedSub subExistsIn activeSubExistsIn
   cases he : r.targetSub == "" with
   | true =>
     rw [if_pos rfl]
     exact ⟨fun h => Bool.noConfusion h, fun ⟨h, _⟩ => False.elim (h (beq_iff_eq.mp he))⟩
   | false =>
-    rw [if_neg Bool.false_ne_true]
-    cases ht : resolveActiveSection xs r with
-    | none =>
-      exact ⟨fun h => Bool.noConfusion h, fun ⟨_, _, h, _⟩ => Option.noConfusion h⟩
-    | some s =>
-      change ((!existsAtOrAnywhere s.subs r.subPos _) && existsAtOrAnywhere s.subs r.subPos _) = true ↔ _
-      rw [existsAtOrAnywhere_eq_any, existsAtOrAnywhere_eq_any]
-      constructor
-      · intro h
-        have hp := and_true_iff.mp h
-        refine ⟨bool_once_iff_ne.mp he, s, rfl, ?_, ?_⟩
-        · unfold subExists; rw [he]; exact hp.2
-        · unfold activeSubExists; rw [he]; exact not_true_iff.mp hp.1
-      · rintro ⟨_, s', hs, h, ha⟩
-        cases Option.some.inj hs
-        unfold subExists at h
-        unfold activeSubExists at ha
-        rw [he] at h ha
-        exact and_true_iff.mpr ⟨not_true_iff.mpr ha, h⟩
+    rw [if_neg Bool.false_ne_true, nestedExistsAtOrAnywhere_eq_any, nestedExistsAtOrAnywhere_eq_any]
+    have hsub : xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+        s.subs.any (fun u => u.path == r.targetSub)) =
+        xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+          subExists s r.targetSub) := by
+      apply list_any_ext
+      intro s
+      unfold subExists
+      rw [he]
+      rfl
+    have hact : xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+        s.subs.any (fun u => u.path == r.targetSub && u.status.isLive)) =
+        xs.any (fun s => sectionMatches r.targetCtx r.targetLabel s && s.status.isLive &&
+          activeSubExists s r.targetSub) := by
+      apply list_any_ext
+      intro s
+      unfold activeSubExists
+      rw [he]
+      rfl
+    rw [hsub, hact]
+    constructor
+    · intro h
+      have hp := and_true_iff.mp h
+      exact ⟨bool_once_iff_ne.mp he, hp.2, not_true_iff.mp hp.1⟩
+    · rintro ⟨_, h, ha⟩
+      exact and_true_iff.mpr ⟨not_true_iff.mpr ha, h⟩
 
-/-- An entry in the fault list comes from a reference to an absent label,
-and every such reference contributes its site and label to the list. -/
+/-- An entry in the fault list comes from a reference to an absent label in its
+target context, and every such reference contributes its site and label; witness
+positions cannot alter the verdict. -/
 theorem internalMissingSectionFaults_sound (i : Instr) (fault : String × String) :
     fault ∈ internalMissingSectionFaults i ↔ ∃ r, r ∈ i.internalRefs ∧
-      (r.site, r.targetLabel) = fault ∧ sectionExists i r.targetLabel = false := by
+      (r.site, r.targetLabel) = fault ∧ sectionExistsIn i.sections r.targetCtx r.targetLabel = false := by
   refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
-  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSection_spec i r).mp hc⟩
-  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSection_spec i r).mpr hc⟩
+  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSection_spec i.sections r).mp hc⟩
+  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSection_spec i.sections r).mpr hc⟩
 
 theorem internalOmittedSectionFaults_sound (i : Instr) (fault : String × String) :
     fault ∈ internalOmittedSectionFaults i ↔ ∃ r, r ∈ i.internalRefs ∧
-      (r.site, r.targetLabel) = fault ∧ sectionExists i r.targetLabel = true ∧
-      activeSectionExists i r.targetLabel = false := by
+      (r.site, r.targetLabel) = fault ∧ sectionExistsIn i.sections r.targetCtx r.targetLabel = true ∧
+      activeSectionExistsIn i.sections r.targetCtx r.targetLabel = false := by
   refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
-  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSection_spec i r).mp hc⟩
-  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSection_spec i r).mpr hc⟩
+  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSection_spec i.sections r).mp hc⟩
+  · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSection_spec i.sections r).mpr hc⟩
 
 theorem internalMissingSubFaults_sound (i : Instr) (fault : String × String × String) :
     fault ∈ internalMissingSubFaults i ↔ ∃ r, r ∈ i.internalRefs ∧
       (r.site, r.targetLabel, r.targetSub) = fault ∧ r.targetSub ≠ "" ∧
-      ∃ s, resolveActiveSection i.sections r = some s ∧ subExists s r.targetSub = false := by
+      activeSectionExistsIn i.sections r.targetCtx r.targetLabel = true ∧
+      subExistsIn i.sections r.targetCtx r.targetLabel r.targetSub = false := by
   refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
   · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSub_spec i.sections r).mp hc⟩
   · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (missingSub_spec i.sections r).mpr hc⟩
@@ -472,27 +498,83 @@ theorem internalMissingSubFaults_sound (i : Instr) (fault : String × String × 
 theorem internalOmittedSubFaults_sound (i : Instr) (fault : String × String × String) :
     fault ∈ internalOmittedSubFaults i ↔ ∃ r, r ∈ i.internalRefs ∧
       (r.site, r.targetLabel, r.targetSub) = fault ∧ r.targetSub ≠ "" ∧
-      ∃ s, resolveActiveSection i.sections r = some s ∧ subExists s r.targetSub = true ∧
-      activeSubExists s r.targetSub = false := by
+      subExistsIn i.sections r.targetCtx r.targetLabel r.targetSub = true ∧
+      activeSubExistsIn i.sections r.targetCtx r.targetLabel r.targetSub = false := by
   refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
   · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSub_spec i.sections r).mp hc⟩
   · rintro ⟨r, hm, he, hc⟩; exact ⟨r, hm, he, (omittedSub_spec i.sections r).mpr hc⟩
 
+theorem crossMissingSectionFaults_sound (target : TargetDoc) (refs : List CrossRef)
+    (fault : String × String × String) :
+    fault ∈ crossMissingSectionFaults target refs ↔ ∃ r, r ∈ refs ∧
+      r.targetCode = target.code ∧ (r.sourceCode, r.site, r.targetLabel) = fault ∧
+      sectionExistsIn target.sections r.targetCtx r.targetLabel = false := by
+  refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
+  · rintro ⟨r, hm, he, hc⟩
+    have hp := and_true_iff.mp hc
+    exact ⟨r, hm, beq_iff_eq.mp hp.1, he, (missingSection_spec target.sections r.asInternal).mp hp.2⟩
+  · rintro ⟨r, hm, hcode, he, hc⟩
+    exact ⟨r, hm, he, and_true_iff.mpr ⟨beq_iff_eq.mpr hcode,
+      (missingSection_spec target.sections r.asInternal).mpr hc⟩⟩
+
+theorem crossOmittedSectionFaults_sound (target : TargetDoc) (refs : List CrossRef)
+    (fault : String × String × String) :
+    fault ∈ crossOmittedSectionFaults target refs ↔ ∃ r, r ∈ refs ∧
+      r.targetCode = target.code ∧ (r.sourceCode, r.site, r.targetLabel) = fault ∧
+      sectionExistsIn target.sections r.targetCtx r.targetLabel = true ∧
+      activeSectionExistsIn target.sections r.targetCtx r.targetLabel = false := by
+  refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
+  · rintro ⟨r, hm, he, hc⟩
+    have hp := and_true_iff.mp hc
+    exact ⟨r, hm, beq_iff_eq.mp hp.1, he, (omittedSection_spec target.sections r.asInternal).mp hp.2⟩
+  · rintro ⟨r, hm, hcode, he, hc⟩
+    exact ⟨r, hm, he, and_true_iff.mpr ⟨beq_iff_eq.mpr hcode,
+      (omittedSection_spec target.sections r.asInternal).mpr hc⟩⟩
+
+theorem crossMissingSubFaults_sound (target : TargetDoc) (refs : List CrossRef)
+    (fault : String × String × String × String) :
+    fault ∈ crossMissingSubFaults target refs ↔ ∃ r, r ∈ refs ∧
+      r.targetCode = target.code ∧ (r.sourceCode, r.site, r.targetLabel, r.targetSub) = fault ∧
+      r.targetSub ≠ "" ∧
+      activeSectionExistsIn target.sections r.targetCtx r.targetLabel = true ∧
+      subExistsIn target.sections r.targetCtx r.targetLabel r.targetSub = false := by
+  refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
+  · rintro ⟨r, hm, he, hc⟩
+    have hp := and_true_iff.mp hc
+    exact ⟨r, hm, beq_iff_eq.mp hp.1, he, (missingSub_spec target.sections r.asInternal).mp hp.2⟩
+  · rintro ⟨r, hm, hcode, he, hc⟩
+    exact ⟨r, hm, he, and_true_iff.mpr ⟨beq_iff_eq.mpr hcode,
+      (missingSub_spec target.sections r.asInternal).mpr hc⟩⟩
+
+theorem crossOmittedSubFaults_sound (target : TargetDoc) (refs : List CrossRef)
+    (fault : String × String × String × String) :
+    fault ∈ crossOmittedSubFaults target refs ↔ ∃ r, r ∈ refs ∧
+      r.targetCode = target.code ∧ (r.sourceCode, r.site, r.targetLabel, r.targetSub) = fault ∧
+      r.targetSub ≠ "" ∧
+      subExistsIn target.sections r.targetCtx r.targetLabel r.targetSub = true ∧
+      activeSubExistsIn target.sections r.targetCtx r.targetLabel r.targetSub = false := by
+  refine (mem_faults_iff ..).trans ⟨?_, ?_⟩
+  · rintro ⟨r, hm, he, hc⟩
+    have hp := and_true_iff.mp hc
+    exact ⟨r, hm, beq_iff_eq.mp hp.1, he, (omittedSub_spec target.sections r.asInternal).mp hp.2⟩
+  · rintro ⟨r, hm, hcode, he, hc⟩
+    exact ⟨r, hm, he, and_true_iff.mpr ⟨beq_iff_eq.mpr hcode,
+      (omittedSub_spec target.sections r.asInternal).mpr hc⟩⟩
+
 private theorem externalResolves_spec (index : List String) (indexTree : StrTree)
-    (hs : indexTree.isBST = true) (he : indexTree.toList = index) (pos : Nat) (lab : String) :
+    (hs : indexTree.isBST = true) (he : ∀ k, k ∈ indexTree.toList ↔ k ∈ index) (pos : Nat) (lab : String) :
     externalResolves index indexTree index.length pos lab = true ↔ lab ∈ index := by
-  have htree : indexTree.contains lab = true ↔ lab ∈ index := by
-    rw [← he]
-    exact indexTree.contains_iff_mem_toList hs lab
+  have htree : indexTree.contains lab = true ↔ lab ∈ index :=
+    (indexTree.contains_iff_mem_toList hs lab).trans (he lab)
   unfold externalResolves
   cases hw : (decide (pos < index.length) && lookupAt index pos == some lab)
   · exact htree
   · exact ⟨fun _ => lookupAt_mem (beq_iff_eq.mp (and_true_iff.mp hw).2), fun _ => rfl⟩
 
-/-- With a certified index tree, the witness position cannot hide or
-manufacture an external-reference fault. -/
+/-- With a certified index tree whose key set equals `index`, the witness
+position cannot hide or manufacture an external-reference fault. -/
 theorem externalFaults_sound (index : List String) (indexTree : StrTree)
-    (hs : indexTree.isBST = true) (he : indexTree.toList = index)
+    (hs : indexTree.isBST = true) (he : ∀ k, k ∈ indexTree.toList ↔ k ∈ index)
     (i : Instr) (fault : String × String) :
     fault ∈ externalFaults index indexTree i ↔ ∃ r, r ∈ i.externalRefs ∧
       (r.1, r.2.1) = fault ∧ r.2.1 ∉ index := by
