@@ -1,0 +1,3179 @@
+{
+  "PK-REF-0001": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.66: operative body text of body:43 reads \"...section 27...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.30: \"27. Licensing of banking companies\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0002": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.21: operative body text of body:14 reads \"...section 30...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.27: \"30. Annual plan of schemes\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0003": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.384: operative body text of body:171 reads \"...section 120...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.261: \"120. Assessments\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0004": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.7: operative body text of body:9 reads \"...section 15...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.10: \"15. Information to participating interested parties\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0005": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.13: operative body text of body:31 reads \"...section 30...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.13: \"30. Power to make regulations\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0006": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.85: operative body text of body:21 reads \"...section 149...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.333: \"149. Salary\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0007": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.234: operative body text of body:194A reads \"...section 181...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.217: \"181. Option to pay fine in lieu of confiscated goods\". Site text is the proviso to s.194A(1) (appeals to Appellate Tribunal) in the Customs Act body.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0008": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.15: operative body text of body:20 reads \"...section 18...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.13: \"18. Advertisement of application\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0009": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: operative body text of body:6 reads \"...section 4...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.4: \"4. Composition of the Council\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0010": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.11: operative body text of body:12 reads \"...section 11...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.10: \"11. Committees\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0011": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.19: operative body text of body:47 reads \"...section 45...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.18: \"45. Penalty for contumacy\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0012": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.30: operative body text of body:60 reads \"...section 57...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.29: \"57. Statement of case by Chief Revenue Authority to High Court\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0013": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.4: operative body text of body:13 reads \"...section 11...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.4: \"11. Liability to serve and perform military service\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0014": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.30: operative body text of body:72 reads \"...sections 51, 53, 54, clauses (a) and (b)...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.26: \"53. Penalty for opening, detaining or delaying postal articles\". raw list \"sections 51, 53, 54, clauses (a) and (b), 55 ... of this Act\" in s.72.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0015": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.189: operative body text of body:481 reads \"...section 415...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.165: \"415. Duty of master to assist in case of collision\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0016": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.47: operative body text of body:91 reads \"...sections 87, 88 and 89...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.46: \"87. Act not intended and not known to be likely to cause death or grievous hurt, done by consent\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0017": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.4: operative body text of body:2 reads \"...section 6...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.11: \"6. Board\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0018": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": true,
+    "note": "PDF p.6: operative body text of body:2 reads \"...section 51...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.23: \"51. Powers in relation to assistance by the Commission\". Note: s.2(5) defines commercial bench \"as constituted pursuant to section 51\" though benches are constituted under s.49; drafting slip in statute, but raw literally and genuinely cites s.51 of this Act, which exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0019": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.23: operative body text of body:50 reads \"...section 33...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.18: \"33. Allocation by the Commission\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0020": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.320: operative body text of body:146C reads \"...sections 138, 138A, 138B, 139, 140, 141, 142, 143, 144, 145, 146, 146A, and 146B...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.318: \"146. Recovery of tax from persons assessed in Azad Jammu and Kashmir\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0021": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.20: operative body text of body:35 reads \"...sections 21, 22, 25, 26 or 29...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.16: \"22. Recognition of hospitals or institutions for house job ...\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0022": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.11: operative body text of body:10 reads \"...section 9...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.10: \"9. Power to make rules for protecting public health\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0023": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.74: operative body text of body:138 reads \"...section 137...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.74: \"137. Submission of statement of assets and liabilities\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0024": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.8: operative body text of body:17 reads \"...section 29...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.11: \"29. Power to make rules\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0025": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.7: operative body text of body:10 reads \"...section 9...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.7: \"9. Furnishing of information by social media and online platforms ...\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0026": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.30: operative body text of body:29 reads \"...section 33...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.33: \"33. Power of the Appellate Tribunal to call for and examine record\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0027": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.25: operative body text of body:65 reads \"...section 64...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.25: \"64. Power to arrest without warrant\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0028": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.40: operative body text of body:83 reads \"...section 71...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.35: \"71. Civil offences\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0029": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.147: operative body text of body:368 reads \"...section 358...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.142: \"358. Ships exempt from provisions relating to load lines\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0030": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.3: operative body text of body:9 reads \"...section 8...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.3: \"8. Powers of veterinary practitioner\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0031": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": true,
+    "note": "PDF p.6: operative body text of body:3 reads \"...section 7...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.10: \"7. Principal officers\". Note: s.3(2)(b) says \"Authorities of the HSA established under section 7\" though Authorities are in s.17 (s.7 = Principal officers); drafting slip in statute, but the citation genuinely targets s.7 of this Act, which exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0032": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.26: operative body text of body:63A reads \"...sections 57 and 59...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.24: \"57. Such instruments to be written by, or under the superintendence of, a Village-registrar\". Text reads \"sections 57 and 59 of this Act\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0033": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.25: operative body text of body:61 reads \"...section 58...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.24: \"58. Review on account of new facts\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0034": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: operative body text of body:2 reads \"...section 68...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.36: \"68. Airport Orders\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0035": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.576: operative body text of sch1:partIV/divisionV/a reads \"...section 114B...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.249: \"114B. Powers to enforce filing of returns\". Site is First Schedule Part IV Division V rate-table proviso (\"income tax general order issued under section 114B\").",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0036": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.62: operative body text of body:160 reads \"...section 155...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.61: \"155. Suspension of sentence of imprisonment, detention or whipping\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0037": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.3: operative body text of body:4 reads \"...section 3...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.2: \"3. Control of production, distribution, etc., of electrical energy\". Text reads \"section 3 of this Act\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0038": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.14: operative body text of body:13 reads \"...section 3...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.6: \"3. Offence\". Site is s.13(6) on PDF p.14 (\"[under section 3, or under section 3 read with section 9 ...]\").",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0039": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.726: operative body text of sch2:partIV/96 reads \"...sections 151, 153, 155 and 236C...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.346: \"153. Payments for goods, services and contracts\". Site is Second Schedule Part IV clause (96).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0040": {
+    "stratum": "internal_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.317: operative body text of sch3:9 reads \"...section 73...\" (context matches raw PDF); same-statute reference. Target active body heading on PDF p.36: \"73. Proceeds of execution sale to be rateably distributed among decree-holders\". Site is Third Schedule para 9(b) (\"as the Court may under section 73 direct\"); target is the CPC body section, not Order XXI r.73 (p.121).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0041": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.41, First Schedule art. 159 refers to “section 128 (2)(f) [or under Order XXXVII] of the Code of Civil Procedure, 1908,” not the Limitation Act; p.34 has a different Schedule art. 128.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0042": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.35, §43A lists “21A” in its complaint clause; the body goes straight from §21 to §22 on p.22, with no §21A or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0043": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.35, §43A prints “2lF” after “21E” in the series; the normalization to 21F is plausible, not literal. PDF p.22 goes straight from §21 to §22 with no §21F or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0044": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.35, §43A lists “21E” in its complaint clause; the body goes straight from §21 to §22 on p.22, with no §21E or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0045": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref_misparsed",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 (s.2(1A)(c)): \"fails to file an Income Tax return under section 114 or statement under section 115, of the Income Tax Ordinance, 2001(XLIX of 2001)\" - cites ITO 2001 s.114, not a section of the Sales Tax Act; not an internal fault.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0046": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.10, §13A(1)(a) cites “sub-section (2) of section 13”; pp.9–10 go from §12 to §13A, and p.10 notes §13A was substituted for §13. No freestanding §13 or numbered omission entry remains.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0047": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "target_omitted",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.277, Third Schedule, Part III item (8) lists “Power to commit for trial, section 206”; body p.105 explicitly omits Chapter XVIII between §§205 and 221, covering §206.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0048": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.15, §17(n) refers to “section 27 and 28”; pp.22–23 physically print §§26, “47. Statutes,” and 28 in sequence (also 47 in contents p.2). No provision is printed as §27; 47 is likely a source misnumbering of the intended provision.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0049": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.10, §20(1) cites “this section and section 24”; p.11 ends the Act at §23 “Power to interpret,” with no §24 or omission entry.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0050": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "target_omitted",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.12, §106(2) cites “the report required by section 89”; p.3 expressly says Chapters I–VI were repealed in the province of West Pakistan and starts Chapter VII at §90, so §89 falls in that repealed block.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0051": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.35, §43A lists “21D” in its complaint clause; the body goes straight from §21 to §22 on p.22, with no §21D or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0052": {
+    "stratum": "internal_fault",
+    "verdict": "FP",
+    "fp_class": "target_active",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.2, §1(3)(b) commences “section 5” separately; the visible Gazette title on p.7 is “5. Amendments of the Income Tax Ordinance, 1979,” though the searchable OCR mangles it.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0053": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.35, §43A lists “21B” in its complaint clause; the body goes straight from §21 to §22 on p.22, with no §21B or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0054": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.35, §43A lists “21C” in its complaint clause; the body goes straight from §21 to §22 on p.22, with no §21C or omission marker.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0055": {
+    "stratum": "internal_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.17, §12(6) reads “Without prejudice to the provisions of section 42”; on p.35 the last body section is §40 and the First Schedule follows, with no §42 or omission entry.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0056": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.377, live §168(3)(cb) says “sub-section (2) of section 152A”; the note to the blank at p.345 records omission of the entire §152A by the Finance Act, 2021.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0057": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.5, §2(cc) defines the list by the one prepared “under section 27 as that list existed immediately before” the 1978 amendment; p.13 has only stars at §27.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0058": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.239, operative §113C(8)(xii) refers to income “subject to tax credit under section 65D”; p.150 says §65D was omitted by the Finance Act, 2021.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0059": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.156, §228(6) applies “sections 223, 233, 234, 235 and 236” to holding companies; p.158 gives §234 as stars only, with its omission noted.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0060": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.6 s.15: \"Any offence punishable under sub-section (2) of section 8 may ... be compounded\"; PDF p.4: \"8. 1[Repealed]\" (also p.1 contents \"8. [Repealed]\"). Operative stale citation to repealed section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0061": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.20 s.17(4D): \"any balances held by the Bank under omitted sections 17A, 17B, 17C, 17D and 17E shall stand transferred to the paid-up capital\"; PDF p.22: \"17C. 3[* * * * * * *]\" (contents p.2/3 \"[Omitted]\"). Operative transitional/saving clause citing omitted section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0062": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.13, §2(18) defines rules as those “made under section 122 or section 125”; p.50 explicitly shows body §125 “[Omitted].”",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0063": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.48, savings §84(3)(b) refers to owners “under any Act repealed by section 83”; p.47 gives “83. [Omitted].”",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0064": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.86, operative §70(4) says “sanctioned by the [Federal Government] under section 47”; p.72 gives §47 as stars only and p.5 identifies it as omitted.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0065": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4, §12(1) authorizes injunctions against persons named in “section 3, 4, 5, and 6 of this Act”; p.2 gives “3. [Omitted.]”",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0066": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18, §15’s further proviso specifies “sections 14D, 14E and 14F” for the chair’s appointment; p.17 shows §14D as stars only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0067": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.462, the Explanation to §214E says audits “under the omitted section 214D shall stand abated”; p.461 records the omission in the body gap and note.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0068": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.20 s.17(4D): \"any balances held by the Bank under omitted sections 17A, 17B, 17C, 17D and 17E shall stand transferred to the paid-up capital\"; PDF p.22: \"17D. 3[* * * * * * *]\" (contents p.2/3 \"[Omitted]\"). Operative transitional/saving clause citing omitted section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0069": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2, §2(1) says “This section and section 3 extend to” the whole of Pakistan; the same p.2 records §3 as repealed by the Repealing Act, 1938.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0070": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.40, §143(1) prescribes publication for rules made “under section 47, sub-section (4)”; p.16 marks §§47–52 omitted outright.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0071": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.6, §17(2)(a) refers to “policies of insurance referred to in sub-section (2) of section 6”; p.4 marks all of §6 “[Repealed].”",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0072": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.40 s.55: \"the requirements of section 65 as to countersignature of permits shall not be applicable\"; PDF p.44: \"2[65. * * * * * * *]\" (contents p.4 \"65. Omitted\"). Operative stale citation.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0073": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.147, §65(1)(a) cites the formula in “sub-section (2) of section 64”; p.144 marks §64 omitted by the Finance Act, 2015.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0074": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.40, §143(1) prescribes publication of a “rule under section 22, section 34 or section 84”; p.15 marks §§26–40 repealed, including §34.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0075": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.30, §29 says a person arrested must be dealt with under “the procedure specified under section 16”; p.24 shows §16 as stars only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0076": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.462: s.214E(2) prescribes procedure for persons 'automatically selected for audit under omitted section 214D'; s.214D is omitted on p.461.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0077": {
+    "stratum": "omitted_ref",
+    "verdict": "FP",
+    "fp_class": "nonoperative_site",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.276 cites “(Sections 58, 59)” only in the caption of Appendix D Form No. 15; there is no operative item 19 at the claimed site (the nearby ‘19’ is a date blank). Body §59 is omitted on p.31.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0078": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18, §15’s further proviso specifies “sections 14D, 14E and 14F” for the chair’s appointment; p.17 shows §14E as stars only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0079": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.2(3): \"'Council' means the Minimum Wages Council constituted under section 8\"; PDF p.6: \"8. 2[Omitted.]\". Operative definition citing omitted section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0080": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.20 s.17(4D): \"any balances held by the Bank under omitted sections 17A, 17B, 17C, 17D and 17E shall stand transferred to the paid-up capital\"; PDF p.22: \"17B. 3[* * * * * * *]\" (contents p.2/3 \"[Omitted]\"). Operative transitional/saving clause citing omitted section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0081": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.14, §20 concerns any sum the Court directs “under section 19 to be paid”; immediately above, §19 is expressly repealed by Act VI of 1895.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0082": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.40, §143(1) cites a “rule under section 22” among rules requiring publication; p.15 says “16-25. [Omitted].”",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0083": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.379 s.169(1)(b): \"is a final tax under 3[sub- section (1E) of section 152, 152A]\"; PDF p.9 contents \"152A. Omitted by the Finance Act, 2021\" and p.345 fn \"Section 152A omitted by the Finance Act, 2021\". Operative stale citation.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0084": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.461, §214E(1) opens “Notwithstanding the omission of section 214D” and closes certain audits; the same page confirms the former §214D is footnote-only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0085": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.148, §65(1)(b) refers to the formula in “sub-section (2) of section 64”; p.144 marks the whole of §64 omitted by the Finance Act, 2015.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0086": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.148, §65(6) says “tax credit under section 65B, 65D or 65E”; the body gap at p.150 is annotated “Section 65D omitted by the Finance Act, 2021” (also p.4).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0087": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.53, §134 says “The provisions of sections 55, 57 and 59 shall apply”; p.31 marks body §59 (“Release on ground of illness”) omitted.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0088": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.41, §148(2) lists “sections 5, 21, 83” among the railway-employee references; p.10 marks §§4–6 omitted, including §5.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0089": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.15, §33(3) provides privileges for “A practitioner registered under section 25”; on p.13 §25 is stars only, with the 1978 omission noted.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0090": {
+    "stratum": "omitted_ref",
+    "verdict": "FP",
+    "fp_class": "textual_amendment",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.86, §70(6)(a)(i) quotes the phrase “under section 47 and” to say it should be read as “If,” not to invoke §47 in that limb. Body §47 is stars only on p.72.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0091": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.461, §214E(1)(i) says “selected for audit under sub-section (1) of the omitted section 214D”; the same page records the omission and prints the former section only in a footnote.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0092": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF pp.40–41, §57 says “the requirements of section 65 as to countersignature” do not apply; p.44 shows §65 as stars only with an omission note.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0093": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.20, §18’s further proviso cites “sections 10D, 10E and 10F” for the appointment and tenure of the chair; p.18 gives §10E as stars only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0094": {
+    "stratum": "omitted_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.20 s.17(4D): \"any balances held by the Bank under omitted sections 17A, 17B, 17C, 17D and 17E shall stand transferred to the paid-up capital\"; PDF p.22: \"17E. 3[* * * * * * *]\" (contents p.2/3 \"[Omitted]\"). Operative transitional/saving clause citing omitted section.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0095": {
+    "stratum": "omitted_ref",
+    "verdict": "FP",
+    "fp_class": "quoted_amendment_payload",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.86 s.70(b)(i): \"the words, figure and comma 'Where a scheme ... sanctioned by the [Federal Government] under Section 47,' were omitted\" - quoted textual-modification payload. s.47 is omitted (PDF p.72 \"47. [* * *]\"). Note: s.70(3)/(4) on PDF p.85-86 also operatively cite \"under section 47\", but this row (capital-S \"Section 47\") is the quoted payload.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0096": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.40: s.61(1) \"Subject to sub-section (2), the Returning Officer shall not accept...\"; s.61(2) \"Not more than one deposit under sub-section (1)...\" active on p.40.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0097": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.32: s.55 second proviso \"rules with reference to clauses (a), (b) and (c) shall be made by the Federal Government\"; s.55(a) \"the manner in which the election of members of a Bar Council...\" active on p.30.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0098": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.71: s.43F(3) \"apply to an application made under sub-section (2)\"; s.43F(2) \"Where the person in respect of which a declaration has been made...\" active on p.71.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0099": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.10: s.20(4) \"the samples being selected in manner prescribed under sub-section (1), or in sub-section (2)\"; s.20(1) \"The [Federal Government] may make rules...\" on p.9 (body; p.2 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0100": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.46: s.52(4)/(5) \"approval under sub-section (3)\"; s.52(3) \"The Commission shall, by notice in writing served on the central depository...\" active on p.46.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0101": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.35: s.61(2) \"Where any such arrangement as has been referred to in sub-section (1)\"; s.61(1) \"The Pakistan Bar Council may from time to time arrange for the insurance...\" on p.35.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0102": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: s.6(5A) \"completes the term or tenure as provided in sub-section (5)\" and Explanation \"Sub-section (5), as amended\"; s.6(5) \"[(5) The Chairperson shall hold office for a period of two years...\" active on p.5.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0103": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.44: s.40(b) \"a Board constituted under [sub-section (3) of section 13A]\"; s.13A(3) \"The Board for a Class III Cantonment shall consist of...\" active on p.29-30 (footnote 3 on p.29 about omitted sub-sections relates to s.13, not s.13A).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0104": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.70: s.176C(2) \"functions conferred upon him under sub-section (1)\"; s.176C \"[(1) The Federal Government may, on the recommendation of the Chief of the Army staff...\" active on p.70.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0105": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.20: s.33(4) \"any direction of the State Bank under sub-section (3)\"; s.33(3) \"Where the State Bank considers it expedient so to do...\" active on p.20.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0106": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.104: s.175(2) \"Without prejudice to the generality of sub-section (1)\"; s.175(1) \"The Federal Government may, by notification ... make rules\" on p.104.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0107": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.5: s.11(c) \"contravenes the provisions of sub-section (1) or sub-section (4) of section 7\"; s.7(4) \"A travel agency from whose business guarantee fund payment...\" active on p.5.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0108": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.17: s.18(2) \"A copy of the report specified in sub-section (1)\"; s.18(1) \"As soon as possible after the end of every financial year...\" on p.17.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0109": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: s.9(2) \"increased ... under sub-section (1)\"; s.9 \"(1) Where the rent of any building...\" on p.6.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0110": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.55: proviso to s.70 \"interest as is described in clauses (a) to (f) of sub-section (2) of section 15\"; s.15(2) \"Proviso. But a person shall not be so disqualified...\" with clause (b) \"any licence by the Board...\" active on p.12.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0111": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.15: s.34(3) \"A warranty, as defined in sub-section (1)\"; s.34(1) \"A warranty, in the following sections relating to warranties, means a promissory warranty...\" on p.15.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0112": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.39-40: s.39(3)/(4) \"pursuant to sub-section (2)\"; s.39(2) \"A clearing house which has prepared a report...\" active on p.39.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0113": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.3: s.6(2) \"contravenes the provisions of sub-section (1)\"; s.6(1) \"All cinema-houses, theatres ... shall remain closed during the month of Ramazan...\" on p.3.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0114": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.257: s.417(2) \"when making any payment referred to in sub-section (1)\"; s.417 \"(1) Without prejudice to the provision of section 244...\" on p.257 (p.23-24 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0115": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.24: s.30(1) first proviso \"an order such as is referred to in clause (b)\"; s.30(1)(b) \"an order refusing to allow redemption of a half monthly payment\" active on p.23 (footnote 3 \"Cl. (b) omitted\" on p.23 belongs to an earlier section, not s.30(1)(b)).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0116": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.55: s.137(4) \"sentence substituted under sub-section (2) or sub-section (3)\"; s.137(2) \"Where a finding is quashed under sub-section (1)...\" active on p.55.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0117": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.48: s.111(3) \"offences specified in clauses (a) and (b) of section 40\"; s.40(a) \"dishonestly misappropriates or commits theft of...\" active on p.28.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0118": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.14: s.19(6) \"Every requisition made under sub-section (1)\"; s.19 \"(1) If, in any respect when is not provided against...\" on p.13 (p.2 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0119": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.30: s.54(1A) \"on receipt of a complaint from the Court under sub-section (1)\"; s.54 \"(1) The Supreme Court or a High Court may...\" on p.29 (p.4 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0120": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.464: s.216(3)(ba) \"to assist any authority mentioned in clauses (b) to (g) of sub-section (1) of section 207\"; s.207(1)(b) \"Chief Commissioner Inland Revenue\" active in current s.207(1) list on p.451 (p.450 footnote shows superseded version).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0121": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.28: s.40(b) \"stolen property of the nature specified in clause (a)\"; s.40(a) \"dishonestly misappropriates or commits theft...\" active on p.28.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0122": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.63: s.115(2)/(3) \"register maintained under sub-section (1)\"; s.115 \"(1) There shall be included in every agreement with the crew...\" on p.62 (p.6 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0123": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.5: s.10(2) \"within [fifteen] days of the publication of the report under subsection (1)\"; s.10(1) \"For the purpose of delimiting constituencies...\" on p.5.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0124": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.78: s.132 rule-making list (xlvi) \"under sub-section (1) of section 123\"; s.123 \"(1) If the Registrar is satisfied, on application...\" active on p.73.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0125": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.5: s.5(1)(a) \"against any person referred to in clauses (a) of sub-section (1)of section 4\"; s.4(1)(a) \"that any person in the zone is harbouring criminals...\" active on p.4.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0126": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: s.8(2) \"The executive committee under sub-section (1)\"; s.8(1) \"The Government may constitute an Executive Committee...\" on p.6.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0127": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.19: s.44(1) \"order passed by the Adjudicating Authority under sub-section (3) of section 24\"; s.24(3) \"The Adjudicating Authority shall, after— (a) considering the reply...\" active on p.13.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0128": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.6: s.7(4)(b) \"in a case referred to in clause (b)\" (self-reference within sub-section (4)); s.7(4)(b) \"in which a State claims an interest...\" active on p.6.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0129": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.4: s.4(2) \"Members under clauses (a) to (d) of sub-section (1)\"; s.4(1)(d) \"one member who is a professional of known integrity...\" active on p.4.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0130": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.53: s.36(2) \"any such law as is referred to in sub-section (1)\"; s.36(1) \"Nothing contained in this Act shall affect the jurisdiction...\" on p.53.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0131": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.211: s.315(3) \"The panel for the purpose of sub-section (1)\" (and (9)); s.315(1) \"For the purpose of the winding up of companies by the Court, the Commission shall maintain a panel...\" on p.211.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0132": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.14: s.32A \"compensation is determined under section 29 and sub-sections (3) and (4) of section 30\"; s.30(4) \"[(4) Where compensation is provided through land sharing...\" active on p.13.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0133": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.432: s.191(1)(a) \"comply with a notice under sub-section (3)[and sub-section (4)] of section 114\"; s.114(4) \"Subject to sub-section (5), the Commissioner may, by notice...\" active on p.245.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0134": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.35: s.79(5) \"acting under sub-sections (2) and (3)\"; s.79(3) \"Any person who drives or operates a vehicle in contravention...\" active on p.35.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0135": {
+    "stratum": "sub_ok",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.4: s.4 (Definitions) item (9) \"enrolled ... in either of the Forces referred to in clauses (a) and (b) of section 3\"; s.3(b) \"the Janbaz Force\" active on p.3 (only (c),(d) omitted).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0136": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_l_vs_1",
+    "borderline": false,
+    "note": "PDF p.23: s.26(2) proviso \"clauses (a) and (1) of subsection (1)\". In s.26(1) (p.22-23) the clause between (k) and (m) is itself printed \"(1)\" (= clause (l)); the cited clause exists (parser stores it as 1/l), so the subdivision is not missing.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0137": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "borderline": false,
+    "note": "PDF p.98: s.93A (undivided section) ends \"within the purview of clauses (ee) and (gg) or section 5\" - a typo for \"of section 5\". s.5(ee) \"debtor\" and s.5(gg) \"loans, advances, and credit\" both exist on p.11; the reference was attached to s.93A itself.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0138": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.17: s.37(2) \"Whoever contraventions the provisions of sub-section (3) of section 19\". s.19 on p.10 is a single undivided paragraph (\"Employees to be deemed to be public servants\"), with no sub-sections and no omission marker, so 19(3) does not exist.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0139": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "misparsed_path",
+    "borderline": false,
+    "note": "PDF p.23: s.24(4) ends \"...described in clauses (c) and (d) of sub-section (3),\" and the next line starts \"(5) The tenure of the Nominator Committees\". The \"(5)\" is the next sub-section number, not part of the citation. The real target, 24(3)(c)/(d), exists on p.22-23.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0140": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.49: s.57(4) \"Except where responding to a request under clause (h) of sub-section (1)\". On p.48, s.57(1) has (i)-(iv) and then \"if the central depository — (a)...(h) requests the Commission to do so.\" So 57(1)(h) exists; the parser nested it under (iv).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0141": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": true,
+    "note": "PDF p.4: s.6(v) \"lists of documents referred to in clause (4)\" (native text layer and rendered glyphs both show \"(4)\"). s.6 has only clauses (i)-(vi); no clause (4), active or omitted. Borderline: this is a source drafting slip, and clause (iv) is probably meant.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0142": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.238: s.195(2) cites 'examined under sub-section (1)'; p.237 prints active s.195(1) glued into heading 'certain orders,-(1) The Board or the Chief Collector.'",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0143": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.12: s.12(c) \"under clause (a) of sub-section (1) of section 6\". s.6 on p.9: \"documents.(1) If any person ... (a) uses or wears, without lawful authority, any naval, military ... uniform\", so 6(1)(a) exists and is active (p.1 is ToC).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0144": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "borderline": false,
+    "note": "PDF p.10: s.6D(2) \"notification issued under sub-section (1) of section 6A\". s.6A (p.8-9) opens with an unnumbered first paragraph \"If the Federal Government is of opinion ... (a)...(b)...\" and continues with \"(2)\" and \"(3)\", which refer back to \"sub-section (1)\". The implicit sub-section (1) exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0145": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.6: s.5(4) \"members appointed under clause (d) to (g) of sub-section (1)\". In the s.5(1) table on p.6 the rows are lettered \"a.\" to \"g.\" (\"e. The head of a public or private medical institution...\"). Clause (e) exists in table form.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0146": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.32: First Schedule para 8(6) \"inducted in terms of sub-sections (8), (9) and (10) of section 3 of this Act\". s.3(8) \"Notwithstanding anything contained in any other law...\" (p.5) and s.3(9), (10) (p.6) exist and are active.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0147": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "borderline": false,
+    "note": "PDF p.7: s.6(2) reads \"the powers specified in clauses (a), (b) and (n) of sub-section (2).of section 4\". The citation targets s.4(2) (\"Powers and functions of authority ... (2) ... the Authority shall- (a)...\", p.5), not s.6. The raw was truncated before \"of section 4\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0148": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "borderline": false,
+    "note": "PDF p.20: s.25(2) \"members ... described against clauses (f) to (i) of sub-section (1)\". s.25 opens with an unnumbered first paragraph \"The body responsible for the governance of the Institute shall be ... Board of Governors\" listing (a)-(k), followed by \"(2)\". Clause (g) of the implicit sub-section (1) exists on p.20.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0149": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "relative_ref_path",
+    "borderline": false,
+    "note": "PDF p.12: s.6(b)(iii) \"The Parliamentary Committee under clause (ii)\" is a sibling reference within s.6(b). s.6(b)(ii) \"If there is no consensus on the name of the Chairman...\" exists on p.11; the parser looked for a top-level clause (ii).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0150": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.15 §19(2): “clauses (h) and (i) of subsection (1)”; the operative §19(1) list ends at “(h) two persons from industrial and business sectors” immediately before (2), without (i) or an omission marker.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0151": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": true,
+    "note": "PDF p.285: s.130(4) \"qualifications provided in clauses (a), (13) and (c) of sub-section (3)\" (native ArialMT text; the rendered glyphs also read \"(13)\"). s.130(3) on p.285 has clauses (a)-(e) only; no (13), active or omitted. Borderline: a source typo, probably for clause (b), which exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0152": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "borderline": false,
+    "note": "PDF p.4: s.7 reads \"unless she has given the notice referred to in sub-section (1) [or sub-section (2), as the case may be] of section 4\". The citation targets s.4 (\"Right to obtain leave of absence...\", p.3), not s.7 (an undivided section). The raw was truncated before \"of section 4\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0153": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "site_misattributed",
+    "borderline": false,
+    "note": "PDF p.5: \"(6) The members mentioned at S.No. 6 and 7 in sub-section (3) shall be nominated...\" is in s.3 (Authority). Table row \"5.\" of the s.3(3) membership table on p.4 was parsed as section 5. The s.3(3) table, with S.No. 6 and 7, exists on p.4.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0154": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_path",
+    "borderline": false,
+    "note": "PDF p.64 §42H(1) refers to the bridge bank “as defined in clause (da) of sub-section (1) of section 5”; pp.9–10 §5 is an unnumbered definition list, with active top-level “(da) ‘bridge bank’ means,” not (1)(da).",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0155": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "relative_ref_path",
+    "borderline": false,
+    "note": "PDF p.14: in s.8(c), the proviso after item (ii) says \"supplementary funds not exceeding two percent from within the limit specified in clause (iii) and]\", immediately followed by \"(iii) the funds not exceeding ten per cent...\". Clause (iii) exists as 8(c)(iii); the parser looked for a top-level clause (iii).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0156": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "site_misattributed",
+    "borderline": false,
+    "note": "PDF p.14: the \"Explanation.– Subject to sub-section (1), for the purpose of this section...\" closes s.3 (\"Duties specified in the First Schedule to be levied\", p.11), just before \"[3A***]\" and \"4. Filing of return\". \"4[(5) The liability to pay duty shall be—\" (s.3(5), p.13) was parsed as section 5. s.3(1) exists on p.11.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0157": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_label_corruption",
+    "borderline": true,
+    "note": "PDF p.219: s.185A(3) \"acquired in the manner referred to in clause (c) of sub-section (1)\". In s.185A(1) the third clause, after (a) and (b), is printed with the corrupted label \"I\" (the \"(c)\"→© auto-format artefact, visible in the rendered page): \"I upon his own knowledge acquired during any proceeding...\". Clause (c) exists substantively.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0158": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.5: s.6(4) \"members specified in clause (a) of sub-section (2)\". s.6(2) on p.5 is a single sentence (\"The Executive Director of the Commission shall be ex-officio Secretary...\") with no clauses, active or omitted. The clauses (a)-(c) are under 6(3), so the cited 6(2)(a) genuinely does not exist.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0159": {
+    "stratum": "sub_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": true,
+    "note": "PDF p.19: s.36(ii) \"where no direction is given under clause (1)\". s.36 has only clauses (i) and (ii); there is no clause (1), active or omitted. Borderline: (1) is probably a typo for (i), but it is not an l/1 glyph case.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0160": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref",
+    "borderline": false,
+    "note": "PDF p.4: s.3 lists \"provisions of the Sales Tax Act, 1990, [which] shall apply, mutatis mutandis ... (c) sub-sections (2), (3), (6) and (7) of section 13\". The citation is to s.13 of the Sales Tax Act 1990, not of this Ordinance.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0161": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.8 §6(4): “any order made under sub-section (1)”; p.7 starts §6 with “1) In the event of war or other emergency,” an active (1) with a missing opening parenthesis.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0162": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref",
+    "borderline": false,
+    "note": "PDF p.18: s.25(2) \"The qualifications mentioned in paragraphs (d) to (g) of clause (1) and the disqualification referred to in clause (2) of Article 62 of the Constitution\". The cited paragraphs are Article 62(1)(d)-(g) of the Constitution, not s.25(1) (which has only (a)-(c), p.17).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0163": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref",
+    "borderline": false,
+    "note": "PDF p.4: s.2(k) \"dealer\" has the meaning \"assigned thereto in sub-clause (viii) rule 2 of the Pakistan Oil Rules, 2016\". The citation is to the Pakistan Oil Rules, not s.2(k) of this Act.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0164": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.87: s.21 proviso \"...from the date clause (la) has been made effective\", followed by the body clause \"(la) any expenditure by a taxpayer being a company for a transaction ... under a single account head\" on p.87. s.21(la) exists and is active.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0165": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "borderline": false,
+    "note": "PDF p.20: s.25(2) \"clauses (f) to (i) of sub-section (1)\". s.25 opens with an unnumbered first paragraph listing (a)-(k), followed by \"(2)\". Clause (f) \"one person from amongst the alumni of the Institute\" of the implicit sub-section (1) exists on p.20.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0166": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_l_vs_1",
+    "borderline": false,
+    "note": "PDF p.24: s.27(2) proviso \"clauses (a) and (1) of sub-section (1)\". s.27(1) on p.24 lists (a)-(o), including \"(l) the constitution and procedure to be followed by representation committees\". \"(1)\" is the l/1 glyph variant of the existing clause (l).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0167": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "misparsed_path",
+    "borderline": false,
+    "note": "PDF p.14: s.6 reads \"subject to this Ordinance under clause (c) of sub-section (2) of section 2\", then a new line \"(1) shall be so subject as officers...\". That \"(1)\" is s.6's own item, wrongly folded into the path 1/2/c. The real target s.2(2)(c) \"persons who are employed by ... the naval force on active service\" exists on p.10.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0168": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "misparsed_path",
+    "borderline": false,
+    "note": "PDF p.10: s.17(1) \"subsection (1) of section 8, subsections (1), (3) (4) or (5) of section 11\". The parser merged two references into path 1/1. The real target s.8(1) \"No designated product shall be marketed or sold...\" exists on p.7.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0169": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "parser_miss",
+    "borderline": false,
+    "note": "PDF p.8: s.6(5) cites 'an order made under sub-section (1)'; p.7 starts active s.6 with '1) In the event of war or other emergency,' missing opening parenthesis.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0170": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref",
+    "borderline": false,
+    "note": "PDF p.18: s.25(2) \"paragraphs (d) to (g) of clause (1) and the disqualification referred to in clause (2) of Article 62 of the Constitution\". The cited paragraphs are Article 62(1)(d)-(g) of the Constitution, not s.25(1) (only (a)-(c), p.17).",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0171": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "external_ref",
+    "borderline": false,
+    "note": "PDF p.2: s.3(1) \"suits mentioned in the Court-fees Act, 1870, (VII of 1870) section 7, paragraphs v and vi, and paragraph x, clause (d)\". The clause (d) belongs to s.7 of the Court-fees Act, not s.3 of this Act.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0172": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "misparsed_path",
+    "borderline": false,
+    "note": "PDF p.11: s.17A(4) \"A landlord referred to in clause (b) of sub-section (1) or in sub-section (2)\" refers to 17A(1)(b) and 17A(2), not \"2/b\". Both exist on p.10-11: \"(l)\" [=(1)] \"(b) in a case where the landlord is a salaried employee...\" and \"(2) The right to seek ejectment...\".",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0173": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "borderline": false,
+    "note": "PDF p.34: s.4 \"Notwithstanding the provisions of section 3 [except those of sub-section (1A)]\". The cited sub-section belongs to s.3: s.3(1A) \"Subject to the provision of sub section (6) of section 8 ... further tax\" exists on p.28. It is not a sub-section of s.4.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0174": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "implicit_sub1",
+    "borderline": false,
+    "note": "PDF p.36: s.45(2) \"Where the facts mentioned in clause (a) or (b) of the proviso to sub-section (1)\". s.45 (p.35-36) opens with an unnumbered first paragraph (\"The registration of a trade mark shall not be deemed to have become invalid...\" with a proviso (a)/(b)), followed by \"(2)\". The implicit sub-section (1) exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0175": {
+    "stratum": "sub_fault",
+    "verdict": "FP",
+    "fp_class": "glyph_l_vs_1",
+    "borderline": false,
+    "note": "PDF p.29: s.34(2) proviso \"clauses (a) and (1) of sub-section (1)\". In s.34(1) on p.29 the clause between (k) and (m) is itself printed \"(1)\" (= clause (l), \"the constitution and procedure to be followed by the Search...\"). The cited clause exists.",
+    "repeal_or_saving": false,
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0176": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.364 s.159(6): \"Notwithstanding omission of sub-sections (3), (4) and (5), any notification issued under the said sub-sections ... shall continue to remain in force\"; same page fns: sub-sections (3),(4),(5) \"Omitted by Finance Act, 2015\". Sub-section (5) exists only as omitted; saving clause.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0177": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4, §2(c) defines a Deputy Director-General appointed “under sub-section (2) of section 4”; p.6 shows §4(2) as stars only between active (1) and (3).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0178": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF pp.149–150, §411A cites “section 423, sub-section (2)”; p.153 gives §423(2) as stars only after its operative (1), with an omission note.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0179": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.242 s.114(1)(b): \"any person not covered by clause 2[(a), (ab), (ac) or (ad)] who\"; PDF p.241 fn 7: \"Clause (ad) omitted by the Finance Act, 2021. The omitted clause read ... welfare institution\". No active (ad).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0180": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.5, §2(ii) cites “the explanation to sub-section (4) of section 53.” PDF p.29 shows §53(4) as stars only but leaves the separately printed Explanation operative, so the numbered subsection is omitted even though the definition still has text to point to.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0181": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.330, §148(2A) saves notifications “Notwithstanding omission of sub-section (2)”; immediately above is the blank for §148(2), whose 2015 omission is confirmed in the note.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0182": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.31 s.23C(3): \"order of the Adjudicating Officer made under sub-section (4) or sub-section (5) or sub-section (6) of section 23B\"; PDF p.29 \"4[(5) * * * * *]\" and p.30 \"1[(6)* * * * * * *]\" fns \"Omitted by Act XXXIII of 2016, s.4\". Sub-section (5) exists only as omitted.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0183": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.134 s.376(1A): \"Whoever commits an offence punishable under sub-section (1) or sub-section (2) or section 377\"; same page: \"(2) 2[* * * * * * *]]\" fn 2 \"Omitted. by Act LVI of 2021, s.4\". No active 376(2).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0184": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.364 s.159(6): \"Notwithstanding omission of sub-sections (3), (4) and (5), any notification issued under the said sub-sections ... shall continue to remain in force\"; same page fns: sub-sections (3),(4),(5) \"Omitted by Finance Act, 2015\". Sub-section (4) exists only as omitted; saving clause.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0185": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.364 s.159(6): \"Notwithstanding omission of sub-sections (3), (4) and (5), any notification issued under the said sub-sections ... shall continue to remain in force\"; same page fns: sub-sections (3),(4),(5) \"Omitted by Finance Act, 2015\". Sub-section (3) exists only as omitted; saving clause.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0186": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.31 s.3(5): \"in addition to the tax levied under sub-section (1) [...], [...] sub-section (2) and sub-section (4), levy and collect\"; same page \"175[(4) ***]\" fn 175 \"Sub section (4) omitted by Finance Act, 2008\".",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0187": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.21, §30 says “subject to the provisions of sub-section (2A) of section 10”; target §10 is active, but p.14 shows (2A) as stars only.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0188": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.3, §5(2) cites “a notification under sub-section (3) of section 4”; the same page shows §4(3) as stars only following active (1) and (2).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0189": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.492 proviso to s.231B(1): \"date of first registration as specified in clauses (a), (b) and (c) of sub-section (6)\"; PDF p.494 \"1[ ] (d) ...\" fn 1 \"Clause (c) omitted by the Finance Act, 2026\". Active (a),(b),(d) on p.493-494; (c) only omitted.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0190": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.520, §240(1) begins “Subject to sub-section (2)”; the same page shows a blank and says §240(2) was omitted by Finance Act, 2010.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0191": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.6, §5(1) excepts appointments under §4(1) and (2); same page shows §4(1), then “(2) * * *,” then §4(3); the note attributes the omission to Act XXVI of 1997.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0192": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.709, Second Schedule Part IV clause (56F) disapplies “clause (a) of sub-section (1) of section 169”; pp.378–379 show §169(1)(a) blank and explicitly omitted, not the live §169(2)(a).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0193": {
+    "stratum": "sub_omitted",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.31 s.23C(3): \"order of the Adjudicating Officer made under sub-section (4) or sub-section (5) or sub-section (6) of section 23B\"; PDF p.29 \"4[(5) * * * * *]\" and p.30 \"1[(6)* * * * * * *]\" fns \"Omitted by Act XXXIII of 2016, s.4\". Sub-section (6) exists only as omitted.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0194": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: s.2A(1)(b) asks whether a matter 'does not fall within clause (3) of Article 191A of the Constitution' (1973 Constitution, later omitted by 27th Amdt.).",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0195": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.30 s.38: \"tribunal set up by law in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan\". Art.212 exists (Constitution PDF p.12 index).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0196": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.123 (s.49): \"as laid down in Article 165A of the Constitution of the Islamic Republic of Pakistan\". Art.165A exists (Constitution PDF p.76).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0197": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.7(2): \"determined in accordance with Article 170 of the Constitution of the Islamic Republic of Pakistan\". Art.170 exists (Constitution PDF p.78).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0198": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.10: §16(2) requires annual accounts of the Agency to be audited by the Auditor General of Pakistan \"in terms of Articles 169 and 170 of the Constitution\"; Art. 170 of the 1973 Constitution is explicit.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0199": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.10: s.16(1) reads 'Subject to Articles 169 and 170 of the Constitution, the Agency shall prepare its budget'; Art. 170 of 1973 Constitution is explicit.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0200": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.23: \"annually audited in accordance with Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan\". Art.170 exists (Constitution PDF p.78).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0201": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.25 s.33: \"tribunal set up by law in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan\". Art.212 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0202": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.256: Estacode 7.1, official FPSC clarification ¶2, applies “Article 89 of the Constitution” to the 120-day period running in 2009. PCO(1)/2007 is separately discussed, not the instrument containing Art.89.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0203": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.18: §26(1) applies “paragraphs (a) to (p) of clause (1) of Article 63”; this includes (k).",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0204": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.26 s.34: \"in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973\". 1973 Constitution, Art.212 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0205": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: §2(a) covers an order “under paragraph (c) of clause (2) of Article 232” assuming provincial functions: Art.232(2)(c).",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0206": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: The body of §2 itself, not just the preamble, says that “clause (2) of Article 212 of the Constitution of the Islamic Republic of Pakistan shall extend” to the named tribunals.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0207": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4 s.2(k): \"'financial year' means the financial year as defined under Article 260 of the constitution\". Art.260 (definitions) exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0208": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.19: §31(4), following three numbered audit provisions, subjects accounts and audit to “Articles 169 and 170”; this includes 170.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0209": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.132: Estacode 4.6, operative quota order: minorities are “as defined in Article 260(3)(b) of the Constitution of the Islamic Republic of Pakistan 1973.”",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0210": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.15 s.2M(1): \"in accordance with Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan\". Art.170 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0211": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.729: Second Schedule, Part IV, printed (109A), in the withholding-tax exemption following the Twenty-fifth Amendment: “paragraph (d) of Article 246 of the Constitution.”",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0212": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4 s.2(r): \"Public Account of the Federation as defined under Article 78(2) of the Constitution\". Art.78(2) exists (Constitution PDF p.47).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0213": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.581: Estacode 12.5, 1975 deputation memorandum (authority on p.582), asks whether “Article 241 of the Constitution would be attracted” and uses its continuing-rules principle; it concerns the 1973 Constitution.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0214": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: §2A(1) assigns the question to the committee “constituted under clause (4) of Article 191A”; a genuine citation to the then-existing constitutional provision.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0215": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.12: §3(46), definition of regulation, expressly distinguishes Art.223 of the 1962 Constitution from “Article 247 of the Constitution of 1973.”",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0216": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18 s.26(1): \"disqualifications ... in paragraphs (a) to (p) of clause (1) of Article 63 of the Constitution\". Art.63(1)(l) active (Constitution PDF p.40).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0217": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.6 s.4(1): \"Annual Budget Statement consistent with Articles 80 and 81 of the Constitution\". Art.81 exists (Constitution PDF p.48).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0218": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: §2(a) defines the Commissioner as appointed “under clause (1) of Article 213”; §2(b) defines Constitution as that of the Islamic Republic of Pakistan.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0219": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.29 s.37(1): \"subject to Articles 169 and 170 of the Constitution of the Islamic Republic of Pakistan\". Art.169 exists (Constitution PDF p.78).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0220": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18 s.26(1): \"paragraphs (a) to (p) of clause (1) of Article 63\". Art.63(1)(e) active (Constitution PDF p.39).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0221": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.25 s.33: \"in terms of Article 212 of the Constitution of the Islamic Republic of Pakistan, 1973\". Art.212 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0222": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.5: §12 preserves the President’s power of pardon “under Article 45 of the Constitution of the Islamic Republic of Pakistan.”",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0223": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: §2(b) punishes “high treason as defined in Article 6 of the Constitution”; the separate historical reference to any constitution since 1956 is in §2(a).",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0224": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4 s.2(g): \"Finance Committee of the Senate as provided for in Article 88 of the Constitution\". Art.88 exists (Constitution PDF p.50).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0225": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.6(2): \"called Armed Forces in aid of civil power under Article 245 of the Constitution\". Art.245 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0226": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18 s.26(1): \"paragraphs (a) to (p) of clause (1) of Article 63\". Art.63(1)(i) active (Constitution PDF p.40).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0227": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.580: Estacode 12.3, Law Division ruling dated 13 May 1975, expressly invokes “clause (7) of Article 268 of the Constitution” for the definition of existing laws.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0228": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.2: §2A(1) asks whether a matter “falls within clause (3) of Article 191A”; historical reference to 1973 Constitution as amended.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0229": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.2(d): \"Government of Pakistan as defined under Article 90 of the Constitution of the Islamic Republic of Pakistan\". Art.90 exists (Constitution PDF p.52).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0230": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.2(b): \"a Proclamation under Article 234 of the Constitution is in force\". 1976 Act -> 1973 Constitution Art.234 (Proclamation, failure of constitutional machinery) exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0231": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.7: §8 requires a Finance Bill “consistent with Article 73 of the Constitution.”",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0232": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.580: Estacode 12.3, ruling dated 13 May 1975, refers to Parliament making “a law under Article 240 of the Constitution,” distinct from the accompanying reference to Art.241.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0233": {
+    "stratum": "const_ref",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.10: \"reasons for disqualification ... specified in Article 209 of the Constitution of the Islamic Republic of Pakistan\". Art.209 exists.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0234": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.25 s.67 / p.27 s.72: \"power to issue a search-warrant under the Code of Criminal Procedure, 1898 (V of 1898)\" -> ACT-V-1898 CrPC (ACT NO. V OF 1898).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0235": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.49 s.42(1): \"public servants within the meaning of section 21 of the Pakistan Penal Code, 1860 (Act XLV of 1860)\" -> ACT-XLV-1860.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0236": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.39: \"subject to the provisions of the Pakistan Army Act, 1952 (XXXIX of 1952)\" -> ACT-XXXIX-1952.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0237": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.4(c): \"exemption from or concession on sales tax under the Sales Tax Act, 1990\" -> ACT-VII-1990.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0238": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.3 s.2(a): \"'Code' means the Code of Criminal Procedure, 1898 (Act V of 1898)\" -> ACT-V-1898.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0239": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.2(e): \"'Ordinance' means National Database and Registration Authority Ordinance, 2000 (VIII of 2000)\" -> ORD-VIII-2000.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0240": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.2(3): \"'auditor' shall have the same meaning as ... under the Chartered Accountants Ordinance, 1961 (X of 1961)\" -> ORD-X-1961.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0241": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.155 O.XXXIV r.15: \"a charge within the meaning of section 100 of the Transfer of Property Act, 1882 (IV of 1882)\" -> ACT-IV-1882.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0242": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.3 s.4(1): \"deemed to be a banking company for the purposes of the State Bank of Pakistan Act, 1956, (XXXIII of 1956)\" -> ACT-XXXIII-1956.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0243": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.33 s.46(1): \"the provisions of Part IV of the Code of Civil Procedure, 1908\" -> ACT-V-1908.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0244": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.466 s.216(3)(n): \"prosecution for any offence under the Pakistan Penal Code, 1860 (XLVI of 1860)\" - source typo XLVI for XLV; title/year unambiguously PPC -> ACT-XLV-1860.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0245": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.5 s.2(xxvii): \"PSQCA ... established under the Pakistan Standards and Quality Control Authority Act, 1996 (VI of 1996)\" -> ACT-VI-1996.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0246": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.43 s.65 Explanation: \"Oath Commissioner appointed under the Oaths Act, 1873 (X of 1873)\" -> ACT-X-1873 (Oath Act, 1873).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0247": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4 s.5A: \"public servant within the meaning of section 21 of the Pakistan Penal Code (Act XLV of 1860)\" -> ACT-XLV-1860.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0248": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.3: \"Trade Marks Registry ... established under the Trade Marks Ordinance, 2001 (XIX of 2001)\" -> ORD-XIX-2001.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0249": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.5 s.2(f): \"'smuggling' has the same meaning as in clause (s) of section 2 of the Customs Act, 1969 (IV of 1969)\" -> ACT-IV-1969.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0250": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.17 s.11E: \"liable for the punishment provided under the Pakistan Arms Ordinance, 1965 (W.P. XX of 1965)\" -> ORD-XX-1965.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0251": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.26 s.29: \"regulated under the Civil Servants Act, 1973 (LXXI of 1973)\" -> ACT-LXXI-1973.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0252": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.3 (definitions): \"agencies as defined in the Anti Money Laundering Act, 2010 (VII of 2010)\" -> ACT-VII-2010.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0253": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.33 s.29: \"maintained under sub-section (1) of section 36 of the State Bank of Pakistan Act, 1956 (XXXIII of 1956)\" -> ACT-XXXIII-1956.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0254": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.4: \"An Army reservist shall be subject to ... the Pakistan Army Act, 1952 (XXXIX of 1952)\" -> ACT-XXXIX-1952.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0255": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.19 s.32(1): \"rights and remedies available to a banking company under ... Banking Companies Ordinance, 1962 (LVII of 1962)\" -> ORD-LVII-1962.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0256": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18 s.33(1): \"powers as are vested in a civil court under the Code of Civil Procedure, 1908 (Act V of 1908)\" -> ACT-V-1908.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0257": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.13(t): \"minors within the meaning of section 360, 361, 362 or 366-A of the Pakistan Penal Code\" -> ACT-XLV-1860.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0258": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.5 s.10(3): \"Nothing in this section shall be deemed to affect the provisions of the ... Trusts Act, 1882 (II of 1882)\" -> ACT-II-1882 (Trust Act, 1882).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0259": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.27 s.45(1): \"same powers as are vested in a court under the Code of Civil Procedure, 1908 (Act V of 1908)\" -> ACT-V-1908.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0260": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.369 s.165: \"overrides all conflicting provisions contained in ... the Foreign Exchange Regulation Act, 1947 (VII of 1947)\" -> ACT-VII-1947.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0261": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.20 s.12(3): \"value determined in accordance with section 25 of the Customs Act, 1969 (IV of 1969)\" -> ACT-IV-1969.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0262": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.839 Estacode ch.8 item 32(3): \"government servants who are not governed by section 197 of the Code of Criminal Procedure, 1898 (Act V of 1898)\" -> ACT-V-1898.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0263": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.36 s.2(41): \"'modaraba' ... same meaning as assigned to it in the Modaraba Companies and Modaraba (Floatation and Control) Ordinance, 1980 (XXXI of 1980)\" -> ORD-XXXI-1980.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0264": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.866 (Estacode ch.8 item 34): \"offence punishable under-section 165A of the Pakistan Penal Code, 1860 (Act XLV of 1860)\" -> ACT-XLV-1860. Correct resolution; borderline only because the Estacode passage reproduces NAB Ordinance text (fn \"Subs. by the National Accountability Bureau (Amdt.) Ordinance, 2001\").",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0265": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.213 (Eighth Schedule, NOTE to certificate before Explanation item 4): \"password obtained under section 155D of the Customs Act, 1969.\" -> ACT-IV-1969. Eighth Schedule spans PDF p.205-215.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0266": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.2(xvii): \"non-govenment organization registered under the Voluntary Social Welfare Agencies (Registration and Control) Ordinance, 1961 (XLVI of 1961)\" -> ORD-XLVI-1961.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0267": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 s.2(1B): \"Appellate Tribunal Inland Revenue established under section 130 of the Income Tax Ordinance, 2001 (XLIX of 2001)\" -> ORD-XLIX-2001.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0268": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.55: s.71 provides punishment 'as is provided by the [Pakistan Penal Code (XLV of 1860)] in the case of the like offence committed by a public servant' -> ACT-XLV-1860.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0269": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.3 s.2(1)(b)(iii): \"'worker' or 'workman' as defined in the Factories Act, 1934 (XXV of 1934)\" -> ACT-XXV-1934.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0270": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.13 s.19: \"Subject to the Public Finance Management Act, 2019, the Authority may open and maintain it's accounts\" -> ACT-V-2019-2 (PFM Act, 2019, V of 2019).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0271": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.48 s.34 proviso: \"where sub-section (11) of section 134A of Income Tax Ordinance, 2001 (XLIX of 2001) shall apply\" -> ORD-XLIX-2001.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0272": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.3(a): \"those contained in [Chapter II] of the Transfer of Property Act, 1882 (IV of 1882)\" -> ACT-IV-1882.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0273": {
+    "stratum": "external_resolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.24 s.53: \"suit for a declaration ... under Chapter VI of the Specific Relief Act, 1877 (Act 1 of 1877)\" -> ACT-I-1877 (Arabic \"1\" for Roman I).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0274": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.23 s.50: \"in territories where the Bombay Land Revenue Code, 1879 ... or the Sind Land Revenue Code, 1879 (Sind Act V of 1879), was so in force\". Provincial (Sind) code; no Land Revenue Code/V of 1879 in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0275": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "in_index",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.10 Sch. item 6: \"Offences under the Official Secretes Act, 1923 (XIX of 1923)\" - misspelt; Official Secrets Act, 1923 (ACT NO. XIX OF 1923) is in index as ACT-XIX-1923.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0276": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.11 s.23: \"The Industrial Relations Ordinance, 1969 (XXIII of 1969), shall not apply to ... the Authority\". Not in index (only Industrial Relations Act, 2012 ACT-X-2012, a different statute; no XXIII of 1969).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0277": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.19: §32(1) grants remedies under the “Banking Courts (Recovery of Loans, Advances, Credits and Finances) Act, 1997 (Act XV of 1997)”; neither that Act nor its serial is in the 962.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0278": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.100 s.168: \"notwithstanding ... the Companies Ordinance, 1984(XLVII of 1984)\". Repealed Ordinance not in index (only Companies Act, 2017; no XLVII of 1984).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0279": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.29 s.25: \"under the Wealth-tax Act, 1963 (XV of 1963), his assets ... shall be excluded from his taxable wealth\". Not in index (no wealth-tax title; no XV of 1963).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0280": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.13 s.24(4): \"deemed to be civil proceedings for the purposes of section 132 of the Evidence Act, 1872 (1 of 1872)\". Evidence Act, 1872 not in index (only Qanun-e-Shahadat Order 1984 PO-X-1984, a different instrument).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0281": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "garbled_raw",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.9 Sch. item 19: \"The Canal and Drainage Act, 1873 (Extension to III Lora Canal of Bannu District) Ordinance, 1969 (W. P. Ord. No. XLIII of 1969)\" - raw truncates the title, dropping \"The Canal and Drainage Act, 1873\"; the truncated raw does not identify the enactment (and the dropped base title is in index as ACT-VIII-1873).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0282": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.13 s.17A(vii): \"record of rights maintained under [the Sind Land Revenue Act, 1967, notwithstanding anything contained in the said Act]\". Provincial Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0283": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "in_index",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.18 s.9(2): \"as may be prescribed by the Islamabad Real Estate Agents and Motor Vehicle Ordinance, 1984\" - abbreviated cite of Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) Ordinance, 1984, which is in index as ORD-XIII-1984.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0284": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.10 s.2(5AA)(a): \"'company' means - (a) a company as defined in the Companies Ordinance, 1984 (XL VII of 1984)\". Repealed Ordinance not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0285": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.28: §39(3) overrides the “Companies Ordinance, 1984 (XLVII of 1984)” when registering forfeited shares. The 962 contain the 2017 Companies Act, not its 1984 predecessor.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0286": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.47 Sch.II item 26: \"Administration of Economic Reforms Order, 1978.\" (allocation of business). Not in index (only Protection of Economic Reforms Act, 1992).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0287": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.43: §78(1) expressly repeals “the Opium Act, 1878 (I of 1878)”; no such Act in the index, distinct from both the 1857 Act and 1960 Opium Smoking Ordinance.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0288": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.8: §7 uses the “Industrial Relations Ordinance, 1969 (XXIII of 1969)” in the cost-of-living allowance rule; index lists the 2012 Act but not the 1969 Ordinance.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0289": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.7 s.27(1)(a): \"The following enactments are hereby repealed:- (a) The Punjab Fisheries Act, 1941 (Pb. II of 1914)\". Provincial Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0290": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.21 s.26(c): \"comprised within India as defined by the Government of India Act, 1935 (26 Geo 5, c 2)\". UK Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0291": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.54: §39B(1) expressly repeals the “Suppression of Terrorist Activities (Special Courts) Act, 1975, (XV of 1975)”; no match for that enactment in the index.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0292": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.2(xxa): \"PEDO ... established under the Pakhtunkhwa Energy Development Organization Act, 1993 (Khyber Pakhtunkhwa Act No. I of 1993)\". Provincial Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0293": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.2 s.3(a): \"'bank' means a banking company as defined in the Banking Tribunals Ordinance, 1984 (LVIII of 1984)\". Not in index (only Banking Tribunals (Validation of Orders) Act, 1994; no LVIII of 1984).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0294": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.48 s.127: \"authority ... established under ... the Municipal Administration Ordinance, 1960 shall continue discharging functions\". Not in index (only Municipal Taxation Act, 1881).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0295": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "constitution_ref_misrouted",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.14 s.8(2): \"duly appointed by the President, in accordance with Article 243 of the Constitution of the Islamic Republic of Pakistan, read with section 8A\" - a Constitution Article 243 citation captured as an unresolved external enactment (ACT-XXXIX-1952 constitutionRefs is empty); not an external statute.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0296": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.13 Sch. Standing Order 12(3): \"take action in accordance with the provisions of section 25A of the Industrial Relations Ordinance, 1969 (XXIII of 1969)\". Not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0297": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.5 s.13(3): \"the rules made under the PunjabTobacco Vend Fees Act, 1934 (Punjab V of 1934.) ... shall be deemed to be rules made under this Act\". Provincial Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0298": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "constitution_ref_misrouted",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "PDF p.68 s.176(2)(a): \"except a Field Marshal to whom the provisions of Article 243 of the Constitution of the Islamic Republic of Pakistan shall apply\" - Constitution Article 243 citation captured as an unresolved external enactment; not an external statute.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0299": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "garbled_raw",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.4 Sch. item 23: \"Revocation of Sale of Enemy Property Regulation, 1972. 119 The Enemy Property (Revocation of Sales) Regulation, 1972.\" - raw \"Property Regulation, 1972\" is a truncated fragment that identifies no enactment.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0300": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.9 Sch. item 23: \"The Prevention of Corruption (West Pakistan Amendment) Ordinance, 1970 (W. P. Ord. No. II of 1970)\". W.P. amending Ordinance; not in index (Prevention of Corruption Act, 1947 is a different statute).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0301": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.15 s.34(1)(a): \"The following enactments ... are hereby repealed:__ (a) The Sindh Shops and Establishments Act, 1940 (Sind XVIII of 1940)\". Provincial Act; not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0302": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.124 s.338H: \"shall apply to cases pending ... immediately before the commencement of the Criminal Law (Second Amendment) Ordinance, 1990 (VII of 1990)\". Not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0303": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.8 Sch. Part V item 1: \"The West Pakistan Tribunals of Inquiry Ordinance, 1969 (W. P. Ordinance No. II of 1969)\". Not in index (II of 1969 entries are different statutes).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0304": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.15 s.30(a): \"the alternate energy fund established under section 13 of the Alternative Energy Development Board Act, 2010 (Act XIV of 2010) shall stand transferred\". Not in index (no XIV of 2010).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0305": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.629: Estacode 2.3, promotion rule 4(iii), requires no penalty under the “Removal from Service (Special Powers) Ordinance, 2000 (since repealed)”; index contains the 2010 repeal Act, not the 2000 Ordinance.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0306": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.21: §11EEEE requires production before a magistrate appointed under the “Shariah Nizam-e- Adl Regulation, 2009”; the 2009 Regulation is not in the 962.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0307": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "in_index",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.11 s.19(1): \"chartered accountants within the meaning of the Chartered Accountants Ordinance, 1961\" - in index as ORD-X-1961 (Chartered Accountant Ordinance, 1961).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0308": {
+    "stratum": "external_unresolved",
+    "verdict": "FP",
+    "fp_class": "in_index",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.7 s.2(q): \"PTA ... established under the Pakistan Telecommunication (Reorganisation) Act, 1996 (XVII of 1996)\" - in index as ACT-XVII-1996 (Pakistan Telecommunication (Re-organization) Act, 1996).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0309": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.9 s.20: \"Notwithstanding anything contained in ... the Wealth-tax Act, 1963 (XV of 1963)\". Not in index.",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0310": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.84: §67’s attachment provision expressly refers to proceedings under “section 235 of the … Companies Ordinance, 1984 (XLVII of 1984)”; this 1984 Ordinance is not the indexed 2017 Act.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0311": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "borderline": false,
+    "note": "PDF p.256: Estacode 7.1, official FPSC clarification ¶3, bases its restored appointment requirement on expiry “in terms of Article-89 of the Constitution of Pakistan”; that Constitution is not in the 962-statute index.",
+    "repeal_or_saving": false,
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0312": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "PDF p.74 s.199: \"notwithstanding anything contained in the Lunacy Act, 1912 (IV of 1912)\". Not in index (Mental Health Ordinance, 2001 is a different instrument).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0313": {
+    "stratum": "external_unresolved",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "PDF p.87 Fourth Schedule para 1(1)(b): \"'1940 Act' means the Trade Marks Act, 1940 (V of 1940)\". Repealed Act not in index (only Trade Marks Ordinance, 2001).",
+    "reviewer_family": "Anthropic Claude"
+  },
+  "PK-REF-0314": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.3, Anti-Rape Act §2(h) lists conviction under PPC §292C for “sex offender”; target PDF p.102 shows §292C as stars and notes omission in 2023, notwithstanding the stale title in contents p.15.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0315": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.54, Qanun-e-Shahadat art. 121 illustration (c) cites PPC §325 for grievous hurt; target PDF p.112 shows current §325 as stars only and records its omission in 2022.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0316": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.88, Cantonments Act §173 says subsistence allowances may not fall below those fixed “under section 57 of the Code of Civil Procedure, 1908”; target PDF p.30 shows §57 omitted by Ordinance X of 1980.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0317": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.27, Third Schedule item 1(s) identifies a Balochistan notification issued under “section 9(1)(a) of the Stamp Act, 1899”; target PDF p.11 has a live remission clause §9(a) but no numbered (1) and thus no printed §9(1)(a) in this archived version.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0318": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.8, Zainab Alert Act §15 cites PPC §372 in its designated-trial list; target PDF p.132 expressly marks §372 repealed by the 1979 Hudood Ordinance.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0319": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.110, CrPC §235 illustration (c) says “sections 498 and 497 of the Pakistan Penal Code”; target PDF p.171 explicitly marks §498 repealed by Ordinance VII of 1979.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0320": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.6, Prevention of Trafficking in Persons Act §16(3) says “In the Penal Code, section 369-A shall be omitted”; target PDF p.131 shows §369A as stars and cites that exact amendment.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0321": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.25, Islamabad Capital Territory Trust Act §76(3) says nothing shall “affect the Contract Act, 1872 ... section 108”; target PDF p.42 shows Chapter VII repealed, whose §§76–123 are identified on p.5.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0322": {
+    "stratum": "cross_fault",
+    "verdict": "FP",
+    "fp_class": "textual_amendment",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.15, Schedule item 61 quotes text to be added as CrPC §156(4), citing PPC §498 inside that quotation; item 61 itself does not invoke or repeal §498. Target PDF p.171 marks §498 repealed.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0323": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.10, State Immunity Ordinance §19 says CPC §§86 and 87 “are hereby repealed”; target PDF p.40 shows §86 repealed by that exact provision.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0324": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.14, Anti-Rape Act Schedule I explanation after item 4 cites PPC §292C among offences that must be connected; target PDF p.102 shows asterisks and explicitly notes the omission of §292C.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0325": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.100, CrPC §199 provides for cognizance of offences “under section 497 or section 498 of the Pakistan Penal Code”; target PDF p.171 explicitly marks §497 repealed.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0326": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.27, Trade Dispute Resolution Act §63 says “Sections 5A, 5B and 5C ... are hereby repealed”; target PDF p.4 marks §5A “[Repealed]” with that exact amendment as authority.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0327": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.112, CrPC §238 illustration (b) cites PPC §325 as grievous hurt; target PDF p.112 shows current §325 as stars only and records its 2022 omission.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0328": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.185, Income Tax Ordinance §97A(5) cites “sections 282L and 284 to 287 of the Companies Act, 2017” for vested shares; target PDF pp.189–192 goes from §282 to §283 and has no §282L.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0329": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.23 visually prints “section 20 (j) of the Factories Act, 1934” as a definition of factory. Target PDF p.15 §20 concerns drinking water and has no (j); the intended definition is at §2(j) on p.7.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0330": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.50, ICT Local Government Act §132(2) preserves actions and instruments made “in pursuance of ... section 15-A of the Capital Development Authority Ordinance, 1960”; target PDF p.9 shows §15A as stars, omitted by this very §132.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0331": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.14, Anti-Rape Act Schedule I explanation after item 4 cites connected offences under PPC §§292A, 292B, 292C, and 354; target PDF p.102 shows §292B omitted under Act XXXVII of 2023.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0332": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.14, Anti-Rape Act Schedule I explanation after item 4 lists PPC §369A among connected offences; target PDF p.131 shows stars at §369A and notes omission by the 2018 anti-trafficking Act.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0333": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.80, CrPC §156(4) bars investigation for offences “under section 497 or section 498 of the Pakistan Penal Code” absent a specified complaint; target PDF p.171 expressly repeals §497.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0334": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.2, Railway (Local Authorities’ Taxation) Act §2(b) refers to “‘railway administration’ ... in clause (6) of section 3 of the Railways Act, 1890”; target PDF pp.8–10 show wholly substituted lettered §3 (definition now (n), p.9), with no clause (6).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0335": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.5 visibly cites ATA “section 2(Z)(aa)” for “terrorist property”; target PDF pp.7–8 prints a separate active §2(aa) defining exactly that term, not a nested (aa) in clause (z), so the printed path is genuinely absent.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0336": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.3, Anti-Rape Act §2(h) lists PPC §292B among qualifying convictions for “sex offender”; target PDF p.102 shows stars at §292B and expressly notes its 2023 omission.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0337": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.27, Third Schedule item 1(v) identifies a Sindh notification issued under “section 9(1)(a) of the Stamp Act, 1899”; target PDF p.11 gives a live remission clause §9(a) but lacks a numbered (1), so the exact provincial citation has no printed counterpart.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0338": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.7, Banks (Nationalization) Act §7 cites shares obtained “under the provisions of sub-section (3) of section 13 of the State Bank of Pakistan Act, 1956”; target PDF pp.15–16 shows substituted §13 with lettered disqualifications, no subsections or §13(3).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0339": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.80, CrPC §156(4) bars investigation under “section 497 or section 498 of the Pakistan Penal Code” absent a specified complaint; target PDF p.171 expressly repeals §498.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0340": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.8, Zainab Alert Act §15 lists PPC “section 369-A” in the designated-trial list; target PDF p.131 shows §369A as stars only and records its omission by the 2018 Act.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0341": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.28, Marine Insurance Act §92(1) states §130A and §135A of the Transfer of Property Act “are hereby repealed”; target PDF p.55 renders §130A as stars and credits §92 in its accompanying note.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0342": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.8, Zainab Alert Act §15 includes PPC “section 292-B” in its designated-trial list; target PDF p.102 shows §292B as stars only and records its 2023 omission.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0343": {
+    "stratum": "cross_fault",
+    "verdict": "FP",
+    "fp_class": "misparsed_path",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.264, Estacode ch.3 entry 7.4 para. 3 invokes “clause (b) of section 7” on advising the President about recruitment qualifications. Target PDF p.4 has exactly that live §7 clause (b)(i), under express subsection (1); the bare clause name in prose does not require it to be top-level.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0344": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.116, CPC Order XXI rule 50(1) says nothing in the sub-rule affects “section 247 of the Contract Act, 1872”; target PDF p.65 marks Partnership chapter XI repealed, identifying its range as §§239–266 on p.10.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0345": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.100, CrPC §199 provides for cognizance of offences “under section 497 or section 498 of the Pakistan Penal Code”; target PDF p.171 explicitly marks §498 repealed.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0346": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.4, Payment of Wages Act §2(v) defines “railway administration” by “clause (6) of section 3 of the Railways Act, 1890”; target PDF pp.8–10 has substituted lettered §3 with no clause (6), and p.9 locates the term at (n).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0347": {
+    "stratum": "cross_fault",
+    "verdict": "FP",
+    "fp_class": "textual_amendment",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.18, Schedule item 77 quotes the text to be substituted into CrPC §199, mentioning PPC §498 only inside that quote. Target PDF p.171 expressly marks §498 repealed.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0348": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.110, CrPC §235 illustration (g) says “sections 147, 325 and 152 of the Pakistan Penal Code”; the referenced grievous-hurt numbering is legacy, and target PDF p.112 shows current §325 as stars, omitted in 2022.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0349": {
+    "stratum": "cross_fault",
+    "verdict": "FP",
+    "fp_class": "wrong_target",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.37, the 1870 Court-fees Act Schedule II item 18 says only “section 326 of the Code of Civil Procedure,” unlike item 19 which expressly names the 1908 Code. Target PDF p.57 ends the 1908 body at §159; its §158 redirects pre-1908 references to corresponding provisions, not to an identically numbered §326.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0350": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": true,
+    "borderline": false,
+    "note": "Source PDF p.50, ICT Local Government Act §132(1) says CDA Ordinance §15-A is “hereby repealed”; target PDF p.9 shows §15A as stars and expressly attributes its omission to that provision.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0351": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": false,
+    "note": "Source PDF p.110, CrPC §235 illustration (b) cites PPC §§454 and 497; target PDF p.171 marks PPC §497 repealed by Ordinance VII of 1979.",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0352": {
+    "stratum": "cross_fault",
+    "verdict": "TP",
+    "fp_class": "",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.84, Estacode ch.2 entry 3.1(d) cites Civil Servants Act “clause (a) of sub-section (2) of section 6” for discharge. Target PDF p.5 has no (a) under §6(2); discharge is now in §6(3)(a).",
+    "reviewer_family": "OpenAI GPT"
+  },
+  "PK-REF-0353": {
+    "stratum": "cross_fault",
+    "verdict": "FP",
+    "fp_class": "textual_amendment",
+    "repeal_or_saving": false,
+    "borderline": true,
+    "note": "Source PDF p.15, Schedule item 61 quotes new CrPC §156(4) (“shall investigate ... under section 497 or section 498 of the Pakistan Penal Code”); the amendment itself does not invoke or repeal PPC §497. Target PDF p.171 marks §497 repealed.",
+    "reviewer_family": "OpenAI GPT"
+  }
+}

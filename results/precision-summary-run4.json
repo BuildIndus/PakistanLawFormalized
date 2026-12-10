@@ -1,0 +1,315 @@
+{
+  "round": 4,
+  "phase": "Phase 4 (Hardening Pass — Context-Scoped Kernel, Parser Fixes, Cross-Fault Stratum & Stratified 95% CIs)",
+  "sample_size_total": 353,
+  "sample_size_disjoint_9_strata": 313,
+  "judged": 353,
+  "true_positives_all_10_strata": 298,
+  "false_positives_all_10_strata": 55,
+  "equal_allocation_precision_all_10_strata": 0.8442,
+  "true_positives_disjoint_9_strata": 263,
+  "false_positives_disjoint_9_strata": 50,
+  "equal_allocation_precision_disjoint_9_strata": 0.8403,
+  "population_size_disjoint_9_strata": 29853,
+  "population_note": "The 9 mutually exclusive citation strata partition all 29,853 internal (21,977), external (7,696), and Constitution (180) references (excluding the 41 defRefs from the 29,894 total checked references). cross_fault (55 rows) is a diagnostic sub-stratum of external_resolved (5,088 rows) and is reported separately without double-counting. Precision measures lane-specific extraction/classification accuracy (instrument identity for external_resolved, pinpoint/fault validity for cross_fault, historical citation presence for const_ref) and does not measure citation recall or reviewer-label uncertainty.",
+  "population_weighted_precision_estimate": 0.9751,
+  "population_weighted_cochran_se": 0.0056,
+  "population_weighted_cochran_fpc_95_ci": [
+    0.9642,
+    0.986
+  ],
+  "population_weighted_jeffreys_95_credible_interval": [
+    0.9377,
+    0.9791
+  ],
+  "ci_note": "Cochran FPC normal-approx SE treats 40/40 strata as zero variance; the Jeffreys Beta(0.5, 0.5) stratified 95% credible interval conservatively propagates finite-sample uncertainty across 40/40 strata as well.",
+  "strict_borderline_reading": {
+    "note": "Reclassifies every borderline=true TP across the 9 disjoint strata as FP.",
+    "population_weighted_precision_estimate": 0.9497,
+    "cochran_fpc_95_ci": [
+      0.9226,
+      0.9769
+    ],
+    "jeffreys_95_credible_interval": [
+      0.902,
+      0.9645
+    ]
+  },
+  "constitution_as_instrument_sensitivity": {
+    "note": "Reclassifies the 2 borderline Constitution-as-instrument rows in external_unresolved (PK-REF-0295, PK-REF-0298, which are intentionally excluded from the 962-statute federal index and classified under constitutionRef by classify_external.py) as TP.",
+    "population_weighted_precision_estimate": 0.9794,
+    "cochran_fpc_95_ci": [
+      0.9697,
+      0.9892
+    ],
+    "jeffreys_95_credible_interval": [
+      0.9424,
+      0.9826
+    ]
+  },
+  "bar": 0.95,
+  "per_stratum": {
+    "internal_ok": {
+      "population": 9607,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0,
+      "wilson_95_ci": [
+        0.9124,
+        1.0
+      ],
+      "borderline_tp": 2,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "Anthropic Claude": 40
+      }
+    },
+    "internal_fault": {
+      "population": 15,
+      "is_census": true,
+      "included_in_disjoint_population": true,
+      "judged": 15,
+      "tp": 10,
+      "fp": 5,
+      "precision": 0.6667,
+      "wilson_95_ci": [
+        0.6667,
+        0.6667
+      ],
+      "borderline_tp": 2,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "OpenAI GPT": 14,
+        "Anthropic Claude": 1
+      }
+    },
+    "omitted_ref": {
+      "population": 55,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 37,
+      "fp": 3,
+      "precision": 0.925,
+      "wilson_95_ci": [
+        0.8014,
+        0.9742
+      ],
+      "borderline_tp": 0,
+      "borderline_fp": 3,
+      "repeal_or_saving_tp": 10,
+      "reviewer_families": {
+        "OpenAI GPT": 31,
+        "Anthropic Claude": 9
+      }
+    },
+    "sub_ok": {
+      "population": 12031,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0,
+      "wilson_95_ci": [
+        0.9124,
+        1.0
+      ],
+      "borderline_tp": 0,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "Anthropic Claude": 40
+      }
+    },
+    "sub_fault": {
+      "population": 251,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 6,
+      "fp": 34,
+      "precision": 0.15,
+      "wilson_95_ci": [
+        0.0706,
+        0.2907
+      ],
+      "borderline_tp": 3,
+      "borderline_fp": 1,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "Anthropic Claude": 35,
+        "OpenAI GPT": 5
+      }
+    },
+    "sub_omitted": {
+      "population": 18,
+      "is_census": true,
+      "included_in_disjoint_population": true,
+      "judged": 18,
+      "tp": 18,
+      "fp": 0,
+      "precision": 1.0,
+      "wilson_95_ci": [
+        1.0,
+        1.0
+      ],
+      "borderline_tp": 1,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 4,
+      "reviewer_families": {
+        "Anthropic Claude": 9,
+        "OpenAI GPT": 9
+      }
+    },
+    "const_ref": {
+      "population": 180,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0,
+      "wilson_95_ci": [
+        0.9124,
+        1.0
+      ],
+      "borderline_tp": 0,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "OpenAI GPT": 20,
+        "Anthropic Claude": 20
+      }
+    },
+    "external_resolved": {
+      "population": 5088,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0,
+      "wilson_95_ci": [
+        0.9124,
+        1.0
+      ],
+      "borderline_tp": 2,
+      "borderline_fp": 0,
+      "repeal_or_saving_tp": 0,
+      "reviewer_families": {
+        "Anthropic Claude": 39,
+        "OpenAI GPT": 1
+      }
+    },
+    "external_unresolved": {
+      "population": 2608,
+      "is_census": false,
+      "included_in_disjoint_population": true,
+      "judged": 40,
+      "tp": 32,
+      "fp": 8,
+      "precision": 0.8,
+      "wilson_95_ci": [
+        0.6524,
+        0.895
+      ],
+      "borderline_tp": 0,
+      "borderline_fp": 3,
+      "repeal_or_saving_tp": 7,
+      "reviewer_families": {
+        "Anthropic Claude": 31,
+        "OpenAI GPT": 9
+      }
+    },
+    "cross_fault": {
+      "population": 55,
+      "is_census": false,
+      "included_in_disjoint_population": false,
+      "judged": 40,
+      "tp": 35,
+      "fp": 5,
+      "precision": 0.875,
+      "wilson_95_ci": [
+        0.7389,
+        0.9454
+      ],
+      "borderline_tp": 5,
+      "borderline_fp": 5,
+      "repeal_or_saving_tp": 6,
+      "reviewer_families": {
+        "OpenAI GPT": 40
+      }
+    }
+  },
+  "words_certificate_correlation_on_sub_fault": {
+    "kernel_proved_absent:FP": 4,
+    "kernel_proved_absent:TP": 1,
+    "text_contains_desig_parser_suspect:FP": 30,
+    "text_contains_desig_parser_suspect:TP": 5
+  },
+  "federal_to_federal_cross_faults_census": {
+    "total": 55,
+    "tp": 49,
+    "fp": 6,
+    "precision": 0.8909,
+    "repeal_or_saving_tp": 10,
+    "borderline_tp": 6,
+    "borderline_fp": 6,
+    "reviewer_family": "OpenAI GPT (100% census of all 55 federal->federal rows; full verdicts in results/cross-faults-verdicts.json)"
+  },
+  "federal_to_constitution_faults_census": {
+    "total": 13,
+    "tp": 8,
+    "fp": 5,
+    "precision": 0.6154,
+    "note": "All 5 FPs are pre-1973 Estacode rules citing the 1962 Constitution; all 8 TPs cite 1973 Constitution articles/clauses omitted by the 18th, 25th, or 27th Amendments (including ACT-XXIII-2023 body:5 -> Art. 184(3) after Phase-4 under-clause fix)."
+  },
+  "fp_classes": {
+    "parser_miss": 8,
+    "wrong_target": 6,
+    "misparsed_path": 5,
+    "external_ref": 5,
+    "textual_amendment": 4,
+    "implicit_sub1": 4,
+    "in_index": 4,
+    "glyph_l_vs_1": 3,
+    "target_omitted": 2,
+    "relative_ref_path": 2,
+    "site_misattributed": 2,
+    "garbled_raw": 2,
+    "constitution_ref_misrouted": 2,
+    "external_ref_misparsed": 1,
+    "target_active": 1,
+    "nonoperative_site": 1,
+    "quoted_amendment_payload": 1,
+    "wrong_path": 1,
+    "glyph_label_corruption": 1
+  },
+  "history_comparison": {
+    "round1_phase1_pop_weighted": 0.8772,
+    "round2_phase1_pop_weighted": 0.961,
+    "round3_phase2_pop_weighted": 0.9576,
+    "round4_phase4_pop_weighted": 0.9751,
+    "round4_phase4_jeffreys_95_ci": [
+      0.9377,
+      0.9791
+    ],
+    "round1_internal_faults": 478,
+    "round2_internal_faults": 22,
+    "round3_internal_faults": 13,
+    "round4_internal_faults": 15,
+    "round3_missing_subs": 311,
+    "round4_missing_subs": 251,
+    "round3_cross_faults_fed_to_fed": 70,
+    "round4_cross_faults_fed_to_fed": 55
+  },
+  "input_sample_sha256": "d092a3bc8a45d02e9bdfb48bbb28a5873295a34e114a122f8516eecc220197ab",
+  "parse_cache_sha256": "2e93e25c1e8877eb1e1b2244f3c8ef67e879397cfbe2b4096fc473e6ee6e856f",
+  "annotated_sample_sha256": "b1922f9585c9a11f57bd371ee1f0eaa75ad17702433e58a83e8aae652878b683"
+}

@@ -1,0 +1,146 @@
+{
+  "round": 3,
+  "phase": "Phase 2 (Maximum-Granularity Structural & Reference Formalization)",
+  "sample_size": 311,
+  "judged": 311,
+  "true_positives": 265,
+  "false_positives": 46,
+  "equal_allocation_precision": 0.8521,
+  "population_size": 29734,
+  "population_weighted_precision_estimate": 0.9576,
+  "strict_borderline_reading": {
+    "note": "Reclassifies 2 quoted-words modification omitted_ref rows (PK-REF-0071, PK-REF-0083) and 1 borderline Banking Companies sub_fault row (PK-REF-0143) as FP.",
+    "equal_allocation_tp": 262,
+    "equal_allocation_precision": 0.8424,
+    "population_weighted_precision_estimate": 0.9573
+  },
+  "bar": 0.95,
+  "meets_bar_population_weighted": true,
+  "meets_bar_equal_allocation": false,
+  "review_families": {
+    "internal_fault": "Anthropic Claude (100% census of all 13 rows)",
+    "sub_omitted": "Anthropic Claude (100% census of all 18 rows)",
+    "const_ref": "Anthropic Claude",
+    "sub_ok": "Anthropic Claude",
+    "sub_fault": "Anthropic Claude",
+    "internal_ok": "Anthropic Claude",
+    "omitted_ref": "Anthropic Claude",
+    "external_resolved": "OpenAI",
+    "external_unresolved": "OpenAI"
+  },
+  "per_stratum": {
+    "internal_ok": {
+      "population": 9600,
+      "is_census": false,
+      "judged": 40,
+      "tp": 39,
+      "fp": 1,
+      "precision": 0.975
+    },
+    "internal_fault": {
+      "population": 13,
+      "is_census": true,
+      "judged": 13,
+      "tp": 9,
+      "fp": 4,
+      "precision": 0.6923
+    },
+    "omitted_ref": {
+      "population": 48,
+      "is_census": false,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0
+    },
+    "sub_ok": {
+      "population": 11966,
+      "is_census": false,
+      "judged": 40,
+      "tp": 39,
+      "fp": 1,
+      "precision": 0.975
+    },
+    "sub_fault": {
+      "population": 311,
+      "is_census": false,
+      "judged": 40,
+      "tp": 5,
+      "fp": 35,
+      "precision": 0.125
+    },
+    "sub_omitted": {
+      "population": 18,
+      "is_census": true,
+      "judged": 18,
+      "tp": 18,
+      "fp": 0,
+      "precision": 1.0
+    },
+    "const_ref": {
+      "population": 180,
+      "is_census": false,
+      "judged": 40,
+      "tp": 40,
+      "fp": 0,
+      "precision": 1.0
+    },
+    "external_resolved": {
+      "population": 5029,
+      "is_census": false,
+      "judged": 40,
+      "tp": 38,
+      "fp": 2,
+      "precision": 0.95
+    },
+    "external_unresolved": {
+      "population": 2569,
+      "is_census": false,
+      "judged": 40,
+      "tp": 37,
+      "fp": 3,
+      "precision": 0.925
+    }
+  },
+  "words_certificate_correlation_on_sub_fault": {
+    "kernel_proved_absent:FP": 4,
+    "kernel_proved_absent:TP": 3,
+    "text_contains_desig_parser_suspect:FP": 31,
+    "text_contains_desig_parser_suspect:TP": 2
+  },
+  "federal_to_constitution_faults_census": {
+    "total": 13,
+    "tp": 8,
+    "fp": 5,
+    "note": "All 5 FPs are pre-1973 Estacode rules citing the 1962 Constitution; all 8 TPs cite 1973 Constitution articles/clauses omitted by the 18th, 25th, or 27th Amendments."
+  },
+  "fp_classes": {
+    "parser_miss": 13,
+    "wrong_target": 9,
+    "implicit_sub1": 5,
+    "glyph_l_vs_1": 3,
+    "extraction_error": 3,
+    "relative_ref": 2,
+    "in_index": 2,
+    "site_misattribution_schedule_caption": 1,
+    "target_in_repealed_chapter_range": 1,
+    "target_in_omitted_chapter": 1,
+    "source_pdf_misnumbered_heading": 1,
+    "ocr_extraction_miss": 1,
+    "wrong_site_schedule": 1,
+    "wrong_site": 1,
+    "nonoperative_index": 1,
+    "nonoperative_bibliography": 1
+  },
+  "history_comparison": {
+    "round1_phase1_pop_weighted": 0.8772,
+    "round2_phase1_pop_weighted": 0.961,
+    "round3_phase2_pop_weighted": 0.9576,
+    "round1_internal_faults": 478,
+    "round2_internal_faults": 22,
+    "round3_internal_faults": 13
+  },
+  "input_sample_sha256": "e43b109f137938d7c1e30afe745d3cd598c472668bd48403d39610fa6c243d07",
+  "parse_cache_sha256": "9d311bbf274799b8067605ce766d86ba0e5a93b59a672f9ce5df4ca2c51145f1",
+  "annotated_sample_sha256": "d1550a597b6cfbdedc0ffb0a8b1857c9fb3c2cc02e9c3e55e72f97dc2973a574"
+}
