@@ -2,10 +2,10 @@
 """Generator: src-data/parse-cache.json -> Lean shards + executable results.
 
 Usage:
-  python3 tools/generate.py emit                      # write PkLaw/Index.lean, Gen/*.lean, results/*
-  python3 tools/generate.py emit --only ACT-XLV-1860  # one statute's shard only (debugging; no results/)
+  python3 tools/generate.py emit                                 # write PkLaw/Index.lean, Gen/*.lean, results/*
+  python3 tools/generate.py emit --outdir /tmp/out --only ACT-XLV-1860  # one statute's shard only (separate --outdir required)
   python3 tools/generate.py emit --cache C --outdir D [--shard-weight N] [--proof-cost N] [--heavy-weight N]
-  python3 tools/generate.py --self-test [--keep]      # synthetic fixture, real `lake` build, then cleanup
+  python3 tools/generate.py --self-test [--keep]                 # synthetic fixture, real `lake` build, then cleanup
 
 The cache is produced by tools/parse_corpus.py. --constitution-json supplies
 witness positions for cross-citations to the separate Lean Constitution;
@@ -13,16 +13,17 @@ witness positions for cross-citations to the separate Lean Constitution;
 absent only in the specified quote, not necessarily in the whole document.
 
 Per-statute and cross-target checks retain citation multiplicity and order.
-An explicit section citation prefers the body; a bare subdivision citation
-prefers its own context. For a pinpoint, prefer active sections with a live
-matching subdivision, then those with an inactive match, then those without a
-match. Context breaks ties. Inactive sections are considered last. Missing positions
-use the relevant list length. External positions use cache order.
+An explicit section citation filters on targetCtx == "body"; a bare subdivision
+citation filters on targetCtx == site_ctx. Within that exact context, hints
+prefer active sections with a live matching subdivision, then an inactive match,
+then no match, with inactive sections considered last. Missing positions use the
+relevant list length. External hints use positions in the sorted statuteIndex.
 
 Large ref lists are checked by bounded kernel decisions, joined by an
 axiom-free filterMap append lemma. Asynchronous elaboration is disabled and
-large shards are scheduled separately by tools/build-all.sh. Check counts
-and CSVs against the generated declarations with that script after emission.
+large shards are scheduled separately by tools/build-all.sh, which verifies all
+shards, statute/shard counts against counts.json, and zero axioms on every local
+theorem in each shard's Lean environment.
 """
 import argparse
 import csv
@@ -93,6 +94,7 @@ def normalise_statute(raw):
     st["act_type"] = clean(raw.get("act_type")) or "unknown"
     st["extraction_status"] = clean(raw.get("extraction_status")) or "unknown"
     st["pages"] = raw.get("pages")
+    st["image_only_pages"] = as_nat(raw.get("image_only_pages", 0))
     secs = []
     for s in raw.get("sections") or []:
         secs.append({
@@ -100,6 +102,7 @@ def normalise_statute(raw):
             "label": clean(s.get("label")),
             "status": status_of(s),
             "omitted": status_of(s) != "inForce",
+            "synthesized_from_toc": as_bool(s.get("synthesized_from_toc", False)),
             "subs": [{"path": clean(x["path"]), "status": status_of(x)} if isinstance(x, dict)
                      else {"path": clean(x), "status": "inForce"} for x in (s.get("subs") or [])],
         })
@@ -133,7 +136,19 @@ def normalise_statute(raw):
 def load_cache(path):
     with open(path, encoding="utf-8") as f:
         cache = json.load(f)
-    statutes = [normalise_statute(s) for s in cache.get("statutes") or []]
+    if not isinstance(cache, dict) or not isinstance(cache.get("statutes"), list):
+        raise ValueError(f"invalid parse cache schema in {path}: expected JSON object with 'statutes' list")
+    statutes = [normalise_statute(s) for s in cache["statutes"]]
+    if not statutes:
+        raise ValueError(f"empty statutes list in {path}; refusing to overwrite generated artifacts")
+    summary = cache.get("summary")
+    if isinstance(summary, dict) and "parsed_statutes" in summary:
+        if len(statutes) != summary["parsed_statutes"]:
+            raise ValueError(
+                f"parse cache count mismatch in {path}: {len(statutes)} statutes != summary.parsed_statutes ({summary['parsed_statutes']})"
+            )
+        if summary.get("error", 0) != 0:
+            raise ValueError(f"parse cache {path} reports {summary['error']} extraction error(s)")
     dup = [c for c, n in Counter(s["code"] for s in statutes).items() if n > 1]
     assert not dup, f"duplicate statute codes in {path}: {dup[:20]}"
     assert all(s["code"] for s in statutes), "statute with empty code"
@@ -151,22 +166,20 @@ def is_index_resolved(ref, index_pos):
 
 
 def witnessed(secs, site, label, sub, kind):
-    preferred = "body" if kind in ("section", "section_sub") else site_ctx(site)
+    target_ctx = "body" if kind in ("section", "section_sub") else site_ctx(site)
     def rank(p):
         s = secs[p]
         if s["omitted"]:
-            level = 3
-        elif sub:
-            level = min((int(u["status"] != "inForce") for u in s["subs"] if u["path"] == sub),
-                        default=2)
-        else:
-            level = 0
-        return level, s["ctx"] != preferred
-    p = min((i for i,s in enumerate(secs) if s["label"] == label), key=rank, default=len(secs))
+            return 3
+        if sub:
+            return min((int(u["status"] != "inForce") for u in s["subs"] if u["path"] == sub), default=2)
+        return 0
+    p = min((i for i, s in enumerate(secs) if s["ctx"] == target_ctx and s["label"] == label),
+            key=rank, default=len(secs))
     us = secs[p]["subs"] if p < len(secs) else []
     q = min((j for j, u in enumerate(us) if u["path"] == sub),
             key=lambda j: us[j]["status"] != "inForce", default=len(us))
-    return site, label, sub, p, q
+    return site, label, sub, p, q, target_ctx
 
 
 def witnesses(st, index, index_pos):
@@ -196,15 +209,13 @@ def lookup_at(xs, n):
 
 
 def pinpoint_fault(sections, ref):
-    _, label, sub, p, q = ref
-    active = [s for s in sections if s["label"] == label and not s["omitted"]]
+    _, label, sub, p, q, target_ctx = ref
+    matching = [s for s in sections if (not target_ctx or s["ctx"] == target_ctx) and s["label"] == label]
+    active = [s for s in matching if not s["omitted"]]
     if not active:
-        return "omitted_sec" if any(s["label"] == label for s in sections) else "missing_sec"
+        return "omitted_sec" if matching else "missing_sec"
     if sub:
-        s = lookup_at(sections, p)
-        if s is None or s["label"] != label or s["omitted"]:
-            s = active[0]
-        us = [u for u in s["subs"] if u["path"] == sub]
+        us = [u for s in active for u in s["subs"] if u["path"] == sub]
         if not us:
             return "missing_sub"
         if all(u["status"] != "inForce" for u in us):
@@ -503,8 +514,9 @@ def write_index(outdir, index):
     os.makedirs(os.path.join(outdir, "PkLaw"), exist_ok=True)
     out = ["import PkLaw.Trees", "/-! Generated by tools/generate.py from src-data/parse-cache.json.",
            "    The federal statute index: `statuteIndex` lists every instrument",
-           "    code in cache order. Do not edit by hand. -/",
-           "", "namespace PkLaw", "set_option Elab.async false", "set_option maxRecDepth 8192",
+           "    code in sorted code-point order matching `statuteIndexTree.toList`.",
+           "    Do not edit by hand. -/",
+           "", "namespace PkLaw", "set_option Elab.async false", "set_option maxRecDepth 20000",
            "set_option maxHeartbeats 0", ""]
     chunks = [index[i:i + INDEX_CHUNK] for i in range(0, len(index), INDEX_CHUNK)]
     names = []
@@ -519,6 +531,9 @@ def write_index(outdir, index):
         return f"(.node {lean_str(xs[m])} {bst(xs[:m])} {bst(xs[m+1:])})"
     out.append(f"def statuteIndexTree : Trees.StrTree :=\n  {bst(sorted(set(index)))}")
     out.append("theorem statuteIndexTree_isBST : statuteIndexTree.isBST = true := by decide +kernel")
+    out.append("theorem statuteIndexTree_toList_eq : statuteIndexTree.toList = statuteIndex := by decide +kernel")
+    out.append("theorem statuteIndexTree_mem_iff (k : String) : k ∈ statuteIndexTree.toList ↔ k ∈ statuteIndex := by")
+    out.append("  rw [statuteIndexTree_toList_eq]")
     out.append(f"theorem statuteIndexTree_height : statuteIndexTree.height = {len(index).bit_length()} := by decide +kernel")
     out.append("end PkLaw")
     with open(os.path.join(outdir, "PkLaw", "Index.lean"), "w", encoding="utf-8") as f:
@@ -585,7 +600,10 @@ def dedupe(xs):
 
 def contents_audit(st):
     contents = dedupe(x for x in st["contents_sections"] if x)
-    body = dedupe(s["label"] for s in st["sections"] if s["ctx"] == "body")
+    # Exclude ToC-inferred chapter-omission placeholders so the CONTENTS checksum
+    # remains genuinely independent of the Table of Contents.
+    body = dedupe(s["label"] for s in st["sections"]
+                  if s["ctx"] == "body" and not s.get("synthesized_from_toc"))
     cset, bset = set(contents), set(body)
     missing = [x for x in contents if x not in bset]
     extra = [x for x in body if x not in cset]
@@ -607,12 +625,14 @@ def shard_name(si, nshards):
     return f"pk-acts-{si:0{max(2, len(str(nshards)))}d}"
 
 
-_WHITESPACE = " \t\r\n\v\f\u00a0"
+_WHITESPACE = (" \t\r\n\v\f\u0085\u00a0"
+               "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+               "\u2028\u2029\u202f\u3000")
 _CANDIDATE_FIELDS = (
     "fault_source", "source_code", "site", "target_code", "target_section",
     "target_sub", "kind", "missing_desig",
 )
-_AUDIT_FIELDS = ("cert_id", *_CANDIDATE_FIELDS, "quote_scope", "status", "quote_chars")
+_AUDIT_FIELDS = ("cert_id", *_CANDIDATE_FIELDS, "quote_scope", "window_kind", "status", "quote_chars")
 _STATUSES = (
     "kernel_proved_absent",
     "kernel_proved_absent_in_window",
@@ -623,7 +643,7 @@ _STATUSES = (
 
 
 def _at_boundary(needles: tuple[str, ...], text: str) -> bool:
-    # Lean Char.isWhitespace is ASCII space/tab/CR/LF. Words adds VT, FF and NBSP.
+    # Mirrors PkLaw/Words.lean whitespace boundaries (ASCII + NBSP, NEL, Unicode spaces, line/para sep).
     for needle in needles:
         at = text.find(needle)
         while at != -1:
@@ -652,7 +672,10 @@ def prints_sub_desig(desig: str, text: str) -> bool:
 
 def prints_sec_desig(desig: str, text: str) -> bool:
     """Mirror PkLaw.Words.printsSecDesig, including its exact boundaries."""
-    return _at_boundary((f"{desig}.", f"({desig}).", f"[{desig}.", f"[({desig}).", f"*{desig}."), text)
+    return _at_boundary((
+        f"{desig}.", f"({desig}).", f"[{desig}.", f"[{desig} .",
+        f"[({desig}).", f"*{desig}.", f".{desig}.", f"{desig}:", f"{desig}(1).",
+    ), text)
 
 
 def text_cert_absent(kind: str, desig: str, text: str) -> bool:
@@ -684,13 +707,13 @@ def _section_order(label: str) -> tuple[int, str] | None:
 
 def _section_quote(
     texts: dict[str, str], label: str, desig: str, limit: int,
-) -> tuple[str, str]:
+) -> tuple[str, str, str]:
     context, separator, target = label.rpartition(":")
     if not separator:
         context = "body"
     body = texts.get("__body__", "") if context == "body" else ""
     if body.strip() and (len(body) <= limit or prints_sec_desig(desig, body)):
-        return "full_body", body
+        return "full_body", "full_body", body
 
     prefix = context + ":"
     blocks = {
@@ -701,7 +724,7 @@ def _section_quote(
     if target in blocks:
         text = blocks[target]
         if len(text) <= limit or prints_sec_desig(desig, text):
-            return "neighbor_window", text
+            return "neighbor_window", "target_block", text
 
     # The sidecar stores section blocks, not byte spans into the body. Use only
     # the closest numbered headings around the gap, preserving their order.
@@ -718,20 +741,23 @@ def _section_quote(
         # a designation that is present in the available neighborhood.
         for text in (left, right):
             if prints_sec_desig(desig, text):
-                return "neighbor_window", text
+                return "neighbor_window", "neighbor_suspect", text
         if left and right and limit > 1:
             left_count = min(len(left), max((limit - 1) // 2, limit - 1 - len(right)))
             right_count = min(len(right), limit - 1 - left_count)
             if left_count and right_count:
-                return "neighbor_window", left[-left_count:] + "\n" + right[:right_count]
+                wkind = "neighbor_truncated" if (left_count < len(left) or right_count < len(right)) else "neighbor_pair"
+                return "neighbor_window", wkind, left[-left_count:] + "\n" + right[:right_count]
         if left or right:
-            return "neighbor_window", left[-limit:] if left else right[:limit]
+            chosen = left if left else right
+            wkind = "single_neighbor_truncated" if len(chosen) > limit else "single_neighbor"
+            return "neighbor_window", wkind, left[-limit:] if left else right[:limit]
 
     if body.strip():
-        return "full_body", body  # Too long, with no usable numbered neighborhood.
+        return "full_body", "full_body_too_long", body  # Too long, with no usable numbered neighborhood.
     if target in blocks:
-        return "neighbor_window", blocks[target]  # Too long, with no neighbors.
-    return "", ""
+        return "neighbor_window", "target_block_too_long", blocks[target]  # Too long, with no neighbors.
+    return "", "", ""
 
 
 _LEAN_ESCAPES = {'"': r'\"', "\\": r"\\", "\n": r"\n", "\r": r"\r", "\t": r"\t"}
@@ -786,15 +812,15 @@ def emit_certificates(
         if not desig:
             raise ValueError(f"Empty certificate designation at candidate {number}")
         if kind == "sub":
-            scope, quote = "full_section", _sub_quote(texts, label)
+            scope, wkind, quote = "full_section", "full_section", _sub_quote(texts, label)
         elif kind == "section":
-            scope, quote = _section_quote(texts, label, desig, max_quote_chars)
+            scope, wkind, quote = _section_quote(texts, label, desig, max_quote_chars)
         else:
             raise ValueError(f"Unknown kind {kind!r} at certificate candidate {number}")
 
         cert_id = f"cert_{number}"
         if not quote.strip():
-            status, scope, quote = "no_text", "", ""
+            status, scope, wkind, quote = "no_text", "", "", ""
         elif not text_cert_absent(kind, desig, quote):
             status = "text_contains_desig_parser_suspect"
         elif len(quote) > max_quote_chars:
@@ -803,7 +829,7 @@ def emit_certificates(
             status = "kernel_proved_absent_in_window" if scope == "neighbor_window" else "kernel_proved_absent"
             theorem = _lean_certificate(cert_id, row["site"], desig, kind, scope, quote)
             proofs.append((len(quote), theorem))
-        rows.append(dict(row, cert_id=cert_id, quote_scope=scope, status=status, quote_chars=len(quote)))
+        rows.append(dict(row, cert_id=cert_id, quote_scope=scope, window_kind=wkind, status=status, quote_chars=len(quote)))
         counts[status] += 1
 
     gen_dir, res_dir = Path(outdir) / "Gen", Path(outdir) / "results"
@@ -843,16 +869,20 @@ def emit_certificates(
         if path.name not in shard_names and re.fullmatch(r"pk-certificates(?:-[0-9]+)?\.lean", path.name):
             path.unlink()
     with (res_dir / "certificates-audit.csv").open("w", encoding="utf-8", newline="") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=_AUDIT_FIELDS)
+        writer = csv.DictWriter(csvfile, fieldnames=_AUDIT_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return {"total_candidates": len(rows), **counts, "cert_shards": shard_count}
 
 
 def cert_candidate(source, code, site, target, section, sub="", *, ctx=""):
+    desig = sub.split("/")[-1] if sub else section
+    # Never emit vacuous Words certificates for synthetic unnumbered markers like "prov" / "expl" / "def:..."
+    if sub and (desig in ("", "prov", "expl") or desig.startswith("def:")):
+        return None
     return dict(fault_source=source, source_code=code, site=site, target_code=target,
                 target_section=f"{ctx}:{section}" if ctx else section, target_sub=sub,
-                kind="sub" if sub else "section", missing_desig=sub.split("/")[-1] if sub else section)
+                kind="sub" if sub else "section", missing_desig=desig)
 
 
 def cross_targets(statutes, constitution):
@@ -861,7 +891,11 @@ def cross_targets(statutes, constitution):
     for s in statutes:
         for r in s["externalRefs"]:
             if r["resolved"] and r["target_code"] in by_code and r["target_section"]:
-                grouped[r["target_code"]].append((s, r["target_section"], r))
+                tgt = by_code[r["target_code"]]
+                # Do not treat 0-section repeal notices or unavailable stubs (e.g. ACT-I-1944)
+                # as missing-section cross-statute targets.
+                if tgt["extraction_status"] == "native_text" and tgt["sections"]:
+                    grouped[r["target_code"]].append((s, r["target_section"], r))
         for r in s["constitutionRefs"]:
             grouped["CONST-1973"].append((s, r["target_article"], r))
     for code, citations in grouped.items():
@@ -895,7 +929,7 @@ def emit_cross(statutes, constitution, gen_dir, budget, rows, totals, candidates
         if any(t["code"] == "CONST-1973" for t, _ in groups_):
             lines.append("import PkLaw.Constitution")
         lines += ["set_option Elab.async false", "set_option maxHeartbeats 0",
-                  "set_option maxRecDepth 8192", f"namespace PkLaw.Gen.Cross{shard}"]
+                  "set_option maxRecDepth 20000", f"namespace PkLaw.Gen.Cross{shard}"]
         lines.append("private theorem appEq {a b c d : List α} (h : a = c) (k : b = d) : "
                      "a ++ b = c ++ d := h ▸ k ▸ rfl")
         for sfx, _, _ in PINPOINTS.values():
@@ -915,7 +949,7 @@ def emit_cross(statutes, constitution, gen_dir, budget, rows, totals, candidates
             for s, label, r in citations:
                 site, sub = r["site"], r["target_sub"]
                 wit = witnessed(secs, site, label, sub, kind="section_sub")
-                tuples.append((s["code"], site, code, label, sub, *wit[-2:]))
+                tuples.append((s["code"], site, code, label, sub, wit[3], wit[4], wit[5]))
                 kind = pinpoint_fault(secs, wit)
                 kinds.append(kind)
                 totals["constitutionChecked" if const else "crossChecked"] += 1
@@ -928,9 +962,11 @@ def emit_cross(statutes, constitution, gen_dir, budget, rows, totals, candidates
                 rows.append([s["code"], s["title"], site, code, target["title"], label, name_,
                              r["raw"], r["context"], sub])
                 if kind in ("missing_sec", "missing_sub"):
-                    ctx = secs[wit[-2]]["ctx"] if kind == "missing_sub" else ""
-                    candidates.append(cert_candidate("cross_" + kind, s["code"],
-                                                     site, code, label, sub if ctx else "", ctx=ctx))
+                    ctx = secs[wit[3]]["ctx"] if kind == "missing_sub" else ""
+                    cand = cert_candidate("cross_" + kind, s["code"],
+                                          site, code, label, sub if ctx else "", ctx=ctx)
+                    if cand is not None:
+                        candidates.append(cand)
             chunks = ref_chunks(tuples, budget)
             ns = []
             for j, ch in enumerate(chunks):
@@ -966,11 +1002,14 @@ def emit_cross(statutes, constitution, gen_dir, budget, rows, totals, candidates
 
 def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROOF_COST,
          heavy_weight=HEAVY_WEIGHT, quiet=False, texts=None, constitution=None):
-    index = [st["code"] for st in statutes]
+    index = sorted(st["code"] for st in statutes)
     index_pos = {c: i for i, c in enumerate(index)}
-    by_code = {st["code"]: st for st in statutes}
-    if only is not None and only not in index_pos:
-        raise SystemExit(f"--only {only}: no such statute code in the cache")
+    statute_pos = {st["code"]: i for i, st in enumerate(statutes)}
+    if only is not None:
+        if only not in statute_pos:
+            raise SystemExit(f"--only {only}: no such statute code in the cache")
+        if os.path.abspath(outdir) == os.path.abspath(ROOT):
+            raise SystemExit("--only requires a separate --outdir so production Gen/ shards are not overwritten")
     gen_dir = os.path.join(outdir, "Gen")
     res_dir = os.path.join(outdir, "results")
     os.makedirs(gen_dir, exist_ok=True)
@@ -986,10 +1025,10 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
     totals = Counter()
     written = []
     for si, members in enumerate(shards, 1):
-        if only is not None and index_pos[only] not in members:
+        if only is not None and statute_pos[only] not in members:
             continue
         name = shard_name(si, len(shards))
-        emit_members = [index_pos[only]] if only is not None else members
+        emit_members = [statute_pos[only]] if only is not None else members
         sw = sum(weight(statutes[i]) for i in emit_members)
         heavy = "true" if sw > heavy_weight or any(len(statutes[i]["sections"]) >= 600
                                                    for i in emit_members) else "false"
@@ -997,9 +1036,9 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
         out = [f"-- shard-weight: {sw} heavy={heavy}",
                f"-- Generated shard {name} by tools/generate.py from src-data/parse-cache.json.",
                "-- Do not edit by hand.",
-               "-- Instruments: " + ", ".join(esc(index[i]) for i in emit_members),
+               "-- Instruments: " + ", ".join(esc(statutes[i]["code"]) for i in emit_members),
                "import PkLaw.Basic", "import PkLaw.Index", "",
-               "set_option maxRecDepth 8192", "set_option maxHeartbeats 0",
+               "set_option maxRecDepth 20000", "set_option maxHeartbeats 0",
                # Without this, Lean checks the theorems of a file in parallel
                # and the kernel memory of every proof chunk is live at once.
                "set_option Elab.async false", "",
@@ -1028,22 +1067,25 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
             for k in fi:
                 rows["internal"].append([code, title, ir[k]["site"], ir[k]["target"],
                                          ir[k]["raw"], ir[k]["context"]])
-                candidates.append(cert_candidate("internal_missing_sec", code, ir[k]["site"],
-                                                 code, ir[k]["target"]))
+                cand = cert_candidate("internal_missing_sec", code, ir[k]["site"], code, ir[k]["target"])
+                if cand is not None:
+                    candidates.append(cand)
             for k in fo:
                 rows["omitted"].append([code, title, ir[k]["site"], ir[k]["target"],
                                         ir[k]["raw"], ir[k]["context"]])
             for kind in ("missing_sub", "omitted_sub"):
                 for k in fault_idx[kind]:
                     r = ir[k]
-                    site, label, sub, p, q = int_t[k]
+                    site, label, sub, p, q, target_ctx = int_t[k]
                     sec = st["sections"][p]
                     rows["subs"].append([code, title, site, label, sub, r["ref_kind"], kind,
                                          r["raw"], r["context"], sec["ctx"],
                                          "" if kind == "missing_sub" else sec["subs"][q]["status"]])
                     if kind == "missing_sub":
-                        candidates.append(cert_candidate("internal_missing_sub", code, site, code,
-                                                         label, sub, ctx=sec["ctx"]))
+                        cand = cert_candidate("internal_missing_sub", code, site, code,
+                                              label, sub, ctx=sec["ctx"])
+                        if cand is not None:
+                            candidates.append(cand)
             for kind, (_, _, ck) in PINPOINTS.items():
                 totals[ck] += len(fault_idx[kind])
             for k in fe:
@@ -1059,7 +1101,9 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
             rows["dup_subs"].extend([code, title, key, sub] for key, sub in us)
             for gap in gaps:
                 rows["gaps"].append([code, title, gap])
-                candidates.append(cert_candidate("body_gap", code, "body", code, str(gap)))
+                cand = cert_candidate("body_gap", code, "body", code, str(gap))
+                if cand is not None:
+                    candidates.append(cand)
             contents, body, matched, missing, extra, recall = contents_audit(st)
             rows["contents"].append([code, title, len(contents), len(body), matched,
                                      ";".join(missing), ";".join(extra),
@@ -1071,7 +1115,7 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
                     totals["contentsExact"] += 1
             n_om = sum(1 for s in st["sections"] if s["omitted"])
             rows["extraction"].append([code, title, "" if st["pages"] is None else st["pages"],
-                                       st["extraction_status"], len(st["sections"]), n_om])
+                                       st["image_only_pages"], st["extraction_status"], len(st["sections"]), n_om])
 
             totals["statutes"] += 1
             totals["sections"] += len(st["sections"])
@@ -1189,7 +1233,7 @@ def emit(statutes, outdir, only=None, shard_weight=SHARD_WEIGHT, proof_cost=PROO
                   ["code", "title", "contents_count", "parsed_body_count", "matched_count",
                    "missing_from_body", "extra_in_body", "recall"], rows["contents"])
         write_csv(rp("extraction-audit.csv"),
-                  ["code", "title", "pages", "extraction_status", "sections_count", "omitted_count"],
+                  ["code", "title", "pages", "image_only_pages", "extraction_status", "sections_count", "omitted_count"],
                   rows["extraction"])
     elif not quiet:
         print(f"--only {only}: wrote {written[0]} (results/ not written in --only mode)",
@@ -1239,7 +1283,7 @@ def self_test(keep=False):
         (project/"PkLaw/Constitution.lean").write_text('import PkLaw.Basic\nnamespace PkLaw\n'
             'def constitution1973 : Instr := ⟨"CONST-1973", "Constitution", 1973, '
             '[⟨"body", "10", .inForce, [⟨"1", .repealed⟩]⟩, ⟨"body", "11", .omitted, []⟩], [], [], [], []⟩\nend PkLaw\n')
-        a = dict(code="A", title='Test "\\ ق', year=2001, sections=[
+        a = dict(code="A", title='Test "\\ ق', year=2001, extraction_status="native_text", sections=[
             sec("1", ("1","omitted"), ("1","inForce"), ("1/b","repealed"), ("1/prov","inForce"), ("1/prov","inForce")),
             sec("3", status="omitted"), sec("4"), sec("4", ("2","inForce")),
             sec("1", ("7","inForce"), ctx="sch1"), sec("3", ctx="sch1", status="repealed")],
@@ -1252,7 +1296,7 @@ def self_test(keep=False):
             constitutionRefs=[dict(site="body:1",target_article=l,target_sub=p,raw="Article",context="ctx")
                               for l,p in [("9",""),("10","1"),("10","2"),("11","")]],
             defRefs=[dict(site="body:1",target=d,context="ctx") for d in ("thing","absent","thing")])
-        b = dict(code="B",title="Other Act",sections=[
+        b = dict(code="B",title="Other Act",extraction_status="native_text",sections=[
             sec("1",("2","omitted")), sec("2",status="repealed"),
             sec("schedule", *(("expl","inForce") for _ in range(SECTION_ITEM_BUDGET)), ctx="sch1")])
         dump("cache.json", {"statutes":[a,b]})
@@ -1289,31 +1333,70 @@ def self_test(keep=False):
         for kind in (*PINPOINTS,"external","defrefs","dup_secs","dup_subs","body_gaps"):
             assert f"theorem instr_1_{kind} :" in stsrc
         assert "theorem instr_1_missing_sub_1 :" in stsrc
-        assert '⟨"body:1", "1", "1", 0, 1⟩' in stsrc
-        assert '⟨"sch1:1", "1", "1", 0, 1⟩' in stsrc  # explicit section in a schedule
-        assert '⟨"body:1", "4", "2", 3, 0⟩' in stsrc  # second duplicate contains (2)
-        assert '⟨"sch1:1", "1", "7", 4, 0⟩' in stsrc  # bare subdivision in its schedule
+        assert '⟨"body:1", "1", "1", 0, 1, "body"⟩' in stsrc
+        assert '⟨"sch1:1", "1", "1", 0, 1, "body"⟩' in stsrc  # explicit section in a schedule
+        assert '⟨"body:1", "4", "2", 3, 0, "body"⟩' in stsrc  # second duplicate contains (2)
+        assert '⟨"sch1:1", "1", "7", 4, 0, "sch1"⟩' in stsrc  # bare subdivision in its schedule
         print(run(["sh","tools/build-all.sh","2"]))
         # Run #print axioms on every public theorem, including all component proofs.
         for file in [project/"PkLaw/Index.lean", *shards]:
             txt = file.read_text()
-            thms = re.findall(r"^theorem (\w+)\s*:", txt, re.M)
+            thms = re.findall(r"^theorem (\w+)\b", txt, re.M)
             assert thms, file
             at = txt.rindex("\nend ")
             (project/"audit.lean").write_text(txt[:at]+"\n"+"\n".join("#print axioms "+t for t in thms)+txt[at:])
             output = run(["lake","env","lean","audit.lean"])
             assert output.count("does not depend on any axioms") == len(thms), output[-3000:]
             print(f"axiom-free: {len(thms)} theorems in {file.name}")
+        (gen/"pk-acts-extra.lean").write_text(stsrc)
+        cov_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert "FAIL shard count mismatch" in cov_log, cov_log
+        (gen/"pk-acts-extra.lean").unlink()
+        cert_shard = sorted(gen.glob("pk-certificates*.lean"))[0]
+        cert_orig = cert_shard.read_text()
+        cert_shard.write_text("")
+        empty_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert "FAIL empty or theorem-free shard" in empty_log, empty_log
+        check_one_dir = project / "check_one_empty"
+        check_one_dir.mkdir()
+        c1_out = run(["sh","tools/build-all.sh","--check-one",f"Gen/{cert_shard.name}",str(check_one_dir)])
+        assert "FAIL " in c1_out, c1_out
+        cert_shard.write_text(cert_orig)
+        counts_backup = (res/"counts.json").read_text()
+        (res/"counts.json").unlink()
+        nocounts_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert "FAIL missing results/counts.json" in nocounts_log, nocounts_log
+        (res/"counts.json").write_text(counts_backup)
+        dump("bad_empty.json", {"statutes": [], "summary": {"parsed_statutes": 2}})
+        dump("bad_short.json", {"statutes": [a], "summary": {"parsed_statutes": 2}})
+        for bad_cache in ("bad_empty.json", "bad_short.json"):
+            bad_out = run([sys.executable, str(Path(__file__).resolve()), "emit", "--cache", bad_cache, "--outdir", "."], success=False)
+            assert "ValueError" in bad_out, bad_out
+        assert len(list(gen.glob("pk-*.lean"))) == len(shards)
+        sorry_shard = gen/"pk-sorry-check.lean"
+        sorry_shard.write_text("theorem bad_sorry : True := by sorry\n")
+        sorry_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert "FAIL forbidden token" in sorry_log, sorry_log
+        sorry_shard.unlink()
+        ax_shard = gen/"pk-axiom-check.lean"
+        ax_shard.write_text("axiom bogus : False\ntheorem bad_ax : 1 = 2 := bogus.elim\n")
+        ax_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert "FAIL forbidden token" in ax_log, ax_log
+        ax_shard.unlink()
+        cert_shard.write_text(cert_orig + "\n@[simp] theorem bad_propext : (True ∧ True) = True := propext ⟨fun h => h.1, fun h => ⟨h, h⟩⟩\n")
+        attr_log = run(["sh","tools/build-all.sh","1"], success=False)
+        assert f"FAIL Gen/{cert_shard.name}" in attr_log, attr_log
+        cert_shard.write_text(cert_orig)
         bad = stsrc.replace('[("body:1", "3")]', '[("body:1", "33")]')
         assert bad != stsrc
-        (gen/"pk-acts-mutant.lean").write_text(bad)
+        (gen/"pk-acts-01.lean").write_text(bad)
         # Change the supposedly missing subdivision in the actual constitutional target,
         # without changing the JSON (or any expected list in the cross-ref shard).
         cp = project/"PkLaw/Constitution.lean"
         cp.write_text(cp.read_text().replace('⟨"1", .repealed⟩', '⟨"2", .inForce⟩'))
         log = run(["sh","tools/build-all.sh","1"], success=False)
-        assert "FAIL Gen/pk-acts-mutant" in log and "FAIL Gen/pk-cross-" in log, log
-        assert "FAIL Gen/pk-acts-mutant" in (res/"build-log.txt").read_text()
+        assert "FAIL Gen/pk-acts-01.lean" in log and "FAIL Gen/pk-cross-" in log, log
+        assert "FAIL Gen/pk-acts-01.lean" in (res/"build-log.txt").read_text()
         run(cli+["--outdir","only","--only","B"])
         singles = list((project/"only/Gen").glob("*.lean"))
         assert len(singles) == 1 and not (project/"only/results").exists()
@@ -1332,7 +1415,8 @@ def main():
     ap.add_argument("mode", nargs="?", choices=["emit"])
     ap.add_argument("--cache", default=os.path.join(ROOT, "src-data", "parse-cache.json"))
     ap.add_argument("--outdir", default=ROOT)
-    ap.add_argument("--texts", help="optional JSON map of instrument to section text")
+    ap.add_argument("--texts", help="JSON map of instrument to section text (defaults to src-data/section-texts.json for full emit)")
+    ap.add_argument("--allow-no-texts", action="store_true", help="opt in to emitting without section texts (skips Words.lean certificates)")
     ap.add_argument("--constitution-json", help="Article positions for the formalized Constitution")
     ap.add_argument("--only", default=None, metavar="CODE")
     ap.add_argument("--shard-weight", type=int, default=SHARD_WEIGHT)
@@ -1356,7 +1440,17 @@ def main():
         if default.is_file():
             constitution = default
     cdoc = read_json(constitution)
-    texts = read_json(a.texts)
+    texts_path = a.texts
+    if not texts_path and not a.only and not a.allow_no_texts:
+        default_texts = Path(ROOT, "src-data", "section-texts.json")
+        if default_texts.is_file():
+            texts_path = str(default_texts)
+        elif os.path.abspath(a.outdir) == os.path.abspath(ROOT):
+            raise SystemExit(
+                f"Missing {default_texts}; refusing to drop Words.lean certificates in production outdir "
+                "(pass --texts or opt in with --allow-no-texts)"
+            )
+    texts = read_json(texts_path)
     if cdoc and texts is not None and not a.only:
         # Federal and constitutional extractions have separate publishers;
         # never use a similarly named federal record in place of the NA edition.

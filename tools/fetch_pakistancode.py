@@ -216,12 +216,50 @@ def write_json(path, data):
     atomic_write(path, (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode())
 
 
-def file_valid(path):
+def decode_html(data):
+    """Decode HTML as strict UTF-8, falling back to Windows-1252 for legacy bytes (e.g. 0x92)."""
     try:
-        if path.stat().st_size <= 500:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("cp1252", errors="replace")
+
+
+def is_valid_pdf_bytes(data):
+    if len(data) <= 500 or not data.startswith(b"%PDF-"):
+        return False
+    tail = data[-4096:]
+    return b"%%EOF" in tail and (b"startxref" in tail or b"xref" in data or b"/Root" in data)
+
+
+def file_valid(path, expected_sha256=None, expected_size=None):
+    try:
+        stat = path.stat()
+        if stat.st_size <= 500:
+            return False
+        if expected_size is not None and stat.st_size != expected_size:
             return False
         with path.open("rb") as stream:
-            return stream.read(5) == b"%PDF-"
+            head = stream.read(5)
+            if head != b"%PDF-":
+                return False
+            tail_start = max(0, stat.st_size - 4096)
+            stream.seek(tail_start)
+            tail = stream.read(4096)
+            if b"%%EOF" not in tail:
+                return False
+            if b"startxref" not in tail:
+                stream.seek(0)
+                body = stream.read()
+                if b"xref" not in body and b"/Root" not in body:
+                    return False
+            if expected_sha256 is not None:
+                stream.seek(0)
+                digest = hashlib.sha256()
+                for block in iter(lambda: stream.read(1 << 20), b""):
+                    digest.update(block)
+                if digest.hexdigest() != expected_sha256:
+                    return False
+        return True
     except FileNotFoundError:
         return False
 
@@ -277,7 +315,7 @@ class Archive:
         with self.lock:
             was_retrieved = url in self.html_retrieved
         if path.is_file() and (not self.args.refresh_pages or was_retrieved):
-            result = path.read_bytes().decode("utf-8", errors="replace")
+            result = decode_html(path.read_bytes())
             try:
                 validate(result)
             except ValueError:
@@ -288,23 +326,23 @@ class Archive:
         def check(data):
             if not re.search(rb"<(?:!doctype|html|head)\b", data[:16384], re.I):
                 raise ValueError("response is not an HTML document")
-            validate(data.decode("utf-8", errors="replace"))
+            validate(decode_html(data))
 
         data = self.request(url, check)
         atomic_write(path, data)
         with self.lock:
             self.html_retrieved.add(url)
-        return data.decode("utf-8", errors="replace")
+        return decode_html(data)
 
-    def pdf(self, url, relative):
+    def pdf(self, url, relative, expected_sha256=None, expected_size=None):
         path = self.root / relative
         with self.lock:
             lock = self.pdf_locks[relative]
         with lock:
-            if not file_valid(path):
+            if not file_valid(path, expected_sha256=expected_sha256, expected_size=expected_size):
                 def check(data):
-                    if not data.startswith(b"%PDF-") or len(data) <= 500:
-                        raise ValueError(f"response has {len(data)} bytes and starts with {data[:24]!r}, not a valid PDF header")
+                    if not is_valid_pdf_bytes(data):
+                        raise ValueError(f"response has {len(data)} bytes and starts with {data[:24]!r}, not a complete PDF")
 
                 atomic_write(path, self.request(url, check))
             return file_info(path)
@@ -371,10 +409,14 @@ def discover(archive, executor):
             enqueue(view, second_page(url), name)
         match = re.search(r"([?&]page=)(\d+)", url)
         if match and int(match[2]) >= 2 and rows:
-            previous = url[:match.start(2)] + str(int(match[2]) - 1) + url[match.end():]
-            forward = url[:match.start(2)] + str(int(match[2]) + 1) + url[match.end():]
+            page_no = int(match[2])
+            previous = url[:match.start(2)] + str(page_no - 1) + url[match.end():]
+            forward = url[:match.start(2)] + str(page_no + 1) + url[match.end():]
             prior_urls = {item["detail_url"] for item in pages.get(previous, (None, None, []))[2]}
-            if prior_urls and {item["detail_url"] for item in rows} - prior_urls:
+            current_urls = {item["detail_url"] for item in rows}
+            # Stop only when a page repeats the exact same set as the prior page
+            # (meaning the server ignored the page parameter), not merely a smaller final overlap.
+            if prior_urls and current_urls != prior_urls:
                 enqueue(view, forward, name)
 
     for view, prefix in VIEWS.items():
@@ -455,7 +497,7 @@ def catalog(pages):
     active.add(detail_slug(CONSTITUTION))
     if not found[detail_slug(CONSTITUTION)]:
         found[detail_slug(CONSTITUTION)].append({
-            "title": "Constitution of the Islamic Republic of Pakistan, 1973",
+            "title": "Constitution of the Islamic Republic of Pakistan",
             "detail_url": CONSTITUTION, "tab": "federal", "view": "constitution", "source": CONSTITUTION,
             "filter": "",
         })
@@ -495,7 +537,7 @@ def require_detail(document, url):
     return detail
 
 
-def download_law(archive, law):
+def download_law(archive, law, expected_pdf_file=None, expected_sha256=None, expected_size=None):
     result = {**EMPTY_PDF, **law, "error": None}
     error = None
     for url in [law["detail_url"], *law["alternate_detail_urls"]]:
@@ -507,11 +549,24 @@ def download_law(archive, law):
         except Exception as exc:
             error = failure(url, exc, "detail")
     if not result["pdf_url"]:
+        if expected_pdf_file and expected_sha256 is not None:
+            result["pdf_file"] = expected_pdf_file
+            result["sha256"] = expected_sha256
+            result["size_bytes"] = expected_size
         return {**result, "error": error}
+    match_expected = expected_pdf_file is None or result["pdf_file"] == expected_pdf_file
+    exp_sha = expected_sha256 if match_expected else None
+    exp_size = expected_size if match_expected else None
     try:
-        result.update(archive.pdf(result["pdf_url"], result["pdf_file"]))
+        result.update(archive.pdf(
+            result["pdf_url"], result["pdf_file"],
+            expected_sha256=exp_sha, expected_size=exp_size,
+        ))
     except Exception as exc:
         result["error"] = failure(result["pdf_url"], exc, "pdf")
+        if exp_sha is not None:
+            result["sha256"] = exp_sha
+            result["size_bytes"] = exp_size
     return result
 
 
@@ -534,25 +589,57 @@ def deduplicate(rows):
 
 def download_manifest(archive, executor, laws):
     results = {}
+    prior_expected = {}
     path = archive.root / "manifest.json"
     if path.is_file():
         for entry in json.loads(path.read_text()):
-            if entry.get("is_valid_pdf") and entry.get("pdf_file") and file_valid(archive.root / entry["pdf_file"]):
-                results[entry["id"]] = {key: entry[key] for key in (
-                    *EMPTY_PDF, "detail_title", "additional_pdf_urls",
-                ) if key in entry}
+            if entry.get("is_valid_pdf") and (not entry.get("pdf_file") or not entry.get("sha256") or entry.get("size_bytes") is None):
+                raise ValueError(f"corrupted manifest entry {entry.get('id')!r}: is_valid_pdf=True without pdf_file/sha256/size_bytes")
+            if entry.get("pdf_file") and entry.get("sha256") and entry.get("size_bytes") is not None:
+                expected = (entry["pdf_file"], entry["sha256"], entry["size_bytes"])
+                prior_expected[entry["id"]] = expected
+                for alias in entry.get("pdf_aliases") or []:
+                    if alias.get("id"):
+                        prior_expected[alias["id"]] = expected
+                if (
+                    not archive.args.refresh_pages
+                    and entry.get("is_valid_pdf")
+                    and file_valid(
+                        archive.root / entry["pdf_file"],
+                        expected_sha256=entry["sha256"],
+                        expected_size=entry["size_bytes"],
+                    )
+                ):
+                    cached = {key: entry[key] for key in (
+                        *EMPTY_PDF, "detail_title", "additional_pdf_urls",
+                    ) if key in entry}
+                    results[entry["id"]] = cached
+                    for alias in entry.get("pdf_aliases") or []:
+                        if alias.get("id"):
+                            results[alias["id"]] = cached
 
     def checkpoint():
-        rows = [
-            {**EMPTY_PDF, **law, "error": None, **results.get(law["id"], {})}
-            for law in laws
-        ]
+        rows = []
+        for law in laws:
+            row = {**EMPTY_PDF, **law, "error": None}
+            if law["id"] in results:
+                row.update(results[law["id"]])
+            elif law["id"] in prior_expected:
+                pfile, psha, psize = prior_expected[law["id"]]
+                row.update(pdf_file=pfile, sha256=psha, size_bytes=psize)
+            rows.append(row)
         rows = deduplicate(rows)
         write_json(path, rows)
         return rows
 
     def attempt(items):
-        pending = {executor.submit(download_law, archive, law): law for law in items}
+        pending = {
+            executor.submit(
+                download_law, archive, law,
+                *prior_expected.get(law["id"], (None, None, None)),
+            ): law
+            for law in items
+        }
         for count, future in enumerate(as_completed(pending), 1):
             law = pending[future]
             results[law["id"]] = future.result()
@@ -561,24 +648,45 @@ def download_manifest(archive, executor, laws):
                 print(f"English PDF: {sum(row['is_valid_pdf'] for row in rows)}/{len(rows)} valid, {count}/{len(pending)} requests processed", flush=True)
 
     checkpoint()
-    attempt(laws)
-    failures = [law for law in laws if results[law["id"]]["error"]]
+    todo = [law for law in laws if law["id"] not in results]
+    if todo:
+        attempt(todo)
+    failures = [law for law in laws if results.get(law["id"], {}).get("error")]
     if failures:
         print(f"Retrying {len(failures)} English statute failures", flush=True)
         attempt(failures)
     return checkpoint()
 
 
-def simple_download(archive, url, title, path, **extra):
+def simple_download(archive, url, title, path, expected_sha256=None, expected_size=None, **extra):
     row = {**EMPTY_PDF, **extra, "title": title, "pdf_url": url, "pdf_file": path, "error": None}
     try:
-        row.update(archive.pdf(url, path))
+        row.update(archive.pdf(url, path, expected_sha256=expected_sha256, expected_size=expected_size))
     except Exception as exc:
         row["error"] = failure(url, exc, "pdf")
+        if expected_sha256 is not None:
+            row["sha256"] = expected_sha256
+            row["size_bytes"] = expected_size
     return row
 
 
+def _prior_simple_digests(manifest_path, key=None):
+    expected = {}
+    if not manifest_path.is_file():
+        return expected
+    data = json.loads(manifest_path.read_text())
+    entries = data.get(key, []) if key else data
+    for entry in entries:
+        if entry.get("is_valid_pdf") and (not entry.get("pdf_file") or not entry.get("sha256") or entry.get("size_bytes") is None):
+            raise ValueError(f"corrupted manifest entry in {manifest_path.name}: is_valid_pdf=True without pdf_file/sha256/size_bytes")
+        if entry.get("pdf_file") and entry.get("sha256") and entry.get("size_bytes") is not None:
+            expected[entry["pdf_file"]] = (entry["sha256"], entry["size_bytes"])
+    return expected
+
+
 def urdu(archive, executor):
+    output = archive.root / "urdu-manifest.json"
+    prior_expected = _prior_simple_digests(output)
     queue, visited, identified, errors = [URDU], set(), {}, []
     while queue:
         page = queue.pop()
@@ -595,23 +703,35 @@ def urdu(archive, executor):
         except Exception as exc:
             errors.append(failure(page, exc, "urdu-listing"))
     items = [(url, title, pdf_relative(url, "urdu-pdfs"), page) for url, (title, page) in identified.items()]
-    initial = [
-        {**EMPTY_PDF, "title": title, "pdf_url": url, "pdf_file": saved, "index_url": page, "error": None}
-        for url, title, saved, page in items
-    ]
-    output = archive.root / "urdu-manifest.json"
+    initial = []
+    for url, title, saved, page in items:
+        row = {**EMPTY_PDF, "title": title, "pdf_url": url, "pdf_file": saved, "index_url": page, "error": None}
+        if saved in prior_expected:
+            row["sha256"], row["size_bytes"] = prior_expected[saved]
+        initial.append(row)
     write_json(output, initial)
     if archive.args.skip_urdu_pdfs:
         return initial, errors
     rows = initial.copy()
-    pending = {executor.submit(simple_download, archive, *item[:3], index_url=item[3]): pos for pos, item in enumerate(items)}
+    pending = {
+        executor.submit(
+            simple_download, archive, *item[:3],
+            *prior_expected.get(item[2], (None, None)),
+            index_url=item[3],
+        ): pos
+        for pos, item in enumerate(items)
+    }
     for count, future in enumerate(as_completed(pending), 1):
         rows[pending[future]] = future.result()
         if count % 10 == 0:
             write_json(output, rows)
     for i, row in enumerate(rows):
         if row["error"]:
-            rows[i] = simple_download(archive, *items[i][:3], index_url=items[i][3])
+            rows[i] = simple_download(
+                archive, *items[i][:3],
+                *prior_expected.get(items[i][2], (None, None)),
+                index_url=items[i][3],
+            )
     write_json(output, rows)
     return rows, errors + [row["error"] for row in rows if row["error"]]
 
@@ -642,14 +762,17 @@ def inspect_constitution(path):
 
 
 def constitutions(archive):
+    manifest_path = archive.root / "constitution" / "manifest.json"
+    prior_expected = _prior_simple_digests(manifest_path, key="documents")
     rows, errors = [], []
     try:
         page = archive.page(CONSTITUTION)
         url = detail_data(page, CONSTITUTION)["pdf_url"]
         if not url:
             raise ValueError("Pakistan Code constitution detail page lacks PDF URL")
+        rel = pdf_relative(url, "constitution")
         rows.append(simple_download(archive, url, "Constitution of the Islamic Republic of Pakistan",
-                                    pdf_relative(url, "constitution"),
+                                    rel, *prior_expected.get(rel, (None, None)),
                                     publisher="Pakistan Code (Ministry of Law and Justice)", source_url=CONSTITUTION))
     except Exception as exc:
         errors.append(failure(CONSTITUTION, exc, "constitution-detail"))
@@ -666,11 +789,13 @@ def constitutions(archive):
                     break
     except Exception as exc:
         errors.append(failure(ASSEMBLY, exc, "constitution-index"))
-    rows.append(simple_download(archive, url, title, pdf_relative(url, "constitution"),
+    rel = pdf_relative(url, "constitution")
+    rows.append(simple_download(archive, url, title, rel, *prior_expected.get(rel, (None, None)),
                                 publisher="National Assembly of Pakistan", source_url=ASSEMBLY))
     for row in rows:
         if row["error"]:
             retried = simple_download(archive, row["pdf_url"], row["title"], row["pdf_file"],
+                                      *prior_expected.get(row["pdf_file"], (None, None)),
                                       publisher=row["publisher"], source_url=row["source_url"])
             row.update(retried)
         if row["is_valid_pdf"]:
@@ -753,6 +878,9 @@ def main():
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pages, listing_errors = discover(archive, pool)
         laws, repealed, discovery = catalog(pages)
+        non_const_laws = [law for law in laws if law["detail_url"] != CONSTITUTION]
+        if not non_const_laws:
+            errors.append(failure(BASE, ValueError("discovered 0 federal statutes (possible upstream error template)"), "discover"))
         write_json(archive.root / "discovery.json", discovery)
         write_json(archive.root / "repealed-index.json", [{"index": i, **row} for i, row in enumerate(repealed, 1)])
         print(f"Discovered {len(laws)} English active-candidate detail slugs; {len(repealed)} explicitly repealed entries", flush=True)

@@ -24,7 +24,7 @@ PROVENANCE_FIELDS = (
     "amending_year", "amending_section", "effective_date", "evidence_text",
 )
 TARGET_ROLE = "target_omitted_or_repealed"
-SOURCE_ROLE = "citing_provision_inserted_or_substituted"
+SOURCE_ROLE = "enclosing_citing_section_amended"
 TARGET_ACTIONS = {"omitted", "repealed"}
 SOURCE_ACTIONS = {"inserted", "substituted"}
 FOOTNOTE_STRENGTHS = ("exact_footnote_label", "exact_page_superscript_anchor")
@@ -34,8 +34,8 @@ UNTRACED = dict.fromkeys(PROVENANCE_FIELDS, "") | {
 }
 
 ACTION_RE = re.compile(
-    r"\b(?P<action>omitted|om\.|repealed|rep\.|substituted|subs?\.|"
-    r"inserted|ins\.|amended|amdt\.)\s+(?:by|vide|through)\s+",
+    r"\b(?P<action>omitted\.?|om\.|repealed\.?|rep\.|substituted\.?|subs?\.|"
+    r"inserted\.?|ins\.|amended\.?|amdt\.)\s+(?:by|vide|through)\s+",
     re.I,
 )
 ACTIONS = {
@@ -43,7 +43,7 @@ ACTIONS = {
     "subs": "substituted", "ins": "inserted", "amdt": "amended",
 }
 YEAR = r"(?:17|18|19|20)\d{2}"
-INSTRUMENT_KIND = r"(?:Act|Ordinance|Ord\.|Order|Regulation|Decree)"
+INSTRUMENT_KIND = r"(?:Act\.?|Ordinance|Ord\.|Order|Regulation|Decree)"
 SERIAL = r"[IVXLCDM]+|\d+"
 SERIAL_INSTRUMENT = re.compile(
     rf"(?:(?:(?:President['’]s\s+|Presidential\s+)?{INSTRUMENT_KIND}\s*|"
@@ -229,13 +229,35 @@ def trace_footnotes(notes, label, subdivision, actions, role):
     return None
 
 
-def index_inputs(cache, footnotes):
+def index_inputs(cache, footnotes, constitution=None):
     statutes = cache["statutes"] if isinstance(cache, dict) else cache
     sections = defaultdict(list)
     for statute in statutes:
         for section in statute["sections"]:
             sections[statute["code"], section["label"].strip().upper()].append(section)
     note_index = defaultdict(list)
+    # Include CONST-1973 target-side omission notes so federal->Constitution faults
+    # (e.g. Arts. 184, 191A omitted by 27th Amdt 2025; Art. 247 by 25th Amdt 2018)
+    # resolve to the constitutional target amendment before falling back to citing edits.
+    if constitution and isinstance(constitution, dict):
+        code = (constitution.get("instrument") or {}).get("code", "CONST-1973")
+        for sec in constitution.get("sections", ()):
+            lab = sec["label"].strip().upper()
+            sections[code, lab].append({
+                "ctx": sec.get("ctx", "body"),
+                "label": sec["label"],
+                "status": sec.get("status", "inForce"),
+                "omitted": sec.get("status", "inForce") != "inForce",
+                "heading": sec.get("omission_note") or sec.get("title") or "",
+            })
+            if sec.get("omission_note"):
+                for prefix, fields in amendments(sec["omission_note"]):
+                    note_index[code].append(([(lab, lab)], (), fields, sec["omission_note"], "exact_inline_heading"))
+            for sub in sec.get("subs", ()):
+                if sub.get("note") and sub.get("status") in TARGET_ACTIONS:
+                    sp = sub_path(sub["path"])
+                    for prefix, fields in amendments(sub["note"]):
+                        note_index[code].append(([(lab, lab)], sp, fields, sub["note"], "exact_footnote_label"))
     for wrapper in ("footnotes", "statutes"):
         if wrapper in footnotes and isinstance(footnotes[wrapper], dict):
             footnotes = footnotes[wrapper]
@@ -254,23 +276,26 @@ def index_inputs(cache, footnotes):
     return sections, note_index
 
 
-def section_contexts(matches, internal, site_ctx):
-    """Follow the resolver's preference without guessing between tied headings."""
-    def rank(section):
-        removed = section.get("status") in TARGET_ACTIONS or section.get("omitted", False)
-        other_ctx = internal and section.get("ctx", "body") != site_ctx
-        return (removed, other_ctx)
-
+def section_contexts(matches, target_ctx):
+    """Filter candidates to the kernel's exact target context before ranking."""
     if not matches:
         return []
-    best = min(map(rank, matches))
-    return [s for s in matches if rank(s) == best]
+    scoped = [s for s in matches if s.get("ctx", "body") == target_ctx]
+    if not scoped:
+        return []
+    def rank(section):
+        return section.get("status") in TARGET_ACTIONS or section.get("omitted", False)
+
+    best = min(map(rank, scoped))
+    return [s for s in scoped if rank(s) == best]
 
 
 def trace_fault(fault, sections, notes):
     source_code, target_code = fault["source_code"], fault["target_code"]
     ctx, _, source_label = fault["site"].partition(":")
-    internal = fault["fault_file"] != "faults-cross-section.csv"
+    target_ctx = (fault.get("target_ctx") or "").strip()
+    if not target_ctx:
+        target_ctx = (ctx or "body") if fault.get("ref_kind") == "bare_sub" else "body"
     target = fault["target_section"].strip().upper()
     subdivision = sub_path(fault["target_sub"])
     matches = sections.get((target_code, target), [])
@@ -278,7 +303,7 @@ def trace_fault(fault, sections, notes):
         target = compound[1]
         subdivision = subdivision or sub_path(compound[2])
         matches = sections.get((target_code, target), [])
-    candidates = section_contexts(matches, internal, ctx or "body")
+    candidates = section_contexts(matches, target_ctx)
     traces = []
     for section in candidates:
         removed = section.get("status") in TARGET_ACTIONS or section.get("omitted", False)
@@ -288,7 +313,7 @@ def trace_fault(fault, sections, notes):
         ))
     if traces and traces[0] and all(trace == traces[0] for trace in traces):
         return traces[0]
-    if not candidates or all(s.get("ctx", "body") == "body" for s in candidates):
+    if target_ctx == "body":
         target_evidence = trace_footnotes(
             notes.get(target_code, ()), target, subdivision, TARGET_ACTIONS, TARGET_ROLE,
         )
@@ -304,10 +329,13 @@ def trace_fault(fault, sections, notes):
 
 
 def fault_rows(results_dir):
+    missing = [fn for fn in FAULT_FILES if not (results_dir / fn).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f"{results_dir}: missing required fault CSV(s): {', '.join(missing)}"
+        )
     for filename, kind in FAULT_FILES.items():
         path = results_dir / filename
-        if not path.is_file():
-            continue
         with path.open(encoding="utf-8-sig", newline="") as handle:
             for row in csv.DictReader(handle):
                 yield {
@@ -315,6 +343,8 @@ def fault_rows(results_dir):
                     "target_code": row.get("target_code") or row["source_code"],
                     "target_section": row.get("target_section", row.get("target", "")),
                     "target_sub": row.get("target_sub", ""),
+                    "target_ctx": row.get("target_ctx", ""),
+                    "ref_kind": row.get("ref_kind", ""),
                     "fault_kind": row.get("fault_kind", kind),
                 }
 
@@ -322,6 +352,7 @@ def fault_rows(results_dir):
 def summarize(rows):
     total = len(rows)
     counts = Counter(row["match_strength"] for row in rows)
+    roles = Counter(row["origin_role"] for row in rows)
     traced = total - counts["untraced"]
 
     def share(count):
@@ -333,6 +364,7 @@ def summarize(rows):
         "by_fault_file": {name: sum(row["fault_file"] == name for row in rows) for name in FAULT_FILES},
         "traced": share(traced),
         "untraced": share(counts["untraced"]),
+        "by_origin_role": {role: roles[role] for role in (TARGET_ROLE, SOURCE_ROLE, "untraced")},
         "by_match_strength": {strength: counts[strength] for strength in (
             "exact_inline_heading", *FOOTNOTE_STRENGTHS, "untraced"
         )},
@@ -344,17 +376,24 @@ def summarize(rows):
     }
 
 
-def run(footnotes, cache, results_dir, outdir):
+def run(footnotes, cache, results_dir, outdir, constitution_json=None):
+    constitution = None
+    if constitution_json is not None:
+        cp = Path(constitution_json)
+        if not cp.is_file():
+            raise FileNotFoundError(f"Missing constitution sidecar JSON: {cp}")
+        constitution = json.loads(cp.read_text(encoding="utf-8"))
     sections, notes = index_inputs(
         json.loads(cache.read_text(encoding="utf-8")),
         json.loads(footnotes.read_text(encoding="utf-8")),
+        constitution=constitution,
     )
     rows = [
         fault | trace_fault(fault, sections, notes) for fault in fault_rows(results_dir)
     ]
     outdir.mkdir(parents=True, exist_ok=True)
     with (outdir / "fault-origins.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, FAULT_FIELDS + PROVENANCE_FIELDS)
+        writer = csv.DictWriter(handle, FAULT_FIELDS + PROVENANCE_FIELDS, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     summary = summarize(rows)
@@ -501,6 +540,17 @@ def self_test():
             self.assertEqual(actual["action"], "repealed")
             self.assertEqual(actual["effective_date"], "10-2-1979")
             self.assertEqual(actual["evidence_text"], heading)
+            # An active schedule entry sharing the same label must not shadow an omitted body section.
+            body_shadowed = self.trace(
+                headings=[
+                    {"label": "64", "ctx": "body", "omitted": True, "status": "omitted", "heading": "[Omitted]"},
+                    {"label": "64", "ctx": "sch13", "omitted": False, "status": "inForce", "heading": "Schedule item"},
+                ],
+                target=["Section 64 omitted by the Finance Act, 2015."],
+                target_section="64",
+            )
+            self.assertEqual(body_shadowed["origin_role"], TARGET_ROLE)
+            self.assertEqual(body_shadowed["amending_instrument"], "Finance Act, 2015")
 
         def test_source_inserted_or_substituted(self):
             for note, action in [
@@ -557,6 +607,7 @@ def self_test():
                 {"source": ["Section 43A inserted by Act No. XXXVII of 2023, s.10."],
                  "site": "sch1:43A"},
                 {"target": ["Section 152A omitted by the Finance Act, 2021."],
+                 "target_ctx": "sch1",
                  "headings": [{"label": "152A", "ctx": "sch1", "heading": "An item"}]},
                 {"headings": [{"label": "152A", "ctx": "body", "heading":
                                "Section 152B omitted by the Finance Act, 2021."}]},
@@ -586,6 +637,12 @@ def self_test():
                     "source_code,source_title,site,target,raw,context\n", encoding="utf-8",
                 )
                 (root / "faults-subdivisions.csv").write_text("", encoding="utf-8")
+                with self.assertRaises(FileNotFoundError):
+                    run(footnotes, cache, root, out)
+                (root / "faults-cross-section.csv").write_text(
+                    "source_code,source_title,site,target_code,target_title,target_section,fault_kind,raw,context,target_sub\n",
+                    encoding="utf-8",
+                )
                 summary = run(footnotes, cache, root, out)
                 with (out / "fault-origins.csv").open(newline="", encoding="utf-8") as handle:
                     rows = list(csv.DictReader(handle))
@@ -613,6 +670,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--footnotes", type=Path, default=Path("src-data/footnotes.json"))
     parser.add_argument("--cache", type=Path, default=Path("src-data/parse-cache.json"))
+    parser.add_argument("--constitution-json", type=Path, default=Path("results/constitution-sections.json"))
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--outdir", type=Path, default=Path("results"))
     parser.add_argument("--self-test", action="store_true")
@@ -620,7 +678,7 @@ def main():
     if args.self_test:
         self_test()
     else:
-        summary = run(args.footnotes, args.cache, args.results_dir, args.outdir)
+        summary = run(args.footnotes, args.cache, args.results_dir, args.outdir, args.constitution_json)
         traced = summary["traced"]["count"]
         print(f"Traced {traced} of {summary['total_faults_examined']} faults. Reports: {args.outdir}")
 

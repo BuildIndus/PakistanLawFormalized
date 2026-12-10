@@ -57,7 +57,12 @@ _ID_SUFFIX = re.compile(
     re.I,
 )
 _CATALOGUE_SUFFIX = re.compile(
-    r"\s*\(\s*same as on the official website of FBR dated \d{1,2}[-/]\d{1,2}[-/]\d{4}\s*\)$",
+    r"(?:\s*\(\s*(?:same as on the official website of FBR dated \d{1,2}[-/]\d{1,2}[-/]\d{4}|"
+    r"under review|repeal(?:ed)?\b[^)]*|qso|cpc|crpc)\s*\))+$",
+    re.I,
+)
+_IMPERIAL_REGNAL = re.compile(
+    r"\(\s*\d{1,2}\s*&\s*\d{1,2}\s+(?:vic|vict|geo|edw|will|eliz)\.?\s*c\.?\s*\d+",
     re.I,
 )
 
@@ -145,6 +150,9 @@ def build_title_lookup(index_entries) -> dict[str, list[str]]:
     """Map normalized titles and safe short aliases to sorted unique codes."""
     lookup = defaultdict(set)
     for entry in index_entries:
+        # Skip misattached PDFs and 0-section repeal notices so they do not shadow real repeals.
+        if entry.get("extraction_status") in ("upstream_wrong_pdf", "scanned_or_empty"):
+            continue
         code = entry["code"]
         if not isinstance(code, str) or not code.strip():
             raise ValueError(f"Expected a nonempty statute code: {code!r}")
@@ -194,6 +202,12 @@ REPEALED_OR_REPLACED_FEDERAL = {
     # Keep it out of this fallback rather than overriding the catalogue.
     "Political Parties Order, 2002": _ELECTIONS,
     "Senate (Election) Act, 1975": _ELECTIONS,
+    "Election Commission Order, 2002": _ELECTIONS,
+    "Conduct of General Elections Order, 2002": (
+        "Elections Act, 2017 (Act XXXIII of 2017)",
+        "s. 241 (repealed except specified saved Articles)",
+    ),
+    "Allocation of Symbols Order, 2002": _ELECTIONS,
     "Banking Companies (Recovery of Loans, Advances, Credits and Finances) Act, 1997": (
         _FINANCIAL_RECOVERY, "s. 29"),
     "Banking Tribunals Ordinance, 1984": (
@@ -284,7 +298,7 @@ _PROVINCE_CONTEXT = re.compile(
 )
 _PRIMARY_END = re.compile(r"\b(act|ordinance|order|regulation)(?: (?:no )?[ivxlcdm]+)?$")
 _FOREIGN_TITLE = re.compile(
-    r"^(?:british .+ (?:act|order|ordinance)|statute of westminster|uk bribery act|"
+    r"^(?:british (?!statutes\s+application to pakistan\s+repeal).+ (?:act|order|ordinance)|statute of westminster|uk bribery act|"
     r"united states code|code of federal regulations|us code|federal register|"
     r"(?:indian )?(?:constitution of india|constitution of the united states)|"
     r"(?:u ?k|united kingdom|united states|u ?s ?a|parliament of india|imperial parliament) .+)\b"
@@ -298,7 +312,7 @@ _FOREIGN_END = re.compile(
     r"parliament of india|bangladesh)$"
 )
 _TREATY = re.compile(
-    r"\b(?:conventions?|treaty|treaties|protocol|covenant|bretton woods|"
+    r"\b(?:(?<!\bmuslim league )conventions?(?!\s+muslim league)|treaty|treaties|protocol|covenant|bretton woods|"
     r"(?:united nations|un) charter|charter of the united nations|"
     r"(?:imf|wto|icao|imo|wipo|international monetary fund|world bank)"
     r" (?:agreement|articles|rules|regulations)|"
@@ -321,23 +335,31 @@ def _decision(cls, rule, note):
     return {"cls": cls, "rule": rule, "note": note}
 
 
-def classify_one(target_text, context, federal_titles, repealed_titles) -> dict:
+def classify_one(target_text, context, federal_titles, repealed_titles, raw="") -> dict:
     """Classify citation text with context used only as tightly linked evidence.
 
     ``federal_titles`` is the output of :func:`build_title_lookup`;
     ``repealed_titles`` is a mapping from normalized title to provenance or a
-    set of normalized titles. An ambiguous active alias cannot fire a repeal
-    rule. In particular, no missing bare year is imputed to an explicit year.
+    set of normalized titles. ``raw`` optionally carries the full citation span
+    including any legislative ID suffix (e.g. ``(P.O. 10 of 1984)``).
     """
     target_text = target_text or ""
-    name, conflicting_year = _name_key(target_text)
+    raw_text = raw or ""
+    # Reattach trailing legislative ID from raw when target_text omits it
+    effective = target_text
+    if raw_text and not _ID_SUFFIX.search(_surface(target_text).strip()):
+        m_id = _ID_SUFFIX.search(_surface(raw_text).strip())
+        if m_id:
+            effective = target_text.rstrip() + " " + m_id.group(0).strip()
+    name, conflicting_year = _name_key(effective)
     base = _base(name)
     if not name:
         return _decision("unclassified", "no-citation-text", "No usable citation text.")
     if conflicting_year:
         return _decision("unclassified", "conflicting-citation-years",
                          "Title year and legislative ID year disagree.")
-    if _CONSTITUTION.fullmatch(name):
+    const_name = re.sub(r"^part\s+[ivxlcdm]+\s+of\s+(?:the\s+)?", "", name)
+    if _CONSTITUTION.fullmatch(const_name):
         return _decision("constitutionRef", "constitutional-title",
                          "Named constitutional or constitutional-transition instrument.")
 
@@ -376,7 +398,8 @@ def classify_one(target_text, context, federal_titles, repealed_titles) -> dict:
         return _decision("financeOrAppropriationAct", "sessional-fiscal-title",
                          "Finance or appropriation instrument in sessional title form.")
 
-    surface = _surface(target_text).casefold()
+    surface = _surface(effective).casefold()
+    raw_surface = _surface(raw_text or target_text).casefold()
     if (re.search(rf"\b{_INSTRUMENT}\b", base)
             and (_PROVINCE_START.match(base) or _PROVINCE_END.search(base)
                  or _PROVINCE_QUOTED.search(" ".join(re.sub(r"[^a-z0-9()[\]]+", " ", surface).split())))):
@@ -385,7 +408,8 @@ def classify_one(target_text, context, federal_titles, repealed_titles) -> dict:
     if _PRIMARY_END.search(base) and not _GENERIC.fullmatch(base) and context:
         # Context must describe the target immediately following its literal
         # occurrence, e.g. “the Local Government Act, an Act of Punjab”.
-        for tail in _surface(context).casefold().split(surface)[1:]:
+        probe = _surface(target_text).casefold()
+        for tail in _surface(context).casefold().split(probe)[1:]:
             tail = tail.lstrip()
             if tail.startswith((",", "(")) and _PROVINCE_CONTEXT.match(norm_title(tail)):
                 return _decision("provincialOrRegionalStatute", "regional-citation-appositive",
@@ -396,10 +420,12 @@ def classify_one(target_text, context, federal_titles, repealed_titles) -> dict:
     year = int(year_match[1]) if year_match else 0
     if (_FOREIGN_TITLE.search(base) or _FOREIGN_JURISDICTION.search(surface)
             or _FOREIGN_END.search(base)
+            or _IMPERIAL_REGNAL.search(raw_surface)
+            or name == "merchant shipping act 1894"
             or (primary and re.match(r"^(?:india|indian|bangladesh) ", base) and year > 1947)):
         return _decision("internationalOrForeign", "foreign-jurisdiction",
                          "Citation explicitly names a foreign jurisdiction or source.")
-    if _TREATY.search(name) and not (primary and primary[1] in {"act", "ordinance"}):
+    if _TREATY.search(name) and "muslim league" not in name and not (primary and primary[1] in {"act", "ordinance"}):
         return _decision("internationalOrForeign", "treaty-or-international-title",
                          "Treaty or international instrument, not a domestic implementation Act.")
 
@@ -409,7 +435,7 @@ def classify_one(target_text, context, federal_titles, repealed_titles) -> dict:
     # A legislative ID (e.g. P.O. X of 1984) distinguishes a candidate
     # primary order/regulation from a bare subordinate name. Standing orders
     # and SROs remain subordinate even if a date/number is present.
-    _, enactment = _parts(target_text)
+    _, enactment = _parts(effective)
     primary_order = (primary and primary[1] in {"order", "regulation"}
                      and (enactment or base.startswith(("presidential ", "presidents ")))
                      and not re.search(r"\bstanding orders?$", base))
@@ -450,7 +476,7 @@ def _read_csv(path, required_fields):
 
 def _write_csv(path, fields, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -468,8 +494,12 @@ def _build_repealed_lookup(entries):
     return {key: next(iter(notes)) for key, notes in lookup.items() if len(notes) == 1}
 
 
-def _repealed_index(path):
+def _repealed_index(path, allow_missing=False):
     if not path or not os.path.exists(path):
+        if path and not allow_missing:
+            raise FileNotFoundError(
+                f"Repealed index not found: {path} (pass --allow-missing-repealed to classify with curated evidence only)"
+            )
         if path:
             print(f"Repealed index not found: {path}; using curated evidence only.", file=sys.stderr)
         return {}, {"file": path, "available": False, "entries": 0}
@@ -576,6 +606,9 @@ def _merge_verdicts(rows, verdicts, filename=VERDICTS_FILE):
         expected_class = verdict.get("ext_class", by_id[sample_id]["ext_class"])
         if expected_class != by_id[sample_id]["ext_class"]:
             raise ValueError(f"{filename}: verdict for {sample_id} refers to a different class")
+        for id_field in ("source_code", "site", "target_text"):
+            if id_field in verdict and verdict[id_field] != by_id[sample_id][id_field]:
+                raise ValueError(f"{filename}: verdict for {sample_id} mismatches {id_field}")
         label = verdict["verdict"]
         if label not in ("right", "wrong", "uncertain"):
             raise ValueError(f"{filename}: unsupported verdict {label!r} for {sample_id}")
@@ -612,7 +645,7 @@ def _classify_command(args):
     cache = _read_json(args.cache)
     statutes = cache["statutes"]
     active = build_title_lookup(statutes)
-    repealed, repealed_info = _repealed_index(args.repealed)
+    repealed, repealed_info = _repealed_index(args.repealed, allow_missing=getattr(args, "allow_missing_repealed", False))
     fields, rows = _read_csv(args.faults, FAULT_FIELDS)
     reserved = set(AUDIT_FIELDS + SAMPLE_FIELDS) & set(fields)
     if reserved:
@@ -620,7 +653,7 @@ def _classify_command(args):
     _assert_faults_match_cache(rows, statutes)
 
     for row in rows:
-        outcome = classify_one(row["target_text"], row["context"], active, repealed)
+        outcome = classify_one(row["target_text"], row["context"], active, repealed, raw=row.get("raw", ""))
         row.update(zip(AUDIT_FIELDS, (outcome["cls"], outcome["rule"], outcome["note"])))
 
     sample_path = os.path.join(args.outdir, SAMPLE_FILE)
@@ -647,7 +680,13 @@ def _classify_command(args):
         "repealed_index": repealed_info,
         "curated_repeal_entries": len(REPEALED_OR_REPLACED_FEDERAL),
         "curated_active_title_conflicts": sorted(
-            title for title in REPEALED_OR_REPLACED_FEDERAL if _name_key(title)[0] in active
+            {
+                title for label, title in (
+                    *((t, t) for t in REPEALED_OR_REPLACED_FEDERAL),
+                    *_FORMER_VARIANTS.items(),
+                )
+                if _name_key(label)[0] in active
+            }
         ),
         "sample": {
             "seed": SAMPLE_SEED, "file": SAMPLE_FILE, "size": len(sample),
@@ -830,6 +869,8 @@ def main(argv=None):
     classify.add_argument("--faults", default="results/faults-external.csv")
     classify.add_argument("--cache", default="src-data/parse-cache.json")
     classify.add_argument("--repealed", default="src-data/repealed-index.json")
+    classify.add_argument("--allow-missing-repealed", action="store_true",
+                          help="opt in to classifying with curated evidence only when --repealed is absent")
     classify.add_argument("--outdir", default="results")
     judge = sub.add_parser("judge", help="join hand verdicts to the sample CSV and summary")
     judge.add_argument("--outdir", default="results")
