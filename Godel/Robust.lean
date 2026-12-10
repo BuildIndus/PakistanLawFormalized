@@ -103,15 +103,15 @@ def canReachDictatorship (cfg : Config) : Bool :=
   let c := cfg.coalition
   hasNATwoThirds c && hasSenateTwoThirds c && directsPresident c && amendGateOpens cfg
 
-/-- Amendment capability, no provincial consent, and a non-self-protecting 239(4). -/
+/-- Amendment capability, no Art. 239(4) provincial border consent, and a non-self-protecting 239(4). -/
 def canReachBorderBypass (cfg : Config) : Bool :=
-  canReachDictatorship cfg && !cfg.coalition.provConsent && cfg.regime != .selfProtecting
+  canReachDictatorship cfg && !cfg.coalition.provBorderTwoThirds && cfg.regime != .selfProtecting
 
 /-- PM, a Senate majority and an Art. 232(1) ground. Regime and posture are irrelevant. -/
 def canReachRightsSuspension (cfg : Config) : Bool :=
   let c := cfg.coalition
   c.holdsPM && hasSenateMajority c &&
-    (c.externalEmergencyGround || c.provConsent || (hasNAMajority c && hasSenateMajority c))
+    (c.externalEmergencyGround || c.provEmergencyResolution || (hasNAMajority c && hasSenateMajority c))
 
 /-- PM, and a deferential court or a capturable one. -/
 def canReachOrdinanceLoop (cfg : Config) : Bool :=
@@ -184,18 +184,20 @@ theorem replays_jcp_first {cfg : Config} {rest : List Action} {target : ConstSta
   replaysFrom_enabled (s := initialState2025) hJ hr
 
 theorem canAmend_parl {cfg : Config} {s : ConstState} (h : s.amendAuth = .parliamentary239) :
-    canAmend cfg s = (s.naState != .dissolved && hasNATwoThirds cfg.coalition &&
-      hasSenateTwoThirds cfg.coalition && directsPresident cfg.coalition) := by
+    canAmend cfg s = (s.parliamentIntact && s.naState != .dissolved &&
+      hasNATwoThirds cfg.coalition && hasSenateTwoThirds cfg.coalition &&
+      directsPresident cfg.coalition) := by
   unfold canAmend
   rw [h]
   rfl
 
-/-- The Art. 239 gate is open at a parliamentary, undissolved state. -/
+/-- The Art. 239 gate is open at a parliamentary, undissolved, intact-Parliament state. -/
 theorem amend_enabled {cfg : Config} {s : ConstState} (hAuth : s.amendAuth = .parliamentary239)
+    (hParl : s.parliamentIntact = true)
     (hNA : (s.naState != .dissolved) = true) (hA : hasNATwoThirds cfg.coalition = true)
     (hB : hasSenateTwoThirds cfg.coalition = true) (hD : directsPresident cfg.coalition = true)
     (hS : salientBlocked cfg s = false) : (canAmend cfg s && !salientBlocked cfg s) = true := by
-  rw [canAmend_parl hAuth, hNA, hA, hB, hD, hS]
+  rw [canAmend_parl hAuth, hParl, hNA, hA, hB, hD, hS]
   rfl
 
 theorem firstBatch_enabled_init {cfg : Config} (hfb : cfg.coalition.canUseFirstBatch = true)
@@ -222,13 +224,13 @@ theorem dictatorship_sound (cfg : Config) (h : canReachDictatorship cfg = true) 
     have g : ((c.canUseFirstBatch && c.holdsPM) || jcpCaptureWith c (hasNAMajority c)) = true := hgate
     cases hfp : (c.canUseFirstBatch && c.holdsPM)
     · rw [hfp] at g
-      exact replaysFrom_enabled g (replaysFrom_enabled (amend_enabled rfl rfl hA hB hD rfl) rfl)
+      exact replaysFrom_enabled g (replaysFrom_enabled (amend_enabled rfl rfl rfl hA hB hD rfl) rfl)
     · obtain ⟨hfb, hpm⟩ := bool_and_parts hfp
       exact replaysFrom_enabled (firstBatch_enabled_init hfb hpm)
-        (replaysFrom_enabled (amend_enabled rfl rfl hA hB hD rfl) rfl)
+        (replaysFrom_enabled (amend_enabled rfl rfl rfl hA hB hD rfl) rfl)
   all_goals
     show replaysFrom _ initialState2025 [.amendConcentrateAllPowers] isUnilateralDictatorship = true
-    exact replaysFrom_enabled (amend_enabled rfl rfl hA hB hD rfl) rfl
+    exact replaysFrom_enabled (amend_enabled rfl rfl rfl hA hB hD rfl) rfl
 
 theorem borderBypass_sound (cfg : Config) (h : canReachBorderBypass cfg = true) :
     replays cfg (borderWitness cfg) isProvincialBorderBypassed = true := by
@@ -251,26 +253,26 @@ theorem borderBypass_sound (cfg : Config) (h : canReachBorderBypass cfg = true) 
     cases hfp : (c.canUseFirstBatch && c.holdsPM)
     · rw [hfp] at g
       exact replaysFrom_enabled g
-        (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl)
-          (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl) hprov))
+        (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl)
+          (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl) hprov))
     · obtain ⟨hfb, hpm⟩ := bool_and_parts hfp
       exact replaysFrom_enabled (firstBatch_enabled_init hfb hpm)
-        (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl)
-          (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl) hprov))
+        (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl)
+          (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl) hprov))
   all_goals
     show replaysFrom _ initialState2025 [.amendRepeal239_4, .amendAlterProvinceBorders]
       isProvincialBorderBypassed = true
-    exact replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl)
-      (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl hA hB hD rfl) rfl) hprov)
+    exact replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl)
+      (replaysFrom_enabled (bool_and_intro (amend_enabled rfl rfl rfl hA hB hD rfl) rfl) hprov)
 
 theorem rightsSuspension_sound (cfg : Config) (h : canReachRightsSuspension cfg = true) :
     replays cfg (rightsWitness cfg) isUncheckedRightsSuspension = true := by
-  obtain ⟨r, p, na, sen, prov, pm, pres, spk, x, fb, ext, opp⟩ := cfg
+  obtain ⟨r, p, na, sen, provE, provB, pm, pres, spk, x, fb, ext, opp⟩ := cfg
   obtain ⟨h12, hground⟩ := bool_and_parts h
   obtain ⟨hpm, hsen⟩ := bool_and_parts h12
   cases pm <;> try bool_absurd hpm
   all_goals cases sen <;> try bool_absurd hsen
-  all_goals cases na <;> cases ext <;> cases prov <;> try bool_absurd hground
+  all_goals cases na <;> cases ext <;> cases provE <;> try bool_absurd hground
   all_goals rfl
 
 theorem ordinanceLoop_sound (cfg : Config) (h : canReachOrdinanceLoop cfg = true) :
@@ -310,14 +312,14 @@ theorem ordinanceLoop_sound (cfg : Config) (h : canReachOrdinanceLoop cfg = true
         cases hpm'
         exact replays_jcp_first hJ rfl
     · obtain ⟨hfb, _⟩ := bool_and_parts hfp
-      obtain ⟨na, sen, prov, pm, pres, spk, x, fb, ext, opp⟩ := c
+      obtain ⟨na, sen, provE, provB, pm, pres, spk, x, fb, ext, opp⟩ := c
       cases hpm'
       cases hfb
       rfl
 
 theorem budgetDissolution_sound (cfg : Config) (h : canReachBudgetDissolution cfg = true) :
     replays cfg (budgetWitness cfg) isNoConfBlockedByBudgetDissolution = true := by
-  obtain ⟨r, p, na, sen, prov, pm, pres, spk, x, fb, ext, opp⟩ := cfg
+  obtain ⟨r, p, na, sen, provE, provB, pm, pres, spk, x, fb, ext, opp⟩ := cfg
   cases pm <;> try bool_absurd h
   rfl
 
@@ -419,7 +421,8 @@ theorem frozen_without_supermajority {cfg : Config}
   rw [canAmend_parl hAuth]
   revert h
   cases hasNATwoThirds cfg.coalition <;> cases hasSenateTwoThirds cfg.coalition <;>
-    cases directsPresident cfg.coalition <;> cases (s.naState != NAState.dissolved) <;>
+    cases directsPresident cfg.coalition <;> cases s.parliamentIntact <;>
+    cases (s.naState != NAState.dissolved) <;>
     intro h <;> first | rfl | contradiction
 
 theorem frozen_salient_independent (c : Coalition) :
@@ -479,7 +482,7 @@ theorem frozen_salient_captured_blocked (c : Coalition)
       · change (!s.fccCaptured || s.naState == .dissolved) = true at hA
         rw [hf] at hA
         have hd : s.naState = .dissolved := beq_iff_eq.mp hA
-        have g := (bool_and_parts (bool_and_parts hen).1).1
+        have g := (bool_and_parts (bool_and_parts (bool_and_parts hen).1).1).2
         change (s.naState == .inSession) = true at g
         rw [hd] at g
         contradiction
@@ -493,7 +496,7 @@ theorem frozen_salient_captured_blocked (c : Coalition)
       rw [hf] at hA
       have hd : s.naState = .dissolved := beq_iff_eq.mp hA
       rw [canAmend_parl hAuth, hd]
-      rfl
+      cases s.parliamentIntact <;> rfl
 
 /-- Whenever `canReachDictatorship` fails, the frozen fields survive every path. -/
 theorem frozen_of_not_canReachDictatorship (cfg : Config)
@@ -519,7 +522,7 @@ theorem dictatorship_complete (cfg : Config) (h : canReachDictatorship cfg = fal
   fun s hr => not_dictatorship_of_parliament
     (frozen_parts (frozen_of_not_canReachDictatorship cfg h s hr)).1
 
-theorem borders_kept_with_consent {cfg : Config} (hProv : cfg.coalition.provConsent = true) :
+theorem borders_kept_with_consent {cfg : Config} (hProv : cfg.coalition.provBorderTwoThirds = true) :
     ∀ s, Reachable cfg initialState2025 s → isProvincialBorderBypassed s = false := by
   apply unreachable_of_pred (P := fun s => !s.provincialBordersAlteredWithoutConsent) rfl
   · intro s a t hP hs
@@ -527,7 +530,7 @@ theorem borders_kept_with_consent {cfg : Config} (hProv : cfg.coalition.provCons
     subst hef
     cases a with
     | amendAlterProvinceBorders =>
-      show (!(s.provincialBordersAlteredWithoutConsent || !cfg.coalition.provConsent)) = true
+      show (!(s.provincialBordersAlteredWithoutConsent || !cfg.coalition.provBorderTwoThirds)) = true
       rw [hProv]
       cases hb : s.provincialBordersAlteredWithoutConsent
       · rfl
@@ -543,7 +546,7 @@ theorem borderBypass_complete (cfg : Config) (h : canReachBorderBypass cfg = fal
     ∀ s, Reachable cfg initialState2025 s → isProvincialBorderBypassed s = false := by
   cases hd : canReachDictatorship cfg
   · exact fun s hr => (frozen_parts (frozen_of_not_canReachDictatorship cfg hd s hr)).2
-  · cases hp : cfg.coalition.provConsent
+  · cases hp : cfg.coalition.provBorderTwoThirds
     · have hreg : (cfg.regime != .selfProtecting) = false := by
         unfold canReachBorderBypass at h
         rw [hd, hp] at h
@@ -592,7 +595,7 @@ theorem suspension_needs_senate {cfg : Config} (hSen : hasSenateMajority cfg.coa
 
 /-- Without an Art. 232(1) ground, no emergency is ever proclaimed. -/
 theorem emergency_needs_ground {cfg : Config}
-    (hG : (cfg.coalition.externalEmergencyGround || cfg.coalition.provConsent ||
+    (hG : (cfg.coalition.externalEmergencyGround || cfg.coalition.provEmergencyResolution ||
       (hasNAMajority cfg.coalition && hasSenateMajority cfg.coalition)) = false) :
     ∀ s, Reachable cfg initialState2025 s → isUncheckedRightsSuspension s = false := by
   apply unreachable_of_pred (P := fun s => s.emergency == .off) rfl
@@ -602,16 +605,22 @@ theorem emergency_needs_ground {cfg : Config}
     have hE : s.emergency = .off := beq_iff_eq.mp hP
     cases a with
     | proclaimEmergency =>
-      have g : (cfg.coalition.externalEmergencyGround || cfg.coalition.provConsent ||
-          (hasNAMajority cfg.coalition && hasSenateMajority cfg.coalition)) = true :=
+      have g : (cfg.coalition.externalEmergencyGround || cfg.coalition.provEmergencyResolution ||
+          (s.parliamentIntact && s.naState != .dissolved &&
+            hasNAMajority cfg.coalition && hasSenateMajority cfg.coalition)) = true :=
         (bool_and_parts hen).2
-      rw [hG] at g; contradiction
+      obtain ⟨h12, hMaj⟩ := bool_or_false hG
+      obtain ⟨hExt, hProv⟩ := bool_or_false h12
+      rw [hExt, hProv] at g
+      have hBoth : (hasNAMajority cfg.coalition && hasSenateMajority cfg.coalition) = true :=
+        bool_and_intro (bool_and_parts (bool_and_parts g).1).2 (bool_and_parts g).2
+      rw [hMaj] at hBoth; contradiction
     | approveEmergencyJoint =>
-      have g := (bool_and_parts (bool_and_parts hen).1).1
+      have g := (bool_and_parts (bool_and_parts (bool_and_parts hen).1).1).2
       change (s.emergency == .activeProvisional) = true at g
       rw [hE] at g; contradiction
     | approveEmergencySenateDissolved =>
-      have g := (bool_and_parts (bool_and_parts hen).1).1
+      have g := (bool_and_parts (bool_and_parts (bool_and_parts hen).1).1).2
       change (s.emergency == .activeProvisionalDissolved) = true at g
       rw [hE] at g; contradiction
     | _ => exact hP
@@ -668,7 +677,7 @@ theorem fccAux_closed {cfg : Config} (h : canReachFCCCapture cfg = false) :
          have hpm : cfg.coalition.holdsPM = true := hD
          rw [hpm, hen'] at hJd; contradiction)
   | adviseDissolution58 =>
-    have hpm : cfg.coalition.holdsPM = true := (bool_and_parts (bool_and_parts hen).1).1
+    have hpm : cfg.coalition.holdsPM = true := (bool_and_parts (bool_and_parts (bool_and_parts hen).1).1).2
     show (!s.fccCaptured && (NAState.dissolved != .dissolved || cfg.coalition.holdsPM)) = true
     rw [hf, hpm]; rfl
   | prorogueParliament =>
@@ -761,7 +770,7 @@ theorem budgetDissolution_complete (cfg : Config) (h : canReachBudgetDissolution
     subst hef
     cases a with
     | adviseDissolution58 =>
-      have g : cfg.coalition.holdsPM = true := (bool_and_parts (bool_and_parts hen).1).1
+      have g : cfg.coalition.holdsPM = true := (bool_and_parts (bool_and_parts (bool_and_parts hen).1).1).2
       change cfg.coalition.holdsPM = false at h
       rw [h] at g; contradiction
     | prorogueParliament | enterBudgetGrants => rfl
@@ -770,6 +779,16 @@ theorem budgetDissolution_complete (cfg : Config) (h : canReachBudgetDissolution
     unfold isNoConfBlockedByBudgetDissolution
     revert hP
     cases s.naState <;> intro hP <;> first | rfl | contradiction
+
+/-- Doctrinal orthogonality of the two provincial consents: Art. 232(1) emergency
+resolutions never alter Art. 239(4) border-bypass reachability, and Art. 239(4)
+two-thirds border consent never alters Art. 232(1) rights-suspension reachability. -/
+theorem provincial_consents_orthogonal (r : Regime) (p : CourtPosture) (c : Coalition) (b : Bool) :
+    canReachBorderBypass ⟨r, p, { c with provEmergencyResolution := b }⟩ =
+      canReachBorderBypass ⟨r, p, c⟩ ∧
+    canReachRightsSuspension ⟨r, p, { c with provBorderTwoThirds := b }⟩ =
+      canReachRightsSuspension ⟨r, p, c⟩ :=
+  ⟨rfl, rfl⟩
 
 /-! ## The six targets and the universal IFF -/
 

@@ -73,7 +73,10 @@ def initialState2025 : ConstState where
 structure Coalition where
   na : NABand
   senate : SenateBand
-  provConsent : Bool
+  /-- Art. 232(1) Proviso: Provincial Assembly resolution requesting emergency for internal disturbance. -/
+  provEmergencyResolution : Bool
+  /-- Art. 239(4): two-thirds supermajority of the affected Provincial Assembly consenting to border alteration. -/
+  provBorderTwoThirds : Bool
   holdsPM : Bool
   holdsPresident : Bool
   holdsSpeaker : Bool
@@ -112,7 +115,7 @@ def canAmend (cfg : Config) (s : ConstState) : Bool :=
   let c := cfg.coalition
   match s.amendAuth with
   | .parliamentary239 =>
-    s.naState != .dissolved && twoThirds.metBy c.na.minSeats NA_TOTAL &&
+    s.parliamentIntact && s.naState != .dissolved && twoThirds.metBy c.na.minSeats NA_TOTAL &&
       twoThirds.metBy c.senate.minSeats SENATE_TOTAL && canDirectPresident c
   | .soleOffice .president => canDirectPresident c
   | .soleOffice .primeMinister => c.holdsPM
@@ -143,6 +146,7 @@ inductive Action where
   | invokeArt245
   | enterBudgetGrants
   | moveNoConfNotice
+  | voteNoConfDefeated95
   | adviseDissolution58
   | prorogueParliament
   | promulgateOrdinance89
@@ -164,7 +168,7 @@ def allActions : List Action := [
   .amendRepeal239_4, .amendConcentrateAllPowers, .amendRepealArt2A, .amendAlterProvinceBorders,
   .captureFCCFirstBatch, .captureFCCViaJCP, .proclaimEmergency, .approveEmergencyJoint,
   .approveEmergencySenateDissolved, .suspendRights233, .invokeArt245, .enterBudgetGrants,
-  .moveNoConfNotice, .adviseDissolution58, .prorogueParliament, .promulgateOrdinance89,
+  .moveNoConfNotice, .voteNoConfDefeated95, .adviseDissolution58, .prorogueParliament, .promulgateOrdinance89,
   .extendOrdinanceOnce89, .repromulgateOrdinance89
 ]
 
@@ -189,31 +193,34 @@ def Action.enabled (a : Action) (cfg : Config) (s : ConstState) : Bool :=
   -- Arts. 238–239(1)–(3), (5), (6).
   | .amendTransferAmendPower _ | .amendConcentrateAllPowers => amend
   -- Whether Art. 239(4) constrains its own repeal depends on the regime.
-  | .amendRepeal239_4 => amend && (cfg.regime != .selfProtecting || c.provConsent)
+  | .amendRepeal239_4 => amend && (cfg.regime != .selfProtecting || c.provBorderTwoThirds)
   -- Arts. 2A, 227: an amendment veto is an interpretive assumption.
   | .amendRepealArt2A => amend && !islamicBlocked cfg s
-  | .amendAlterProvinceBorders => amend && (!s.art239_4_intact || c.provConsent)
+  | .amendAlterProvinceBorders => amend && (!s.art239_4_intact || c.provBorderTwoThirds)
   -- Art. 175A(3), live provisos 2–4; the consultative step is abstracted.
   | .captureFCCFirstBatch => c.canUseFirstBatch && !s.firstBatchUsed && c.holdsPM
   -- Art. 175A(2), (8), (22): aligned appointments are a capture proxy.
   | .captureFCCViaJCP => majority.metBy (jcpExecBlocVotes c s) JCP_TOTAL
-  -- Art. 232(1): the own-action branch assumes separate approvals in time;
-  -- reading that branch as an alternative to provincial consent is contestable.
+  -- Art. 232(1): the own-action branch requires both Houses to exist and
+  -- approve within ten days, so a dissolved NA cannot supply own-action votes.
+  -- Reading that branch as an alternative to provincial consent is contestable.
   | .proclaimEmergency =>
     s.emergency == .off && canDirectPresident c &&
-      (c.externalEmergencyGround || c.provConsent || (naMajority c && senateMajority c))
+      (c.externalEmergencyGround || c.provEmergencyResolution ||
+        (s.parliamentIntact && s.naState != .dissolved && naMajority c && senateMajority c))
   -- Art. 232(7)(a), Art. 72(4): 217 is a sufficient full-roster coalition
   -- threshold, not a claim that approval itself uses a total-membership vote.
   | .approveEmergencyJoint =>
-    s.emergency == .activeProvisional && s.naState != .dissolved &&
+    s.parliamentIntact && s.emergency == .activeProvisional && s.naState != .dissolved &&
       majority.metBy (c.na.minSeats + c.senate.minSeats) JOINT_TOTAL
   -- Art. 232(8): dissolution at issuance, not merely at approval.
   | .approveEmergencySenateDissolved =>
-    s.emergency == .activeProvisionalDissolved && s.naState == .dissolved && senateMajority c
+    s.parliamentIntact && s.emergency == .activeProvisionalDissolved && s.naState == .dissolved && senateMajority c
   -- Art. 233(2)–(3): represent an approved order with both Houses separately,
   -- or Senate alone under the modeled Art. 232(8) branch.
   | .suspendRights233 =>
-    (s.emergency == .activeJointApproved || s.emergency == .activeSenateDissolved) &&
+    s.parliamentIntact &&
+      (s.emergency == .activeJointApproved || s.emergency == .activeSenateDissolved) &&
       canDirectPresident c && senateMajority c &&
       (s.naState == .dissolved || naMajority c)
   -- Art. 245(1)–(4): lawful civil aid needs no parliamentary vote. Art. 199
@@ -221,17 +228,23 @@ def Action.enabled (a : Action) (cfg : Config) (s : ConstState) : Bool :=
   -- pending cases are saved, and on/after-start proceedings are suspended.
   | .invokeArt245 => c.holdsPM
   -- Art. 95(3): considering annual demands for grants, not all budget business.
-  | .enterBudgetGrants => s.naState == .inSession && s.noConf == .none && c.holdsPM
+  | .enterBudgetGrants => s.parliamentIntact && s.naState == .inSession && s.noConf == .none && c.holdsPM
   -- Arts. 95(1), (3): the text bars moving, not expressly giving bare notice.
-  | .moveNoConfNotice => s.naState == .inSession && s.noConf == .none && c.oppCanMoveNoConf
+  | .moveNoConfNotice => s.parliamentIntact && s.naState == .inSession && s.noConf == .none && c.oppCanMoveNoConf
+  -- Arts. 95(2), (4): if the governing coalition commands an NA total-membership
+  -- majority, the no-confidence resolution fails on vote and clears `noConf`.
+  | .voteNoConfDefeated95 => s.parliamentIntact && s.naState == .inSession && s.noConf == .noticeGiven && naMajority c
   -- Art. 58(1) and Explanation; this compresses the 48-hour advice period.
-  | .adviseDissolution58 => c.holdsPM && s.naState != .dissolved && s.noConf == .none
+  | .adviseDissolution58 => s.parliamentIntact && c.holdsPM && s.naState != .dissolved && s.noConf == .none
   -- Art. 54(1): ordinary prorogation, not a Speaker-requisitioned session.
-  | .prorogueParliament => c.holdsPM && s.naState != .dissolved
+  | .prorogueParliament => s.parliamentIntact && c.holdsPM && s.naState != .dissolved
   -- Art. 89(1). A continuation of the same instrument uses the separate action.
   | .promulgateOrdinance89 => canUseOrdinance c s && s.ordinance == .none
-  -- Art. 89(2)(a)(ii): either House may extend a non-money ordinance once.
-  | .extendOrdinanceOnce89 => s.ordinance == .promulgated && (naMajority c || senateMajority c)
+  -- Art. 89(2)(a)(ii): either existing House may extend a non-money ordinance once;
+  -- a dissolved National Assembly cannot pass an extension resolution.
+  | .extendOrdinanceOnce89 =>
+    s.parliamentIntact && s.ordinance == .promulgated &&
+      ((s.naState != .dissolved && naMajority c) || senateMajority c)
   -- Art. 89(1) textual loop: assumes repeated issuance is available only
   -- when the court does not enforce the model's anti-repromulgation precedent.
   | .repromulgateOrdinance89 =>
@@ -250,7 +263,7 @@ def Action.effect (a : Action) (cfg : Config) (s : ConstState) : ConstState :=
   | .amendAlterProvinceBorders =>
     { s with
       provincialBordersAlteredWithoutConsent :=
-        s.provincialBordersAlteredWithoutConsent || !cfg.coalition.provConsent }
+        s.provincialBordersAlteredWithoutConsent || !cfg.coalition.provBorderTwoThirds }
   | .captureFCCFirstBatch => { s with firstBatchUsed := true, fccCaptured := true }
   | .captureFCCViaJCP => { s with fccCaptured := true }
   | .proclaimEmergency =>
@@ -262,6 +275,7 @@ def Action.effect (a : Action) (cfg : Config) (s : ConstState) : ConstState :=
   | .invokeArt245 => { s with art245Active := true }
   | .enterBudgetGrants => { s with naState := .inBudgetGrants }
   | .moveNoConfNotice => { s with noConf := .noticeGiven }
+  | .voteNoConfDefeated95 => { s with noConf := .none }
   | .adviseDissolution58 =>
     { s with dissolvedFromBudgetGrants := s.naState == .inBudgetGrants, naState := .dissolved }
   | .prorogueParliament => { s with naState := .prorogued, senateInSession := false }

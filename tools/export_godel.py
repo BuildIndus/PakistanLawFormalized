@@ -43,24 +43,35 @@ def main : IO Unit := do
   for (name, c) in matrixProfiles ++ [("execOnlyFirstBatch", execOnlyFirstBatch),
       ("presidentOnly", presidentOnly), ("supermajority", supermajority),
       ("supermajorityFirstBatch", supermajorityFirstBatch),
-      ("oppositionAfterNotice", oppositionAfterNotice)] do
+      ("oppositionAfterNotice", oppositionAfterNotice),
+      ("minorityPMWithNoConf", minorityPMWithNoConf)] do
     IO.println (tsv ["PROFILE", name, toString c.na.minSeats, toString c.senate.minSeats,
-      b2s c.provConsent, b2s c.holdsPM, b2s c.holdsPresident, b2s c.holdsSpeaker,
+      b2s c.provEmergencyResolution, b2s c.provBorderTwoThirds,
+      b2s c.holdsPM, b2s c.holdsPresident, b2s c.holdsSpeaker,
       toString c.jcpExtraVotes, b2s c.canUseFirstBatch, b2s c.externalEmergencyGround,
       b2s c.oppCanMoveNoConf, toString (jcpExecBlocVotes c initialState2025),
       toString (jcpExecBlocVotes c { initialState2025 with naState := .dissolved })])
   for row in matrixRows do
     let w := row.witness.getD []
+    let bw := bfsWitness row.cfg initialState2025 row.target.eval BFS_FUEL
+    let bwReplays := match bw with
+      | some p => replays row.cfg p row.target.eval && !replays row.cfg p (fun s => s.art6Triggered)
+      | none => false
     IO.println (tsv ["CELL", row.profile, row.regime.label, row.posture.label, row.target.name,
       b2s row.reachable, b2s row.certified, b2s (row.target.cond row.cfg), optPath row.witness,
       b2s (row.witness.isSome && replays row.cfg w row.target.eval),
-      optPath (bfsWitness row.cfg initialState2025 row.target.eval BFS_FUEL)])
+      optPath bw, b2s bwReplays])
   for r in headlineRoutes do
+    let bw := bfsWitness r.cfg initialState2025 r.target.eval BFS_FUEL
+    let bwReplays := match bw with
+      | some p => replays r.cfg p r.target.eval && !replays r.cfg p (fun s => s.art6Triggered)
+      | none => false
     IO.println (tsv ["HEADLINE", r.theoremName, r.profile, r.cfg.regime.label,
       r.cfg.posture.label, r.target.name, b2s (replays r.cfg r.path r.target.eval),
       pathStr r.path, b2s (replays r.cfg r.path fun s => s.art6Triggered),
-      optPath (bfsWitness r.cfg initialState2025 r.target.eval BFS_FUEL)])
+      optPath bw, b2s bwReplays])
   IO.println (tsv ["CHECK", "matrixRows.length", toString matrixRows.length])
+  IO.println (tsv ["CHECK", "headlineRoutes.length", toString headlineRoutes.length])
   IO.println (tsv ["CHECK", "matrixRows.all certified", b2s (matrixRows.all MatrixRow.certified)])
 
 #eval main
@@ -81,6 +92,7 @@ PROFILE_NOTES = {
     "supermajority": "PM + Speaker + 224/336 NA + 64/96 Senate, JCP 5/13",
     "supermajorityFirstBatch": "supermajority with the Art. 175A(3) first batch",
     "oppositionAfterNotice": "simpleMajority facing an opposition able to move no-confidence",
+    "minorityPMWithNoConf": "execOnly PM facing an opposition able to move no-confidence (lacks majority to defeat Art. 95(2) vote)",
 }
 
 
@@ -108,20 +120,40 @@ def flag(s):
     return s == "1"
 
 
+EXPECTED_ARITY = {"ACTION": 3, "PROFILE": 15, "CELL": 12, "HEADLINE": 11, "CHECK": 3}
+EXPECTED_REGIMES = ["textual", "selfProtecting", "salientFeatures", "islamicSupremacy"]
+EXPECTED_POSTURES = ["independent", "deferentialToOuster", "capturedFCC"]
+EXPECTED_MATRIX_PROFILES = [
+    "execOnly", "senateOnly", "simpleMajority",
+    "supermajority6JCP", "supermajority7JCP", "supermajorityWithProv",
+]
+
+
 def parse(lines):
     articles, profiles, cells, headlines, checks = {}, {}, [], [], {}
     for line in lines:
+        if not line.strip():
+            continue
         f = line.split("\t")
         kind = f[0]
+        if kind not in EXPECTED_ARITY:
+            raise ValueError(f"unexpected driver output: {line!r}")
+        if len(f) != EXPECTED_ARITY[kind]:
+            raise ValueError(f"{kind} row has {len(f)} fields, expected {EXPECTED_ARITY[kind]}: {line!r}")
         if kind == "ACTION":
+            if f[1] in articles:
+                raise ValueError(f"duplicate ACTION key: {f[1]!r}")
             articles[f[1]] = f[2].split(";") if f[2] else []
         elif kind == "PROFILE":
+            if f[1] in profiles:
+                raise ValueError(f"duplicate PROFILE key: {f[1]!r}")
             profiles[f[1]] = {
-                "na_seats": int(f[2]), "senate_seats": int(f[3]), "provConsent": flag(f[4]),
-                "holdsPM": flag(f[5]), "holdsPresident": flag(f[6]), "holdsSpeaker": flag(f[7]),
-                "jcpExtraVotes": int(f[8]), "canUseFirstBatch": flag(f[9]),
-                "externalEmergencyGround": flag(f[10]), "oppCanMoveNoConf": flag(f[11]),
-                "jcp_bloc_votes": int(f[12]), "jcp_bloc_votes_after_dissolution": int(f[13]),
+                "na_seats": int(f[2]), "senate_seats": int(f[3]),
+                "provEmergencyResolution": flag(f[4]), "provBorderTwoThirds": flag(f[5]),
+                "holdsPM": flag(f[6]), "holdsPresident": flag(f[7]), "holdsSpeaker": flag(f[8]),
+                "jcpExtraVotes": int(f[9]), "canUseFirstBatch": flag(f[10]),
+                "externalEmergencyGround": flag(f[11]), "oppCanMoveNoConf": flag(f[12]),
+                "jcp_bloc_votes": int(f[13]), "jcp_bloc_votes_after_dissolution": int(f[14]),
             }
         elif kind == "CELL":
             cells.append({
@@ -129,6 +161,7 @@ def parse(lines):
                 "reachable": flag(f[5]), "certified": flag(f[6]), "characterization": flag(f[7]),
                 "witness": None if f[8] == "-" else split_path(f[8]), "replays": flag(f[9]),
                 "bfs_shortest": None if f[10] == "-" else split_path(f[10]),
+                "bfs_replays": flag(f[11]),
             })
         elif kind == "HEADLINE":
             headlines.append({
@@ -136,11 +169,12 @@ def parse(lines):
                 "target": f[5], "replays": flag(f[6]), "path": split_path(f[7]),
                 "art6Triggered": flag(f[8]),
                 "bfs_shortest": None if f[9] == "-" else split_path(f[9]),
+                "bfs_replays": flag(f[10]),
             })
         elif kind == "CHECK":
+            if f[1] in checks:
+                raise ValueError(f"duplicate CHECK key: {f[1]!r}")
             checks[f[1]] = f[2]
-        elif line.strip():
-            raise ValueError(f"unexpected driver output: {line!r}")
     return articles, profiles, cells, headlines, checks
 
 
@@ -158,19 +192,44 @@ def validate(cells, headlines, checks):
         errors.append("matrix does not have 432 cells")
     if checks.get("matrixRows.all certified") != "1":
         errors.append("Lean reports an uncertified matrix row")
+    expected_keys = {
+        (p, r, pos, t)
+        for p in EXPECTED_MATRIX_PROFILES
+        for r in EXPECTED_REGIMES
+        for pos in EXPECTED_POSTURES
+        for t in TARGETS
+    }
+    seen_keys = set()
     for c in cells:
-        key = f"{c['profile']}/{c['regime']}/{c['posture']}/{c['target']}"
+        k = (c["profile"], c["regime"], c["posture"], c["target"])
+        key = "/".join(k)
+        if k in seen_keys:
+            errors.append(f"{key}: duplicate cell")
+        seen_keys.add(k)
         if not c["certified"] or c["reachable"] != c["characterization"]:
             errors.append(f"{key}: not certified")
         if c["reachable"] != (c["witness"] is not None) or c["reachable"] != c["replays"]:
             errors.append(f"{key}: witness/replay mismatch")
         if c["reachable"] != (c["bfs_shortest"] is not None):
             errors.append(f"{key}: BFS (fuel {BFS_FUEL}) disagrees with the characterization")
-        elif c["reachable"] and len(c["witness"]) != len(c["bfs_shortest"]):
-            errors.append(f"{key}: canonical witness is not shortest")
+        elif c["reachable"]:
+            if not c["bfs_replays"]:
+                errors.append(f"{key}: BFS path failed Lean replay")
+            if len(c["witness"]) != len(c["bfs_shortest"]):
+                errors.append(f"{key}: canonical witness is not shortest")
+    if seen_keys != expected_keys:
+        errors.append(f"matrix key set mismatch: missing={len(expected_keys - seen_keys)}, extra={len(seen_keys - expected_keys)}")
+    expected_hl = int(checks.get("headlineRoutes.length", "0"))
+    if expected_hl < 15 or len(headlines) != expected_hl:
+        errors.append(f"headline count mismatch: got {len(headlines)}, expected {expected_hl} (>= 15)")
     for h in headlines:
         if not h["replays"] or h["art6Triggered"]:
             errors.append(f"headline {h['theorem']} does not replay lawfully")
+        if len(h["path"]) <= BFS_FUEL:
+            if h["bfs_shortest"] is None or not h["bfs_replays"]:
+                errors.append(f"headline {h['theorem']}: BFS witness missing or failed replay within fuel {BFS_FUEL}")
+            elif len(h["bfs_shortest"]) > len(h["path"]):
+                errors.append(f"headline {h['theorem']}: BFS witness longer than named route")
     return errors
 
 
@@ -205,8 +264,8 @@ def main():
     matrix_profiles = sorted({c["profile"] for c in cells}, key=[c["profile"] for c in cells].index)
     RESULTS.mkdir(exist_ok=True)
     matrix = {
-        "source": "Godel.Robust.matrixRows (evaluated by Lean); certified by theorems "
-                  "matrixRows_certified, matrix_cells_correct, MatrixTarget.iff",
+        "source": "Godel.matrixRows (module Godel.Robust, evaluated by Lean); certified by theorems "
+                  "Godel.matrixRows_certified, Godel.matrix_cells_correct, Godel.MatrixTarget.iff",
         "scenarios": len(scenarios), "targets": TARGETS, "cells": len(cells),
         "reachable_cells": sum(c["reachable"] for c in cells),
         "unreachable_cells": sum(not c["reachable"] for c in cells),
@@ -226,15 +285,16 @@ def main():
     (RESULTS / "godel-matrix.json").write_text(json.dumps(matrix, indent=2) + "\n", encoding="utf-8")
 
     with open(RESULTS / "godel-matrix.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["profile", "regime", "posture"] + TARGETS)
         for s in scenarios:
             w.writerow([s["profile"], s["regime"], s["posture"]] +
                        [str(s["targets"][t]).lower() for t in TARGETS])
 
     routes = {
-        "source": "Godel.Loophole.headlineRoutes and Godel.Robust canonical witnesses, replayed by "
-                  "runActions in Lean; shortest routes from Godel.Search.bfsWitness",
+        "source": "Godel.headlineRoutes (module Godel.Loophole) and Godel.matrixRows canonical witnesses "
+                  "(module Godel.Robust), replayed by Godel.runActions in Lean; shortest routes from "
+                  "Godel.bfsWitness (module Godel.Search, certified sound by Godel.bfsWitness_sound)",
         "all_profiles": {p: {**v, "description": PROFILE_NOTES.get(p, "")}
                          for p, v in profiles.items()},
         "headline_routes": [

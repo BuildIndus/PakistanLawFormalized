@@ -1,10 +1,11 @@
 {
-  "source": "Godel.Loophole.headlineRoutes and Godel.Robust canonical witnesses, replayed by runActions in Lean; shortest routes from Godel.Search.bfsWitness",
+  "source": "Godel.headlineRoutes (module Godel.Loophole) and Godel.matrixRows canonical witnesses (module Godel.Robust), replayed by Godel.runActions in Lean; shortest routes from Godel.bfsWitness (module Godel.Search, certified sound by Godel.bfsWitness_sound)",
   "all_profiles": {
     "execOnly": {
       "na_seats": 0,
       "senate_seats": 0,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": false,
@@ -19,7 +20,8 @@
     "senateOnly": {
       "na_seats": 0,
       "senate_seats": 49,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": false,
@@ -34,7 +36,8 @@
     "simpleMajority": {
       "na_seats": 169,
       "senate_seats": 49,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -49,7 +52,8 @@
     "supermajority6JCP": {
       "na_seats": 224,
       "senate_seats": 64,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -64,7 +68,8 @@
     "supermajority7JCP": {
       "na_seats": 224,
       "senate_seats": 64,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -79,7 +84,8 @@
     "supermajorityWithProv": {
       "na_seats": 224,
       "senate_seats": 64,
-      "provConsent": true,
+      "provEmergencyResolution": true,
+      "provBorderTwoThirds": true,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -94,7 +100,8 @@
     "execOnlyFirstBatch": {
       "na_seats": 0,
       "senate_seats": 0,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": false,
@@ -109,7 +116,8 @@
     "presidentOnly": {
       "na_seats": 0,
       "senate_seats": 0,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": false,
       "holdsPresident": true,
       "holdsSpeaker": false,
@@ -124,7 +132,8 @@
     "supermajority": {
       "na_seats": 224,
       "senate_seats": 64,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -139,7 +148,8 @@
     "supermajorityFirstBatch": {
       "na_seats": 224,
       "senate_seats": 64,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -154,7 +164,8 @@
     "oppositionAfterNotice": {
       "na_seats": 169,
       "senate_seats": 49,
-      "provConsent": false,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
       "holdsPM": true,
       "holdsPresident": false,
       "holdsSpeaker": true,
@@ -165,6 +176,22 @@
       "jcp_bloc_votes": 5,
       "jcp_bloc_votes_after_dissolution": 5,
       "description": "simpleMajority facing an opposition able to move no-confidence"
+    },
+    "minorityPMWithNoConf": {
+      "na_seats": 84,
+      "senate_seats": 0,
+      "provEmergencyResolution": false,
+      "provBorderTwoThirds": false,
+      "holdsPM": true,
+      "holdsPresident": false,
+      "holdsSpeaker": false,
+      "jcpExtraVotes": 0,
+      "canUseFirstBatch": false,
+      "externalEmergencyGround": false,
+      "oppCanMoveNoConf": true,
+      "jcp_bloc_votes": 2,
+      "jcp_bloc_votes_after_dissolution": 2,
+      "description": "execOnly PM facing an opposition able to move no-confidence (lacks majority to defeat Art. 95(2) vote)"
     }
   },
   "headline_routes": [

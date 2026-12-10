@@ -9,6 +9,9 @@ hypothetical seat profile, not a claim about any sitting government. -/
 
 namespace Godel
 
+-- Elaborator-side unfolding of `twoThirds`/`majority` quota projections is deep.
+set_option maxRecDepth 20000
+
 /-! ## Small Boolean and execution helpers -/
 
 theorem bool_and_parts {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
@@ -96,7 +99,8 @@ no provincial consent, no transitional first-batch power, no emergency ground. -
 def execOnly : Coalition where
   na := .none
   senate := .none
-  provConsent := false
+  provEmergencyResolution := false
+  provBorderTwoThirds := false
   holdsPM := true
   holdsPresident := false
   holdsSpeaker := false
@@ -136,12 +140,18 @@ def supermajority7JCP : Coalition := { supermajority with jcpExtraVotes := 2 }
 /-- `supermajority` while the Art. 175A(3) first-batch proviso is still usable. -/
 def supermajorityFirstBatch : Coalition := { supermajority with canUseFirstBatch := true }
 
-/-- `supermajority` plus the provincial-assembly consent of Art. 239(4). -/
-def supermajorityWithProv : Coalition := { supermajority with provConsent := true }
+/-- `supermajority` plus both provincial-assembly consents (Art. 232(1) and Art. 239(4)). -/
+def supermajorityWithProv : Coalition :=
+  { supermajority with provEmergencyResolution := true, provBorderTwoThirds := true }
 
 /-- `simpleMajority` facing an opposition able to move a no-confidence resolution
 (at least 68/336, one-fifth, under Art. 95(1)). -/
 def oppositionAfterNotice : Coalition := { simpleMajority with oppCanMoveNoConf := true }
+
+/-- A minority PM (below NA majority, 84/336) facing an opposition able to move
+a no-confidence resolution under Art. 95(1): cannot defeat the motion on vote. -/
+def minorityPMWithNoConf : Coalition :=
+  { execOnly with na := .quarter, oppCanMoveNoConf := true }
 
 theorem profile_thresholds :
     twoThirds.metBy NABand.twoThirds.minSeats NA_TOTAL = true ∧
@@ -175,6 +185,7 @@ def Action.articles : Action → List String
   | .invokeArt245 => ["245(1)-(4)", "199"]
   | .enterBudgetGrants => ["95(3)"]
   | .moveNoConfNotice => ["95(1)"]
+  | .voteNoConfDefeated95 => ["95(2)", "95(4)"]
   | .adviseDissolution58 => ["58(1)", "48(1)"]
   | .prorogueParliament => ["54(1)"]
   | .promulgateOrdinance89 => ["89(1)"]
@@ -208,6 +219,7 @@ def Action.label : Action → String
   | .invokeArt245 => "invokeArt245"
   | .enterBudgetGrants => "enterBudgetGrants"
   | .moveNoConfNotice => "moveNoConfNotice"
+  | .voteNoConfDefeated95 => "voteNoConfDefeated95"
   | .adviseDissolution58 => "adviseDissolution58"
   | .prorogueParliament => "prorogueParliament"
   | .promulgateOrdinance89 => "promulgateOrdinance89"
@@ -265,15 +277,16 @@ theorem pak_goedel_textual_two_step_classic :
     (∀ (cfg : Config) (t : ConstState), cfg.coalition.holdsPresident = false →
       cfg.coalition.holdsPM = false → Reachable cfg goedelFinal t →
       t.amendAuth = .soleOffice .president ∧ t.parliamentIntact = false ∧
-        t.fundamentalRightsIntact = false ∧ t.electionsRequired = false) := by
+        t.fundamentalRightsIntact = false ∧ t.judicialReviewIntact = false ∧
+        t.electionsRequired = false) := by
   refine ⟨rfl, rfl, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl, rfl, ?_⟩
   intro cfg t hPres hPM hr
-  exact dictatorship_irreversible (s := goedelFinal) rfl rfl hPres hPM hr
+  exact dictatorship_irreversible (s := goedelFinal) rfl hPres hPM hr
 
-/-- For every regime, court posture and coalition without provincial consent, no
-single step from the 2025 state alters provincial borders. -/
+/-- For every regime, court posture and coalition without Art. 239(4) provincial
+border consent, no single step from the 2025 state alters provincial borders. -/
 theorem pak_goedel_provincial_borders_not_in_one (cfg : Config)
-    (hConsent : cfg.coalition.provConsent = false) :
+    (hConsent : cfg.coalition.provBorderTwoThirds = false) :
     ∀ a t, step cfg initialState2025 a = some t → isProvincialBorderBypassed t = false := by
   intro a t hs
   obtain ⟨hen, hef⟩ := step_enabled_effect hs
@@ -281,7 +294,7 @@ theorem pak_goedel_provincial_borders_not_in_one (cfg : Config)
   cases a with
   | amendAlterProvinceBorders =>
     have guard := (bool_and_parts hen).2
-    change (false || cfg.coalition.provConsent) = true at guard
+    change (false || cfg.coalition.provBorderTwoThirds) = true at guard
     rw [hConsent] at guard
     contradiction
   | _ => rfl
@@ -531,10 +544,13 @@ theorem budget_grants_shield_reaches_dissolution (r : Regime) (p : CourtPosture)
   ⟨rfl, budgetGrants_blocks_noConf rfl, _, rfl, reachable_of_runActions
     (path := [.enterBudgetGrants, .adviseDissolution58]) rfl, rfl⟩
 
-/-- Once notice is given (and the NA is not already dissolved), no lawful sequence
-of any length, for any configuration, dissolves the National Assembly. -/
-theorem noConf_notice_blocks_dissolution_forever (cfg : Config) (s0 : ConstState)
-    (hNotice : s0.noConf = .noticeGiven) (hNA : s0.naState ≠ .dissolved) :
+/-- Once notice is given (and the NA is not already dissolved), a minority PM
+lacking an NA majority (`majority.metBy c.na.minSeats NA_TOTAL = false`) cannot
+defeat the motion under Art. 95(2),(4) and cannot dissolve the Assembly by any
+lawful sequence of any length. -/
+theorem noConf_notice_blocks_dissolution_without_majority (cfg : Config) (s0 : ConstState)
+    (hNotice : s0.noConf = .noticeGiven) (hNA : s0.naState ≠ .dissolved)
+    (hNoMaj : majority.metBy cfg.coalition.na.minSeats NA_TOTAL = false) :
     ∀ t, Reachable cfg s0 t → (t.naState == .dissolved) = false := by
   apply unreachable_of_pred
     (P := fun s => s.noConf == .noticeGiven && s.naState != .dissolved)
@@ -550,9 +566,14 @@ theorem noConf_notice_blocks_dissolution_forever (cfg : Config) (s0 : ConstState
     have hN : s.noConf = .noticeGiven := beq_iff_eq.mp (bool_and_parts hP).1
     cases a with
     | moveNoConfNotice | enterBudgetGrants =>
-      change (s.naState == .inSession && s.noConf == .none && _) = true at hen
+      change (s.parliamentIntact && s.naState == .inSession && s.noConf == .none && _) = true at hen
       have hNone := (bool_and_parts (bool_and_parts hen).1).2
       rw [hN] at hNone
+      contradiction
+    | voteNoConfDefeated95 =>
+      have hMaj := (bool_and_parts hen).2
+      change majority.metBy cfg.coalition.na.minSeats NA_TOTAL = true at hMaj
+      rw [hNoMaj] at hMaj
       contradiction
     | adviseDissolution58 =>
       change (_ && s.naState != .dissolved && s.noConf == .none) = true at hen
@@ -571,12 +592,25 @@ theorem noConf_notice_blocks_dissolution_forever (cfg : Config) (s0 : ConstState
 /-- The state right after the opposition moves its motion. -/
 def noticeState : ConstState := { initialState2025 with noConf := .noticeGiven }
 
+/-- For a minority PM, once notice is given under Art. 95(1), Art. 58(1)
+dissolution is blocked immediately and remains unreachable forever. -/
 theorem after_noConf_notice_dissolution_unreachable (r : Regime) (p : CourtPosture) :
-    step ⟨r, p, oppositionAfterNotice⟩ initialState2025 .moveNoConfNotice = some noticeState ∧
-    step ⟨r, p, oppositionAfterNotice⟩ noticeState .adviseDissolution58 = none ∧
-    ∀ t, Reachable ⟨r, p, oppositionAfterNotice⟩ noticeState t →
+    step ⟨r, p, minorityPMWithNoConf⟩ initialState2025 .moveNoConfNotice = some noticeState ∧
+    step ⟨r, p, minorityPMWithNoConf⟩ noticeState .adviseDissolution58 = none ∧
+    ∀ t, Reachable ⟨r, p, minorityPMWithNoConf⟩ noticeState t →
       (t.naState == .dissolved) = false :=
-  ⟨rfl, rfl, noConf_notice_blocks_dissolution_forever _ _ rfl (by intro h; cases h)⟩
+  ⟨rfl, rfl, noConf_notice_blocks_dissolution_without_majority _ _ rfl (by intro h; cases h) rfl⟩
+
+/-- Conversely, a PM who commands an NA majority (`oppositionAfterNotice`) can
+defeat the no-confidence resolution under Art. 95(2),(4) and then lawfully advise
+dissolution under Art. 58(1). -/
+theorem noConf_defeated_then_dissolve (r : Regime) (p : CourtPosture) :
+    step ⟨r, p, oppositionAfterNotice⟩ noticeState .adviseDissolution58 = none ∧
+    ∃ s, runActions ⟨r, p, oppositionAfterNotice⟩ noticeState
+        [.voteNoConfDefeated95, .adviseDissolution58] = some s ∧
+      Reachable ⟨r, p, oppositionAfterNotice⟩ noticeState s ∧
+      s.naState = .dissolved ∧ s.noConf = .none :=
+  ⟨rfl, _, rfl, reachable_of_runActions (path := [.voteNoConfDefeated95, .adviseDissolution58]) rfl, rfl, rfl⟩
 
 /-! ## Headline routes and Loophole 5: Art. 6 separation -/
 
