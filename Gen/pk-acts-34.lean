@@ -1,11 +1,11 @@
--- shard-weight: 69250 heavy=false
+-- shard-weight: 71805 heavy=false
 -- Generated shard pk-acts-34 by tools/generate.py from src-data/parse-cache.json.
 -- Do not edit by hand.
--- Instruments: ACT-IV-1882, ORD-X-2025, ACT-XIII-2018, ACT-VI-2010, ACT-XXX-1976, ACT-VI-1878, ACT-II-1964, ACT-II-1882, ACT-II-1965, ACT-VII-1956, ACT-XX-1948, ACT-XIV-1948, ACT-XXXV-2021, ACT-X-1918, ACT-XIII-1880, ACT-LXXIV-1950, ACT-LXIII-1975, ACT-XIII-2026, ORD-LII-2002, ACT-XXX-2018-2, ORD-XLVI-1961, ACT-XXIII-1943, ORD-VII-1941, ORD-XXXII-1971, ACT-XXIII-1863, ACT-V-1967, ORD-VII-1959, ACT-XVIII-1958, ORD-XXVIII-1959, ACT-XVII-1958, PK-1965-WEST-PAKISTAN-AND-CONTROL-OF-LOUDSPEAKERS-SOUND-AMPLIFIERS-1965, ACT-III-1963, ORD-XX-1961, ORD-II-1962, ORD-VI-1960, ORD-XXXV-1959, ACT-XLV-1958, ACT-XXXVI-1958, ACT-XXXIV-1958, ORD-XXX-1961, ACT-XX-1958, ORD-XLII-1959, ORD-XXII-1962-2, ORD-XI-1960, ORD-XIV-1960, ACT-XXV-1958, ORD-XI-1959, ORD-V-1960, ACT-IV-1958, ORD-IV-1963, ACT-XXXIX-2018
+-- Instruments: ORD-XXXVII-2002, ORD-XIX-1983, ACT-IV-1882, ORD-X-2025, ACT-XIII-2018, ACT-VI-2010, ACT-XXX-1976, ACT-VI-1878, ACT-II-1964, ACT-II-1882, ACT-II-1965, ACT-VII-1956, ACT-XX-1948, ACT-XIV-1948, ACT-XXXV-2021, ACT-X-1918, ACT-XIII-1880, ACT-LXXIV-1950, ACT-LXIII-1975, ACT-XIII-2026, ORD-LII-2002, ACT-XXX-2018-2, ORD-XLVI-1961, ACT-XXIII-1943, ORD-VII-1941, ORD-XXXII-1971, ACT-XXIII-1863, ACT-V-1967, ORD-VII-1959, ACT-XVIII-1958, ORD-XXVIII-1959, ACT-XVII-1958, PK-1965-WEST-PAKISTAN-AND-CONTROL-OF-LOUDSPEAKERS-SOUND-AMPLIFIERS-1965, ACT-III-1963, ORD-XX-1961, ORD-II-1962, ORD-VI-1960, ORD-XXXV-1959, ACT-XLV-1958, ACT-XXXVI-1958, ACT-XXXIV-1958, ORD-XXX-1961, ACT-XX-1958, ORD-XLII-1959, ORD-XXII-1962-2, ORD-XI-1960, ORD-XIV-1960, ACT-XXV-1958, ORD-XI-1959, ORD-V-1960, ACT-IV-1958, ORD-IV-1963, ACT-XXXIX-2018
 import PkLaw.Basic
 import PkLaw.Index
 
-set_option maxRecDepth 8192
+set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
@@ -66,11 +66,95 @@ private theorem splitOmittedSub (i : Instr) (S : List Section) (a b : List Inter
       internalOmittedSubFaults ⟨"", "", 0, S, [], b, [], []⟩ := by
   subst hs; unfold internalOmittedSubFaults; rw [h]; exact PkLaw.filterMap_append _ a b
 
+-- ORD-XXXVII-2002: Transfer of Offenders Ordinance, 2002
+def instr_874_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:agreement", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Competent Authority", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Inspector-General of Prisons", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:offender", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:specified country", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, []⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, []⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, []⟩,
+   ⟨"body", "14", .inForce, []⟩]
+def instr_874_defs : List String :=
+  ["agreement", "Competent Authority", "Inspector-General of Prisons", "offender", "prescribed", "rules", "specified country"]
+def instr_874_internalRefs : List InternalRef :=
+  [⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:7", "7", "3", 6, 2, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:8", "7", "", 6, 5, "body"⟩, ⟨"body:8", "6", "d", 5, 3, "body"⟩, ⟨"body:9", "4", "", 3, 4, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "2", 8, 1, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:11", "9", "", 8, 4, "body"⟩, ⟨"body:11", "10", "", 9, 2, "body"⟩, ⟨"body:11", "9", "", 8, 4, "body"⟩, ⟨"body:11", "10", "", 9, 2, "body"⟩, ⟨"body:12", "9", "", 8, 4, "body"⟩]
+def instr_874_externalRefs : List (String × String × Nat) :=
+  [("body:12", "the Constitution of the Islamic Republic of Pakistan", 962)]
+def instr_874_defRefs : List (String × String × Nat) :=
+  []
+def instr_874 : Instr :=
+  { code := "ORD-XXXVII-2002",
+    title := "Transfer of Offenders Ordinance, 2002",
+    year := 2002,
+    sections := instr_874_sections,
+    defs := instr_874_defs,
+    internalRefs := instr_874_internalRefs,
+    externalRefs := instr_874_externalRefs,
+    defRefs := instr_874_defRefs }
+theorem instr_874_missing_sec : internalMissingSectionFaults instr_874 = [] := by decide +kernel
+theorem instr_874_omitted_sec : internalOmittedSectionFaults instr_874 = [] := by decide +kernel
+theorem instr_874_missing_sub : internalMissingSubFaults instr_874 = [] := by decide +kernel
+theorem instr_874_omitted_sub : internalOmittedSubFaults instr_874 = [] := by decide +kernel
+theorem instr_874_external : externalFaults statuteIndex statuteIndexTree instr_874 = [("body:12", "the Constitution of the Islamic Republic of Pakistan")] := by decide +kernel
+theorem instr_874_defrefs : defRefFaults instr_874 = [] := by decide +kernel
+theorem instr_874_dup_secs : duplicateSectionKeys instr_874 = [] := by decide +kernel
+theorem instr_874_dup_subs : duplicateSubPaths instr_874 = [] := by decide +kernel
+theorem instr_874_body_gaps : bodySectionGaps instr_874 = [] := by decide +kernel
+
+-- ORD-XIX-1983: Transfer of Population Welfare Programme (Field Activities) Ordinance, 1983
+def instr_875_sections : List Section :=
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, []⟩,
+   ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:employee", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:field activities", .inForce⟩, ⟨"c/i", .inForce⟩, ⟨"c/ii", .inForce⟩, ⟨"c/iii", .inForce⟩, ⟨"c/iv", .inForce⟩, ⟨"c/v", .inForce⟩, ⟨"c/vi", .inForce⟩, ⟨"c/vii", .inForce⟩, ⟨"c/viii", .inForce⟩, ⟨"c/ix", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Population Welfare Programme", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, []⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩]
+def instr_875_defs : List String :=
+  ["employee", "field activities", "Population Welfare Programme"]
+def instr_875_internalRefs : List InternalRef :=
+  [⟨"body:5", "6", "1", 5, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩]
+def instr_875_externalRefs : List (String × String × Nat) :=
+  [("body:3", "ORD-XIV-1981", 803), ("body:3", "ORD-XIV-1981", 803)]
+def instr_875_defRefs : List (String × String × Nat) :=
+  []
+def instr_875 : Instr :=
+  { code := "ORD-XIX-1983",
+    title := "Transfer of Population Welfare Programme (Field Activities) Ordinance, 1983",
+    year := 1983,
+    sections := instr_875_sections,
+    defs := instr_875_defs,
+    internalRefs := instr_875_internalRefs,
+    externalRefs := instr_875_externalRefs,
+    defRefs := instr_875_defRefs }
+theorem instr_875_missing_sec : internalMissingSectionFaults instr_875 = [] := by decide +kernel
+theorem instr_875_omitted_sec : internalOmittedSectionFaults instr_875 = [] := by decide +kernel
+theorem instr_875_missing_sub : internalMissingSubFaults instr_875 = [] := by decide +kernel
+theorem instr_875_omitted_sub : internalOmittedSubFaults instr_875 = [] := by decide +kernel
+theorem instr_875_external : externalFaults statuteIndex statuteIndexTree instr_875 = [] := by decide +kernel
+theorem instr_875_defrefs : defRefFaults instr_875 = [] := by decide +kernel
+theorem instr_875_dup_secs : duplicateSectionKeys instr_875 = [] := by decide +kernel
+theorem instr_875_dup_subs : duplicateSubPaths instr_875 = [] := by decide +kernel
+theorem instr_875_body_gaps : bodySectionGaps instr_875 = [] := by decide +kernel
+
 -- ACT-IV-1882: Transfer of Property Act, 1882
 def instr_876_sections_0 : List Section :=
   [⟨"body", "1", .inForce, []⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"def:instrument", .inForce⟩, ⟨"def:registered", .inForce⟩, ⟨"def:attached to the earth", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Actionable claim", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"def:instrument", .inForce⟩, ⟨"def:registered", .inForce⟩, ⟨"def:attached to the earth", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Actionable claim", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/expl", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"dd", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩]⟩,
@@ -123,7 +207,7 @@ def instr_876_sections_0 : List Section :=
    ⟨"body", "53", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "53A", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "54", .inForce, []⟩,
-   ⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩]⟩,
+   ⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩]⟩,
    ⟨"body", "56", .inForce, []⟩,
    ⟨"body", "57", .inForce, [⟨"a", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "58", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩]⟩,
@@ -142,8 +226,8 @@ def instr_876_sections_0 : List Section :=
    ⟨"body", "66", .inForce, [⟨"expl", .inForce⟩]⟩,
    ⟨"body", "67", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
    ⟨"body", "67A", .inForce, []⟩,
-   ⟨"body", "68", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "69", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "68", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "69", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "69A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/i", .inForce⟩, ⟨"8/ii", .inForce⟩, ⟨"8/iii", .inForce⟩, ⟨"8/iv", .inForce⟩, ⟨"8/v", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩]⟩,
    ⟨"body", "70", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "71", .inForce, []⟩,
@@ -207,7 +291,7 @@ def instr_876_sections_1 : List Section :=
    ⟨"body", "127", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "128", .inForce, []⟩,
    ⟨"body", "129", .inForce, []⟩,
-   ⟨"body", "130", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩]⟩,
+   ⟨"body", "130", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩]⟩,
    ⟨"body", "131", .inForce, []⟩,
    ⟨"body", "132", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩]⟩,
    ⟨"body", "133", .inForce, []⟩,
@@ -221,9 +305,9 @@ def instr_876_sections : List Section :=
 def instr_876_defs : List String :=
   ["instrument", "registered", "attached to the earth", "Actionable claim"]
 def instr_876_internalRefs : List InternalRef :=
-  [⟨"body:1", "54", "", 54, 0⟩, ⟨"body:1", "54", "", 54, 0⟩, ⟨"body:15", "13", "", 12, 0⟩, ⟨"body:15", "14", "", 13, 0⟩, ⟨"body:16", "13", "", 12, 0⟩, ⟨"body:16", "14", "", 13, 0⟩, ⟨"body:18", "14", "", 13, 0⟩, ⟨"body:18", "16", "", 15, 0⟩, ⟨"body:18", "17", "", 16, 7⟩, ⟨"body:28", "10", "", 9, 1⟩, ⟨"body:28", "12", "", 11, 0⟩, ⟨"body:28", "21", "", 20, 0⟩, ⟨"body:28", "22", "", 21, 0⟩, ⟨"body:28", "23", "", 22, 0⟩, ⟨"body:28", "24", "", 23, 0⟩, ⟨"body:28", "25", "", 24, 4⟩, ⟨"body:28", "27", "", 26, 2⟩, ⟨"body:31", "12", "", 11, 0⟩, ⟨"body:63A", "63A", "2", 67, 1⟩, ⟨"body:65A", "65A", "2", 70, 1⟩, ⟨"body:65A", "65A", "1", 70, 0⟩, ⟨"body:65A", "65A", "2", 70, 1⟩, ⟨"body:67A", "67", "", 72, 4⟩, ⟨"body:68", "66", "", 71, 1⟩, ⟨"body:68", "68", "1/a", 74, 1⟩, ⟨"body:68", "68", "1/a", 74, 1⟩, ⟨"body:68", "68", "1/b", 74, 2⟩, ⟨"body:69", "69", "1", 75, 0⟩, ⟨"body:69", "69", "1/b", 75, 2⟩, ⟨"body:69A", "69", "", 75, 7⟩, ⟨"body:69A", "69A", "2", 76, 1⟩, ⟨"body:69A", "69A", "1", 76, 0⟩, ⟨"body:69A", "69A", "3", 76, 2⟩, ⟨"body:69A", "69A", "4", 76, 3⟩, ⟨"body:69A", "69A", "5", 76, 4⟩, ⟨"body:69A", "69A", "6", 76, 5⟩, ⟨"body:69A", "69A", "7", 76, 6⟩, ⟨"body:69A", "69A", "8", 76, 7⟩, ⟨"body:72", "72", "b", 79, 0⟩, ⟨"body:72", "72", "c", 79, 1⟩, ⟨"body:76", "76", "c", 83, 2⟩, ⟨"body:76", "76", "c", 83, 2⟩, ⟨"body:76", "76", "d", 83, 3⟩, ⟨"body:77", "76", "b", 83, 1⟩, ⟨"body:77", "76", "d", 83, 3⟩, ⟨"body:77", "76", "g", 83, 6⟩, ⟨"body:77", "76", "h", 83, 7⟩, ⟨"body:82", "81", "", 88, 0⟩, ⟨"body:84", "83", "", 90, 0⟩, ⟨"body:84", "83", "", 90, 0⟩, ⟨"body:84", "83", "", 90, 0⟩, ⟨"body:92", "91", "", 98, 3⟩, ⟨"body:93", "79", "", 86, 0⟩, ⟨"body:95", "92", "", 99, 0⟩, ⟨"body:102", "83", "", 90, 0⟩, ⟨"body:111", "111", "f", 118, 5⟩, ⟨"body:112", "111", "g", 118, 6⟩, ⟨"body:113", "111", "h", 118, 7⟩, ⟨"body:115", "114", "", 121, 0⟩, ⟨"body:116", "106", "", 113, 0⟩, ⟨"body:128", "127", "", 135, 2⟩, ⟨"body:130", "131", "", 139, 0⟩, ⟨"body:130", "130", "1", 138, 0⟩, ⟨"body:130", "132", "", 140, 2⟩]
+  [⟨"body:1", "54", "", 54, 0, "body"⟩, ⟨"body:1", "54", "", 54, 0, "body"⟩, ⟨"body:15", "13", "", 12, 0, "body"⟩, ⟨"body:15", "14", "", 13, 0, "body"⟩, ⟨"body:16", "13", "", 12, 0, "body"⟩, ⟨"body:16", "14", "", 13, 0, "body"⟩, ⟨"body:18", "14", "", 13, 0, "body"⟩, ⟨"body:18", "16", "", 15, 0, "body"⟩, ⟨"body:18", "17", "", 16, 7, "body"⟩, ⟨"body:28", "10", "", 9, 1, "body"⟩, ⟨"body:28", "12", "", 11, 0, "body"⟩, ⟨"body:28", "21", "", 20, 0, "body"⟩, ⟨"body:28", "22", "", 21, 0, "body"⟩, ⟨"body:28", "23", "", 22, 0, "body"⟩, ⟨"body:28", "24", "", 23, 0, "body"⟩, ⟨"body:28", "25", "", 24, 4, "body"⟩, ⟨"body:28", "27", "", 26, 2, "body"⟩, ⟨"body:31", "12", "", 11, 0, "body"⟩, ⟨"body:63A", "63A", "2", 67, 1, "body"⟩, ⟨"body:65A", "65A", "2", 70, 1, "body"⟩, ⟨"body:65A", "65A", "1", 70, 0, "body"⟩, ⟨"body:65A", "65A", "2", 70, 1, "body"⟩, ⟨"body:67A", "67", "", 72, 4, "body"⟩, ⟨"body:68", "66", "", 71, 1, "body"⟩, ⟨"body:68", "68", "1/a", 74, 1, "body"⟩, ⟨"body:68", "68", "1/a", 74, 1, "body"⟩, ⟨"body:68", "68", "1/b", 74, 2, "body"⟩, ⟨"body:69", "69", "1", 75, 0, "body"⟩, ⟨"body:69", "69", "1/b", 75, 2, "body"⟩, ⟨"body:69A", "69", "", 75, 9, "body"⟩, ⟨"body:69A", "69A", "2", 76, 1, "body"⟩, ⟨"body:69A", "69A", "1", 76, 0, "body"⟩, ⟨"body:69A", "69A", "3", 76, 2, "body"⟩, ⟨"body:69A", "69A", "4", 76, 3, "body"⟩, ⟨"body:69A", "69A", "5", 76, 4, "body"⟩, ⟨"body:69A", "69A", "6", 76, 5, "body"⟩, ⟨"body:69A", "69A", "7", 76, 6, "body"⟩, ⟨"body:69A", "69A", "8", 76, 7, "body"⟩, ⟨"body:72", "72", "b", 79, 0, "body"⟩, ⟨"body:72", "72", "c", 79, 1, "body"⟩, ⟨"body:76", "76", "c", 83, 2, "body"⟩, ⟨"body:76", "76", "c", 83, 2, "body"⟩, ⟨"body:76", "76", "d", 83, 3, "body"⟩, ⟨"body:77", "76", "b", 83, 1, "body"⟩, ⟨"body:77", "76", "d", 83, 3, "body"⟩, ⟨"body:77", "76", "g", 83, 6, "body"⟩, ⟨"body:77", "76", "h", 83, 7, "body"⟩, ⟨"body:82", "81", "", 88, 0, "body"⟩, ⟨"body:84", "83", "", 90, 0, "body"⟩, ⟨"body:84", "83", "", 90, 0, "body"⟩, ⟨"body:84", "83", "", 90, 0, "body"⟩, ⟨"body:92", "91", "", 98, 3, "body"⟩, ⟨"body:93", "79", "", 86, 0, "body"⟩, ⟨"body:95", "92", "", 99, 0, "body"⟩, ⟨"body:102", "83", "", 90, 0, "body"⟩, ⟨"body:111", "111", "f", 118, 5, "body"⟩, ⟨"body:112", "111", "g", 118, 6, "body"⟩, ⟨"body:113", "111", "h", 118, 7, "body"⟩, ⟨"body:115", "114", "", 121, 0, "body"⟩, ⟨"body:116", "106", "", 113, 0, "body"⟩, ⟨"body:128", "127", "", 135, 2, "body"⟩, ⟨"body:130", "131", "", 139, 0, "body"⟩, ⟨"body:130", "130", "1", 138, 0, "body"⟩, ⟨"body:130", "132", "", 140, 2, "body"⟩]
 def instr_876_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XVI-1908", 770), ("body:3", "ACT-XVI-1908", 770), ("body:4", "ACT-IX-1872", 122), ("body:58", "Banking Tribunals Ordinance, 1984", 962), ("body:69", "Banking Tribunals Ordinance, 1984", 962), ("body:73", "ACT-I-1894", 409), ("body:103", "ACT-V-1908", 108), ("body:130", "Insurance Act, 1938", 962)]
+  [("body:3", "ACT-XVI-1908", 433), ("body:3", "ACT-XVI-1908", 433), ("body:4", "ACT-IX-1872", 102), ("body:58", "Banking Tribunals Ordinance, 1984", 962), ("body:69", "Banking Tribunals Ordinance, 1984", 962), ("body:73", "ACT-I-1894", 5), ("body:103", "ACT-V-1908", 165), ("body:130", "Insurance Act, 1938", 962)]
 def instr_876_defRefs : List (String × String × Nat) :=
   []
 def instr_876 : Instr :=
@@ -242,7 +326,7 @@ theorem instr_876_omitted_sub : internalOmittedSubFaults instr_876 = [] := by de
 theorem instr_876_external : externalFaults statuteIndex statuteIndexTree instr_876 = [("body:58", "Banking Tribunals Ordinance, 1984"), ("body:69", "Banking Tribunals Ordinance, 1984"), ("body:130", "Insurance Act, 1938")] := by decide +kernel
 theorem instr_876_defrefs : defRefFaults instr_876 = [] := by decide +kernel
 theorem instr_876_dup_secs : duplicateSectionKeys instr_876 = [] := by decide +kernel
-def instr_876_dup_subs_expected_0 : List (String × String) := []
+def instr_876_dup_subs_expected_0 : List (String × String) := [("body:69", "1/a"), ("body:69", "1/b")]
 theorem instr_876_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_876_sections_0, [], [], [], []⟩ = instr_876_dup_subs_expected_0 := by decide +kernel
 def instr_876_dup_subs_expected_1 : List (String × String) := []
 theorem instr_876_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_876_sections_1, [], [], [], []⟩ = instr_876_dup_subs_expected_1 := by decide +kernel
@@ -286,13 +370,13 @@ def instr_878_sections : List Section :=
    ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
-   ⟨"body", "7", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩, ⟨"3/iii/a", .inForce⟩, ⟨"3/iii/b", .inForce⟩, ⟨"3/iii/c", .inForce⟩, ⟨"3/iii/d", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩, ⟨"3/iii/a", .inForce⟩, ⟨"3/iii/b", .inForce⟩, ⟨"3/iii/c", .inForce⟩, ⟨"3/iii/d", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "13", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -306,7 +390,7 @@ def instr_878_defs : List String :=
 def instr_878_internalRefs : List InternalRef :=
   []
 def instr_878_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Transgender Persons (Protection of Rights) Act, 2018", 962), ("body:2", "PMDC Ordinance, 1962", 962), ("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XLV-1860", 652), ("body:3", "NADRA Ordinance, 2000", 962), ("body:3", "NADRA Ordinance, 2000", 962), ("body:8", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:9", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:13", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:14", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:16", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:18", "Constitution or The Pakistan Penal Code 1860", 962), ("body:18", "ACT-V-1898", 109), ("body:18", "ACT-V-1908", 108)]
+  [("body:2", "Transgender Persons (Protection of Rights) Act, 2018", 962), ("body:2", "PMDC Ordinance, 1962", 962), ("body:2", "ACT-V-1898", 164), ("body:2", "ACT-XLV-1860", 399), ("body:3", "NADRA Ordinance, 2000", 962), ("body:3", "NADRA Ordinance, 2000", 962), ("body:8", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:9", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:13", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:14", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:16", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:18", "Constitution or The Pakistan Penal Code 1860", 962), ("body:18", "ACT-V-1898", 164), ("body:18", "ACT-V-1908", 165)]
 def instr_878_defRefs : List (String × String × Nat) :=
   []
 def instr_878 : Instr :=
@@ -332,15 +416,15 @@ theorem instr_878_body_gaps : bodySectionGaps instr_878 = [] := by decide +kerne
 def instr_879_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:brain dead", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:death", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:donor", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Evaluation Committee", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:human organ", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Monitoring Authority", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:payment", .inForce⟩, ⟨"g/i", .inForce⟩, ⟨"g/ii", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:recognized institution", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:recognized transplant surgeon or physician", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:transplantation", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, [⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -351,9 +435,9 @@ def instr_879_sections : List Section :=
 def instr_879_defs : List String :=
   ["brain dead", "death", "donor", "Evaluation Committee", "human organ", "Monitoring Authority", "payment", "prescribed", "recognized institution", "recognized transplant surgeon or physician", "transplantation"]
 def instr_879_internalRefs : List InternalRef :=
-  [⟨"body:2", "5", "", 4, 6⟩, ⟨"body:2", "8", "", 7, 20⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "3", 5, 4⟩, ⟨"body:7", "3", "1", 2, 0⟩, ⟨"body:7", "3", "", 2, 4⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:11", "11", "d", 10, 3⟩, ⟨"body:11", "11", "d", 10, 3⟩]
+  [⟨"body:2", "5", "", 4, 6, "body"⟩, ⟨"body:2", "8", "", 7, 20, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "3", 5, 4, "body"⟩, ⟨"body:7", "3", "1", 2, 0, "body"⟩, ⟨"body:7", "3", "", 2, 4, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:11", "11", "d", 10, 3, "body"⟩, ⟨"body:11", "11", "d", 10, 3, "body"⟩]
 def instr_879_externalRefs : List (String × String × Nat) :=
-  [("body:14", "ACT-V-1898", 109), ("body:14", "ACT-V-1898", 109), ("body:14", "ACT-V-1898", 109), ("body:15", "ACT-XLV-1860", 652)]
+  [("body:14", "ACT-V-1898", 164), ("body:14", "ACT-V-1898", 164), ("body:14", "ACT-V-1898", 164), ("body:15", "ACT-XLV-1860", 399)]
 def instr_879_defRefs : List (String × String × Nat) :=
   []
 def instr_879 : Instr :=
@@ -372,7 +456,7 @@ theorem instr_879_omitted_sub : internalOmittedSubFaults instr_879 = [] := by de
 theorem instr_879_external : externalFaults statuteIndex statuteIndexTree instr_879 = [] := by decide +kernel
 theorem instr_879_defrefs : defRefFaults instr_879 = [] := by decide +kernel
 theorem instr_879_dup_secs : duplicateSectionKeys instr_879 = [] := by decide +kernel
-theorem instr_879_dup_subs : duplicateSubPaths instr_879 = [] := by decide +kernel
+theorem instr_879_dup_subs : duplicateSubPaths instr_879 = [("body:4", "1"), ("body:4", "2"), ("body:4", "3"), ("body:11", "a"), ("body:11", "b"), ("body:11", "c")] := by decide +kernel
 theorem instr_879_body_gaps : bodySectionGaps instr_879 = [] := by decide +kernel
 
 -- ACT-XXX-1976: Travel Agencies Act, 1976
@@ -389,14 +473,14 @@ def instr_880_sections : List Section :=
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
-   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩]⟩]
 def instr_880_defs : List String :=
   ["Committee", "licence", "licenced guide", "prescribed", "rules", "travel agency", "tourist"]
 def instr_880_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 8⟩, ⟨"body:4", "10", "", 9, 0⟩, ⟨"body:4", "11", "", 10, 4⟩, ⟨"body:4", "4", "3", 3, 2⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:6", "5", "", 4, 3⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:7", "7", "3", 6, 2⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:9", "4", "", 3, 10⟩, ⟨"body:11", "7", "1", 6, 0⟩, ⟨"body:11", "7", "4", 6, 3⟩, ⟨"body:11", "4", "3", 3, 2⟩]
+  [⟨"body:2", "3", "", 2, 8, "body"⟩, ⟨"body:4", "10", "", 9, 0, "body"⟩, ⟨"body:4", "11", "", 10, 4, "body"⟩, ⟨"body:4", "4", "3", 3, 2, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:6", "5", "", 4, 3, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "3", 6, 2, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:9", "4", "", 3, 10, "body"⟩, ⟨"body:11", "7", "1", 6, 0, "body"⟩, ⟨"body:11", "7", "4", 6, 3, "body"⟩, ⟨"body:11", "4", "3", 3, 2, "body"⟩]
 def instr_880_externalRefs : List (String × String × Nat) :=
   []
 def instr_880_defRefs : List (String × String × Nat) :=
@@ -446,9 +530,9 @@ def instr_881_sections : List Section :=
 def instr_881_defs : List String :=
   ["treasure", "Col1ector"]
 def instr_881_internalRefs : List InternalRef :=
-  [⟨"body:5", "4", "", 3, 3⟩, ⟨"body:6", "5", "", 4, 2⟩, ⟨"body:7", "5", "", 4, 2⟩, ⟨"body:8", "7", "", 6, 2⟩, ⟨"body:9", "8", "", 7, 0⟩, ⟨"body:10", "9", "", 8, 0⟩, ⟨"body:11", "5", "", 4, 2⟩, ⟨"body:12", "9", "", 8, 0⟩, ⟨"body:12", "9", "", 8, 0⟩, ⟨"body:15", "12", "", 11, 3⟩, ⟨"body:16", "9", "", 8, 0⟩, ⟨"body:20", "4", "", 3, 3⟩]
+  [⟨"body:5", "4", "", 3, 3, "body"⟩, ⟨"body:6", "5", "", 4, 2, "body"⟩, ⟨"body:7", "5", "", 4, 2, "body"⟩, ⟨"body:8", "7", "", 6, 2, "body"⟩, ⟨"body:9", "8", "", 7, 0, "body"⟩, ⟨"body:10", "9", "", 8, 0, "body"⟩, ⟨"body:11", "5", "", 4, 2, "body"⟩, ⟨"body:12", "9", "", 8, 0, "body"⟩, ⟨"body:12", "9", "", 8, 0, "body"⟩, ⟨"body:15", "12", "", 11, 3, "body"⟩, ⟨"body:16", "9", "", 8, 0, "body"⟩, ⟨"body:20", "4", "", 3, 3, "body"⟩]
 def instr_881_externalRefs : List (String × String × Nat) :=
-  [("body:18", "ACT-V-1908", 108), ("body:21", "ACT-XLV-1860", 652)]
+  [("body:18", "ACT-V-1908", 165), ("body:21", "ACT-XLV-1860", 399)]
 def instr_881_defRefs : List (String × String × Nat) :=
   []
 def instr_881 : Instr :=
@@ -514,7 +598,7 @@ def instr_883_sections : List Section :=
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"expl", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, []⟩,
@@ -524,10 +608,10 @@ def instr_883_sections : List Section :=
    ⟨"body", "18", .inForce, []⟩,
    ⟨"body", "19", .inForce, []⟩,
    ⟨"body", "20", .inForce, [⟨"a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b", .inForce⟩, ⟨"bb", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩]⟩,
-   ⟨"body", "20A", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "20A", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, []⟩,
    ⟨"body", "22", .inForce, []⟩,
-   ⟨"body", "23", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"b", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩]⟩,
    ⟨"body", "24", .inForce, []⟩,
    ⟨"body", "25", .inForce, []⟩,
    ⟨"body", "26", .inForce, [⟨"prov", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
@@ -604,9 +688,9 @@ def instr_883_sections : List Section :=
 def instr_883_defs : List String :=
   ["registered"]
 def instr_883_internalRefs : List InternalRef :=
-  [⟨"body:6", "5", "", 4, 0⟩, ⟨"body:16", "20", "", 19, 10⟩, ⟨"body:20", "20", "d", 19, 5⟩, ⟨"body:20", "20", "e", 19, 6⟩, ⟨"body:20", "20", "f", 19, 7⟩, ⟨"body:20A", "20", "", 19, 10⟩, ⟨"body:20A", "20", "c", 19, 4⟩, ⟨"body:20A", "20", "d", 19, 5⟩, ⟨"body:21", "20", "", 19, 10⟩, ⟨"body:23", "20", "", 19, 10⟩, ⟨"body:23", "20", "a", 19, 0⟩, ⟨"body:23", "20", "b", 19, 2⟩, ⟨"body:23", "20", "c", 19, 4⟩, ⟨"body:23", "20", "d", 19, 5⟩, ⟨"body:23", "20", "a", 19, 0⟩, ⟨"body:23", "20", "b", 19, 2⟩, ⟨"body:23", "20", "c", 19, 4⟩, ⟨"body:23", "20", "d", 19, 5⟩, ⟨"body:26", "13", "", 12, 0⟩, ⟨"body:26", "15", "", 14, 8⟩, ⟨"body:30", "23", "", 23, 8⟩, ⟨"body:30", "26", "", 26, 4⟩, ⟨"body:36", "17", "", 16, 0⟩, ⟨"body:40", "20", "", 19, 10⟩, ⟨"body:41", "20", "", 19, 10⟩, ⟨"body:64", "63", "", 63, 2⟩, ⟨"body:64", "63", "", 63, 2⟩, ⟨"body:72", "11", "", 10, 4⟩, ⟨"body:74", "73", "", 73, 2⟩, ⟨"body:75", "73", "", 73, 2⟩, ⟨"body:75", "74", "", 74, 2⟩]
+  [⟨"body:6", "5", "", 4, 0, "body"⟩, ⟨"body:16", "20", "", 19, 10, "body"⟩, ⟨"body:20", "20", "d", 19, 5, "body"⟩, ⟨"body:20", "20", "e", 19, 6, "body"⟩, ⟨"body:20", "20", "f", 19, 7, "body"⟩, ⟨"body:20A", "20", "", 19, 10, "body"⟩, ⟨"body:20A", "20", "c", 19, 4, "body"⟩, ⟨"body:20A", "20", "d", 19, 5, "body"⟩, ⟨"body:21", "20", "", 19, 10, "body"⟩, ⟨"body:23", "20", "", 19, 10, "body"⟩, ⟨"body:23", "20", "a", 19, 0, "body"⟩, ⟨"body:23", "20", "b", 19, 2, "body"⟩, ⟨"body:23", "20", "c", 19, 4, "body"⟩, ⟨"body:23", "20", "d", 19, 5, "body"⟩, ⟨"body:23", "20", "a", 19, 0, "body"⟩, ⟨"body:23", "20", "b", 19, 2, "body"⟩, ⟨"body:23", "20", "c", 19, 4, "body"⟩, ⟨"body:23", "20", "d", 19, 5, "body"⟩, ⟨"body:26", "13", "", 12, 0, "body"⟩, ⟨"body:26", "15", "", 14, 8, "body"⟩, ⟨"body:30", "23", "", 23, 15, "body"⟩, ⟨"body:30", "26", "", 26, 4, "body"⟩, ⟨"body:36", "17", "", 16, 0, "body"⟩, ⟨"body:40", "20", "", 19, 10, "body"⟩, ⟨"body:41", "20", "", 19, 10, "body"⟩, ⟨"body:64", "63", "", 63, 2, "body"⟩, ⟨"body:64", "63", "", 63, 2, "body"⟩, ⟨"body:72", "11", "", 10, 6, "body"⟩, ⟨"body:74", "73", "", 73, 2, "body"⟩, ⟨"body:75", "73", "", 73, 2, "body"⟩, ⟨"body:75", "74", "", 74, 2, "body"⟩]
 def instr_883_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-IX-1872", 122), ("body:3", "ACT-IX-1872", 122), ("body:13", "Indian Registration Act, 1877", 962), ("body:20", "Part XIII of the Government of India Act, 1935", 962), ("body:21", "ACT-XIX-1883", 411), ("body:64", "ACT-IX-1872", 122), ("body:82", "ACT-V-1908", 108)]
+  [("body:3", "ACT-IX-1872", 102), ("body:3", "ACT-IX-1872", 102), ("body:13", "Indian Registration Act, 1877", 962), ("body:20", "Part XIII of the Government of India Act, 1935", 962), ("body:21", "ACT-XIX-1883", 357), ("body:64", "ACT-IX-1872", 102), ("body:82", "ACT-V-1908", 165)]
 def instr_883_defRefs : List (String × String × Nat) :=
   []
 def instr_883 : Instr :=
@@ -625,7 +709,7 @@ theorem instr_883_omitted_sub : internalOmittedSubFaults instr_883 = [] := by de
 theorem instr_883_external : externalFaults statuteIndex statuteIndexTree instr_883 = [("body:13", "Indian Registration Act, 1877"), ("body:20", "Part XIII of the Government of India Act, 1935")] := by decide +kernel
 theorem instr_883_defrefs : defRefFaults instr_883 = [] := by decide +kernel
 theorem instr_883_dup_secs : duplicateSectionKeys instr_883 = [] := by decide +kernel
-theorem instr_883_dup_subs : duplicateSubPaths instr_883 = [] := by decide +kernel
+theorem instr_883_dup_subs : duplicateSubPaths instr_883 = [("body:11", "a"), ("body:11", "b"), ("body:23", "b"), ("body:23", "a"), ("body:23", "b"), ("body:23", "c"), ("body:23", "d"), ("body:23", "e"), ("body:23", "f")] := by decide +kernel
 theorem instr_883_body_gaps : bodySectionGaps instr_883 = [] := by decide +kernel
 
 -- ACT-II-1965: Unani, Ayurvedic and Homoeopathic Practitioners Act, 1965
@@ -644,11 +728,11 @@ def instr_884_sections : List Section :=
    ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"cc", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -659,7 +743,7 @@ def instr_884_sections : List Section :=
    ⟨"body", "27", .omitted, []⟩,
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, []⟩,
-   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩]⟩,
    ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "32", .inForce, []⟩,
    ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -672,7 +756,7 @@ def instr_884_sections : List Section :=
    ⟨"body", "39", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "40", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "41", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "44", .inForce, []⟩,
    ⟨"body", "45", .inForce, []⟩,
@@ -682,9 +766,9 @@ def instr_884_sections : List Section :=
 def instr_884_defs : List String :=
   ["approved", "Committee", "Council", "Homoeopathy", "Homeopath", "list", "meeting", "misconduct", "prescribed", "President", "qualified", "recognized", "register", "registered practitioner", "Registrar", "Tabib", "Unani and Ayurvedic systems of medicine", "Vaid", "Vice-President"]
 def instr_884_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 2⟩, ⟨"body:2", "27", "", 26, 0⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "2/b", 3, 8⟩, ⟨"body:4", "4", "2/c", 3, 9⟩, ⟨"body:4", "4", "2/a", 3, 7⟩, ⟨"body:12", "13", "", 12, 6⟩, ⟨"body:13", "22", "3", 21, 2⟩, ⟨"body:33", "25", "", 24, 0⟩, ⟨"body:33", "33", "1/b", 32, 2⟩, ⟨"body:33", "33", "1/c", 32, 3⟩, ⟨"body:33", "33", "2", 32, 4⟩, ⟨"body:36", "33", "2", 32, 4⟩, ⟨"body:37A", "17", "", 16, 9⟩, ⟨"body:37A", "37A", "1", 37, 0⟩, ⟨"body:41", "36", "", 35, 0⟩, ⟨"body:42", "42", "1", 42, 0⟩, ⟨"body:42", "42", "1", 42, 0⟩]
+  [⟨"body:2", "3", "", 2, 2, "body"⟩, ⟨"body:2", "27", "", 26, 0, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "2/b", 3, 8, "body"⟩, ⟨"body:4", "4", "2/c", 3, 9, "body"⟩, ⟨"body:4", "4", "2/a", 3, 7, "body"⟩, ⟨"body:12", "13", "", 12, 6, "body"⟩, ⟨"body:13", "22", "3", 21, 2, "body"⟩, ⟨"body:33", "25", "", 24, 0, "body"⟩, ⟨"body:33", "33", "1/b", 32, 2, "body"⟩, ⟨"body:33", "33", "1/c", 32, 3, "body"⟩, ⟨"body:33", "33", "2", 32, 4, "body"⟩, ⟨"body:36", "33", "2", 32, 4, "body"⟩, ⟨"body:37A", "17", "", 16, 9, "body"⟩, ⟨"body:37A", "37A", "1", 37, 0, "body"⟩, ⟨"body:41", "36", "", 35, 0, "body"⟩, ⟨"body:42", "42", "1", 42, 0, "body"⟩, ⟨"body:42", "42", "1", 42, 0, "body"⟩]
 def instr_884_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Ayurvedic and Homoeopathic Practitioners (Amendment) Ordinance, 1978", 962), ("body:16", "ACT-XLV-1860", 652), ("body:24", "Medical and Dental Council Ordinance, 1962", 962)]
+  [("body:2", "Ayurvedic and Homoeopathic Practitioners (Amendment) Ordinance, 1978", 962), ("body:16", "ACT-XLV-1860", 399), ("body:24", "Medical and Dental Council Ordinance, 1962", 962)]
 def instr_884_defRefs : List (String × String × Nat) :=
   []
 def instr_884 : Instr :=
@@ -839,30 +923,30 @@ def instr_888_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Academic Council", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Board of Governors", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Chancellor", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Controller Examinations", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Constituent College", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Dean", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:Department", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Executive Committee", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Faculty", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:Foundation", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:Patron", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:Prescribed", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:Principal", .inForce⟩, ⟨"r", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:Representation Committees", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:Review Panel", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:Search Committee", .inForce⟩, ⟨"v", .inForce⟩, ⟨"w", .inForce⟩, ⟨"def:Treasurer", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:Teachers", .inForce⟩, ⟨"y", .inForce⟩, ⟨"def:University", .inForce⟩, ⟨"z", .inForce⟩, ⟨"def:University Teacher", .inForce⟩, ⟨"za", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"x", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"xxxi", .inForce⟩, ⟨"xxx", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"vii", .inForce⟩, ⟨"viii", .inForce⟩, ⟨"ix", .inForce⟩, ⟨"x", .inForce⟩, ⟨"xi", .inForce⟩, ⟨"xii", .inForce⟩, ⟨"xiii", .inForce⟩, ⟨"xiv", .inForce⟩, ⟨"xv", .inForce⟩, ⟨"xvi", .inForce⟩, ⟨"xvii", .inForce⟩, ⟨"xviii", .inForce⟩, ⟨"xix", .inForce⟩, ⟨"xx", .inForce⟩, ⟨"xxi", .inForce⟩, ⟨"xxii", .inForce⟩, ⟨"xxiii", .inForce⟩, ⟨"xxiv", .inForce⟩, ⟨"xxv", .inForce⟩, ⟨"xxvi", .inForce⟩, ⟨"xxvii", .inForce⟩, ⟨"xxviii", .inForce⟩, ⟨"xxxi", .inForce⟩, ⟨"xxx", .inForce⟩, ⟨"xxxi", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4/b", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"4/b", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"8", .inForce⟩]⟩,
-   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
-   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/c/iii", .inForce⟩, ⟨"1/c/iv", .inForce⟩, ⟨"1/c/v", .inForce⟩, ⟨"1/c/vi", .inForce⟩, ⟨"1/c/vii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩]
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/prov", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩]
 def instr_888_sections_1 : List Section :=
-  [⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/n/i", .inForce⟩, ⟨"2/n/ii", .inForce⟩, ⟨"2/n/iii", .inForce⟩, ⟨"2/n/iv", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/n/i", .inForce⟩, ⟨"2/n/ii", .inForce⟩, ⟨"2/n/iii", .inForce⟩, ⟨"2/n/iv", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, []⟩,
    ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩, ⟨"2/r", .inForce⟩, ⟨"2/s", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"2/u", .inForce⟩]⟩,
-   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩]⟩,
-   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -886,9 +970,9 @@ def instr_888_sections : List Section :=
 def instr_888_defs : List String :=
   ["Academic Council", "Authority", "Board of Governors", "Chancellor", "Controller Examinations", "Commission", "Constituent College", "Dean", "Department", "Director", "Executive Committee", "Faculty", "Foundation", "Government", "Patron", "Prescribed", "Principal", "Representation Committees", "Review Panel", "Search Committee", "Treasurer", "Teachers", "University", "University Teacher"]
 def instr_888_internalRefs : List InternalRef :=
-  [⟨"body:2", "24", "", 23, 14⟩, ⟨"body:2", "9", "", 8, 7⟩, ⟨"body:2", "12", "", 11, 8⟩, ⟨"body:3", "16", "", 15, 17⟩, ⟨"body:9", "20", "", 19, 13⟩, ⟨"body:17", "24", "", 23, 14⟩, ⟨"body:18", "26", "", 25, 18⟩, ⟨"body:18", "27", "", 26, 13⟩, ⟨"body:18", "28", "", 27, 0⟩, ⟨"body:20", "24", "", 23, 14⟩, ⟨"body:22", "24", "", 23, 14⟩, ⟨"body:24", "17", "", 16, 21⟩, ⟨"body:24", "20", "", 19, 13⟩, ⟨"body:24", "22", "", 21, 16⟩, ⟨"body:27", "6", "", 5, 2⟩]
+  [⟨"body:2", "24", "", 23, 14, "body"⟩, ⟨"body:2", "9", "", 8, 7, "body"⟩, ⟨"body:2", "12", "", 11, 10, "body"⟩, ⟨"body:3", "16", "", 15, 17, "body"⟩, ⟨"body:9", "20", "", 19, 13, "body"⟩, ⟨"body:17", "24", "", 23, 14, "body"⟩, ⟨"body:18", "26", "", 25, 18, "body"⟩, ⟨"body:18", "27", "", 26, 13, "body"⟩, ⟨"body:18", "28", "", 27, 0, "body"⟩, ⟨"body:20", "24", "", 23, 14, "body"⟩, ⟨"body:22", "24", "", 23, 14, "body"⟩, ⟨"body:24", "17", "", 16, 24, "body"⟩, ⟨"body:24", "20", "", 19, 13, "body"⟩, ⟨"body:24", "22", "", 21, 16, "body"⟩, ⟨"body:27", "6", "", 5, 2, "body"⟩]
 def instr_888_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ORD-LIII-2002", 311)]
+  [("body:2", "ORD-LIII-2002", 717)]
 def instr_888_defRefs : List (String × String × Nat) :=
   []
 def instr_888 : Instr :=
@@ -907,7 +991,7 @@ theorem instr_888_omitted_sub : internalOmittedSubFaults instr_888 = [] := by de
 theorem instr_888_external : externalFaults statuteIndex statuteIndexTree instr_888 = [] := by decide +kernel
 theorem instr_888_defrefs : defRefFaults instr_888 = [] := by decide +kernel
 theorem instr_888_dup_secs : duplicateSectionKeys instr_888 = [] := by decide +kernel
-def instr_888_dup_subs_expected_0 : List (String × String) := []
+def instr_888_dup_subs_expected_0 : List (String × String) := [("body:4", "xxxi")]
 theorem instr_888_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_888_sections_0, [], [], [], []⟩ = instr_888_dup_subs_expected_0 := by decide +kernel
 def instr_888_dup_subs_expected_1 : List (String × String) := []
 theorem instr_888_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_888_sections_1, [], [], [], []⟩ = instr_888_dup_subs_expected_1 := by decide +kernel
@@ -918,14 +1002,14 @@ theorem instr_888_body_gaps : bodySectionGaps instr_888 = [] := by decide +kerne
 def instr_889_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:Interest", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Loan", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Suit to which this Act applies", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/expl", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩]
 def instr_889_defs : List String :=
   ["Interest", "Loan", "Suit to which this Act applies"]
 def instr_889_internalRefs : List InternalRef :=
-  [⟨"body:4", "3", "", 2, 16⟩]
+  [⟨"body:4", "3", "", 2, 19, "body"⟩]
 def instr_889_externalRefs : List (String × String × Nat) :=
-  [("body:3", "Usury Laws Repeal Act, 1855", 962), ("body:3", "ACT-IV-1882", 875)]
+  [("body:3", "Usury Laws Repeal Act, 1855", 962), ("body:3", "ACT-IV-1882", 76)]
 def instr_889_defRefs : List (String × String × Nat) :=
   []
 def instr_889 : Instr :=
@@ -944,7 +1028,7 @@ theorem instr_889_omitted_sub : internalOmittedSubFaults instr_889 = [] := by de
 theorem instr_889_external : externalFaults statuteIndex statuteIndexTree instr_889 = [("body:3", "Usury Laws Repeal Act, 1855")] := by decide +kernel
 theorem instr_889_defrefs : defRefFaults instr_889 = [] := by decide +kernel
 theorem instr_889_dup_secs : duplicateSectionKeys instr_889 = [] := by decide +kernel
-theorem instr_889_dup_subs : duplicateSubPaths instr_889 = [] := by decide +kernel
+theorem instr_889_dup_subs : duplicateSubPaths instr_889 = [("body:3", "1/b/i"), ("body:3", "1/b/ii")] := by decide +kernel
 theorem instr_889_body_gaps : bodySectionGaps instr_889 = [] := by decide +kernel
 
 -- ACT-XIII-1880: Vaccination Act, 1880
@@ -975,7 +1059,7 @@ def instr_890_sections : List Section :=
 def instr_890_defs : List String :=
   ["Municipal Commissioners", "parent", "guardian", "unprotected child", "inoculation", "vaccination-circle", "vaccinator", "vaccination-season"]
 def instr_890_internalRefs : List InternalRef :=
-  [⟨"body:22", "22", "a", 21, 0⟩, ⟨"body:22", "22", "b", 21, 1⟩, ⟨"body:22", "22", "c", 21, 2⟩, ⟨"body:22", "22", "d", 21, 3⟩]
+  [⟨"body:22", "22", "a", 21, 0, "body"⟩, ⟨"body:22", "22", "b", 21, 1, "body"⟩, ⟨"body:22", "22", "c", 21, 2, "body"⟩, ⟨"body:22", "22", "d", 21, 3, "body"⟩]
 def instr_890_externalRefs : List (String × String × Nat) :=
   []
 def instr_890_defRefs : List (String × String × Nat) :=
@@ -1002,9 +1086,9 @@ theorem instr_890_body_gaps : bodySectionGaps instr_890 = [] := by decide +kerne
 -- ACT-LXXIV-1950: Vagrancy (Capital of the Federation) Act, 1950
 def instr_891_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:Child", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Poor House", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:Prescribed", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:Public place", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:Special Magistrate", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:Vagrant", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"7/e", .inForce⟩, ⟨"7/e/i", .inForce⟩, ⟨"7/e/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"def:vagrant", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:Child", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Poor House", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:Prescribed", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:Public place", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:Special Magistrate", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:Vagrant", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"7/e", .inForce⟩, ⟨"7/e/i", .inForce⟩, ⟨"7/e/ii", .inForce⟩, ⟨"7/prov", .inForce⟩, ⟨"def:vagrant", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1023,9 +1107,9 @@ def instr_891_sections : List Section :=
 def instr_891_defs : List String :=
   ["Child", "Poor House", "Prescribed", "Public place", "Special Magistrate", "Vagrant", "vagrant"]
 def instr_891_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 0⟩, ⟨"body:5", "4", "", 3, 4⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:7", "5", "", 4, 4⟩, ⟨"body:7", "11", "", 10, 6⟩, ⟨"body:8", "7", "1", 6, 0⟩, ⟨"body:9", "5", "4", 4, 3⟩, ⟨"body:9", "6", "", 5, 3⟩, ⟨"body:9", "7", "", 6, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:9", "9", "2", 8, 1⟩, ⟨"body:11", "11", "1/a", 10, 1⟩, ⟨"body:14", "13", "", 12, 0⟩, ⟨"body:15", "13", "", 12, 0⟩]
+  [⟨"body:2", "3", "", 2, 0, "body"⟩, ⟨"body:5", "4", "", 3, 4, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:7", "5", "", 4, 4, "body"⟩, ⟨"body:7", "11", "", 10, 6, "body"⟩, ⟨"body:8", "7", "1", 6, 0, "body"⟩, ⟨"body:9", "5", "4", 4, 3, "body"⟩, ⟨"body:9", "6", "", 5, 3, "body"⟩, ⟨"body:9", "7", "", 6, 2, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "2", 8, 1, "body"⟩, ⟨"body:11", "11", "1/a", 10, 1, "body"⟩, ⟨"body:14", "13", "", 12, 0, "body"⟩, ⟨"body:15", "13", "", 12, 0, "body"⟩]
 def instr_891_externalRefs : List (String × String × Nat) :=
-  [("body:4", "ACT-V-1898", 109)]
+  [("body:4", "ACT-V-1898", 164)]
 def instr_891_defRefs : List (String × String × Nat) :=
   []
 def instr_891 : Instr :=
@@ -1292,17 +1376,17 @@ def instr_892_defs : List String :=
 def instr_892_internalRefs : List InternalRef :=
   []
 def instr_892_externalRefs_0 : List (String × String × Nat) :=
-  [("sch1:1", "Province of West Pakistan (Dissolution) Order, 1970", 962), ("sch1:2", "High Courts (Establishment) Order, 1970", 962), ("sch1:3", "High Court Judges (Leave, Pension and Privileges) Order, 1970", 962), ("sch1:4", "Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970", 962), ("sch1:5", "High Court Judges (Leave, Pension and Privileges) (Amendment) Order, 1970", 962), ("sch1:6", "High Courts (Establishment) (Amendment) Order, 1970", 962), ("sch1:7", "High Courts (Establishment) (Second Amendment) Order, 1970", 962), ("sch1:8", "Judges (Compulsory Leave) Order, 1970", 962), ("sch1:9", "Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971", 962), ("sch1:10", "West Pakistan Statutory Corporations (Financing) Order, 1971", 962), ("sch1:11", "West Pakistan Water and Power Development Authority (Financing) Order, 1971", 962), ("sch1:12", "Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971", 962), ("sch1:13", "Distribution of Revenues Order, 1971", 962), ("sch1:14", "Islamabad Capital Territory (Administration) Order, 1971", 962), ("sch1:15", "(Special Court) Order, 1971", 962), ("sch1:16", "West Pakistan Rangers (Reconstitution) Order, 1971", 962), ("sch1:17", "Sitting of the Supreme Court Order, 1971", 962), ("sch1:1", "Improper Acquisition of Property (Special Committees) Ordinance, 1969", 962), ("sch1:2", "International Monetary Fund and Bank (Amendment) Ordinance, 1969", 962), ("sch1:3", "State Bank of Pakistan (Amendment) Ordinance, 1969", 962), ("sch1:4", "Improper Acquisition of Property (Special Committees) (Amendment) Ordinance, 1969", 962), ("sch1:5", "British Statutes (Application to Pakistan) Repeal Ordinance, 1969", 962), ("sch1:6", "Income-tax (Amendment) Ordinance, 1969", 962), ("sch1:7", "Sales Tax (Amendment) Ordinance, 1969", 962), ("sch1:8", "Finance Ordinance, 1969", 962), ("sch1:9", "Securities and Exchange Ordinance, 1969", 962), ("sch1:10", "Improper Acquisition of Property (Special Committees) (Second Amendment) Ordinance, 1969", 962), ("sch1:11", "ORD-XIX-1969", 162), ("sch1:12", "Code of Criminal Procedure (Amendment) Ordinance, 1969", 962), ("sch1:14", "Industrial Relations Ordinance, 1969", 962), ("sch1:15", "Equity Participation Fund Ordinance, 1970", 962), ("sch1:16", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1970", 962), ("sch1:17", "State Bank of Pakistan (Amendment) Ordinance, 1970", 962), ("sch1:18", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970", 962), ("sch1:19", "Code of Civil Procedure (Amendment) Ordinance, 1970", 962), ("sch1:20", "ORD-VII-1970", 80), ("sch1:21", "Imports and Exports (Control) (Amendment) Ordinance, 1970", 962), ("sch1:22", "Chartered Accountants (Amendment) Ordinance, 1970", 962), ("sch1:23", "Wireless Telegraphy (Amendment) Ordinance, 1970", 962), ("sch1:24", "Finance Ordinance, 1970", 962), ("sch1:25", "Companies Profits (Workers Participation) (Amendment) Ordinance, 1970", 962), ("sch1:26", "National and Provincial Assemblies (Elections) Ordinance, 1970", 962), ("sch1:27", "National Bank of Pakistan (Amendment) Ordinance, 1970", 962)]
+  [("sch1:1", "Province of West Pakistan (Dissolution) Order, 1970", 962), ("sch1:2", "High Courts (Establishment) Order, 1970", 962), ("sch1:3", "High Court Judges (Leave, Pension and Privileges) Order, 1970", 962), ("sch1:4", "Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970", 962), ("sch1:5", "High Court Judges (Leave, Pension and Privileges) (Amendment) Order, 1970", 962), ("sch1:6", "High Courts (Establishment) (Amendment) Order, 1970", 962), ("sch1:7", "High Courts (Establishment) (Second Amendment) Order, 1970", 962), ("sch1:8", "Judges (Compulsory Leave) Order, 1970", 962), ("sch1:9", "Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971", 962), ("sch1:10", "West Pakistan Statutory Corporations (Financing) Order, 1971", 962), ("sch1:11", "West Pakistan Water and Power Development Authority (Financing) Order, 1971", 962), ("sch1:12", "Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971", 962), ("sch1:13", "Distribution of Revenues Order, 1971", 962), ("sch1:14", "Islamabad Capital Territory (Administration) Order, 1971", 962), ("sch1:15", "(Special Court) Order, 1971", 962), ("sch1:16", "West Pakistan Rangers (Reconstitution) Order, 1971", 962), ("sch1:17", "Sitting of the Supreme Court Order, 1971", 962), ("sch1:1", "Improper Acquisition of Property (Special Committees) Ordinance, 1969", 962), ("sch1:2", "International Monetary Fund and Bank (Amendment) Ordinance, 1969", 962), ("sch1:3", "State Bank of Pakistan (Amendment) Ordinance, 1969", 962), ("sch1:4", "Improper Acquisition of Property (Special Committees) (Amendment) Ordinance, 1969", 962), ("sch1:5", "British Statutes (Application to Pakistan) Repeal Ordinance, 1969", 962), ("sch1:6", "Income-tax (Amendment) Ordinance, 1969", 962), ("sch1:7", "Sales Tax (Amendment) Ordinance, 1969", 962), ("sch1:8", "Finance Ordinance, 1969", 962), ("sch1:9", "Securities and Exchange Ordinance, 1969", 962), ("sch1:10", "Improper Acquisition of Property (Special Committees) (Second Amendment) Ordinance, 1969", 962), ("sch1:11", "ORD-XIX-1969", 808), ("sch1:12", "Code of Criminal Procedure (Amendment) Ordinance, 1969", 962), ("sch1:14", "Industrial Relations Ordinance, 1969", 962), ("sch1:15", "Equity Participation Fund Ordinance, 1970", 962), ("sch1:16", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1970", 962), ("sch1:17", "State Bank of Pakistan (Amendment) Ordinance, 1970", 962), ("sch1:18", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970", 962), ("sch1:19", "Code of Civil Procedure (Amendment) Ordinance, 1970", 962), ("sch1:20", "ORD-VII-1970", 764), ("sch1:21", "Imports and Exports (Control) (Amendment) Ordinance, 1970", 962), ("sch1:22", "Chartered Accountants (Amendment) Ordinance, 1970", 962), ("sch1:23", "Wireless Telegraphy (Amendment) Ordinance, 1970", 962), ("sch1:24", "Finance Ordinance, 1970", 962), ("sch1:25", "Companies Profits (Workers Participation) (Amendment) Ordinance, 1970", 962)]
 def instr_892_externalRefs_1 : List (String × String × Nat) :=
-  [("sch1:28", "Sales Tax (Amendment) Ordinance, 1970", 962), ("sch1:29", "Census (Amendment) Ordinance, 1970", 962), ("sch1:30", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1970", 962), ("sch1:31", "National and Provincial Assemblies (Elections) (Second Amendment) Ordinance, 1970", 962), ("sch1:32", "Industrial Relations (Amendment) Ordinance, 1970", 962), ("sch1:33", "ORD-XX-1970", 839), ("sch1:34", "National and Provincial Assemblies (Elections) (Third Amendment) Ordinance, 1970", 962), ("sch1:35", "ORD-XXII-1970", 642), ("sch1:36", "National and Provincial Assemblies (Elections) (Fourth Amendment) Ordinance, 1970", 962), ("sch1:37", "Cotton (Amendment) Ordinance, 1970", 962), ("sch1:38", "Insurance (Amendment) Ordinance, 1970", 962), ("sch1:39", "National and Provincial Assemblies (Elections) (Fifth Amendment) Ordinance, 1970", 962), ("sch1:40", "Tax Laws (Amendment) Ordinance, 1971", 962), ("sch1:41", "ORD-II-1971", 10), ("sch1:42", "Oil and Gas Development Corporation (Amendment) Ordinance, 1971", 962), ("sch1:43", "Trade Marks (Amendment) Ordinance, 1971", 962), ("sch1:44", "Pakistan Tobacco Board (Amendment) Ordinance, 1971", 962), ("sch1:45", "Commander-in-Chief (Delegation of Powers) Ordinance, 1971", 962), ("sch1:46", "Banking Companies (Amendment) Ordinance, 1971", 962), ("sch1:47", "Regulation of Mines and Oil-fields and Mineral Development (Government Control) (Amendment) Ordinance, 1971", 962), ("sch1:48", "ORD-IX-1971", 41), ("sch1:49", "Price Equalization Surcharge (Validation) Ordinance, 1971", 962), ("sch1:50", "ORD-XI-1971", 552), ("sch1:51", "Investment Corporation of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:52", "Pakistan Army Act (Amendment) Ordinance, 1971", 962), ("sch1:53", "Finance Ordinance, 1971", 962), ("sch1:54", "Railway Surcharge (Pakistan Western Railway) Ordinance, 1971", 962), ("sch1:55", "Equity Participation Fund (Amendment) Ordinance, 1971", 962), ("sch1:56", "Finance (Supplementary Provisions) Ordinance, 1971", 962), ("sch1:57", "Decorations (Amendment) Ordinance, 1971", 962), ("sch1:58", "Soldiers (Litigation) (Amendment) Ordinance, 1971", 962), ("sch1:59", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:61", "State Bank of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:62", "Agricultural Development Bank (Amendment) Ordinance, 1971", 962), ("sch1:63", "Provincial Industrial Development Corporation (West Pakistan) (Amendment) Ordinance, 1971", 962), ("sch1:64", "Quaid-i-Azam's Mazar (Protection and Maintenance) Ordinance, 1971", 962), ("sch1:65", "Malaria Eradication Board (Amendment) Ordinance, 1971", 962), ("sch1:66", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1971", 962), ("sch1:67", "Defence of Pakistan Ordinance, 1971", 962), ("sch1:68", "ORD-XXXI-1971", 116), ("sch1:69", "ORD-XXXII-1971", 898), ("sch1:70", "Civil Aviation (Amendment) Ordinance, 1971", 962), ("sch1:71", "Control of Employment (Amendment) Ordinance, 1971", 962), ("sch1:72", "ORD-XXXVI-1971", 957), ("sch1:1", "Income-tax (Correction of Returns and False Declarations) Regulation, 1969", 962)]
+  [("sch1:26", "National and Provincial Assemblies (Elections) Ordinance, 1970", 962), ("sch1:27", "National Bank of Pakistan (Amendment) Ordinance, 1970", 962), ("sch1:28", "Sales Tax (Amendment) Ordinance, 1970", 962), ("sch1:29", "Census (Amendment) Ordinance, 1970", 962), ("sch1:30", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1970", 962), ("sch1:31", "National and Provincial Assemblies (Elections) (Second Amendment) Ordinance, 1970", 962), ("sch1:32", "Industrial Relations (Amendment) Ordinance, 1970", 962), ("sch1:33", "ORD-XX-1970", 858), ("sch1:34", "National and Provincial Assemblies (Elections) (Third Amendment) Ordinance, 1970", 962), ("sch1:35", "ORD-XXII-1970", 868), ("sch1:36", "National and Provincial Assemblies (Elections) (Fourth Amendment) Ordinance, 1970", 962), ("sch1:37", "Cotton (Amendment) Ordinance, 1970", 962), ("sch1:38", "Insurance (Amendment) Ordinance, 1970", 962), ("sch1:39", "National and Provincial Assemblies (Elections) (Fifth Amendment) Ordinance, 1970", 962), ("sch1:40", "Tax Laws (Amendment) Ordinance, 1971", 962), ("sch1:41", "ORD-II-1971", 678), ("sch1:42", "Oil and Gas Development Corporation (Amendment) Ordinance, 1971", 962), ("sch1:43", "Trade Marks (Amendment) Ordinance, 1971", 962), ("sch1:44", "Pakistan Tobacco Board (Amendment) Ordinance, 1971", 962), ("sch1:45", "Commander-in-Chief (Delegation of Powers) Ordinance, 1971", 962), ("sch1:46", "Banking Companies (Amendment) Ordinance, 1971", 962), ("sch1:47", "Regulation of Mines and Oil-fields and Mineral Development (Government Control) (Amendment) Ordinance, 1971", 962), ("sch1:48", "ORD-IX-1971", 700), ("sch1:49", "Price Equalization Surcharge (Validation) Ordinance, 1971", 962), ("sch1:50", "ORD-XI-1971", 787), ("sch1:51", "Investment Corporation of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:52", "Pakistan Army Act (Amendment) Ordinance, 1971", 962), ("sch1:53", "Finance Ordinance, 1971", 962), ("sch1:54", "Railway Surcharge (Pakistan Western Railway) Ordinance, 1971", 962), ("sch1:55", "Equity Participation Fund (Amendment) Ordinance, 1971", 962), ("sch1:56", "Finance (Supplementary Provisions) Ordinance, 1971", 962), ("sch1:57", "Decorations (Amendment) Ordinance, 1971", 962), ("sch1:58", "Soldiers (Litigation) (Amendment) Ordinance, 1971", 962), ("sch1:59", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:61", "State Bank of Pakistan (Amendment) Ordinance, 1971", 962), ("sch1:62", "Agricultural Development Bank (Amendment) Ordinance, 1971", 962), ("sch1:63", "Provincial Industrial Development Corporation (West Pakistan) (Amendment) Ordinance, 1971", 962), ("sch1:64", "ORD-XXVII-1971", 892), ("sch1:65", "Malaria Eradication Board (Amendment) Ordinance, 1971", 962), ("sch1:66", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1971", 962), ("sch1:67", "Defence of Pakistan Ordinance, 1971", 962), ("sch1:68", "ORD-XXXI-1971", 909)]
 def instr_892_externalRefs_2 : List (String × String × Nat) :=
-  [("sch1:2", "Improper Acquisition of Property Regulation, 1969", 962), ("sch1:5", "Improper Acquisition of Property Regulation, 1969", 962), ("sch1:6", "Government Agricultural Land (Recovery of Illegal Possession) Regulation, 1969", 962), ("sch1:7", "Enemy Property (Payment of Money Due to Enemy) Regulation, 1970", 962), ("sch1:8", "Withdrawal of Currency Notes (High Denominations) Regulation, 1971", 962), ("sch1:9", "Peshawar District and Tribal Areas (Settlement of Disputes) Regulation, 1971", 962), ("sch1:10", "Convention Muslim League and Awami League (Scrutiny of Funds) Regulation, 1971", 962), ("sch1:1", "National Assembly (Elections) (Centrally Administered Tribal Areas) Regulation, 1970", 962), ("sch1:2", "Centrally Administered Tribal Areas Development Corporation Regulation, 1970", 962), ("sch1:3", "National Assembly (Elections) (Centrally Administered Tribal Areas) (Amendment) Regulation, 1970", 962), ("sch1:1", "West Pakistan Tribunals of Inquiry Ordinance, 1969", 962), ("sch1:2", "West Pakistan Railway Servants Benevolent Fund Ordinance, 1969", 962), ("sch1:3", "Whipping (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:4", "West Pakistan Finance Ordinance, 1969", 962), ("sch1:5", "PK-1969-WEST-PAKISTAN-SHOPS-AND-ESTABLISHMENTS-ORDINANCE-1969", 941), ("sch1:6", "West Pakistan Railway Servants' Welfare Fund Ordinance, 1969", 962), ("sch1:7", "West Pakistan Publication of Books (Regulation and Control) Ordinance, 1969", 962), ("sch1:8", "West Pakistan Duty on Excessive Wastage of Spirits in Distilleries (Validation) Ordinance, 1969", 962), ("sch1:9", "ORD-XX-1969", 471), ("sch1:11", "West Pakistan Board of Intermediate and Secondary Education (Quetta) Ordinance, 1969", 962), ("sch1:12", "West Pakistan Civil Services (Appellate Tribunals) Ordinance, 1969", 962), ("sch1:13", "North-West Frontier Province Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969", 962), ("sch1:14", "Punjab Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969", 962), ("sch1:15", "Criminal Law (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:16", "West Pakistan Urban Immovable Property (Validation of Valuation List and Tax) Ordinance, 1969", 962), ("sch1:17", "Colonization of Government Lands (Punjab) (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:18", "West Pakistan Privy Purses (Charged Expenditure) Ordinance, 1969", 962), ("sch1:19", "ACT-VIII-1873", 61), ("sch1:19", "(Extension to III Lora Canal of Bannu District) Ordinance, 1969", 962), ("sch1:20", "Notaries (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:21", "Land Acquisition (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:22", "Canal and Drainage (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:23", "Prevention of Corruption (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:24", "West Pakistan Anti-Corruption Establishment (Amendment) Ordinance, 1970", 962), ("sch1:25", "Canal and Drainage Act (West Pakistan Second Amendment) Ordinance, 1970", 962), ("sch1:26", "Railways (Transport of Goods) (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:27", "West Pakistan Urban Rent Restriction (Amendment) Ordinance, 1970", 962), ("sch1:28", "Pakistan Criminal Law (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:30", "West Pakistan Motor Vehicles (Amendment) Ordinance, 1970", 962), ("sch1:31", "West Pakistan Land Revenue (Amendment) Ordinance, 1970", 962), ("sch1:32", "Minimum Wages (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:33", "Agricultural Produce Markets (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:34", "West Pakistan Requisition of Stage Carriages (Temporary Powers) Ordinance, 1970", 962)]
+  [("sch1:69", "ORD-XXXII-1971", 917), ("sch1:70", "Civil Aviation (Amendment) Ordinance, 1971", 962), ("sch1:71", "Control of Employment (Amendment) Ordinance, 1971", 962), ("sch1:72", "ORD-XXXVI-1971", 935), ("sch1:1", "Income-tax (Correction of Returns and False Declarations) Regulation, 1969", 962), ("sch1:2", "Improper Acquisition of Property Regulation, 1969", 962), ("sch1:5", "Improper Acquisition of Property Regulation, 1969", 962), ("sch1:6", "Government Agricultural Land (Recovery of Illegal Possession) Regulation, 1969", 962), ("sch1:7", "Enemy Property (Payment of Money Due to Enemy) Regulation, 1970", 962), ("sch1:8", "Withdrawal of Currency Notes (High Denominations) Regulation, 1971", 962), ("sch1:9", "Peshawar District and Tribal Areas (Settlement of Disputes) Regulation, 1971", 962), ("sch1:10", "Convention Muslim League and Awami League (Scrutiny of Funds) Regulation, 1971", 962), ("sch1:1", "National Assembly (Elections) (Centrally Administered Tribal Areas) Regulation, 1970", 962), ("sch1:2", "Centrally Administered Tribal Areas Development Corporation Regulation, 1970", 962), ("sch1:3", "National Assembly (Elections) (Centrally Administered Tribal Areas) (Amendment) Regulation, 1970", 962), ("sch1:1", "West Pakistan Tribunals of Inquiry Ordinance, 1969", 962), ("sch1:2", "West Pakistan Railway Servants Benevolent Fund Ordinance, 1969", 962), ("sch1:3", "Whipping (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:4", "West Pakistan Finance Ordinance, 1969", 962), ("sch1:5", "PK-1969-WEST-PAKISTAN-SHOPS-AND-ESTABLISHMENTS-ORDINANCE-1969", 947), ("sch1:6", "West Pakistan Railway Servants' Welfare Fund Ordinance, 1969", 962), ("sch1:7", "West Pakistan Publication of Books (Regulation and Control) Ordinance, 1969", 962), ("sch1:8", "West Pakistan Duty on Excessive Wastage of Spirits in Distilleries (Validation) Ordinance, 1969", 962), ("sch1:9", "ORD-XX-1969", 857), ("sch1:11", "West Pakistan Board of Intermediate and Secondary Education (Quetta) Ordinance, 1969", 962), ("sch1:12", "West Pakistan Civil Services (Appellate Tribunals) Ordinance, 1969", 962), ("sch1:13", "North-West Frontier Province Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969", 962), ("sch1:14", "Punjab Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969", 962), ("sch1:15", "Criminal Law (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:16", "West Pakistan Urban Immovable Property (Validation of Valuation List and Tax) Ordinance, 1969", 962), ("sch1:17", "Colonization of Government Lands (Punjab) (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:18", "West Pakistan Privy Purses (Charged Expenditure) Ordinance, 1969", 962), ("sch1:19", "ACT-VIII-1873", 239), ("sch1:19", "(Extension to III Lora Canal of Bannu District) Ordinance, 1969", 962), ("sch1:20", "Notaries (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:21", "Land Acquisition (West Pakistan Amendment) Ordinance, 1969", 962), ("sch1:22", "Canal and Drainage (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:23", "Prevention of Corruption (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:24", "West Pakistan Anti-Corruption Establishment (Amendment) Ordinance, 1970", 962), ("sch1:25", "Canal and Drainage Act (West Pakistan Second Amendment) Ordinance, 1970", 962), ("sch1:26", "Railways (Transport of Goods) (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:27", "West Pakistan Urban Rent Restriction (Amendment) Ordinance, 1970", 962)]
 def instr_892_externalRefs_3 : List (String × String × Nat) :=
-  [("sch1:35", "West Pakistan Jamia Islamia (Bahawalpur) (Amendment) Ordinance, 1970", 962), ("sch1:36", "West Pakistan Local Councils High Schools (Taking Over) Ordinance, 1970", 962), ("sch1:37", "West Pakistan Motor Vehicles (Amendment) Amending Ordinance, 1970", 962), ("sch1:38", "West Pakistan Repealing Ordinance, 1970", 962), ("sch1:40", "ORD-XX-1970-2", 932), ("sch1:41", "West Pakistan (Punjab) Finance Ordinance, 1970", 962), ("sch1:42", "West Pakistan (Sind) Finance Ordinance, 1970", 962), ("sch1:43", "West Pakistan (North-West Frontier Province) Finance Ordinance, 1970", 962), ("sch1:44", "West Pakistan (Baluchistan) Finance Ordinance, 1970", 962), ("sch1:45", "West Pakistan Motor Vehicles (Second Amendment) Ordinance, 1970", 962), ("sch1:46", "West Pakistan Land Reforms Regulation (Amendment) Ordinance, 1970", 962), ("sch1:47", "West Pakistan Publication of Textbooks (Regulation and Control) Ordinance, 1970", 962), ("sch1:1", "Chitral and Swat (Administration) Regulation, 1969", 962), ("sch1:2", "Amb (Administration) Regulation, 1969", 962), ("sch1:3", "Co-operative Societies Act, 1925", 962), ("sch1:3", "(Application to Tribal Areas of Peshawar, Dera Ismail Khan and Malakand Divisions) Regulation, 1970", 962), ("sch1:1", "West Pakistan Urban Immovable Property Tax (Punjab Amendment) Ordinance, 1970", 962), ("sch1:2", "Punjab Social Services Board Ordinance, 1970", 962), ("sch1:3", "West Pakistan Nursing Services (Punjab Amendment) Ordinance, 1970", 962), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Punjab Amendment) Ordinance, 1970", 962), ("sch1:5", "Soil Reclamation (Punjab Amendment) Ordinance, 1970", 962), ("sch1:6", "Medical Colleges (Governing Bodies) (Punjab Repeal) Ordinance, 1970", 962), ("sch1:7", "West Pakistan Animals Slaughter Control (Punjab Amendment) Ordinance, 1970", 962), ("sch1:8", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1970", 962), ("sch1:9", "West Pakistan Private Colleges (Management and Control) (Punjab Amendment) Ordinance, 1970", 962), ("sch1:10", "West Pakistan Co-operative Board (Dissolution) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:11", "Thal (Increase in Value) (Validation of Levy of Tax) Ordinance, 1971", 962), ("sch1:12", "West Pakistan Board of Technical Education (Punjab Amendment) Ordinance, 1971", 962), ("sch1:13", "West Pakistan Consolidation of Holdings (Punjab Amendment) Ordinance, 1971", 962), ("sch1:14", "West Pakistan Text Book Board (Punjab Amendment) Ordinance, 1971", 962), ("sch1:15", "West Pakistan Publication of Textbooks (Regulation and Control) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:16", "West Pakistan Criminal Law (Amendment) Act (Transfer of Pending Cases) Ordinance, 1971", 962), ("sch1:17", "Punjab Taunsa Barrage Betterment Tax Ordinance, 1971", 962), ("sch1:18", "Code of Criminal Procedure (Punjab Amendment) Ordinance, 1971", 962), ("sch1:19", "West Pakistan Employees' Social Security (Punjab Amendment) Ordinance, 1971", 962), ("sch1:20", "Punjab Finance Ordinance, 1971", 962), ("sch1:21", "West Pakistan Entertainments Duty (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:22", "Punjab Fair Price Shops (Factories) Ordinance, 1971", 962), ("sch1:23", "Sewerage and Drainage (Amendment) Ordinance, 1971", 962), ("sch1:24", "Thal Development (Validating) Ordinance, 1971", 962), ("sch1:25", "West Pakistan Waqf Properties (Punjab Amendment) Ordinance, 1971", 962)]
+  [("sch1:28", "Pakistan Criminal Law (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:30", "West Pakistan Motor Vehicles (Amendment) Ordinance, 1970", 962), ("sch1:31", "West Pakistan Land Revenue (Amendment) Ordinance, 1970", 962), ("sch1:32", "Minimum Wages (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:33", "Agricultural Produce Markets (West Pakistan Amendment) Ordinance, 1970", 962), ("sch1:34", "West Pakistan Requisition of Stage Carriages (Temporary Powers) Ordinance, 1970", 962), ("sch1:35", "West Pakistan Jamia Islamia (Bahawalpur) (Amendment) Ordinance, 1970", 962), ("sch1:36", "West Pakistan Local Councils High Schools (Taking Over) Ordinance, 1970", 962), ("sch1:37", "West Pakistan Motor Vehicles (Amendment) Amending Ordinance, 1970", 962), ("sch1:38", "West Pakistan Repealing Ordinance, 1970", 962), ("sch1:40", "ORD-XX-1970-2", 859), ("sch1:41", "West Pakistan (Punjab) Finance Ordinance, 1970", 962), ("sch1:42", "West Pakistan (Sind) Finance Ordinance, 1970", 962), ("sch1:43", "West Pakistan (North-West Frontier Province) Finance Ordinance, 1970", 962), ("sch1:44", "West Pakistan (Baluchistan) Finance Ordinance, 1970", 962), ("sch1:45", "West Pakistan Motor Vehicles (Second Amendment) Ordinance, 1970", 962), ("sch1:46", "West Pakistan Land Reforms Regulation (Amendment) Ordinance, 1970", 962), ("sch1:47", "West Pakistan Publication of Textbooks (Regulation and Control) Ordinance, 1970", 962), ("sch1:1", "Chitral and Swat (Administration) Regulation, 1969", 962), ("sch1:2", "Amb (Administration) Regulation, 1969", 962), ("sch1:3", "Co-operative Societies Act, 1925", 962), ("sch1:3", "(Application to Tribal Areas of Peshawar, Dera Ismail Khan and Malakand Divisions) Regulation, 1970", 962), ("sch1:1", "West Pakistan Urban Immovable Property Tax (Punjab Amendment) Ordinance, 1970", 962), ("sch1:2", "Punjab Social Services Board Ordinance, 1970", 962), ("sch1:3", "West Pakistan Nursing Services (Punjab Amendment) Ordinance, 1970", 962), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Punjab Amendment) Ordinance, 1970", 962), ("sch1:5", "Soil Reclamation (Punjab Amendment) Ordinance, 1970", 962), ("sch1:6", "Medical Colleges (Governing Bodies) (Punjab Repeal) Ordinance, 1970", 962), ("sch1:7", "West Pakistan Animals Slaughter Control (Punjab Amendment) Ordinance, 1970", 962), ("sch1:8", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1970", 962), ("sch1:9", "West Pakistan Private Colleges (Management and Control) (Punjab Amendment) Ordinance, 1970", 962), ("sch1:10", "West Pakistan Co-operative Board (Dissolution) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:11", "Thal (Increase in Value) (Validation of Levy of Tax) Ordinance, 1971", 962), ("sch1:12", "West Pakistan Board of Technical Education (Punjab Amendment) Ordinance, 1971", 962), ("sch1:13", "West Pakistan Consolidation of Holdings (Punjab Amendment) Ordinance, 1971", 962), ("sch1:14", "West Pakistan Text Book Board (Punjab Amendment) Ordinance, 1971", 962), ("sch1:15", "West Pakistan Publication of Textbooks (Regulation and Control) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:16", "West Pakistan Criminal Law (Amendment) Act (Transfer of Pending Cases) Ordinance, 1971", 962), ("sch1:17", "Punjab Taunsa Barrage Betterment Tax Ordinance, 1971", 962), ("sch1:18", "Code of Criminal Procedure (Punjab Amendment) Ordinance, 1971", 962), ("sch1:19", "West Pakistan Employees' Social Security (Punjab Amendment) Ordinance, 1971", 962)]
 def instr_892_externalRefs_4 : List (String × String × Nat) :=
-  [("sch1:26", "West Pakistan Agricultural University (Punjab Amendment) Ordinance, 1971", 962), ("sch1:27", "Canal and Drainage (Punjab Amendment) Ordinance, 1971", 962), ("sch1:28", "Punjab Cotton Control (Validation of Levy of Fees) Ordinance, 1971", 962), ("sch1:29", "West Pakistan (Board of Intermediate and Secondary Education, Lahore) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:30", "West Pakistan Board of Technical Education (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:31", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1971", 962), ("sch1:32", "Child Marriage Restraint (Punjab Amendment) Ordinance, 1971", 962), ("sch1:33", "West Pakistan Family Courts (Punjab Amendment) Ordinance, 1971", 962), ("sch1:34", "Punjab Local Government Institution (Dissolution) (Extension of Limitation) Ordinance, 1971", 962), ("sch1:35", "West Pakistan Employees' Social Security (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:37", "West Pakistan Finance (Punjab Amendment) Ordinance, 1971", 962), ("sch1:1", "West Pakistan Board of Revenue (Sind Amendment) Ordinance, 1970", 962), ("sch1:2", "West Pakistan Requisitioning of Immovable Property (Temporary Powers) (Sind Amendment) Ordinance, 1970", 962), ("sch1:3", "West Pakistan Horse-race Betting Tax (Sind Amendment) Ordinance, 1970", 962), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Sind Amendment) Ordinance, 1970", 962), ("sch1:5", "Sind Abkari Act (Amendment) Ordinance, 1970", 962), ("sch1:6", "West Pakistan Tobacco Vend Act (Sind Amendment) Ordinance, 1970", 962), ("sch1:7", "Sind Private Colleges (Management and Control) Ordinance, 1970", 962), ("sch1:8", "Sind Consumption of Intoxicants Restriction Act (Amendment) Ordinance, 1970", 962), ("sch1:9", "Sind Textbook Board Ordinance, 1970", 962), ("sch1:10", "Civil Courts (Sind Amendment) Ordinance, 1970", 962), ("sch1:11", "West Pakistan Finance Act (Sind Amendment) Ordinance, 1970", 962), ("sch1:12", "Sind Board of Technical Education Ordinance, 1970", 962), ("sch1:13", "West Pakistan Criminal Law (Amendment) Act (Repeal) (Sind Amendment) Ordinance, 1971", 962), ("sch1:14", "West Pakistan Urban Immovable Property Tax Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:15", "Factories Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:16", "Land Acquisition (West Pakistan Amendment) (Repeal) Ordinance, 1971", 962), ("sch1:17", "Sind Finance Ordinance, 1971", 962), ("sch1:18", "Boilers Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:19", "West Pakistan Historical Mosques and Shrines Fund Cess (Sind Amendment) Ordinance, 1971", 962), ("sch1:20", "West Pakistan Motor Vehicles (Sind Amendment) Ordinance, 1971", 962), ("sch1:21", "Sugar Factories Control Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:22", "Sind (Town Committee, Bhirya Road) Validation of Octroi Tax Ordinance, 1971", 962), ("sch1:23", "West Pakistan Civil Courts (Sind Amendment) Ordinance, 1971", 962), ("sch1:23", "Cooperative Societies Act, 1925", 962), ("sch1:1", "West Pakistan Board of Revenue (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:2", "West Pakistan Employees' Social Security (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:3", "West Pakistan Motor Vehicles (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:4", "North-West Frontier Province Text Book Board Ordinance, 1971", 962), ("sch1:5", "North-West Frontier Province Government Educational and Training Institutions Ordinance, 1971", 962), ("sch1:6", "North-West Frontier Province Finance Ordinance, 1971", 962)]
+  [("sch1:20", "Punjab Finance Ordinance, 1971", 962), ("sch1:21", "West Pakistan Entertainments Duty (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:22", "Punjab Fair Price Shops (Factories) Ordinance, 1971", 962), ("sch1:23", "Sewerage and Drainage (Amendment) Ordinance, 1971", 962), ("sch1:24", "Thal Development (Validating) Ordinance, 1971", 962), ("sch1:25", "West Pakistan Waqf Properties (Punjab Amendment) Ordinance, 1971", 962), ("sch1:26", "West Pakistan Agricultural University (Punjab Amendment) Ordinance, 1971", 962), ("sch1:27", "Canal and Drainage (Punjab Amendment) Ordinance, 1971", 962), ("sch1:28", "Punjab Cotton Control (Validation of Levy of Fees) Ordinance, 1971", 962), ("sch1:29", "West Pakistan (Board of Intermediate and Secondary Education, Lahore) (Punjab Amendment) Ordinance, 1971", 962), ("sch1:30", "West Pakistan Board of Technical Education (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:31", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1971", 962), ("sch1:32", "Child Marriage Restraint (Punjab Amendment) Ordinance, 1971", 962), ("sch1:33", "West Pakistan Family Courts (Punjab Amendment) Ordinance, 1971", 962), ("sch1:34", "Punjab Local Government Institution (Dissolution) (Extension of Limitation) Ordinance, 1971", 962), ("sch1:35", "West Pakistan Employees' Social Security (Punjab Second Amendment) Ordinance, 1971", 962), ("sch1:37", "West Pakistan Finance (Punjab Amendment) Ordinance, 1971", 962), ("sch1:1", "West Pakistan Board of Revenue (Sind Amendment) Ordinance, 1970", 962), ("sch1:2", "West Pakistan Requisitioning of Immovable Property (Temporary Powers) (Sind Amendment) Ordinance, 1970", 962), ("sch1:3", "West Pakistan Horse-race Betting Tax (Sind Amendment) Ordinance, 1970", 962), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Sind Amendment) Ordinance, 1970", 962), ("sch1:5", "Sind Abkari Act (Amendment) Ordinance, 1970", 962), ("sch1:6", "West Pakistan Tobacco Vend Act (Sind Amendment) Ordinance, 1970", 962), ("sch1:7", "Sind Private Colleges (Management and Control) Ordinance, 1970", 962), ("sch1:8", "Sind Consumption of Intoxicants Restriction Act (Amendment) Ordinance, 1970", 962), ("sch1:9", "Sind Textbook Board Ordinance, 1970", 962), ("sch1:10", "Civil Courts (Sind Amendment) Ordinance, 1970", 962), ("sch1:11", "West Pakistan Finance Act (Sind Amendment) Ordinance, 1970", 962), ("sch1:12", "Sind Board of Technical Education Ordinance, 1970", 962), ("sch1:13", "West Pakistan Criminal Law (Amendment) Act (Repeal) (Sind Amendment) Ordinance, 1971", 962), ("sch1:14", "West Pakistan Urban Immovable Property Tax Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:15", "Factories Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:16", "Land Acquisition (West Pakistan Amendment) (Repeal) Ordinance, 1971", 962), ("sch1:17", "Sind Finance Ordinance, 1971", 962), ("sch1:18", "Boilers Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:19", "West Pakistan Historical Mosques and Shrines Fund Cess (Sind Amendment) Ordinance, 1971", 962), ("sch1:20", "West Pakistan Motor Vehicles (Sind Amendment) Ordinance, 1971", 962), ("sch1:21", "Sugar Factories Control Act (Sind Amendment) Ordinance, 1971", 962), ("sch1:22", "Sind (Town Committee, Bhirya Road) Validation of Octroi Tax Ordinance, 1971", 962), ("sch1:23", "West Pakistan Civil Courts (Sind Amendment) Ordinance, 1971", 962), ("sch1:23", "Cooperative Societies Act, 1925", 962)]
 def instr_892_externalRefs_5 : List (String × String × Nat) :=
-  [("sch1:7", "North West Frontier Province Cheshma Right Bank Canal Project (Control and Prevention of Speculation in Land) Ordinance, 1971", 962), ("sch1:8", "Factories Act (North-West Frontier Province Amendment) Ordinance, 1971", 962), ("sch1:8", "REGULATION The Tribal Areas (Application of Laws) Regulation, 1970", 962), ("sch1:1", "University of Baluchistan Ordinance, 1970", 962), ("sch1:2", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1970", 962), ("sch1:3", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) Ordinance, 1970", 962), ("sch1:4", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Amendment) Ordinance, 1971", 962), ("sch1:5", "West Pakistan Publication of Books (Regulation and Control) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:6", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1971", 962), ("sch1:7", "Criminal Law (Special Provisions) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:8", "Criminal Law (Special Provisions) (Baluchistan Second Amendment) Ordinance, 1971", 962), ("sch1:9", "Civil Procedure (Special Provisions) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:10", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Second Amendment) Ordinance, 1971", 962), ("sch1:11", "Baluchistan Finance Ordinance, 1971", 962), ("sch1:12", "Baluchistan Sea Fisheries Ordinance, 1971", 962), ("sch1:13", "West Pakistan Motor Vehicles (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:14", "University of Baluchistan (Amendment) Ordinance, 1971", 962), ("sch1:15", "West Pakistan Motor Vehicles (Baluchistan Second Amendment) Ordinance, 1971", 962), ("sch1:16", "Baluchistan Ministerial (English) Service Joint Cadre (Dissolution) Ordinance, 1971", 962), ("sch1:16", "REGULATION The West Pakistan Foodstuffs (Control) Act (Application to Tribal Areas) Regulation, 1971", 962)]
+  [("sch1:1", "West Pakistan Board of Revenue (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:2", "West Pakistan Employees' Social Security (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:3", "West Pakistan Motor Vehicles (North-West Frontier Province Amendment) Ordinance, 1970", 962), ("sch1:4", "North-West Frontier Province Text Book Board Ordinance, 1971", 962), ("sch1:5", "North-West Frontier Province Government Educational and Training Institutions Ordinance, 1971", 962), ("sch1:6", "North-West Frontier Province Finance Ordinance, 1971", 962), ("sch1:7", "North West Frontier Province Cheshma Right Bank Canal Project (Control and Prevention of Speculation in Land) Ordinance, 1971", 962), ("sch1:8", "Factories Act (North-West Frontier Province Amendment) Ordinance, 1971", 962), ("sch1:8", "REGULATION The Tribal Areas (Application of Laws) Regulation, 1970", 962), ("sch1:1", "University of Baluchistan Ordinance, 1970", 962), ("sch1:2", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1970", 962), ("sch1:3", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) Ordinance, 1970", 962), ("sch1:4", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Amendment) Ordinance, 1971", 962), ("sch1:5", "West Pakistan Publication of Books (Regulation and Control) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:6", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1971", 962), ("sch1:7", "Criminal Law (Special Provisions) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:8", "Criminal Law (Special Provisions) (Baluchistan Second Amendment) Ordinance, 1971", 962), ("sch1:9", "Civil Procedure (Special Provisions) (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:10", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Second Amendment) Ordinance, 1971", 962), ("sch1:11", "Baluchistan Finance Ordinance, 1971", 962), ("sch1:12", "Baluchistan Sea Fisheries Ordinance, 1971", 962), ("sch1:13", "West Pakistan Motor Vehicles (Baluchistan Amendment) Ordinance, 1971", 962), ("sch1:14", "University of Baluchistan (Amendment) Ordinance, 1971", 962), ("sch1:15", "West Pakistan Motor Vehicles (Baluchistan Second Amendment) Ordinance, 1971", 962), ("sch1:16", "Baluchistan Ministerial (English) Service Joint Cadre (Dissolution) Ordinance, 1971", 962), ("sch1:16", "REGULATION The West Pakistan Foodstuffs (Control) Act (Application to Tribal Areas) Regulation, 1971", 962)]
 def instr_892_externalRefs : List (String × String × Nat) :=
   instr_892_externalRefs_0 ++ (instr_892_externalRefs_1 ++ (instr_892_externalRefs_2 ++ (instr_892_externalRefs_3 ++ (instr_892_externalRefs_4 ++ (instr_892_externalRefs_5)))))
 def instr_892_defRefs : List (String × String × Nat) :=
@@ -1321,22 +1405,22 @@ theorem instr_892_omitted_sec : internalOmittedSectionFaults instr_892 = [] := b
 theorem instr_892_missing_sub : internalMissingSubFaults instr_892 = [] := by decide +kernel
 theorem instr_892_omitted_sub : internalOmittedSubFaults instr_892 = [] := by decide +kernel
 def instr_892_external_expected_0 : List (String × String) :=
-  [("sch1:1", "Province of West Pakistan (Dissolution) Order, 1970"), ("sch1:2", "High Courts (Establishment) Order, 1970"), ("sch1:3", "High Court Judges (Leave, Pension and Privileges) Order, 1970"), ("sch1:4", "Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970"), ("sch1:5", "High Court Judges (Leave, Pension and Privileges) (Amendment) Order, 1970"), ("sch1:6", "High Courts (Establishment) (Amendment) Order, 1970"), ("sch1:7", "High Courts (Establishment) (Second Amendment) Order, 1970"), ("sch1:8", "Judges (Compulsory Leave) Order, 1970"), ("sch1:9", "Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971"), ("sch1:10", "West Pakistan Statutory Corporations (Financing) Order, 1971"), ("sch1:11", "West Pakistan Water and Power Development Authority (Financing) Order, 1971"), ("sch1:12", "Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971"), ("sch1:13", "Distribution of Revenues Order, 1971"), ("sch1:14", "Islamabad Capital Territory (Administration) Order, 1971"), ("sch1:15", "(Special Court) Order, 1971"), ("sch1:16", "West Pakistan Rangers (Reconstitution) Order, 1971"), ("sch1:17", "Sitting of the Supreme Court Order, 1971"), ("sch1:1", "Improper Acquisition of Property (Special Committees) Ordinance, 1969"), ("sch1:2", "International Monetary Fund and Bank (Amendment) Ordinance, 1969"), ("sch1:3", "State Bank of Pakistan (Amendment) Ordinance, 1969"), ("sch1:4", "Improper Acquisition of Property (Special Committees) (Amendment) Ordinance, 1969"), ("sch1:5", "British Statutes (Application to Pakistan) Repeal Ordinance, 1969"), ("sch1:6", "Income-tax (Amendment) Ordinance, 1969"), ("sch1:7", "Sales Tax (Amendment) Ordinance, 1969"), ("sch1:8", "Finance Ordinance, 1969"), ("sch1:9", "Securities and Exchange Ordinance, 1969"), ("sch1:10", "Improper Acquisition of Property (Special Committees) (Second Amendment) Ordinance, 1969"), ("sch1:12", "Code of Criminal Procedure (Amendment) Ordinance, 1969"), ("sch1:14", "Industrial Relations Ordinance, 1969"), ("sch1:15", "Equity Participation Fund Ordinance, 1970"), ("sch1:16", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1970"), ("sch1:17", "State Bank of Pakistan (Amendment) Ordinance, 1970"), ("sch1:18", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970"), ("sch1:19", "Code of Civil Procedure (Amendment) Ordinance, 1970"), ("sch1:21", "Imports and Exports (Control) (Amendment) Ordinance, 1970"), ("sch1:22", "Chartered Accountants (Amendment) Ordinance, 1970"), ("sch1:23", "Wireless Telegraphy (Amendment) Ordinance, 1970"), ("sch1:24", "Finance Ordinance, 1970"), ("sch1:25", "Companies Profits (Workers Participation) (Amendment) Ordinance, 1970"), ("sch1:26", "National and Provincial Assemblies (Elections) Ordinance, 1970"), ("sch1:27", "National Bank of Pakistan (Amendment) Ordinance, 1970")]
+  [("sch1:1", "Province of West Pakistan (Dissolution) Order, 1970"), ("sch1:2", "High Courts (Establishment) Order, 1970"), ("sch1:3", "High Court Judges (Leave, Pension and Privileges) Order, 1970"), ("sch1:4", "Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970"), ("sch1:5", "High Court Judges (Leave, Pension and Privileges) (Amendment) Order, 1970"), ("sch1:6", "High Courts (Establishment) (Amendment) Order, 1970"), ("sch1:7", "High Courts (Establishment) (Second Amendment) Order, 1970"), ("sch1:8", "Judges (Compulsory Leave) Order, 1970"), ("sch1:9", "Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971"), ("sch1:10", "West Pakistan Statutory Corporations (Financing) Order, 1971"), ("sch1:11", "West Pakistan Water and Power Development Authority (Financing) Order, 1971"), ("sch1:12", "Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971"), ("sch1:13", "Distribution of Revenues Order, 1971"), ("sch1:14", "Islamabad Capital Territory (Administration) Order, 1971"), ("sch1:15", "(Special Court) Order, 1971"), ("sch1:16", "West Pakistan Rangers (Reconstitution) Order, 1971"), ("sch1:17", "Sitting of the Supreme Court Order, 1971"), ("sch1:1", "Improper Acquisition of Property (Special Committees) Ordinance, 1969"), ("sch1:2", "International Monetary Fund and Bank (Amendment) Ordinance, 1969"), ("sch1:3", "State Bank of Pakistan (Amendment) Ordinance, 1969"), ("sch1:4", "Improper Acquisition of Property (Special Committees) (Amendment) Ordinance, 1969"), ("sch1:5", "British Statutes (Application to Pakistan) Repeal Ordinance, 1969"), ("sch1:6", "Income-tax (Amendment) Ordinance, 1969"), ("sch1:7", "Sales Tax (Amendment) Ordinance, 1969"), ("sch1:8", "Finance Ordinance, 1969"), ("sch1:9", "Securities and Exchange Ordinance, 1969"), ("sch1:10", "Improper Acquisition of Property (Special Committees) (Second Amendment) Ordinance, 1969"), ("sch1:12", "Code of Criminal Procedure (Amendment) Ordinance, 1969"), ("sch1:14", "Industrial Relations Ordinance, 1969"), ("sch1:15", "Equity Participation Fund Ordinance, 1970"), ("sch1:16", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1970"), ("sch1:17", "State Bank of Pakistan (Amendment) Ordinance, 1970"), ("sch1:18", "Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970"), ("sch1:19", "Code of Civil Procedure (Amendment) Ordinance, 1970"), ("sch1:21", "Imports and Exports (Control) (Amendment) Ordinance, 1970"), ("sch1:22", "Chartered Accountants (Amendment) Ordinance, 1970"), ("sch1:23", "Wireless Telegraphy (Amendment) Ordinance, 1970"), ("sch1:24", "Finance Ordinance, 1970"), ("sch1:25", "Companies Profits (Workers Participation) (Amendment) Ordinance, 1970")]
 theorem instr_892_external_0 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_0, []⟩ = instr_892_external_expected_0 := by decide +kernel
 def instr_892_external_expected_1 : List (String × String) :=
-  [("sch1:28", "Sales Tax (Amendment) Ordinance, 1970"), ("sch1:29", "Census (Amendment) Ordinance, 1970"), ("sch1:30", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1970"), ("sch1:31", "National and Provincial Assemblies (Elections) (Second Amendment) Ordinance, 1970"), ("sch1:32", "Industrial Relations (Amendment) Ordinance, 1970"), ("sch1:34", "National and Provincial Assemblies (Elections) (Third Amendment) Ordinance, 1970"), ("sch1:36", "National and Provincial Assemblies (Elections) (Fourth Amendment) Ordinance, 1970"), ("sch1:37", "Cotton (Amendment) Ordinance, 1970"), ("sch1:38", "Insurance (Amendment) Ordinance, 1970"), ("sch1:39", "National and Provincial Assemblies (Elections) (Fifth Amendment) Ordinance, 1970"), ("sch1:40", "Tax Laws (Amendment) Ordinance, 1971"), ("sch1:42", "Oil and Gas Development Corporation (Amendment) Ordinance, 1971"), ("sch1:43", "Trade Marks (Amendment) Ordinance, 1971"), ("sch1:44", "Pakistan Tobacco Board (Amendment) Ordinance, 1971"), ("sch1:45", "Commander-in-Chief (Delegation of Powers) Ordinance, 1971"), ("sch1:46", "Banking Companies (Amendment) Ordinance, 1971"), ("sch1:47", "Regulation of Mines and Oil-fields and Mineral Development (Government Control) (Amendment) Ordinance, 1971"), ("sch1:49", "Price Equalization Surcharge (Validation) Ordinance, 1971"), ("sch1:51", "Investment Corporation of Pakistan (Amendment) Ordinance, 1971"), ("sch1:52", "Pakistan Army Act (Amendment) Ordinance, 1971"), ("sch1:53", "Finance Ordinance, 1971"), ("sch1:54", "Railway Surcharge (Pakistan Western Railway) Ordinance, 1971"), ("sch1:55", "Equity Participation Fund (Amendment) Ordinance, 1971"), ("sch1:56", "Finance (Supplementary Provisions) Ordinance, 1971"), ("sch1:57", "Decorations (Amendment) Ordinance, 1971"), ("sch1:58", "Soldiers (Litigation) (Amendment) Ordinance, 1971"), ("sch1:59", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1971"), ("sch1:61", "State Bank of Pakistan (Amendment) Ordinance, 1971"), ("sch1:62", "Agricultural Development Bank (Amendment) Ordinance, 1971"), ("sch1:63", "Provincial Industrial Development Corporation (West Pakistan) (Amendment) Ordinance, 1971"), ("sch1:64", "Quaid-i-Azam's Mazar (Protection and Maintenance) Ordinance, 1971"), ("sch1:65", "Malaria Eradication Board (Amendment) Ordinance, 1971"), ("sch1:66", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1971"), ("sch1:67", "Defence of Pakistan Ordinance, 1971"), ("sch1:70", "Civil Aviation (Amendment) Ordinance, 1971"), ("sch1:71", "Control of Employment (Amendment) Ordinance, 1971"), ("sch1:1", "Income-tax (Correction of Returns and False Declarations) Regulation, 1969")]
+  [("sch1:26", "National and Provincial Assemblies (Elections) Ordinance, 1970"), ("sch1:27", "National Bank of Pakistan (Amendment) Ordinance, 1970"), ("sch1:28", "Sales Tax (Amendment) Ordinance, 1970"), ("sch1:29", "Census (Amendment) Ordinance, 1970"), ("sch1:30", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1970"), ("sch1:31", "National and Provincial Assemblies (Elections) (Second Amendment) Ordinance, 1970"), ("sch1:32", "Industrial Relations (Amendment) Ordinance, 1970"), ("sch1:34", "National and Provincial Assemblies (Elections) (Third Amendment) Ordinance, 1970"), ("sch1:36", "National and Provincial Assemblies (Elections) (Fourth Amendment) Ordinance, 1970"), ("sch1:37", "Cotton (Amendment) Ordinance, 1970"), ("sch1:38", "Insurance (Amendment) Ordinance, 1970"), ("sch1:39", "National and Provincial Assemblies (Elections) (Fifth Amendment) Ordinance, 1970"), ("sch1:40", "Tax Laws (Amendment) Ordinance, 1971"), ("sch1:42", "Oil and Gas Development Corporation (Amendment) Ordinance, 1971"), ("sch1:43", "Trade Marks (Amendment) Ordinance, 1971"), ("sch1:44", "Pakistan Tobacco Board (Amendment) Ordinance, 1971"), ("sch1:45", "Commander-in-Chief (Delegation of Powers) Ordinance, 1971"), ("sch1:46", "Banking Companies (Amendment) Ordinance, 1971"), ("sch1:47", "Regulation of Mines and Oil-fields and Mineral Development (Government Control) (Amendment) Ordinance, 1971"), ("sch1:49", "Price Equalization Surcharge (Validation) Ordinance, 1971"), ("sch1:51", "Investment Corporation of Pakistan (Amendment) Ordinance, 1971"), ("sch1:52", "Pakistan Army Act (Amendment) Ordinance, 1971"), ("sch1:53", "Finance Ordinance, 1971"), ("sch1:54", "Railway Surcharge (Pakistan Western Railway) Ordinance, 1971"), ("sch1:55", "Equity Participation Fund (Amendment) Ordinance, 1971"), ("sch1:56", "Finance (Supplementary Provisions) Ordinance, 1971"), ("sch1:57", "Decorations (Amendment) Ordinance, 1971"), ("sch1:58", "Soldiers (Litigation) (Amendment) Ordinance, 1971"), ("sch1:59", "Industrial Development Bank of Pakistan (Amendment) Ordinance, 1971"), ("sch1:61", "State Bank of Pakistan (Amendment) Ordinance, 1971"), ("sch1:62", "Agricultural Development Bank (Amendment) Ordinance, 1971"), ("sch1:63", "Provincial Industrial Development Corporation (West Pakistan) (Amendment) Ordinance, 1971"), ("sch1:65", "Malaria Eradication Board (Amendment) Ordinance, 1971"), ("sch1:66", "National and Provincial Assemblies (Elections) (Amendment) Ordinance, 1971"), ("sch1:67", "Defence of Pakistan Ordinance, 1971")]
 theorem instr_892_external_1 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_1, []⟩ = instr_892_external_expected_1 := by decide +kernel
 def instr_892_external_expected_2 : List (String × String) :=
-  [("sch1:2", "Improper Acquisition of Property Regulation, 1969"), ("sch1:5", "Improper Acquisition of Property Regulation, 1969"), ("sch1:6", "Government Agricultural Land (Recovery of Illegal Possession) Regulation, 1969"), ("sch1:7", "Enemy Property (Payment of Money Due to Enemy) Regulation, 1970"), ("sch1:8", "Withdrawal of Currency Notes (High Denominations) Regulation, 1971"), ("sch1:9", "Peshawar District and Tribal Areas (Settlement of Disputes) Regulation, 1971"), ("sch1:10", "Convention Muslim League and Awami League (Scrutiny of Funds) Regulation, 1971"), ("sch1:1", "National Assembly (Elections) (Centrally Administered Tribal Areas) Regulation, 1970"), ("sch1:2", "Centrally Administered Tribal Areas Development Corporation Regulation, 1970"), ("sch1:3", "National Assembly (Elections) (Centrally Administered Tribal Areas) (Amendment) Regulation, 1970"), ("sch1:1", "West Pakistan Tribunals of Inquiry Ordinance, 1969"), ("sch1:2", "West Pakistan Railway Servants Benevolent Fund Ordinance, 1969"), ("sch1:3", "Whipping (West Pakistan Amendment) Ordinance, 1969"), ("sch1:4", "West Pakistan Finance Ordinance, 1969"), ("sch1:6", "West Pakistan Railway Servants' Welfare Fund Ordinance, 1969"), ("sch1:7", "West Pakistan Publication of Books (Regulation and Control) Ordinance, 1969"), ("sch1:8", "West Pakistan Duty on Excessive Wastage of Spirits in Distilleries (Validation) Ordinance, 1969"), ("sch1:11", "West Pakistan Board of Intermediate and Secondary Education (Quetta) Ordinance, 1969"), ("sch1:12", "West Pakistan Civil Services (Appellate Tribunals) Ordinance, 1969"), ("sch1:13", "North-West Frontier Province Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969"), ("sch1:14", "Punjab Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969"), ("sch1:15", "Criminal Law (West Pakistan Amendment) Ordinance, 1969"), ("sch1:16", "West Pakistan Urban Immovable Property (Validation of Valuation List and Tax) Ordinance, 1969"), ("sch1:17", "Colonization of Government Lands (Punjab) (West Pakistan Amendment) Ordinance, 1969"), ("sch1:18", "West Pakistan Privy Purses (Charged Expenditure) Ordinance, 1969"), ("sch1:19", "(Extension to III Lora Canal of Bannu District) Ordinance, 1969"), ("sch1:20", "Notaries (West Pakistan Amendment) Ordinance, 1969"), ("sch1:21", "Land Acquisition (West Pakistan Amendment) Ordinance, 1969"), ("sch1:22", "Canal and Drainage (West Pakistan Amendment) Ordinance, 1970"), ("sch1:23", "Prevention of Corruption (West Pakistan Amendment) Ordinance, 1970"), ("sch1:24", "West Pakistan Anti-Corruption Establishment (Amendment) Ordinance, 1970"), ("sch1:25", "Canal and Drainage Act (West Pakistan Second Amendment) Ordinance, 1970"), ("sch1:26", "Railways (Transport of Goods) (West Pakistan Amendment) Ordinance, 1970"), ("sch1:27", "West Pakistan Urban Rent Restriction (Amendment) Ordinance, 1970"), ("sch1:28", "Pakistan Criminal Law (West Pakistan Amendment) Ordinance, 1970"), ("sch1:30", "West Pakistan Motor Vehicles (Amendment) Ordinance, 1970"), ("sch1:31", "West Pakistan Land Revenue (Amendment) Ordinance, 1970"), ("sch1:32", "Minimum Wages (West Pakistan Amendment) Ordinance, 1970"), ("sch1:33", "Agricultural Produce Markets (West Pakistan Amendment) Ordinance, 1970"), ("sch1:34", "West Pakistan Requisition of Stage Carriages (Temporary Powers) Ordinance, 1970")]
+  [("sch1:70", "Civil Aviation (Amendment) Ordinance, 1971"), ("sch1:71", "Control of Employment (Amendment) Ordinance, 1971"), ("sch1:1", "Income-tax (Correction of Returns and False Declarations) Regulation, 1969"), ("sch1:2", "Improper Acquisition of Property Regulation, 1969"), ("sch1:5", "Improper Acquisition of Property Regulation, 1969"), ("sch1:6", "Government Agricultural Land (Recovery of Illegal Possession) Regulation, 1969"), ("sch1:7", "Enemy Property (Payment of Money Due to Enemy) Regulation, 1970"), ("sch1:8", "Withdrawal of Currency Notes (High Denominations) Regulation, 1971"), ("sch1:9", "Peshawar District and Tribal Areas (Settlement of Disputes) Regulation, 1971"), ("sch1:10", "Convention Muslim League and Awami League (Scrutiny of Funds) Regulation, 1971"), ("sch1:1", "National Assembly (Elections) (Centrally Administered Tribal Areas) Regulation, 1970"), ("sch1:2", "Centrally Administered Tribal Areas Development Corporation Regulation, 1970"), ("sch1:3", "National Assembly (Elections) (Centrally Administered Tribal Areas) (Amendment) Regulation, 1970"), ("sch1:1", "West Pakistan Tribunals of Inquiry Ordinance, 1969"), ("sch1:2", "West Pakistan Railway Servants Benevolent Fund Ordinance, 1969"), ("sch1:3", "Whipping (West Pakistan Amendment) Ordinance, 1969"), ("sch1:4", "West Pakistan Finance Ordinance, 1969"), ("sch1:6", "West Pakistan Railway Servants' Welfare Fund Ordinance, 1969"), ("sch1:7", "West Pakistan Publication of Books (Regulation and Control) Ordinance, 1969"), ("sch1:8", "West Pakistan Duty on Excessive Wastage of Spirits in Distilleries (Validation) Ordinance, 1969"), ("sch1:11", "West Pakistan Board of Intermediate and Secondary Education (Quetta) Ordinance, 1969"), ("sch1:12", "West Pakistan Civil Services (Appellate Tribunals) Ordinance, 1969"), ("sch1:13", "North-West Frontier Province Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969"), ("sch1:14", "Punjab Tenancy (Validation and Extension of Period for Payment of Compensation) Ordinance, 1969"), ("sch1:15", "Criminal Law (West Pakistan Amendment) Ordinance, 1969"), ("sch1:16", "West Pakistan Urban Immovable Property (Validation of Valuation List and Tax) Ordinance, 1969"), ("sch1:17", "Colonization of Government Lands (Punjab) (West Pakistan Amendment) Ordinance, 1969"), ("sch1:18", "West Pakistan Privy Purses (Charged Expenditure) Ordinance, 1969"), ("sch1:19", "(Extension to III Lora Canal of Bannu District) Ordinance, 1969"), ("sch1:20", "Notaries (West Pakistan Amendment) Ordinance, 1969"), ("sch1:21", "Land Acquisition (West Pakistan Amendment) Ordinance, 1969"), ("sch1:22", "Canal and Drainage (West Pakistan Amendment) Ordinance, 1970"), ("sch1:23", "Prevention of Corruption (West Pakistan Amendment) Ordinance, 1970"), ("sch1:24", "West Pakistan Anti-Corruption Establishment (Amendment) Ordinance, 1970"), ("sch1:25", "Canal and Drainage Act (West Pakistan Second Amendment) Ordinance, 1970"), ("sch1:26", "Railways (Transport of Goods) (West Pakistan Amendment) Ordinance, 1970"), ("sch1:27", "West Pakistan Urban Rent Restriction (Amendment) Ordinance, 1970")]
 theorem instr_892_external_2 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_2, []⟩ = instr_892_external_expected_2 := by decide +kernel
 def instr_892_external_expected_3 : List (String × String) :=
-  [("sch1:35", "West Pakistan Jamia Islamia (Bahawalpur) (Amendment) Ordinance, 1970"), ("sch1:36", "West Pakistan Local Councils High Schools (Taking Over) Ordinance, 1970"), ("sch1:37", "West Pakistan Motor Vehicles (Amendment) Amending Ordinance, 1970"), ("sch1:38", "West Pakistan Repealing Ordinance, 1970"), ("sch1:41", "West Pakistan (Punjab) Finance Ordinance, 1970"), ("sch1:42", "West Pakistan (Sind) Finance Ordinance, 1970"), ("sch1:43", "West Pakistan (North-West Frontier Province) Finance Ordinance, 1970"), ("sch1:44", "West Pakistan (Baluchistan) Finance Ordinance, 1970"), ("sch1:45", "West Pakistan Motor Vehicles (Second Amendment) Ordinance, 1970"), ("sch1:46", "West Pakistan Land Reforms Regulation (Amendment) Ordinance, 1970"), ("sch1:47", "West Pakistan Publication of Textbooks (Regulation and Control) Ordinance, 1970"), ("sch1:1", "Chitral and Swat (Administration) Regulation, 1969"), ("sch1:2", "Amb (Administration) Regulation, 1969"), ("sch1:3", "Co-operative Societies Act, 1925"), ("sch1:3", "(Application to Tribal Areas of Peshawar, Dera Ismail Khan and Malakand Divisions) Regulation, 1970"), ("sch1:1", "West Pakistan Urban Immovable Property Tax (Punjab Amendment) Ordinance, 1970"), ("sch1:2", "Punjab Social Services Board Ordinance, 1970"), ("sch1:3", "West Pakistan Nursing Services (Punjab Amendment) Ordinance, 1970"), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Punjab Amendment) Ordinance, 1970"), ("sch1:5", "Soil Reclamation (Punjab Amendment) Ordinance, 1970"), ("sch1:6", "Medical Colleges (Governing Bodies) (Punjab Repeal) Ordinance, 1970"), ("sch1:7", "West Pakistan Animals Slaughter Control (Punjab Amendment) Ordinance, 1970"), ("sch1:8", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1970"), ("sch1:9", "West Pakistan Private Colleges (Management and Control) (Punjab Amendment) Ordinance, 1970"), ("sch1:10", "West Pakistan Co-operative Board (Dissolution) (Punjab Amendment) Ordinance, 1971"), ("sch1:11", "Thal (Increase in Value) (Validation of Levy of Tax) Ordinance, 1971"), ("sch1:12", "West Pakistan Board of Technical Education (Punjab Amendment) Ordinance, 1971"), ("sch1:13", "West Pakistan Consolidation of Holdings (Punjab Amendment) Ordinance, 1971"), ("sch1:14", "West Pakistan Text Book Board (Punjab Amendment) Ordinance, 1971"), ("sch1:15", "West Pakistan Publication of Textbooks (Regulation and Control) (Punjab Amendment) Ordinance, 1971"), ("sch1:16", "West Pakistan Criminal Law (Amendment) Act (Transfer of Pending Cases) Ordinance, 1971"), ("sch1:17", "Punjab Taunsa Barrage Betterment Tax Ordinance, 1971"), ("sch1:18", "Code of Criminal Procedure (Punjab Amendment) Ordinance, 1971"), ("sch1:19", "West Pakistan Employees' Social Security (Punjab Amendment) Ordinance, 1971"), ("sch1:20", "Punjab Finance Ordinance, 1971"), ("sch1:21", "West Pakistan Entertainments Duty (Punjab Second Amendment) Ordinance, 1971"), ("sch1:22", "Punjab Fair Price Shops (Factories) Ordinance, 1971"), ("sch1:23", "Sewerage and Drainage (Amendment) Ordinance, 1971"), ("sch1:24", "Thal Development (Validating) Ordinance, 1971"), ("sch1:25", "West Pakistan Waqf Properties (Punjab Amendment) Ordinance, 1971")]
+  [("sch1:28", "Pakistan Criminal Law (West Pakistan Amendment) Ordinance, 1970"), ("sch1:30", "West Pakistan Motor Vehicles (Amendment) Ordinance, 1970"), ("sch1:31", "West Pakistan Land Revenue (Amendment) Ordinance, 1970"), ("sch1:32", "Minimum Wages (West Pakistan Amendment) Ordinance, 1970"), ("sch1:33", "Agricultural Produce Markets (West Pakistan Amendment) Ordinance, 1970"), ("sch1:34", "West Pakistan Requisition of Stage Carriages (Temporary Powers) Ordinance, 1970"), ("sch1:35", "West Pakistan Jamia Islamia (Bahawalpur) (Amendment) Ordinance, 1970"), ("sch1:36", "West Pakistan Local Councils High Schools (Taking Over) Ordinance, 1970"), ("sch1:37", "West Pakistan Motor Vehicles (Amendment) Amending Ordinance, 1970"), ("sch1:38", "West Pakistan Repealing Ordinance, 1970"), ("sch1:41", "West Pakistan (Punjab) Finance Ordinance, 1970"), ("sch1:42", "West Pakistan (Sind) Finance Ordinance, 1970"), ("sch1:43", "West Pakistan (North-West Frontier Province) Finance Ordinance, 1970"), ("sch1:44", "West Pakistan (Baluchistan) Finance Ordinance, 1970"), ("sch1:45", "West Pakistan Motor Vehicles (Second Amendment) Ordinance, 1970"), ("sch1:46", "West Pakistan Land Reforms Regulation (Amendment) Ordinance, 1970"), ("sch1:47", "West Pakistan Publication of Textbooks (Regulation and Control) Ordinance, 1970"), ("sch1:1", "Chitral and Swat (Administration) Regulation, 1969"), ("sch1:2", "Amb (Administration) Regulation, 1969"), ("sch1:3", "Co-operative Societies Act, 1925"), ("sch1:3", "(Application to Tribal Areas of Peshawar, Dera Ismail Khan and Malakand Divisions) Regulation, 1970"), ("sch1:1", "West Pakistan Urban Immovable Property Tax (Punjab Amendment) Ordinance, 1970"), ("sch1:2", "Punjab Social Services Board Ordinance, 1970"), ("sch1:3", "West Pakistan Nursing Services (Punjab Amendment) Ordinance, 1970"), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Punjab Amendment) Ordinance, 1970"), ("sch1:5", "Soil Reclamation (Punjab Amendment) Ordinance, 1970"), ("sch1:6", "Medical Colleges (Governing Bodies) (Punjab Repeal) Ordinance, 1970"), ("sch1:7", "West Pakistan Animals Slaughter Control (Punjab Amendment) Ordinance, 1970"), ("sch1:8", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1970"), ("sch1:9", "West Pakistan Private Colleges (Management and Control) (Punjab Amendment) Ordinance, 1970"), ("sch1:10", "West Pakistan Co-operative Board (Dissolution) (Punjab Amendment) Ordinance, 1971"), ("sch1:11", "Thal (Increase in Value) (Validation of Levy of Tax) Ordinance, 1971"), ("sch1:12", "West Pakistan Board of Technical Education (Punjab Amendment) Ordinance, 1971"), ("sch1:13", "West Pakistan Consolidation of Holdings (Punjab Amendment) Ordinance, 1971"), ("sch1:14", "West Pakistan Text Book Board (Punjab Amendment) Ordinance, 1971"), ("sch1:15", "West Pakistan Publication of Textbooks (Regulation and Control) (Punjab Amendment) Ordinance, 1971"), ("sch1:16", "West Pakistan Criminal Law (Amendment) Act (Transfer of Pending Cases) Ordinance, 1971"), ("sch1:17", "Punjab Taunsa Barrage Betterment Tax Ordinance, 1971"), ("sch1:18", "Code of Criminal Procedure (Punjab Amendment) Ordinance, 1971"), ("sch1:19", "West Pakistan Employees' Social Security (Punjab Amendment) Ordinance, 1971")]
 theorem instr_892_external_3 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_3, []⟩ = instr_892_external_expected_3 := by decide +kernel
 def instr_892_external_expected_4 : List (String × String) :=
-  [("sch1:26", "West Pakistan Agricultural University (Punjab Amendment) Ordinance, 1971"), ("sch1:27", "Canal and Drainage (Punjab Amendment) Ordinance, 1971"), ("sch1:28", "Punjab Cotton Control (Validation of Levy of Fees) Ordinance, 1971"), ("sch1:29", "West Pakistan (Board of Intermediate and Secondary Education, Lahore) (Punjab Amendment) Ordinance, 1971"), ("sch1:30", "West Pakistan Board of Technical Education (Punjab Second Amendment) Ordinance, 1971"), ("sch1:31", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1971"), ("sch1:32", "Child Marriage Restraint (Punjab Amendment) Ordinance, 1971"), ("sch1:33", "West Pakistan Family Courts (Punjab Amendment) Ordinance, 1971"), ("sch1:34", "Punjab Local Government Institution (Dissolution) (Extension of Limitation) Ordinance, 1971"), ("sch1:35", "West Pakistan Employees' Social Security (Punjab Second Amendment) Ordinance, 1971"), ("sch1:37", "West Pakistan Finance (Punjab Amendment) Ordinance, 1971"), ("sch1:1", "West Pakistan Board of Revenue (Sind Amendment) Ordinance, 1970"), ("sch1:2", "West Pakistan Requisitioning of Immovable Property (Temporary Powers) (Sind Amendment) Ordinance, 1970"), ("sch1:3", "West Pakistan Horse-race Betting Tax (Sind Amendment) Ordinance, 1970"), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Sind Amendment) Ordinance, 1970"), ("sch1:5", "Sind Abkari Act (Amendment) Ordinance, 1970"), ("sch1:6", "West Pakistan Tobacco Vend Act (Sind Amendment) Ordinance, 1970"), ("sch1:7", "Sind Private Colleges (Management and Control) Ordinance, 1970"), ("sch1:8", "Sind Consumption of Intoxicants Restriction Act (Amendment) Ordinance, 1970"), ("sch1:9", "Sind Textbook Board Ordinance, 1970"), ("sch1:10", "Civil Courts (Sind Amendment) Ordinance, 1970"), ("sch1:11", "West Pakistan Finance Act (Sind Amendment) Ordinance, 1970"), ("sch1:12", "Sind Board of Technical Education Ordinance, 1970"), ("sch1:13", "West Pakistan Criminal Law (Amendment) Act (Repeal) (Sind Amendment) Ordinance, 1971"), ("sch1:14", "West Pakistan Urban Immovable Property Tax Act (Sind Amendment) Ordinance, 1971"), ("sch1:15", "Factories Act (Sind Amendment) Ordinance, 1971"), ("sch1:16", "Land Acquisition (West Pakistan Amendment) (Repeal) Ordinance, 1971"), ("sch1:17", "Sind Finance Ordinance, 1971"), ("sch1:18", "Boilers Act (Sind Amendment) Ordinance, 1971"), ("sch1:19", "West Pakistan Historical Mosques and Shrines Fund Cess (Sind Amendment) Ordinance, 1971"), ("sch1:20", "West Pakistan Motor Vehicles (Sind Amendment) Ordinance, 1971"), ("sch1:21", "Sugar Factories Control Act (Sind Amendment) Ordinance, 1971"), ("sch1:22", "Sind (Town Committee, Bhirya Road) Validation of Octroi Tax Ordinance, 1971"), ("sch1:23", "West Pakistan Civil Courts (Sind Amendment) Ordinance, 1971"), ("sch1:23", "Cooperative Societies Act, 1925"), ("sch1:1", "West Pakistan Board of Revenue (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:2", "West Pakistan Employees' Social Security (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:3", "West Pakistan Motor Vehicles (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:4", "North-West Frontier Province Text Book Board Ordinance, 1971"), ("sch1:5", "North-West Frontier Province Government Educational and Training Institutions Ordinance, 1971"), ("sch1:6", "North-West Frontier Province Finance Ordinance, 1971")]
+  [("sch1:20", "Punjab Finance Ordinance, 1971"), ("sch1:21", "West Pakistan Entertainments Duty (Punjab Second Amendment) Ordinance, 1971"), ("sch1:22", "Punjab Fair Price Shops (Factories) Ordinance, 1971"), ("sch1:23", "Sewerage and Drainage (Amendment) Ordinance, 1971"), ("sch1:24", "Thal Development (Validating) Ordinance, 1971"), ("sch1:25", "West Pakistan Waqf Properties (Punjab Amendment) Ordinance, 1971"), ("sch1:26", "West Pakistan Agricultural University (Punjab Amendment) Ordinance, 1971"), ("sch1:27", "Canal and Drainage (Punjab Amendment) Ordinance, 1971"), ("sch1:28", "Punjab Cotton Control (Validation of Levy of Fees) Ordinance, 1971"), ("sch1:29", "West Pakistan (Board of Intermediate and Secondary Education, Lahore) (Punjab Amendment) Ordinance, 1971"), ("sch1:30", "West Pakistan Board of Technical Education (Punjab Second Amendment) Ordinance, 1971"), ("sch1:31", "West Pakistan Motor Vehicles (Punjab Amendment) Ordinance, 1971"), ("sch1:32", "Child Marriage Restraint (Punjab Amendment) Ordinance, 1971"), ("sch1:33", "West Pakistan Family Courts (Punjab Amendment) Ordinance, 1971"), ("sch1:34", "Punjab Local Government Institution (Dissolution) (Extension of Limitation) Ordinance, 1971"), ("sch1:35", "West Pakistan Employees' Social Security (Punjab Second Amendment) Ordinance, 1971"), ("sch1:37", "West Pakistan Finance (Punjab Amendment) Ordinance, 1971"), ("sch1:1", "West Pakistan Board of Revenue (Sind Amendment) Ordinance, 1970"), ("sch1:2", "West Pakistan Requisitioning of Immovable Property (Temporary Powers) (Sind Amendment) Ordinance, 1970"), ("sch1:3", "West Pakistan Horse-race Betting Tax (Sind Amendment) Ordinance, 1970"), ("sch1:4", "West Pakistan Motor Vehicles Taxation (Sind Amendment) Ordinance, 1970"), ("sch1:5", "Sind Abkari Act (Amendment) Ordinance, 1970"), ("sch1:6", "West Pakistan Tobacco Vend Act (Sind Amendment) Ordinance, 1970"), ("sch1:7", "Sind Private Colleges (Management and Control) Ordinance, 1970"), ("sch1:8", "Sind Consumption of Intoxicants Restriction Act (Amendment) Ordinance, 1970"), ("sch1:9", "Sind Textbook Board Ordinance, 1970"), ("sch1:10", "Civil Courts (Sind Amendment) Ordinance, 1970"), ("sch1:11", "West Pakistan Finance Act (Sind Amendment) Ordinance, 1970"), ("sch1:12", "Sind Board of Technical Education Ordinance, 1970"), ("sch1:13", "West Pakistan Criminal Law (Amendment) Act (Repeal) (Sind Amendment) Ordinance, 1971"), ("sch1:14", "West Pakistan Urban Immovable Property Tax Act (Sind Amendment) Ordinance, 1971"), ("sch1:15", "Factories Act (Sind Amendment) Ordinance, 1971"), ("sch1:16", "Land Acquisition (West Pakistan Amendment) (Repeal) Ordinance, 1971"), ("sch1:17", "Sind Finance Ordinance, 1971"), ("sch1:18", "Boilers Act (Sind Amendment) Ordinance, 1971"), ("sch1:19", "West Pakistan Historical Mosques and Shrines Fund Cess (Sind Amendment) Ordinance, 1971"), ("sch1:20", "West Pakistan Motor Vehicles (Sind Amendment) Ordinance, 1971"), ("sch1:21", "Sugar Factories Control Act (Sind Amendment) Ordinance, 1971"), ("sch1:22", "Sind (Town Committee, Bhirya Road) Validation of Octroi Tax Ordinance, 1971"), ("sch1:23", "West Pakistan Civil Courts (Sind Amendment) Ordinance, 1971"), ("sch1:23", "Cooperative Societies Act, 1925")]
 theorem instr_892_external_4 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_4, []⟩ = instr_892_external_expected_4 := by decide +kernel
 def instr_892_external_expected_5 : List (String × String) :=
-  [("sch1:7", "North West Frontier Province Cheshma Right Bank Canal Project (Control and Prevention of Speculation in Land) Ordinance, 1971"), ("sch1:8", "Factories Act (North-West Frontier Province Amendment) Ordinance, 1971"), ("sch1:8", "REGULATION The Tribal Areas (Application of Laws) Regulation, 1970"), ("sch1:1", "University of Baluchistan Ordinance, 1970"), ("sch1:2", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1970"), ("sch1:3", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) Ordinance, 1970"), ("sch1:4", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Amendment) Ordinance, 1971"), ("sch1:5", "West Pakistan Publication of Books (Regulation and Control) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:6", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1971"), ("sch1:7", "Criminal Law (Special Provisions) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:8", "Criminal Law (Special Provisions) (Baluchistan Second Amendment) Ordinance, 1971"), ("sch1:9", "Civil Procedure (Special Provisions) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:10", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Second Amendment) Ordinance, 1971"), ("sch1:11", "Baluchistan Finance Ordinance, 1971"), ("sch1:12", "Baluchistan Sea Fisheries Ordinance, 1971"), ("sch1:13", "West Pakistan Motor Vehicles (Baluchistan Amendment) Ordinance, 1971"), ("sch1:14", "University of Baluchistan (Amendment) Ordinance, 1971"), ("sch1:15", "West Pakistan Motor Vehicles (Baluchistan Second Amendment) Ordinance, 1971"), ("sch1:16", "Baluchistan Ministerial (English) Service Joint Cadre (Dissolution) Ordinance, 1971"), ("sch1:16", "REGULATION The West Pakistan Foodstuffs (Control) Act (Application to Tribal Areas) Regulation, 1971")]
+  [("sch1:1", "West Pakistan Board of Revenue (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:2", "West Pakistan Employees' Social Security (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:3", "West Pakistan Motor Vehicles (North-West Frontier Province Amendment) Ordinance, 1970"), ("sch1:4", "North-West Frontier Province Text Book Board Ordinance, 1971"), ("sch1:5", "North-West Frontier Province Government Educational and Training Institutions Ordinance, 1971"), ("sch1:6", "North-West Frontier Province Finance Ordinance, 1971"), ("sch1:7", "North West Frontier Province Cheshma Right Bank Canal Project (Control and Prevention of Speculation in Land) Ordinance, 1971"), ("sch1:8", "Factories Act (North-West Frontier Province Amendment) Ordinance, 1971"), ("sch1:8", "REGULATION The Tribal Areas (Application of Laws) Regulation, 1970"), ("sch1:1", "University of Baluchistan Ordinance, 1970"), ("sch1:2", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1970"), ("sch1:3", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) Ordinance, 1970"), ("sch1:4", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Amendment) Ordinance, 1971"), ("sch1:5", "West Pakistan Publication of Books (Regulation and Control) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:6", "Baluchistan Civil Services (Appellate Tribunal) (Amendment) Ordinance, 1971"), ("sch1:7", "Criminal Law (Special Provisions) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:8", "Criminal Law (Special Provisions) (Baluchistan Second Amendment) Ordinance, 1971"), ("sch1:9", "Civil Procedure (Special Provisions) (Baluchistan Amendment) Ordinance, 1971"), ("sch1:10", "Baluchistan Pat Feeder Area (Settlement of Land Disputes) (Second Amendment) Ordinance, 1971"), ("sch1:11", "Baluchistan Finance Ordinance, 1971"), ("sch1:12", "Baluchistan Sea Fisheries Ordinance, 1971"), ("sch1:13", "West Pakistan Motor Vehicles (Baluchistan Amendment) Ordinance, 1971"), ("sch1:14", "University of Baluchistan (Amendment) Ordinance, 1971"), ("sch1:15", "West Pakistan Motor Vehicles (Baluchistan Second Amendment) Ordinance, 1971"), ("sch1:16", "Baluchistan Ministerial (English) Service Joint Cadre (Dissolution) Ordinance, 1971"), ("sch1:16", "REGULATION The West Pakistan Foodstuffs (Control) Act (Application to Tribal Areas) Regulation, 1971")]
 theorem instr_892_external_5 : externalFaults statuteIndex statuteIndexTree ⟨"", "", 0, [], [], [], instr_892_externalRefs_5, []⟩ = instr_892_external_expected_5 := by decide +kernel
 theorem instr_892_external : externalFaults statuteIndex statuteIndexTree instr_892 = instr_892_external_expected_0 ++ (instr_892_external_expected_1 ++ (instr_892_external_expected_2 ++ (instr_892_external_expected_3 ++ (instr_892_external_expected_4 ++ (instr_892_external_expected_5))))) :=
   ((splitExternal statuteIndex statuteIndexTree instr_892 instr_892_externalRefs_0 (instr_892_externalRefs_1 ++ (instr_892_externalRefs_2 ++ (instr_892_externalRefs_3 ++ (instr_892_externalRefs_4 ++ (instr_892_externalRefs_5))))) rfl).trans
@@ -1354,13 +1438,13 @@ theorem instr_892_body_gaps : bodySectionGaps instr_892 = [] := by decide +kerne
 def instr_893_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/a/i", .inForce⟩, ⟨"2/a/ii", .inForce⟩, ⟨"2/a/iii", .inForce⟩, ⟨"2/a/iv", .inForce⟩, ⟨"2/a/v", .inForce⟩, ⟨"2/a/vi", .inForce⟩, ⟨"2/a/vii", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:Asset-Referenced Token", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"def:PVARA", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"def:DLT", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"def:Chairperson", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:Controller", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"def:Customer", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"def:Customer Assets", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"def:Division concerned", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"def:Fiat-Referenced Token", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"def:HQLA", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"def:Inside information", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"def:Insiders", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"def:Issuer", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"def:Initial Virtual Asset Offering", .inForce⟩, ⟨"1/xv", .inForce⟩, ⟨"def:Key Individual", .inForce⟩, ⟨"1/xv/a", .inForce⟩, ⟨"1/xv/b", .inForce⟩, ⟨"1/xv/c", .inForce⟩, ⟨"1/xv/d", .inForce⟩, ⟨"1/xv/e", .inForce⟩, ⟨"1/xv/f", .inForce⟩, ⟨"1/xv/g", .inForce⟩, ⟨"1/xv/h", .inForce⟩, ⟨"1/xv/i", .inForce⟩, ⟨"1/xv/j", .inForce⟩, ⟨"1/xvi", .inForce⟩, ⟨"def:Licensee", .inForce⟩, ⟨"1/xvii", .inForce⟩, ⟨"1/xvii/a", .inForce⟩, ⟨"1/xvii/b", .inForce⟩, ⟨"1/xvii/c", .inForce⟩, ⟨"1/xviii", .inForce⟩, ⟨"def:Managing Director", .inForce⟩, ⟨"1/xix", .inForce⟩, ⟨"def:Virtual Asset Mining", .inForce⟩, ⟨"1/xx", .inForce⟩, ⟨"def:NFT", .inForce⟩, ⟨"1/xxi", .inForce⟩, ⟨"def:Official or Fiat Currency", .inForce⟩, ⟨"1/xxii", .inForce⟩, ⟨"def:Person", .inForce⟩, ⟨"1/xxiii", .inForce⟩, ⟨"def:Prescribed", .inForce⟩, ⟨"1/xxiv", .inForce⟩, ⟨"def:Regulations", .inForce⟩, ⟨"def:Rules", .inForce⟩, ⟨"1/xxvi", .inForce⟩, ⟨"def:Segregated Reserve", .inForce⟩, ⟨"1/xxvii", .inForce⟩, ⟨"def:Shariah Advisory Committee", .inForce⟩, ⟨"1/xxviii", .inForce⟩, ⟨"def:Special Court", .inForce⟩, ⟨"1/xxix", .inForce⟩, ⟨"def:Sponsor", .inForce⟩, ⟨"1/xxx", .inForce⟩, ⟨"def:Tribunal", .inForce⟩, ⟨"1/xxxi", .inForce⟩, ⟨"def:Virtual Asset", .inForce⟩, ⟨"1/xxxii", .inForce⟩, ⟨"def:Virtual Asset services", .inForce⟩, ⟨"1/xxxiii", .inForce⟩, ⟨"def:Virtual Asset Service Provider", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:Asset-Referenced Token", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"def:PVARA", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"def:DLT", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"def:Chairperson", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:Controller", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"def:Customer", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"def:Customer Assets", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"def:Division concerned", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"def:Fiat-Referenced Token", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"def:HQLA", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"def:Inside information", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"def:Insiders", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"def:Issuer", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"def:Initial Virtual Asset Offering", .inForce⟩, ⟨"1/xv", .inForce⟩, ⟨"def:Key Individual", .inForce⟩, ⟨"1/xv/a", .inForce⟩, ⟨"1/xv/b", .inForce⟩, ⟨"1/xv/c", .inForce⟩, ⟨"1/xv/d", .inForce⟩, ⟨"1/xv/e", .inForce⟩, ⟨"1/xv/f", .inForce⟩, ⟨"1/xv/g", .inForce⟩, ⟨"1/xv/h", .inForce⟩, ⟨"1/xv/i", .inForce⟩, ⟨"1/xv/j", .inForce⟩, ⟨"1/xvi", .inForce⟩, ⟨"def:Licensee", .inForce⟩, ⟨"1/xvii", .inForce⟩, ⟨"1/xvii/a", .inForce⟩, ⟨"1/xvii/b", .inForce⟩, ⟨"1/xvii/c", .inForce⟩, ⟨"1/xviii", .inForce⟩, ⟨"def:Managing Director", .inForce⟩, ⟨"1/xix", .inForce⟩, ⟨"def:Virtual Asset Mining", .inForce⟩, ⟨"1/xx", .inForce⟩, ⟨"def:NFT", .inForce⟩, ⟨"1/xxi", .inForce⟩, ⟨"def:Official or Fiat Currency", .inForce⟩, ⟨"1/xxii", .inForce⟩, ⟨"def:Person", .inForce⟩, ⟨"1/xxiii", .inForce⟩, ⟨"def:Prescribed", .inForce⟩, ⟨"1/xxiv", .inForce⟩, ⟨"def:Regulations", .inForce⟩, ⟨"def:Rules", .inForce⟩, ⟨"1/xxvi", .inForce⟩, ⟨"def:Segregated Reserve", .inForce⟩, ⟨"1/xxvii", .inForce⟩, ⟨"def:Shariah Advisory Committee", .inForce⟩, ⟨"1/xxviii", .inForce⟩, ⟨"def:Special Court", .inForce⟩, ⟨"1/xxix", .inForce⟩, ⟨"def:Sponsor", .inForce⟩, ⟨"1/xxx", .inForce⟩, ⟨"def:Tribunal", .inForce⟩, ⟨"1/xxxi", .inForce⟩, ⟨"def:Virtual Asset", .inForce⟩, ⟨"1/xxxii", .inForce⟩, ⟨"def:Virtual Asset services", .inForce⟩, ⟨"1/xxxiii", .inForce⟩, ⟨"def:Virtual Asset Service Provider", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -1422,7 +1506,7 @@ def instr_893_sections_1 : List Section :=
    ⟨"body", "67", .inForce, []⟩,
    ⟨"body", "68", .inForce, []⟩,
    ⟨"body", "69", .inForce, []⟩,
-   ⟨"body", "70", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "70", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "71", .inForce, []⟩,
    ⟨"body", "72", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "73", .inForce, []⟩,
@@ -1442,9 +1526,9 @@ def instr_893_sections : List Section :=
 def instr_893_defs : List String :=
   ["Asset-Referenced Token", "PVARA", "DLT", "Chairperson", "Controller", "Customer", "Customer Assets", "Division concerned", "Fiat-Referenced Token", "HQLA", "Inside information", "Insiders", "Issuer", "Initial Virtual Asset Offering", "Key Individual", "Licensee", "Managing Director", "Virtual Asset Mining", "NFT", "Official or Fiat Currency", "Person", "Prescribed", "Regulations", "Rules", "Segregated Reserve", "Shariah Advisory Committee", "Special Court", "Sponsor", "Tribunal", "Virtual Asset", "Virtual Asset services", "Virtual Asset Service Provider"]
 def instr_893_internalRefs : List InternalRef :=
-  [⟨"body:3", "18", "", 17, 2⟩, ⟨"body:8", "7", "", 6, 11⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:20", "20", "1", 19, 0⟩, ⟨"body:27", "24", "", 23, 4⟩, ⟨"body:37", "18", "", 17, 2⟩, ⟨"body:48", "48", "1", 47, 0⟩, ⟨"body:54", "52", "", 51, 6⟩, ⟨"body:57", "57", "1", 56, 0⟩, ⟨"body:58", "58", "1", 57, 0⟩, ⟨"body:59", "59", "1", 58, 0⟩, ⟨"body:59", "59", "1", 58, 0⟩, ⟨"body:59", "59", "2", 58, 6⟩, ⟨"body:70", "70", "1", 69, 0⟩]
+  [⟨"body:3", "18", "", 17, 2, "body"⟩, ⟨"body:8", "7", "", 6, 11, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:19", "19", "1", 18, 0, "body"⟩, ⟨"body:20", "20", "1", 19, 0, "body"⟩, ⟨"body:27", "24", "", 23, 4, "body"⟩, ⟨"body:37", "18", "", 17, 2, "body"⟩, ⟨"body:48", "48", "1", 47, 0, "body"⟩, ⟨"body:54", "52", "", 51, 6, "body"⟩, ⟨"body:57", "57", "1", 56, 0, "body"⟩, ⟨"body:58", "58", "1", 57, 0, "body"⟩, ⟨"body:59", "59", "1", 58, 0, "body"⟩, ⟨"body:59", "59", "1", 58, 0, "body"⟩, ⟨"body:59", "59", "2", 58, 6, "body"⟩, ⟨"body:70", "70", "1", 69, 0, "body"⟩]
 def instr_893_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XIX-2017", 113), ("body:3", "ACT-VII-2010", 27), ("body:3", "ACT-XXXIII-1956", 833), ("body:3", "ACT-III-2015", 800), ("body:3", "ACT-VII-2010", 27), ("body:3", "ACT-XIX-2017", 113), ("body:5", "ACT-VII-1947", 276), ("body:9", "ACT-VII-2010", 27), ("body:14", "ACT-V-2019-2", 743), ("body:19", "ACT-XIX-2017", 113), ("body:23", "ACT-XIX-2017", 113), ("body:38", "ACT-XIX-2017", 113), ("body:46", "ACT-VII-2010", 27), ("body:46", "ACT-VII-2010", 27), ("body:46", "ACT-VII-2010", 27), ("body:47", "ACT-VII-2010", 27), ("body:50", "ACT-XIX-2017", 113), ("body:54", "ACT-V-1898", 109), ("body:54", "PO-X-1984", 755), ("body:57", "ACT-V-1898", 109), ("body:58", "ACT-V-1898", 109), ("body:64", "ACT-V-1908", 108), ("body:64", "ACT-V-1908", 108), ("body:66", "Income Tax Act, 2001", 962), ("body:69", "ACT-XLV-1860", 652), ("body:74", "Virtual Assets Ordinance, 2025", 962)]
+  [("body:3", "ACT-XIX-2017", 374), ("body:3", "ACT-VII-2010", 231), ("body:3", "ACT-XXXIII-1956", 617), ("body:3", "ACT-III-2015", 69), ("body:3", "ACT-VII-2010", 231), ("body:3", "ACT-XIX-2017", 374), ("body:5", "ACT-VII-1947", 222), ("body:9", "ACT-VII-2010", 231), ("body:14", "ACT-V-2019-2", 186), ("body:19", "ACT-XIX-2017", 374), ("body:23", "ACT-XIX-2017", 374), ("body:38", "ACT-XIX-2017", 374), ("body:46", "ACT-VII-2010", 231), ("body:46", "ACT-VII-2010", 231), ("body:46", "ACT-VII-2010", 231), ("body:47", "ACT-VII-2010", 231), ("body:50", "ACT-XIX-2017", 374), ("body:54", "ACT-V-1898", 164), ("body:54", "PO-X-1984", 961), ("body:57", "ACT-V-1898", 164), ("body:58", "ACT-V-1898", 164), ("body:64", "ACT-V-1908", 165), ("body:64", "ACT-V-1908", 165), ("body:66", "Income Tax Act, 2001", 962), ("body:69", "ACT-XLV-1860", 399), ("body:74", "Virtual Assets Ordinance, 2025", 962)]
 def instr_893_defRefs : List (String × String × Nat) :=
   []
 def instr_893 : Instr :=
@@ -1474,7 +1558,7 @@ theorem instr_893_body_gaps : bodySectionGaps instr_893 = [] := by decide +kerne
 def instr_894_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"def:Academic Council", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:affiliated colleges and institutes", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"def:Chancellor", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"def:Controller Examination", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:Dean", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"def:Educational Institution", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"def:Executive Council", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"def:Faculty", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"def:Head", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"def:Principal", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"def:Rector", .inForce⟩, ⟨"1/s", .inForce⟩, ⟨"def:Registered graduate", .inForce⟩, ⟨"1/t", .inForce⟩, ⟨"def:Registrar", .inForce⟩, ⟨"1/u", .inForce⟩, ⟨"def:teaching departments", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:University", .inForce⟩, ⟨"1/w", .inForce⟩, ⟨"def:University Teacher", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"1/s", .inForce⟩, ⟨"1/t", .inForce⟩, ⟨"1/u", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/w", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"1/y", .inForce⟩, ⟨"1/z", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1485,6 +1569,7 @@ def instr_894_sections_0 : List Section :=
    ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, []⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1494,14 +1579,14 @@ def instr_894_sections_0 : List Section :=
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"1/s", .inForce⟩]⟩]
 def instr_894_sections_1 : List Section :=
-  [⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+  [⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩]⟩,
    ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
-   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "29", .inForce, []⟩,
-   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "31", .inForce, []⟩,
    ⟨"body", "32", .inForce, []⟩,
    ⟨"body", "33", .inForce, []⟩,
@@ -1510,12 +1595,12 @@ def instr_894_sections_1 : List Section :=
    ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"sch1", "1", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
    ⟨"sch1", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"sch1", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"sch1", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"sch1", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"sch1", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩]⟩,
    ⟨"sch1", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"sch1", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
-   ⟨"sch1", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"sch1", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"sch1", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"sch1", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"sch1", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
@@ -1526,7 +1611,7 @@ def instr_894_sections : List Section :=
 def instr_894_defs : List String :=
   ["Academic Council", "affiliated colleges and institutes", "Authority", "Board", "Chairman", "Chancellor", "Commission", "Controller Examination", "Dean", "Director", "Educational Institution", "Executive Council", "Faculty", "Government", "Head", "prescribed", "Principal", "Rector", "Registered graduate", "Registrar", "teaching departments", "University", "University Teacher"]
 def instr_894_internalRefs : List InternalRef :=
-  [⟨"body:31", "27", "", 25, 14⟩]
+  [⟨"body:31", "27", "", 26, 14, "body"⟩]
 def instr_894_externalRefs : List (String × String × Nat) :=
   [("body:15", "Chartered Accountants Act, 1961", 962)]
 def instr_894_defRefs : List (String × String × Nat) :=
@@ -1552,12 +1637,12 @@ theorem instr_894_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_894_section
 def instr_894_dup_subs_expected_1 : List (String × String) := []
 theorem instr_894_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_894_sections_1, [], [], [], []⟩ = instr_894_dup_subs_expected_1 := by decide +kernel
 theorem instr_894_dup_subs : duplicateSubPaths instr_894 = instr_894_dup_subs_expected_0 ++ (instr_894_dup_subs_expected_1) := ((splitDupSub instr_894_sections_0 (instr_894_sections_1)).trans (appEq instr_894_dup_subs_0 instr_894_dup_subs_1))
-theorem instr_894_body_gaps : bodySectionGaps instr_894 = [14] := by decide +kernel
+theorem instr_894_body_gaps : bodySectionGaps instr_894 = [] := by decide +kernel
 
 -- ACT-XXX-2018-2: Voluntary Declaration of Domestic Assets Act, 2018
 def instr_895_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"def:declarant", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:court of law", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:domestic assets", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:holder of public office", .inForce⟩, ⟨"1/d/i", .inForce⟩, ⟨"1/d/ii", .inForce⟩, ⟨"1/d/iii", .inForce⟩, ⟨"1/d/iv", .inForce⟩, ⟨"1/d/v", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/d/vi", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"def:Vice Chairman", .inForce⟩, ⟨"1/d/vii", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"def:declarant", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:court of law", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:domestic assets", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:holder of public office", .inForce⟩, ⟨"1/d/i", .inForce⟩, ⟨"1/d/ii", .inForce⟩, ⟨"1/d/iii", .inForce⟩, ⟨"1/d/iv", .inForce⟩, ⟨"1/d/v", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/d/vi", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"def:Vice Chairman", .inForce⟩, ⟨"1/d/vii", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -1578,9 +1663,9 @@ def instr_895_sections : List Section :=
 def instr_895_defs : List String :=
   ["declarant", "court of law", "domestic assets", "holder of public office", "Vice Chairman"]
 def instr_895_internalRefs : List InternalRef :=
-  [⟨"body:2", "5", "", 4, 4⟩, ⟨"body:5", "6", "", 5, 0⟩, ⟨"body:5", "10", "", 9, 1⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:6", "5", "", 4, 4⟩, ⟨"body:7", "10", "", 9, 1⟩, ⟨"body:8", "7", "", 6, 1⟩, ⟨"body:8", "6", "", 5, 0⟩, ⟨"body:8", "5", "", 4, 4⟩, ⟨"body:9", "8", "", 7, 2⟩, ⟨"body:9", "5", "", 4, 4⟩, ⟨"body:10", "5", "2", 4, 1⟩, ⟨"body:17", "5", "", 4, 4⟩, ⟨"body:17", "5", "", 4, 4⟩, ⟨"body:17", "10", "", 9, 1⟩, ⟨"body:17", "17", "1", 16, 0⟩, ⟨"body:18", "7", "", 6, 1⟩, ⟨"body:19", "7", "", 6, 1⟩]
+  [⟨"body:2", "5", "", 4, 4, "body"⟩, ⟨"body:5", "6", "", 5, 0, "body"⟩, ⟨"body:5", "10", "", 9, 1, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:6", "5", "", 4, 4, "body"⟩, ⟨"body:7", "10", "", 9, 1, "body"⟩, ⟨"body:8", "7", "", 6, 1, "body"⟩, ⟨"body:8", "6", "", 5, 0, "body"⟩, ⟨"body:8", "5", "", 4, 4, "body"⟩, ⟨"body:9", "8", "", 7, 2, "body"⟩, ⟨"body:9", "5", "", 4, 4, "body"⟩, ⟨"body:10", "5", "2", 4, 1, "body"⟩, ⟨"body:17", "5", "", 4, 4, "body"⟩, ⟨"body:17", "5", "", 4, 4, "body"⟩, ⟨"body:17", "10", "", 9, 1, "body"⟩, ⟨"body:17", "17", "1", 16, 0, "body"⟩, ⟨"body:18", "7", "", 6, 1, "body"⟩, ⟨"body:19", "7", "", 6, 1, "body"⟩]
 def instr_895_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XXX-2018", 271), ("body:2", "ORD-VII-1970", 80), ("body:2", "ORD-XLIX-2001", 333), ("body:8", "ORD-XLIX-2001", 333), ("body:9", "ORD-XLIX-2001", 333), ("body:17", "ORD-XLIX-2001", 333), ("body:17", "ACT-XXXIV-2017", 784), ("body:17", "ORD-XLIX-2001", 333)]
+  [("body:2", "ACT-XXX-2018", 593), ("body:2", "ORD-VII-1970", 764), ("body:2", "ORD-XLIX-2001", 824), ("body:8", "ORD-XLIX-2001", 824), ("body:9", "ORD-XLIX-2001", 824), ("body:17", "ORD-XLIX-2001", 824), ("body:17", "ACT-XXXIV-2017", 625), ("body:17", "ORD-XLIX-2001", 824)]
 def instr_895_defRefs : List (String × String × Nat) :=
   []
 def instr_895 : Instr :=
@@ -1626,7 +1711,7 @@ def instr_896_sections : List Section :=
 def instr_896_defs : List String :=
   ["agency", "governing body", "prescribed", "register", "registered", "Registration Authority", "voluntary social welfare agency"]
 def instr_896_internalRefs : List InternalRef :=
-  [⟨"body:2", "19", "", 18, 0⟩, ⟨"body:2", "4", "", 3, 4⟩, ⟨"body:4", "4", "3", 3, 2⟩, ⟨"body:5", "4", "3", 3, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:9", "9", "3", 8, 2⟩, ⟨"body:12", "12", "1/b", 11, 2⟩]
+  [⟨"body:2", "19", "", 18, 0, "body"⟩, ⟨"body:2", "4", "", 3, 4, "body"⟩, ⟨"body:4", "4", "3", 3, 2, "body"⟩, ⟨"body:5", "4", "3", 3, 2, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "3", 8, 2, "body"⟩, ⟨"body:12", "12", "1/b", 11, 2, "body"⟩]
 def instr_896_externalRefs : List (String × String × Nat) :=
   []
 def instr_896_defRefs : List (String × String × Nat) :=
@@ -1654,15 +1739,15 @@ theorem instr_896_body_gaps : bodySectionGaps instr_896 = [] := by decide +kerne
 def instr_897_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:employer", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:the Fund", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:partial disablement", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:prescribe", .inForce⟩, ⟨"ff", .inForce⟩, ⟨"def:termination of hostilities", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:total disablement", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Scheme", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:wages", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:workman", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/c/iii", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/d/i", .inForce⟩, ⟨"1/d/ii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
-   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩, ⟨"5/prov", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -1675,9 +1760,9 @@ def instr_897_sections : List Section :=
 def instr_897_defs : List String :=
   ["employer", "the Fund", "partial disablement", "prescribe", "termination of hostilities", "total disablement", "Scheme", "wages", "workman"]
 def instr_897_internalRefs : List InternalRef :=
-  [⟨"body:2", "11", "", 10, 5⟩, ⟨"body:2", "20", "", 19, 8⟩, ⟨"body:2", "7", "1", 6, 0⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:3", "9", "1", 8, 0⟩, ⟨"body:3", "12", "2", 11, 1⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:7", "11", "2", 10, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:11", "17", "", 16, 0⟩, ⟨"body:12", "8", "", 7, 0⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:14", "9", "2", 8, 1⟩, ⟨"body:14", "14", "2", 13, 1⟩, ⟨"body:14", "14", "1", 13, 0⟩, ⟨"body:14", "14", "1", 13, 0⟩, ⟨"body:15", "9", "1", 8, 0⟩, ⟨"body:17", "9", "2", 8, 1⟩, ⟨"body:18", "8", "", 7, 0⟩, ⟨"body:20", "7", "2", 6, 1⟩, ⟨"body:20", "7", "5/g", 6, 11⟩, ⟨"body:20", "7", "5", 6, 4⟩, ⟨"body:20", "11", "4", 10, 4⟩, ⟨"body:20", "14", "3", 13, 2⟩]
+  [⟨"body:2", "11", "", 10, 5, "body"⟩, ⟨"body:2", "20", "", 19, 8, "body"⟩, ⟨"body:2", "7", "1", 6, 0, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:3", "9", "1", 8, 0, "body"⟩, ⟨"body:3", "12", "2", 11, 1, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:7", "11", "2", 10, 2, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:11", "17", "", 16, 0, "body"⟩, ⟨"body:12", "8", "", 7, 0, "body"⟩, ⟨"body:12", "12", "1", 11, 0, "body"⟩, ⟨"body:12", "12", "1", 11, 0, "body"⟩, ⟨"body:14", "9", "2", 8, 1, "body"⟩, ⟨"body:14", "14", "2", 13, 1, "body"⟩, ⟨"body:14", "14", "1", 13, 0, "body"⟩, ⟨"body:14", "14", "1", 13, 0, "body"⟩, ⟨"body:15", "9", "1", 8, 0, "body"⟩, ⟨"body:17", "9", "2", 8, 1, "body"⟩, ⟨"body:18", "8", "", 7, 0, "body"⟩, ⟨"body:20", "7", "2", 6, 1, "body"⟩, ⟨"body:20", "7", "5/g", 6, 11, "body"⟩, ⟨"body:20", "7", "5", 6, 4, "body"⟩, ⟨"body:20", "11", "4", 10, 4, "body"⟩, ⟨"body:20", "14", "3", 13, 2, "body"⟩]
 def instr_897_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-VIII-1923", 958), ("body:2", "ORD-VII-1941", 897), ("body:2", "ORD-VII-1941", 897), ("body:2", "ACT-VIII-1923", 958), ("body:2", "ACT-VIII-1923", 958), ("body:3", "ORD-VII-1941", 897), ("body:4", "ORD-VII-1941", 897), ("body:5", "ACT-VIII-1923", 958), ("body:5", "ACT-VIII-1923", 958), ("body:5", "ORD-VII-1941", 897), ("body:5", "ORD-VII-1941", 897), ("body:5", "ACT-VIII-1923", 958), ("body:5", "ORD-VII-1941", 897), ("body:5", "ACT-VIII-1923", 958), ("body:6", "ACT-LIII-1952", 608), ("body:6", "ACT-XXV-1934", 240), ("body:6", "ACT-IV-1923", 469), ("body:7", "ORD-VII-1941", 897), ("body:7", "ORD-VII-1941", 897), ("body:11", "ACT-V-1898", 109), ("body:20", "Omitted by the War Injuries (Compensation Insurance) (Amdt.) Ordinance, 1965", 962)]
+  [("body:2", "ACT-VIII-1923", 244), ("body:2", "ORD-VII-1941", 761), ("body:2", "ORD-VII-1941", 761), ("body:2", "ACT-VIII-1923", 244), ("body:2", "ACT-VIII-1923", 244), ("body:3", "ORD-VII-1941", 761), ("body:4", "ORD-VII-1941", 761), ("body:5", "ACT-VIII-1923", 244), ("body:5", "ACT-VIII-1923", 244), ("body:5", "ORD-VII-1941", 761), ("body:5", "ORD-VII-1941", 761), ("body:5", "ACT-VIII-1923", 244), ("body:5", "ORD-VII-1941", 761), ("body:5", "ACT-VIII-1923", 244), ("body:6", "ACT-LIII-1952", 129), ("body:6", "ACT-XXV-1934", 550), ("body:6", "ACT-IV-1923", 82), ("body:7", "ORD-VII-1941", 761), ("body:7", "ORD-VII-1941", 761), ("body:11", "ACT-V-1898", 164), ("body:20", "Omitted by the War Injuries (Compensation Insurance) (Amdt.) Ordinance, 1965", 962)]
 def instr_897_defRefs : List (String × String × Nat) :=
   []
 def instr_897 : Instr :=
@@ -1702,7 +1787,7 @@ theorem instr_897_body_gaps : bodySectionGaps instr_897 = [] := by decide +kerne
 -- ORD-VII-1941: War Injuries Ordinance, 1941
 def instr_898_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:civil defence organization", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:continuance of hostilities", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:gainfully occupied person", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:scheme", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:war injury", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/a/i", .inForce⟩, ⟨"6/a/ii", .inForce⟩, ⟨"6/a/iii", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"7", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:civil defence organization", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:continuance of hostilities", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:gainfully occupied person", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:scheme", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:war injury", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/a/i", .inForce⟩, ⟨"6/a/ii", .inForce⟩, ⟨"6/a/iii", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/prov", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
@@ -1712,9 +1797,9 @@ def instr_898_sections : List Section :=
 def instr_898_defs : List String :=
   ["civil defence organization", "continuance of hostilities", "gainfully occupied person", "scheme", "war injury"]
 def instr_898_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "2/b", 2, 5⟩, ⟨"body:5A", "3", "1", 2, 0⟩]
+  [⟨"body:3", "3", "2/b", 2, 5, "body"⟩, ⟨"body:5A", "3", "1", 2, 0, "body"⟩]
 def instr_898_externalRefs : List (String × String × Nat) :=
-  [("body:4", "ACT-VIII-1923", 958)]
+  [("body:4", "ACT-VIII-1923", 244)]
 def instr_898_defRefs : List (String × String × Nat) :=
   []
 def instr_898 : Instr :=
@@ -1739,14 +1824,14 @@ theorem instr_898_body_gaps : bodySectionGaps instr_898 = [] := by decide +kerne
 -- ORD-XXXII-1971: War Risks Insurance Ordinance, 1971
 def instr_899_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:building", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:company", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:factory", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:factory buildings", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:goods", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:goods in transit", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"b/iv", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"def:goods vehicle", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"def:Scheme", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"def:war risks", .inForce⟩, ⟨"1/p/i", .inForce⟩, ⟨"1/p/ii", .inForce⟩, ⟨"1/p/iii", .inForce⟩, ⟨"1/p/iv", .inForce⟩, ⟨"1/p/v", .inForce⟩, ⟨"1/p/vi", .inForce⟩, ⟨"1/p/vii", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:building", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:company", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:factory", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:factory buildings", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:goods", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:goods in transit", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"b/iv", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"def:goods vehicle", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"1", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"def:Scheme", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"def:war risks", .inForce⟩, ⟨"1/p/i", .inForce⟩, ⟨"1/p/ii", .inForce⟩, ⟨"1/p/iii", .inForce⟩, ⟨"1/p/iv", .inForce⟩, ⟨"1/p/v", .inForce⟩, ⟨"1/p/vi", .inForce⟩, ⟨"1/p/vii", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .omitted, []⟩,
    ⟨"body", "12", .inForce, []⟩,
@@ -1757,7 +1842,7 @@ def instr_899_sections : List Section :=
    ⟨"body", "16A", .inForce, []⟩,
    ⟨"body", "17", .inForce, []⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, []⟩,
    ⟨"body", "21", .inForce, []⟩,
    ⟨"body", "22", .inForce, []⟩,
@@ -1767,9 +1852,9 @@ def instr_899_sections : List Section :=
 def instr_899_defs : List String :=
   ["building", "company", "factory", "factory buildings", "Fund", "goods", "goods in transit", "goods vehicle", "prescribed", "Scheme", "war risks"]
 def instr_899_internalRefs : List InternalRef :=
-  [⟨"body:2", "16", "", 15, 5⟩, ⟨"body:2", "15", "", 14, 6⟩, ⟨"body:2", "4", "", 3, 6⟩, ⟨"body:2", "2", "1/p/i", 1, 31⟩, ⟨"body:2", "2", "1/p/ii", 1, 32⟩, ⟨"body:4", "4", "1", 3, 6⟩, ⟨"body:8", "2", "h/ii", 1, 38⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:9", "9", "2", 8, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:12", "9", "", 8, 3⟩, ⟨"body:12", "10", "", 9, 0⟩, ⟨"body:13", "8", "", 7, 4⟩, ⟨"body:13", "9", "", 8, 3⟩, ⟨"body:13", "10", "", 9, 0⟩, ⟨"body:13", "8", "", 7, 4⟩, ⟨"body:13", "9", "", 8, 3⟩, ⟨"body:13", "10", "", 9, 0⟩, ⟨"body:15", "17", "", 17, 0⟩, ⟨"body:15", "15", "1", 14, 0⟩, ⟨"body:16", "16", "1/a", 15, 1⟩, ⟨"body:18", "18", "1", 18, 0⟩, ⟨"body:18", "18", "1", 18, 0⟩, ⟨"body:19", "19", "1", 19, 0⟩, ⟨"body:20", "13", "", 12, 1⟩]
+  [⟨"body:2", "16", "", 15, 5, "body"⟩, ⟨"body:2", "15", "", 14, 6, "body"⟩, ⟨"body:2", "4", "", 3, 7, "body"⟩, ⟨"body:2", "2", "1/p/i", 1, 33, "body"⟩, ⟨"body:2", "2", "1/p/ii", 1, 34, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:8", "2", "h/ii", 1, 40, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:9", "9", "2", 8, 2, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:12", "9", "", 8, 3, "body"⟩, ⟨"body:12", "10", "", 9, 0, "body"⟩, ⟨"body:13", "8", "", 7, 4, "body"⟩, ⟨"body:13", "9", "", 8, 3, "body"⟩, ⟨"body:13", "10", "", 9, 0, "body"⟩, ⟨"body:13", "8", "", 7, 4, "body"⟩, ⟨"body:13", "9", "", 8, 3, "body"⟩, ⟨"body:13", "10", "", 9, 0, "body"⟩, ⟨"body:15", "17", "", 17, 0, "body"⟩, ⟨"body:15", "15", "1", 14, 0, "body"⟩, ⟨"body:16", "16", "1/a", 15, 1, "body"⟩, ⟨"body:18", "18", "1", 18, 0, "body"⟩, ⟨"body:18", "18", "1", 18, 0, "body"⟩, ⟨"body:19", "19", "1", 19, 0, "body"⟩, ⟨"body:20", "13", "", 12, 1, "body"⟩]
 def instr_899_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Companies Act, 1913", 962), ("body:2", "ACT-IV-1923", 469), ("body:16", "ACT-IV-1923", 469), ("body:16", "ACT-IV-1923", 469)]
+  [("body:2", "Companies Act, 1913", 962), ("body:2", "ACT-IV-1923", 82), ("body:16", "ACT-IV-1923", 82), ("body:16", "ACT-IV-1923", 82)]
 def instr_899_defRefs : List (String × String × Nat) :=
   []
 def instr_899 : Instr :=
@@ -1783,12 +1868,12 @@ def instr_899 : Instr :=
     defRefs := instr_899_defRefs }
 theorem instr_899_missing_sec : internalMissingSectionFaults instr_899 = [] := by decide +kernel
 theorem instr_899_omitted_sec : internalOmittedSectionFaults instr_899 = [] := by decide +kernel
-theorem instr_899_missing_sub : internalMissingSubFaults instr_899 = [("body:4", "4", "1"), ("body:8", "2", "h/ii")] := by decide +kernel
+theorem instr_899_missing_sub : internalMissingSubFaults instr_899 = [("body:8", "2", "h/ii")] := by decide +kernel
 theorem instr_899_omitted_sub : internalOmittedSubFaults instr_899 = [] := by decide +kernel
 theorem instr_899_external : externalFaults statuteIndex statuteIndexTree instr_899 = [("body:2", "Companies Act, 1913")] := by decide +kernel
 theorem instr_899_defrefs : defRefFaults instr_899 = [] := by decide +kernel
 theorem instr_899_dup_secs : duplicateSectionKeys instr_899 = [] := by decide +kernel
-theorem instr_899_dup_subs : duplicateSubPaths instr_899 = [] := by decide +kernel
+theorem instr_899_dup_subs : duplicateSubPaths instr_899 = [("body:2", "a"), ("body:2", "b")] := by decide +kernel
 theorem instr_899_body_gaps : bodySectionGaps instr_899 = [] := by decide +kernel
 
 -- ACT-XXIII-1863: Waste Lands (Claims) Act, 1863
@@ -1821,9 +1906,9 @@ def instr_900_sections : List Section :=
 def instr_900_defs : List String :=
   []
 def instr_900_internalRefs : List InternalRef :=
-  [⟨"body:4", "6", "", 5, 0⟩, ⟨"body:10", "5", "", 4, 0⟩, ⟨"body:10", "6", "", 5, 0⟩, ⟨"body:10", "6", "", 5, 0⟩, ⟨"body:18", "1", "", 0, 0⟩, ⟨"body:22", "19", "", 18, 0⟩, ⟨"body:23A", "6", "", 5, 0⟩, ⟨"body:23A", "10", "", 9, 0⟩, ⟨"body:23A", "22", "", 21, 0⟩, ⟨"body:23A", "23", "", 22, 0⟩]
+  [⟨"body:4", "6", "", 5, 0, "body"⟩, ⟨"body:10", "5", "", 4, 0, "body"⟩, ⟨"body:10", "6", "", 5, 0, "body"⟩, ⟨"body:10", "6", "", 5, 0, "body"⟩, ⟨"body:18", "1", "", 0, 0, "body"⟩, ⟨"body:22", "19", "", 18, 0, "body"⟩, ⟨"body:23A", "6", "", 5, 0, "body"⟩, ⟨"body:23A", "10", "", 9, 0, "body"⟩, ⟨"body:23A", "22", "", 21, 0, "body"⟩, ⟨"body:23A", "23", "", 22, 0, "body"⟩]
 def instr_900_externalRefs : List (String × String × Nat) :=
-  [("body:11", "ACT-V-1908", 108)]
+  [("body:11", "ACT-V-1908", 165)]
 def instr_900_defRefs : List (String × String × Nat) :=
   []
 def instr_900 : Instr :=
@@ -1847,11 +1932,11 @@ theorem instr_900_body_gaps : bodySectionGaps instr_900 = [] := by decide +kerne
 
 -- ACT-V-1967: Weights and Measures (International System) Act, 1967
 def instr_901_sections : List Section :=
-  [⟨"body", "1", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:ampere", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Assistant Controller", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:candela", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:commercial weight or measure", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:Controller", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:Deputy Controller", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:First General Conference of Weights and Measures", .inForce⟩, ⟨"8", .inForce⟩, ⟨"def:Inspector", .inForce⟩, ⟨"9", .inForce⟩, ⟨"def:International Bureau of Weights and Measures", .inForce⟩, ⟨"10", .inForce⟩, ⟨"def:kilogram", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"def:measuring instrument", .inForce⟩, ⟨"13", .inForce⟩, ⟨"def:metre", .inForce⟩, ⟨"def:mole", .inForce⟩, ⟨"14", .inForce⟩, ⟨"def:normal atmospheric pressure", .inForce⟩, ⟨"15", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"16", .inForce⟩, ⟨"def:reference standards", .inForce⟩, ⟨"17", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"18", .inForce⟩, ⟨"def:second", .inForce⟩, ⟨"19", .inForce⟩, ⟨"def:secondary standard", .inForce⟩, ⟨"20", .inForce⟩, ⟨"def:stamping", .inForce⟩, ⟨"def:standard instrument", .inForce⟩, ⟨"21", .inForce⟩, ⟨"def:standard measure", .inForce⟩, ⟨"22", .inForce⟩, ⟨"def:standard weight", .inForce⟩, ⟨"23", .inForce⟩, ⟨"24", .inForce⟩, ⟨"25", .inForce⟩, ⟨"def:weighing instrument", .inForce⟩, ⟨"def:working instrument", .inForce⟩, ⟨"26", .inForce⟩, ⟨"def:working standard", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1886,7 +1971,9 @@ def instr_901_sections : List Section :=
    ⟨"body", "36", .inForce, []⟩,
    ⟨"body", "37", .inForce, []⟩,
    ⟨"body", "38", .omitted, []⟩,
-   ⟨"body", "39", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "40", .inForce, []⟩,
+   ⟨"body", "41", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/t", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"sch2", "partI", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"sch2", "partI/1", .inForce, []⟩,
@@ -1901,9 +1988,9 @@ def instr_901_sections : List Section :=
 def instr_901_defs : List String :=
   ["ampere", "Assistant Controller", "candela", "commercial weight or measure", "Controller", "Deputy Controller", "First General Conference of Weights and Measures", "Inspector", "International Bureau of Weights and Measures", "kilogram", "measuring instrument", "metre", "mole", "normal atmospheric pressure", "prescribed", "reference standards", "rules", "second", "secondary standard", "stamping", "standard instrument", "standard measure", "standard weight", "weighing instrument", "working instrument", "working standard"]
 def instr_901_internalRefs : List InternalRef :=
-  [⟨"body:2", "14", "", 14, 5⟩, ⟨"body:2", "14", "", 14, 5⟩, ⟨"body:2", "14", "", 14, 5⟩, ⟨"body:2", "14", "", 14, 5⟩, ⟨"body:2", "10", "", 9, 2⟩, ⟨"body:2", "11", "", 10, 2⟩, ⟨"body:2", "13", "", 12, 2⟩, ⟨"body:2", "8", "1", 7, 0⟩, ⟨"body:2", "8", "1", 7, 0⟩, ⟨"body:2", "13A", "", 13, 3⟩, ⟨"body:2", "12", "", 11, 3⟩, ⟨"body:8", "5", "", 4, 7⟩, ⟨"body:8", "7", "", 6, 1⟩, ⟨"body:8", "5", "1", 4, 0⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:9", "9", "2", 8, 1⟩, ⟨"body:10", "8", "1", 7, 0⟩, ⟨"body:16", "16", "1", 16, 0⟩, ⟨"body:22", "22", "2", 22, 1⟩, ⟨"body:22", "22", "1", 22, 0⟩, ⟨"body:24", "24", "1", 24, 0⟩, ⟨"body:34", "11", "", 10, 2⟩, ⟨"body:34", "12", "", 11, 3⟩, ⟨"body:39", "39", "1", 39, 0⟩, ⟨"body:42", "42", "1", 40, 0⟩, ⟨"body:42", "42", "2", 40, 1⟩]
+  [⟨"body:2", "14", "", 14, 5, "body"⟩, ⟨"body:2", "14", "", 14, 5, "body"⟩, ⟨"body:2", "14", "", 14, 5, "body"⟩, ⟨"body:2", "14", "", 14, 5, "body"⟩, ⟨"body:2", "10", "", 9, 2, "body"⟩, ⟨"body:2", "11", "", 10, 2, "body"⟩, ⟨"body:2", "13", "", 12, 2, "body"⟩, ⟨"body:2", "8", "1", 7, 0, "body"⟩, ⟨"body:2", "8", "1", 7, 0, "body"⟩, ⟨"body:2", "13A", "", 13, 3, "body"⟩, ⟨"body:2", "12", "", 11, 3, "body"⟩, ⟨"body:8", "5", "", 4, 7, "body"⟩, ⟨"body:8", "7", "", 6, 1, "body"⟩, ⟨"body:8", "5", "1", 4, 0, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:9", "9", "2", 8, 1, "body"⟩, ⟨"body:10", "8", "1", 7, 0, "body"⟩, ⟨"body:16", "16", "1", 16, 0, "body"⟩, ⟨"body:22", "22", "2", 22, 1, "body"⟩, ⟨"body:22", "22", "1", 22, 0, "body"⟩, ⟨"body:24", "24", "1", 24, 0, "body"⟩, ⟨"body:34", "11", "", 10, 2, "body"⟩, ⟨"body:34", "12", "", 11, 3, "body"⟩, ⟨"body:39", "39", "1", 39, 0, "body"⟩, ⟨"body:39", "39", "1", 39, 0, "body"⟩, ⟨"body:40", "39", "", 39, 3, "body"⟩, ⟨"body:42", "42", "1", 42, 0, "body"⟩, ⟨"body:42", "42", "2", 42, 1, "body"⟩]
 def instr_901_externalRefs : List (String × String × Nat) :=
-  [("body:9", "ACT-IX-1939", 831), ("body:14", "ACT-XLV-1860", 652), ("sch2:partI/1", "ACT-II-1889", 452), ("sch2:partI/2", "ACT-IX-1939", 831), ("sch2:partII/1", "Weights and Measures of Capacity Act, 1871", 962), ("sch2:partII/2", "Sind Weights and Measures Act, 1932", 962), ("sch2:partII/3", "Bombay Weights and Measures Act, 1932", 962), ("sch2:partII/4", "Punjab Weights and Measures Act, 1941", 962), ("sch2:partII/5", "Bahawalpur State Weights and Measures Act, 1946", 962), ("sch2:partII/6", "NorthWest Frontier Weights and Measures Act, 1947", 962)]
+  [("body:9", "ACT-IX-1939", 110), ("body:14", "ACT-XLV-1860", 399), ("sch2:partI/1", "ACT-II-1889", 24), ("sch2:partI/2", "ACT-IX-1939", 110), ("sch2:partII/1", "Weights and Measures of Capacity Act, 1871", 962), ("sch2:partII/2", "Sind Weights and Measures Act, 1932", 962), ("sch2:partII/3", "Bombay Weights and Measures Act, 1932", 962), ("sch2:partII/4", "Punjab Weights and Measures Act, 1941", 962), ("sch2:partII/5", "Bahawalpur State Weights and Measures Act, 1946", 962), ("sch2:partII/6", "NorthWest Frontier Weights and Measures Act, 1947", 962)]
 def instr_901_defRefs : List (String × String × Nat) :=
   []
 def instr_901 : Instr :=
@@ -1923,7 +2010,7 @@ theorem instr_901_external : externalFaults statuteIndex statuteIndexTree instr_
 theorem instr_901_defrefs : defRefFaults instr_901 = [] := by decide +kernel
 theorem instr_901_dup_secs : duplicateSectionKeys instr_901 = [] := by decide +kernel
 theorem instr_901_dup_subs : duplicateSubPaths instr_901 = [] := by decide +kernel
-theorem instr_901_body_gaps : bodySectionGaps instr_901 = [40, 41] := by decide +kernel
+theorem instr_901_body_gaps : bodySectionGaps instr_901 = [] := by decide +kernel
 
 -- ORD-VII-1959: West Pakistan Agricultural Bank (Recovery of Dues) Ordinance, 1959
 def instr_902_sections : List Section :=
@@ -2005,13 +2092,37 @@ def instr_904_sections : List Section :=
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, []⟩,
    ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩]⟩,
-   ⟨"body", "16", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩]
+   ⟨"body", "16", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"sch1", "2", .inForce, []⟩,
+   ⟨"sch1", "3", .inForce, []⟩,
+   ⟨"sch1", "4", .inForce, []⟩,
+   ⟨"sch1", "6", .inForce, []⟩,
+   ⟨"sch1", "7", .inForce, []⟩,
+   ⟨"sch1", "8", .inForce, []⟩,
+   ⟨"sch1", "9", .inForce, []⟩,
+   ⟨"sch1", "10", .inForce, []⟩,
+   ⟨"sch1", "11", .inForce, []⟩,
+   ⟨"sch1", "12", .inForce, []⟩,
+   ⟨"sch1", "13", .inForce, []⟩,
+   ⟨"sch1", "14", .inForce, []⟩,
+   ⟨"sch1", "15", .inForce, []⟩,
+   ⟨"sch1", "16", .inForce, []⟩,
+   ⟨"sch1", "17", .inForce, []⟩,
+   ⟨"sch1", "18", .inForce, []⟩,
+   ⟨"sch1", "19", .inForce, []⟩,
+   ⟨"sch1", "20", .inForce, []⟩,
+   ⟨"sch1", "21", .inForce, []⟩,
+   ⟨"sch1", "22", .inForce, []⟩,
+   ⟨"sch1", "23", .inForce, []⟩,
+   ⟨"sch1", "24", .inForce, []⟩,
+   ⟨"sch1", "25", .inForce, []⟩,
+   ⟨"sch1", "26", .inForce, []⟩]
 def instr_904_defs : List String :=
   ["affected area", "agricultural pest", "crops", "Government", "infested crop", "Inspector", "occupier", "preventive measures", "prescribed"]
 def instr_904_internalRefs : List InternalRef :=
-  [⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:7", "7", "3", 6, 2⟩, ⟨"body:8", "7", "1", 6, 0⟩, ⟨"body:10", "3", "", 2, 2⟩, ⟨"body:10", "4", "", 3, 0⟩, ⟨"body:10", "3", "", 2, 2⟩, ⟨"body:10", "4", "", 3, 0⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:15", "6", "", 5, 3⟩]
+  [⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "3", 6, 2, "body"⟩, ⟨"body:8", "7", "1", 6, 0, "body"⟩, ⟨"body:10", "3", "", 2, 2, "body"⟩, ⟨"body:10", "4", "", 3, 0, "body"⟩, ⟨"body:10", "3", "", 2, 2, "body"⟩, ⟨"body:10", "4", "", 3, 0, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:15", "6", "", 5, 3, "body"⟩]
 def instr_904_externalRefs : List (String × String × Nat) :=
-  [("body:5", "ACT-XLV-1860", 652), ("body:16", "North-West Frontier Province Sugarcane (Protection against Pyrilla Pest) Act, 1950", 962), ("body:16", "Sind Boll Worm Act, 1947", 962), ("body:16", "North-West Frontier Province Fruit-Fly (Preventive Measures) Act, 1950", 962)]
+  [("body:5", "ACT-XLV-1860", 399), ("body:16", "North-West Frontier Province Sugarcane (Protection against Pyrilla Pest) Act, 1950", 962), ("body:16", "Sind Boll Worm Act, 1947", 962), ("body:16", "North-West Frontier Province Fruit-Fly (Preventive Measures) Act, 1950", 962)]
 def instr_904_defRefs : List (String × String × Nat) :=
   []
 def instr_904 : Instr :=
@@ -2033,7 +2144,7 @@ theorem instr_904_dup_secs : duplicateSectionKeys instr_904 = [] := by decide +k
 theorem instr_904_dup_subs : duplicateSubPaths instr_904 = [] := by decide +kernel
 theorem instr_904_body_gaps : bodySectionGaps instr_904 = [] := by decide +kernel
 
--- ACT-XVII-1958: West Pakistan Agriculturists� Loans Act, 1958
+-- ACT-XVII-1958: West Pakistan Agriculturists' Loans Act, 1958
 def instr_905_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -2045,12 +2156,12 @@ def instr_905_defs : List String :=
 def instr_905_internalRefs : List InternalRef :=
   []
 def instr_905_externalRefs : List (String × String × Nat) :=
-  [("body:5", "ACT-XII-1884", 13), ("body:5", "Agriculturists' Loans (Punjab Amendment) Act, 1951", 962), ("body:5", "Agriculturists' Loans (Punjab Amendment) Act, 1955", 962), ("body:5", "Agriculturists' Loans (Sind Amendment) Act, 1941", 962), ("body:5", "Khairpur State Agriculturists' Loans Act, 1952", 962), ("body:5", "West Pakistan Agriculturists' Loans Ordinance, 1958", 962)]
+  [("body:5", "ACT-XII-1884", 302), ("body:5", "Agriculturists' Loans (Punjab Amendment) Act, 1951", 962), ("body:5", "Agriculturists' Loans (Punjab Amendment) Act, 1955", 962), ("body:5", "Agriculturists' Loans (Sind Amendment) Act, 1941", 962), ("body:5", "Khairpur State Agriculturists' Loans Act, 1952", 962), ("body:5", "West Pakistan Agriculturists' Loans Ordinance, 1958", 962)]
 def instr_905_defRefs : List (String × String × Nat) :=
   []
 def instr_905 : Instr :=
   { code := "ACT-XVII-1958",
-    title := "West Pakistan Agriculturists� Loans Act, 1958",
+    title := "West Pakistan Agriculturists' Loans Act, 1958",
     year := 1958,
     sections := instr_905_sections,
     defs := instr_905_defs,
@@ -2070,7 +2181,7 @@ theorem instr_905_body_gaps : bodySectionGaps instr_905 = [] := by decide +kerne
 -- PK-1965-WEST-PAKISTAN-AND-CONTROL-OF-LOUDSPEAKERS-SOUND-AMPLIFIERS-1965: West Pakistan and Control of Loudspeakers sound Amplifiers, 1965
 def instr_906_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/expl", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
@@ -2080,9 +2191,9 @@ def instr_906_sections : List Section :=
 def instr_906_defs : List String :=
   []
 def instr_906_internalRefs : List InternalRef :=
-  [⟨"body:3", "2", "", 1, 10⟩]
+  [⟨"body:3", "2", "", 1, 10, "body"⟩]
 def instr_906_externalRefs : List (String × String × Nat) :=
-  [("body:5", "ACT-V-1898", 109)]
+  [("body:5", "ACT-V-1898", 164)]
 def instr_906_defRefs : List (String × String × Nat) :=
   []
 def instr_906 : Instr :=
@@ -2108,8 +2219,8 @@ theorem instr_906_body_gaps : bodySectionGaps instr_906 = [] := by decide +kerne
 def instr_907_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:animal", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:carcass", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:cull", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:local authority", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:slaughter", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:slaughter-house", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:stock yard", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:area", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:useful animal", .inForce⟩, ⟨"k/i", .inForce⟩, ⟨"k/ii", .inForce⟩, ⟨"k/iii", .inForce⟩, ⟨"k/iv", .inForce⟩, ⟨"k/v", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Veterinary Officer", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/c/i", .inForce⟩, ⟨"2/c/ii", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/c/i", .inForce⟩, ⟨"2/c/ii", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, []⟩,
@@ -2121,9 +2232,9 @@ def instr_907_sections : List Section :=
 def instr_907_defs : List String :=
   ["animal", "carcass", "cull", "Government", "local authority", "prescribed", "slaughter", "slaughter-house", "stock yard", "area", "useful animal", "Veterinary Officer"]
 def instr_907_internalRefs : List InternalRef :=
-  [⟨"body:8", "3", "2/c", 2, 4⟩, ⟨"body:8", "3", "2/c", 2, 4⟩]
+  [⟨"body:8", "3", "2/c", 2, 4, "body"⟩, ⟨"body:8", "3", "2/c", 2, 4, "body"⟩]
 def instr_907_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Electoral College Act, 1964", 962), ("body:2", "ACT-II-1924", 65), ("body:10", "ACT-V-1898", 109), ("body:12", "Karachi Cattle Slaughter Control Act, 1950", 962)]
+  [("body:2", "Electoral College Act, 1964", 962), ("body:2", "ACT-II-1924", 30), ("body:10", "ACT-V-1898", 164), ("body:12", "Karachi Cattle Slaughter Control Act, 1950", 962)]
 def instr_907_defRefs : List (String × String × Nat) :=
   []
 def instr_907 : Instr :=
@@ -2149,7 +2260,7 @@ theorem instr_907_body_gaps : bodySectionGaps instr_907 = [] := by decide +kerne
 def instr_908_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"def:Establishment", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"def:Director", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"def:Public servant", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:Schedule", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -2158,9 +2269,9 @@ def instr_908_sections : List Section :=
 def instr_908_defs : List String :=
   ["Establishment", "Director", "Government", "Public servant", "Schedule"]
 def instr_908_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 6⟩, ⟨"body:2", "4", "", 3, 3⟩]
+  [⟨"body:2", "3", "", 2, 6, "body"⟩, ⟨"body:2", "4", "", 3, 3, "body"⟩]
 def instr_908_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XLV-1860", 652), ("body:3", "Pakistan Special Police Establishment Ordinance, 1948", 962), ("body:3", "ACT-V-1898", 109), ("body:3", "ACT-V-1898", 109), ("body:7", "Sind Prevention of Bribery and Corruption Act, 1950", 962)]
+  [("body:2", "ACT-XLV-1860", 399), ("body:3", "Pakistan Special Police Establishment Ordinance, 1948", 962), ("body:3", "ACT-V-1898", 164), ("body:3", "ACT-V-1898", 164), ("body:7", "Sind Prevention of Bribery and Corruption Act, 1950", 962)]
 def instr_908_defRefs : List (String × String × Nat) :=
   []
 def instr_908 : Instr :=
@@ -2195,13 +2306,13 @@ def instr_909_sections : List Section :=
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, []⟩,
-   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "18", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, []⟩,
    ⟨"body", "20", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, []⟩,
@@ -2215,9 +2326,9 @@ def instr_909_sections : List Section :=
 def instr_909_defs : List String :=
   ["Government", "High Court", "land", "land suit", "prescribed", "small cause", "unclassed suit"]
 def instr_909_internalRefs : List InternalRef :=
-  [⟨"body:16", "14", "", 13, 2⟩, ⟨"body:16", "15", "", 14, 1⟩, ⟨"body:22", "21", "", 20, 0⟩, ⟨"body:24", "24", "1", 23, 0⟩, ⟨"body:24", "24", "2", 23, 1⟩, ⟨"body:28", "28", "1", 27, 0⟩]
+  [⟨"body:16", "14", "", 13, 2, "body"⟩, ⟨"body:16", "15", "", 14, 1, "body"⟩, ⟨"body:22", "21", "", 20, 0, "body"⟩, ⟨"body:24", "24", "1", 23, 0, "body"⟩, ⟨"body:24", "24", "2", 23, 1, "body"⟩, ⟨"body:28", "28", "1", 27, 0, "body"⟩]
 def instr_909_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Provincial Small Cause Courts Act, 1887", 962), ("body:3", "Provincial Small Cause Courts Act, 1887", 962), ("body:11", "Provincial Small Cause Courts Act, 1887", 962), ("body:12", "ACT-XXXIX-1925", 838), ("body:15", "ACT-V-1908", 108), ("body:16", "ACT-V-1908", 108), ("body:24", "ACT-V-1908", 108), ("body:24", "West Pakistan Civil Courts (Amendment) Act, 1963", 962), ("body:24", "ACT-V-1908", 108), ("body:24", "ACT-XXXIX-1925", 838), ("body:24", "Lunacy Act, 1912", 962), ("body:24", "Lunacy Act, 1912", 962), ("body:24", "ACT-VIII-1890", 301), ("body:24", "ACT-VIII-1890", 301), ("body:24", "ACT-VIII-1890", 301)]
+  [("body:2", "Provincial Small Cause Courts Act, 1887", 962), ("body:3", "Provincial Small Cause Courts Act, 1887", 962), ("body:11", "Provincial Small Cause Courts Act, 1887", 962), ("body:12", "ACT-XXXIX-1925", 630), ("body:15", "ACT-V-1908", 165), ("body:16", "ACT-V-1908", 165), ("body:24", "ACT-V-1908", 165), ("body:24", "West Pakistan Civil Courts (Amendment) Act, 1963", 962), ("body:24", "ACT-V-1908", 165), ("body:24", "ACT-XXXIX-1925", 630), ("body:24", "Lunacy Act, 1912", 962), ("body:24", "Lunacy Act, 1912", 962), ("body:24", "ACT-VIII-1890", 240), ("body:24", "ACT-VIII-1890", 240), ("body:24", "ACT-VIII-1890", 240)]
 def instr_909_defRefs : List (String × String × Nat) :=
   []
 def instr_909 : Instr :=
@@ -2244,16 +2355,16 @@ def instr_910_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:arrears of land-revenue", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Board of Revenue", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Collector", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Commissioner", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Consolidation Officer", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:consolidation of holdings", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:estate", .inForce⟩, ⟨"g/i", .inForce⟩, ⟨"g/ii", .inForce⟩, ⟨"g/iii", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:holding", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:land-revenue", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:Registrar", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Revenue Officer", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:sub-division", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/expl", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
-   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, []⟩,
    ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
@@ -2274,9 +2385,9 @@ def instr_910_sections : List Section :=
 def instr_910_defs : List String :=
   ["arrears of land-revenue", "Board of Revenue", "Collector", "Commissioner", "Consolidation Officer", "consolidation of holdings", "estate", "Government", "holding", "land-revenue", "prescribed", "Registrar", "Revenue Officer", "sub-division"]
 def instr_910_internalRefs : List InternalRef :=
-  [⟨"body:4", "3", "2", 2, 1⟩, ⟨"body:8", "7", "1", 6, 0⟩, ⟨"body:9", "3", "2", 2, 1⟩, ⟨"body:9", "29", "", 29, 10⟩, ⟨"body:11", "10", "4", 9, 3⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:13", "13", "2", 12, 3⟩, ⟨"body:13", "13", "1", 12, 0⟩, ⟨"body:13", "13", "2", 12, 3⟩, ⟨"body:13", "13", "3", 12, 4⟩, ⟨"body:17", "29", "", 29, 10⟩, ⟨"body:18A", "18", "", 17, 0⟩, ⟨"body:19", "15", "", 14, 4⟩, ⟨"body:21", "12", "", 11, 0⟩, ⟨"body:21", "20", "", 20, 1⟩, ⟨"body:29", "3", "2", 2, 1⟩, ⟨"body:29", "3", "2", 2, 1⟩]
+  [⟨"body:4", "3", "2", 2, 1, "body"⟩, ⟨"body:8", "7", "1", 6, 0, "body"⟩, ⟨"body:9", "3", "2", 2, 1, "body"⟩, ⟨"body:9", "29", "", 29, 10, "body"⟩, ⟨"body:11", "10", "4", 9, 3, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:13", "13", "2", 12, 3, "body"⟩, ⟨"body:13", "13", "1", 12, 0, "body"⟩, ⟨"body:13", "13", "2", 12, 3, "body"⟩, ⟨"body:13", "13", "3", 12, 4, "body"⟩, ⟨"body:17", "29", "", 29, 10, "body"⟩, ⟨"body:18A", "18", "", 17, 0, "body"⟩, ⟨"body:19", "15", "", 14, 4, "body"⟩, ⟨"body:21", "12", "", 11, 0, "body"⟩, ⟨"body:21", "20", "", 20, 1, "body"⟩, ⟨"body:29", "3", "2", 2, 1, "body"⟩, ⟨"body:29", "3", "2", 2, 1, "body"⟩]
 def instr_910_externalRefs : List (String × String × Nat) :=
-  [("body:2", "West Pakistan Board of Revenue Act, 1957", 962), ("body:4", "Pakistan (Administration of Evacuee Property) Act, 1957", 962), ("body:4", "Displaced Persons (Land Settlement) Act, 1958", 962), ("body:11", "ACT-IX-1908", 431), ("body:29", "Punjab Consolidation of Holdings Act, 1936", 962), ("body:29", "North- West Frontier Province Consolidation of Holdings Act, 1946", 962)]
+  [("body:2", "West Pakistan Board of Revenue Act, 1957", 962), ("body:4", "Pakistan (Administration of Evacuee Property) Act, 1957", 962), ("body:4", "Displaced Persons (Land Settlement) Act, 1958", 962), ("body:11", "ACT-IX-1908", 106), ("body:29", "Punjab Consolidation of Holdings Act, 1936", 962), ("body:29", "North- West Frontier Province Consolidation of Holdings Act, 1946", 962)]
 def instr_910_defRefs : List (String × String × Nat) :=
   []
 def instr_910 : Instr :=
@@ -2308,7 +2419,7 @@ def instr_911_sections : List Section :=
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"prov", .inForce⟩, ⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
-   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, []⟩,
@@ -2316,9 +2427,9 @@ def instr_911_sections : List Section :=
    ⟨"body", "13", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"o", .inForce⟩, ⟨"p", .inForce⟩, ⟨"q", .inForce⟩, ⟨"r", .inForce⟩, ⟨"s", .inForce⟩, ⟨"t", .inForce⟩, ⟨"u", .inForce⟩, ⟨"v", .inForce⟩, ⟨"w", .inForce⟩, ⟨"x", .inForce⟩, ⟨"y", .inForce⟩, ⟨"z", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/d/i", .inForce⟩, ⟨"1/d/ii", .inForce⟩, ⟨"1/d/iii", .inForce⟩, ⟨"1/d/iv", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/e/i", .inForce⟩, ⟨"1/e/ii", .inForce⟩, ⟨"1/e/iii", .inForce⟩, ⟨"1/e/iv", .inForce⟩, ⟨"1/e/v", .inForce⟩, ⟨"1/e/vi", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, []⟩,
-   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/ii", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/ii", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, []⟩,
-   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -2357,9 +2468,9 @@ def instr_911_sections : List Section :=
 def instr_911_defs : List String :=
   ["Government", "prescribed", "Tribunal"]
 def instr_911_internalRefs : List InternalRef :=
-  [⟨"body:1A", "2", "", 2, 2⟩, ⟨"body:5", "13", "a", 13, 0⟩, ⟨"body:5", "13", "b", 13, 1⟩, ⟨"body:5", "13", "c", 13, 2⟩, ⟨"body:5", "13", "d", 13, 3⟩, ⟨"body:5", "13", "e", 13, 4⟩, ⟨"body:5", "13", "f", 13, 5⟩, ⟨"body:5", "13", "g", 13, 6⟩, ⟨"body:5", "13", "h", 13, 7⟩, ⟨"body:5", "13", "i", 13, 8⟩, ⟨"body:5", "13", "j", 13, 9⟩, ⟨"body:5", "13", "k", 13, 10⟩, ⟨"body:5", "13", "l", 13, 11⟩, ⟨"body:5", "5", "2", 5, 5⟩, ⟨"body:6", "5", "", 5, 11⟩, ⟨"body:7", "6", "", 6, 4⟩, ⟨"body:14", "13", "", 13, 26⟩, ⟨"body:14", "14", "1/b", 14, 2⟩, ⟨"body:14", "14", "1/d", 14, 4⟩, ⟨"body:14", "14", "1/e", 14, 9⟩, ⟨"body:15", "13", "", 13, 26⟩, ⟨"body:15", "14", "", 14, 17⟩, ⟨"body:16", "14", "1/a", 14, 1⟩, ⟨"body:16", "14", "1/a", 14, 1⟩, ⟨"body:16", "16", "1", 16, 0⟩, ⟨"body:17", "10", "", 10, 0⟩, ⟨"body:17", "13", "", 13, 26⟩, ⟨"body:18", "4", "", 4, 0⟩, ⟨"body:18", "8", "", 8, 3⟩, ⟨"body:18", "13", "", 13, 26⟩, ⟨"body:18", "14", "", 14, 17⟩, ⟨"body:18", "16", "", 16, 7⟩, ⟨"body:19", "4", "", 4, 0⟩, ⟨"body:19", "13", "", 13, 26⟩, ⟨"body:19", "16", "", 16, 7⟩, ⟨"body:20", "13", "", 13, 26⟩, ⟨"body:21", "14", "1/d", 14, 4⟩, ⟨"body:21", "14", "1/e", 14, 9⟩, ⟨"body:22A", "13", "", 13, 26⟩, ⟨"body:22B", "22A", "", 24, 6⟩, ⟨"body:22B", "14", "", 14, 17⟩, ⟨"body:22B", "13", "", 13, 26⟩, ⟨"body:28", "14", "1/d", 14, 4⟩, ⟨"body:28", "28", "1", 32, 0⟩]
+  [⟨"body:1A", "2", "", 2, 2, "body"⟩, ⟨"body:5", "13", "a", 13, 0, "body"⟩, ⟨"body:5", "13", "b", 13, 1, "body"⟩, ⟨"body:5", "13", "c", 13, 2, "body"⟩, ⟨"body:5", "13", "d", 13, 3, "body"⟩, ⟨"body:5", "13", "e", 13, 4, "body"⟩, ⟨"body:5", "13", "f", 13, 5, "body"⟩, ⟨"body:5", "13", "g", 13, 6, "body"⟩, ⟨"body:5", "13", "h", 13, 7, "body"⟩, ⟨"body:5", "13", "i", 13, 8, "body"⟩, ⟨"body:5", "13", "j", 13, 9, "body"⟩, ⟨"body:5", "13", "k", 13, 10, "body"⟩, ⟨"body:5", "13", "l", 13, 11, "body"⟩, ⟨"body:5", "5", "2", 5, 5, "body"⟩, ⟨"body:6", "5", "", 5, 11, "body"⟩, ⟨"body:7", "6", "", 6, 4, "body"⟩, ⟨"body:14", "13", "", 13, 26, "body"⟩, ⟨"body:14", "14", "1/b", 14, 2, "body"⟩, ⟨"body:14", "14", "1/d", 14, 4, "body"⟩, ⟨"body:14", "14", "1/e", 14, 9, "body"⟩, ⟨"body:15", "13", "", 13, 26, "body"⟩, ⟨"body:15", "14", "", 14, 17, "body"⟩, ⟨"body:16", "14", "1/a", 14, 1, "body"⟩, ⟨"body:16", "14", "1/a", 14, 1, "body"⟩, ⟨"body:16", "16", "1", 16, 0, "body"⟩, ⟨"body:17", "10", "", 10, 0, "body"⟩, ⟨"body:17", "13", "", 13, 26, "body"⟩, ⟨"body:18", "4", "", 4, 0, "body"⟩, ⟨"body:18", "8", "", 8, 3, "body"⟩, ⟨"body:18", "13", "", 13, 26, "body"⟩, ⟨"body:18", "14", "", 14, 17, "body"⟩, ⟨"body:18", "16", "", 16, 8, "body"⟩, ⟨"body:19", "4", "", 4, 0, "body"⟩, ⟨"body:19", "13", "", 13, 26, "body"⟩, ⟨"body:19", "16", "", 16, 8, "body"⟩, ⟨"body:20", "13", "", 13, 26, "body"⟩, ⟨"body:21", "14", "1/d", 14, 4, "body"⟩, ⟨"body:21", "14", "1/e", 14, 9, "body"⟩, ⟨"body:22A", "13", "", 13, 26, "body"⟩, ⟨"body:22B", "22A", "", 24, 6, "body"⟩, ⟨"body:22B", "14", "", 14, 17, "body"⟩, ⟨"body:22B", "13", "", 13, 26, "body"⟩, ⟨"body:28", "14", "1/d", 14, 4, "body"⟩, ⟨"body:28", "28", "1", 32, 0, "body"⟩]
 def instr_911_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-V-1898", 109), ("body:4", "ACT-V-1898", 109), ("body:7", "ACT-V-1898", 109), ("body:7", "ACT-V-1898", 109), ("body:7", "ACT-V-1898", 109), ("body:10", "ACT-V-1898", 109), ("body:13", "West Pakistan Suppression of Prostitution Ordinance, 1961", 962), ("body:13", "ACT-XLV-1860", 652), ("body:13", "ACT-XLV-1860", 652), ("body:13", "ACT-XLV-1860", 652), ("body:13", "ACT-XLV-1860", 652), ("body:13", "ACT-XLV-1860", 652), ("body:13", "ACT-XLV-1860", 652), ("body:16", "ACT-V-1898", 109), ("body:16", "ACT-V-1898", 109), ("body:18", "ACT-IX-1908", 431), ("body:21A", "ACT-XLV-1860", 652), ("body:21A", "Whipping Act, 1909", 962), ("body:22A", "ORD-XLV-1960", 723), ("sch1:4", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:2", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:2", "ACT-XLV-1860", 652), ("sch1:4", "ACT-XLV-1860", 652), ("sch1:6", "ACT-XLV-1860", 652), ("sch1:6", "ACT-XLV-1860", 652), ("sch1:6", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:3", "ACT-XLV-1860", 652), ("sch1:partII/1", "Opium Act, 1878", 962)]
+  [("body:3", "ACT-V-1898", 164), ("body:4", "ACT-V-1898", 164), ("body:7", "ACT-V-1898", 164), ("body:7", "ACT-V-1898", 164), ("body:7", "ACT-V-1898", 164), ("body:10", "ACT-V-1898", 164), ("body:13", "West Pakistan Suppression of Prostitution Ordinance, 1961", 962), ("body:13", "ACT-XLV-1860", 399), ("body:13", "ACT-XLV-1860", 399), ("body:13", "ACT-XLV-1860", 399), ("body:13", "ACT-XLV-1860", 399), ("body:13", "ACT-XLV-1860", 399), ("body:13", "ACT-XLV-1860", 399), ("body:16", "ACT-V-1898", 164), ("body:16", "ACT-V-1898", 164), ("body:18", "ACT-IX-1908", 106), ("body:21A", "ACT-XLV-1860", 399), ("body:21A", "Whipping Act, 1909", 962), ("body:22A", "ORD-XLV-1960", 825), ("sch1:4", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:2", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:2", "ACT-XLV-1860", 399), ("sch1:4", "ACT-XLV-1860", 399), ("sch1:6", "ACT-XLV-1860", 399), ("sch1:6", "ACT-XLV-1860", 399), ("sch1:6", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:3", "ACT-XLV-1860", 399), ("sch1:partII/1", "Opium Act, 1878", 962)]
 def instr_911_defRefs : List (String × String × Nat) :=
   [("body:16", "Tribunal", 2)]
 def instr_911 : Instr :=
@@ -2390,9 +2501,9 @@ def instr_912_sections : List Section :=
 def instr_912_defs : List String :=
   []
 def instr_912_internalRefs : List InternalRef :=
-  [⟨"body:3", "2", "", 1, 1⟩]
+  [⟨"body:3", "2", "", 1, 1, "body"⟩]
 def instr_912_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1908", 108), ("body:4", "West Pakistan Departmental Inquiries (Powers) Ordinance, 1958", 962)]
+  [("body:2", "ACT-V-1908", 165), ("body:4", "West Pakistan Departmental Inquiries (Powers) Ordinance, 1958", 962)]
 def instr_912_defRefs : List (String × String × Nat) :=
   []
 def instr_912 : Instr :=
@@ -2426,7 +2537,7 @@ def instr_913_defs : List String :=
 def instr_913_internalRefs : List InternalRef :=
   []
 def instr_913_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XLV-1860", 652), ("body:5", "Epidemic Diseases Act, 1897", 962), ("body:5", "Khairpur State Epidemic Diseases Act, 1941", 962), ("body:5", "Epidemic Diseases (Punjab Amendment) Act, 1944", 962)]
+  [("body:3", "ACT-XLV-1860", 399), ("body:5", "Epidemic Diseases Act, 1897", 962), ("body:5", "Khairpur State Epidemic Diseases Act, 1941", 962), ("body:5", "Epidemic Diseases (Punjab Amendment) Act, 1944", 962)]
 def instr_913_defRefs : List (String × String × Nat) :=
   []
 def instr_913 : Instr :=
@@ -2454,7 +2565,7 @@ def instr_914_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"i", .inForce⟩, ⟨"def:employment", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"def:essential service", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"def:Government", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/expl", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
@@ -2463,7 +2574,7 @@ def instr_914_sections : List Section :=
 def instr_914_defs : List String :=
   ["employment", "essential service", "Government"]
 def instr_914_internalRefs : List InternalRef :=
-  [⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:5", "4", "1", 3, 0⟩]
+  [⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:5", "4", "1", 3, 0, "body"⟩]
 def instr_914_externalRefs : List (String × String × Nat) :=
   [("body:10", "North-West Frontier Province Essential Services (Maintenance) Act, 1946", 962), ("body:10", "West Pakistan Essential Services (Maintenance) Ordinance, 1957", 962)]
 def instr_914_defRefs : List (String × String × Nat) :=
@@ -2503,7 +2614,7 @@ def instr_915_sections : List Section :=
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, []⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, []⟩,
@@ -2526,9 +2637,9 @@ def instr_915_sections : List Section :=
 def instr_915_defs : List String :=
   ["Director of Fisheries", "fish", "fixed engine", "Government", "special permit", "prescribed", "private water", "water"]
 def instr_915_internalRefs : List InternalRef :=
-  [⟨"body:5", "4", "", 3, 2⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:15", "6", "", 5, 0⟩, ⟨"body:15", "7", "", 6, 0⟩, ⟨"body:15", "8", "", 7, 0⟩, ⟨"body:15", "9", "", 8, 2⟩, ⟨"body:15", "11", "", 10, 2⟩, ⟨"body:17", "6", "", 5, 0⟩, ⟨"body:17", "7", "", 6, 0⟩, ⟨"body:17", "11", "", 10, 2⟩, ⟨"body:17", "8", "", 7, 0⟩, ⟨"body:17", "9", "", 8, 2⟩, ⟨"body:17", "10", "", 9, 0⟩, ⟨"body:17", "12", "", 11, 0⟩, ⟨"body:24", "24", "1/a", 23, 1⟩]
+  [⟨"body:5", "4", "", 3, 2, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:15", "6", "", 5, 0, "body"⟩, ⟨"body:15", "7", "", 6, 0, "body"⟩, ⟨"body:15", "8", "", 7, 0, "body"⟩, ⟨"body:15", "9", "", 8, 2, "body"⟩, ⟨"body:15", "11", "", 10, 2, "body"⟩, ⟨"body:17", "6", "", 5, 0, "body"⟩, ⟨"body:17", "7", "", 6, 0, "body"⟩, ⟨"body:17", "11", "", 10, 2, "body"⟩, ⟨"body:17", "8", "", 7, 0, "body"⟩, ⟨"body:17", "9", "", 8, 2, "body"⟩, ⟨"body:17", "10", "", 9, 0, "body"⟩, ⟨"body:17", "12", "", 11, 0, "body"⟩, ⟨"body:24", "24", "1/a", 23, 1, "body"⟩]
 def instr_915_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XLV-1860", 652), ("body:27", "Punjab Fisheries Act, 1941", 962), ("body:27", "Bahawalpur State Fisheries Act, 1951", 962)]
+  [("body:3", "ACT-XLV-1860", 399), ("body:27", "Punjab Fisheries Act, 1941", 962), ("body:27", "Bahawalpur State Fisheries Act, 1951", 962)]
 def instr_915_defRefs : List (String × String × Nat) :=
   []
 def instr_915 : Instr :=
@@ -2569,9 +2680,9 @@ def instr_916_sections : List Section :=
 def instr_916_defs : List String :=
   ["foodstuff", "Government", "notified order"]
 def instr_916_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "3", "", 2, 11⟩, ⟨"body:5", "3", "", 2, 11⟩, ⟨"body:6", "3", "", 2, 11⟩, ⟨"body:6", "3", "", 2, 11⟩, ⟨"body:6", "3", "3", 2, 11⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:7", "3", "", 2, 11⟩, ⟨"body:8", "3", "", 2, 11⟩, ⟨"body:9", "3", "", 2, 11⟩, ⟨"body:12", "3", "", 2, 11⟩, ⟨"body:13", "3", "", 2, 11⟩, ⟨"body:13", "3", "", 2, 11⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "3", "", 2, 11, "body"⟩, ⟨"body:5", "3", "", 2, 11, "body"⟩, ⟨"body:6", "3", "", 2, 11, "body"⟩, ⟨"body:6", "3", "", 2, 11, "body"⟩, ⟨"body:6", "3", "3", 2, 11, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:7", "3", "", 2, 11, "body"⟩, ⟨"body:8", "3", "", 2, 11, "body"⟩, ⟨"body:9", "3", "", 2, 11, "body"⟩, ⟨"body:12", "3", "", 2, 11, "body"⟩, ⟨"body:13", "3", "", 2, 11, "body"⟩, ⟨"body:13", "3", "", 2, 11, "body"⟩]
 def instr_916_externalRefs : List (String × String × Nat) :=
-  [("body:10", "ACT-XLV-1860", 652), ("body:11", "Evidence Act, 1872", 962), ("body:14", "Bahawalpur Foodgrains Control Act, 1947", 962), ("body:14", "Bahawalpur Control of Essential Supplies Commodities Act, 1948", 962), ("body:14", "West Pakistan Foodstuffs (Control) Ordinance, 1957", 962)]
+  [("body:10", "ACT-XLV-1860", 399), ("body:11", "Evidence Act, 1872", 962), ("body:14", "Bahawalpur Foodgrains Control Act, 1947", 962), ("body:14", "Bahawalpur Control of Essential Supplies Commodities Act, 1948", 962), ("body:14", "West Pakistan Foodstuffs (Control) Ordinance, 1957", 962)]
 def instr_916_defRefs : List (String × String × Nat) :=
   []
 def instr_916 : Instr :=
@@ -2610,9 +2721,9 @@ def instr_917_sections : List Section :=
 def instr_917_defs : List String :=
   ["Government", "prescribed", "slaughter-house"]
 def instr_917_internalRefs : List InternalRef :=
-  [⟨"body:6", "3", "", 2, 3⟩, ⟨"body:6", "4", "", 3, 0⟩, ⟨"body:6", "5", "", 4, 0⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:9", "8", "1", 7, 0⟩]
+  [⟨"body:6", "3", "", 2, 3, "body"⟩, ⟨"body:6", "4", "", 3, 0, "body"⟩, ⟨"body:6", "5", "", 4, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:9", "8", "1", 7, 0, "body"⟩]
 def instr_917_externalRefs : List (String × String × Nat) :=
-  [("body:7", "ACT-V-1898", 109), ("body:10", "ACT-V-1898", 109)]
+  [("body:7", "ACT-V-1898", 164), ("body:10", "ACT-V-1898", 164)]
 def instr_917_defRefs : List (String × String × Nat) :=
   []
 def instr_917 : Instr :=
@@ -2643,9 +2754,9 @@ def instr_918_sections : List Section :=
 def instr_918_defs : List String :=
   []
 def instr_918_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩]
 def instr_918_externalRefs : List (String × String × Nat) :=
-  [("body:3", "Revenue Recoveries Act, 1890", 962)]
+  [("body:3", "ACT-I-1890", 4)]
 def instr_918_defRefs : List (String × String × Nat) :=
   []
 def instr_918 : Instr :=
@@ -2661,7 +2772,7 @@ theorem instr_918_missing_sec : internalMissingSectionFaults instr_918 = [] := b
 theorem instr_918_omitted_sec : internalOmittedSectionFaults instr_918 = [] := by decide +kernel
 theorem instr_918_missing_sub : internalMissingSubFaults instr_918 = [] := by decide +kernel
 theorem instr_918_omitted_sub : internalOmittedSubFaults instr_918 = [] := by decide +kernel
-theorem instr_918_external : externalFaults statuteIndex statuteIndexTree instr_918 = [("body:3", "Revenue Recoveries Act, 1890")] := by decide +kernel
+theorem instr_918_external : externalFaults statuteIndex statuteIndexTree instr_918 = [] := by decide +kernel
 theorem instr_918_defrefs : defRefFaults instr_918 = [] := by decide +kernel
 theorem instr_918_dup_secs : duplicateSectionKeys instr_918 = [] := by decide +kernel
 theorem instr_918_dup_subs : duplicateSubPaths instr_918 = [] := by decide +kernel
@@ -2690,9 +2801,9 @@ def instr_919_sections : List Section :=
 def instr_919_defs : List String :=
   ["Board", "Chairman", "institution", "Government", "Member", "prescribed", "Principal"]
 def instr_919_internalRefs : List InternalRef :=
-  [⟨"body:2", "1", "2", 0, 1⟩, ⟨"body:9", "1", "2", 0, 1⟩, ⟨"body:10", "1", "2", 0, 1⟩]
+  [⟨"body:2", "1", "2", 0, 1, "body"⟩, ⟨"body:9", "1", "2", 0, 1, "body"⟩, ⟨"body:10", "1", "2", 0, 1, "body"⟩]
 def instr_919_externalRefs : List (String × String × Nat) :=
-  [("body:16", "ACT-XLV-1860", 652)]
+  [("body:16", "ACT-XLV-1860", 399)]
 def instr_919_defRefs : List (String × String × Nat) :=
   []
 def instr_919 : Instr :=
@@ -2716,7 +2827,7 @@ theorem instr_919_body_gaps : bodySectionGaps instr_919 = [] := by decide +kerne
 
 -- ORD-XIV-1960: West Pakistan Government Servants Benevolent Fund Ordinance, 1960
 def instr_920_sections : List Section :=
-  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"a/iv", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:gazetted Government servant", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Government Servant", .inForce⟩, ⟨"e/i", .inForce⟩, ⟨"e/ii", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:non-gazetted Government servant", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:prescribed", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"b", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
@@ -2728,7 +2839,7 @@ def instr_920_sections : List Section :=
 def instr_920_defs : List String :=
   ["Fund", "gazetted Government servant", "Government", "Government Servant", "non-gazetted Government servant", "prescribed"]
 def instr_920_internalRefs : List InternalRef :=
-  [⟨"body:5", "3", "3/a", 2, 3⟩, ⟨"body:6A", "6", "", 5, 10⟩, ⟨"body:6B", "6", "", 5, 10⟩]
+  [⟨"body:5", "3", "3/a", 2, 3, "body"⟩, ⟨"body:6A", "6", "", 5, 10, "body"⟩, ⟨"body:6B", "6", "", 5, 10, "body"⟩]
 def instr_920_externalRefs : List (String × String × Nat) :=
   []
 def instr_920_defRefs : List (String × String × Nat) :=
@@ -2779,9 +2890,9 @@ def instr_921_sections : List Section :=
 def instr_921_defs : List String :=
   ["building", "Committee", "Government", "graveyard", "High Court", "land", "prescribed", "Tribunal"]
 def instr_921_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 2⟩, ⟨"body:2", "7", "", 6, 0⟩, ⟨"body:5", "4", "", 3, 7⟩, ⟨"body:6", "5", "", 4, 0⟩, ⟨"body:7", "6", "", 5, 0⟩, ⟨"body:7", "8", "", 7, 2⟩, ⟨"body:7", "9", "", 8, 1⟩, ⟨"body:8", "6", "", 5, 0⟩, ⟨"body:8", "5", "", 4, 0⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:9", "6", "", 5, 0⟩, ⟨"body:9", "5", "", 4, 0⟩, ⟨"body:10", "9", "", 8, 1⟩, ⟨"body:11", "8", "1", 7, 0⟩, ⟨"body:11", "9", "", 8, 1⟩, ⟨"body:11", "10", "", 9, 0⟩, ⟨"body:12", "6", "", 5, 0⟩, ⟨"body:13", "12", "", 11, 0⟩, ⟨"body:15", "15", "2", 14, 6⟩, ⟨"body:17", "8", "", 7, 2⟩, ⟨"body:19", "15", "", 14, 8⟩]
+  [⟨"body:2", "3", "", 2, 2, "body"⟩, ⟨"body:2", "7", "", 6, 0, "body"⟩, ⟨"body:5", "4", "", 3, 7, "body"⟩, ⟨"body:6", "5", "", 4, 0, "body"⟩, ⟨"body:7", "6", "", 5, 0, "body"⟩, ⟨"body:7", "8", "", 7, 2, "body"⟩, ⟨"body:7", "9", "", 8, 1, "body"⟩, ⟨"body:8", "6", "", 5, 0, "body"⟩, ⟨"body:8", "5", "", 4, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:9", "6", "", 5, 0, "body"⟩, ⟨"body:9", "5", "", 4, 0, "body"⟩, ⟨"body:10", "9", "", 8, 1, "body"⟩, ⟨"body:11", "8", "1", 7, 0, "body"⟩, ⟨"body:11", "9", "", 8, 1, "body"⟩, ⟨"body:11", "10", "", 9, 0, "body"⟩, ⟨"body:12", "6", "", 5, 0, "body"⟩, ⟨"body:13", "12", "", 11, 0, "body"⟩, ⟨"body:15", "15", "2", 14, 6, "body"⟩, ⟨"body:17", "8", "", 7, 2, "body"⟩, ⟨"body:19", "15", "", 14, 8, "body"⟩]
 def instr_921_externalRefs : List (String × String × Nat) :=
-  [("body:2", "City of Lahore Corporation Act, 1941", 962), ("body:2", "Punjab Municipal Act, 1911", 962), ("body:2", "ACT-I-1894", 409), ("body:8", "ACT-I-1894", 409), ("body:16", "ACT-V-1908", 108), ("body:16", "ACT-V-1898", 109), ("body:16", "ACT-V-1898", 109), ("body:16", "Evidence Act, 1872", 962)]
+  [("body:2", "City of Lahore Corporation Act, 1941", 962), ("body:2", "Punjab Municipal Act, 1911", 962), ("body:2", "ACT-I-1894", 5), ("body:8", "ACT-I-1894", 5), ("body:16", "ACT-V-1908", 165), ("body:16", "ACT-V-1898", 164), ("body:16", "ACT-V-1898", 164), ("body:16", "Evidence Act, 1872", 962)]
 def instr_921_defRefs : List (String × String × Nat) :=
   []
 def instr_921 : Instr :=
@@ -2803,23 +2914,23 @@ theorem instr_921_dup_secs : duplicateSectionKeys instr_921 = [] := by decide +k
 theorem instr_921_dup_subs : duplicateSubPaths instr_921 = [] := by decide +kernel
 theorem instr_921_body_gaps : bodySectionGaps instr_921 = [] := by decide +kernel
 
--- ORD-XI-1959: West Pakistan Hindu Women�s Rights to Agricultural Land Ordinance, 1959
+-- ORD-XI-1959: West Pakistan Hindu Women's Rights to Agricultural Land Ordinance, 1959
 def instr_922_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"expl", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩]
 def instr_922_defs : List String :=
   []
 def instr_922_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 5⟩, ⟨"body:3", "3", "3", 2, 3⟩, ⟨"body:3", "3", "3", 2, 3⟩]
+  [⟨"body:2", "3", "", 2, 5, "body"⟩, ⟨"body:3", "3", "3", 2, 3, "body"⟩, ⟨"body:3", "3", "3", 2, 3, "body"⟩]
 def instr_922_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-XXXIX-1925", 838), ("body:4", "Hindu Women's Rights to Property Act, 1937", 962), ("body:4", "North-West Frontier Province Hindu Women's Rights to Property (Extension to Agricultural Land) Act, 1942", 962), ("body:4", "Hindu Women's Rights to Property (Sind Extension to Agricultural Land) Act, 1943", 962)]
+  [("body:3", "ACT-XXXIX-1925", 630), ("body:4", "Hindu Women's Rights to Property Act, 1937", 962), ("body:4", "North-West Frontier Province Hindu Women's Rights to Property (Extension to Agricultural Land) Act, 1942", 962), ("body:4", "Hindu Women's Rights to Property (Sind Extension to Agricultural Land) Act, 1943", 962)]
 def instr_922_defRefs : List (String × String × Nat) :=
   []
 def instr_922 : Instr :=
   { code := "ORD-XI-1959",
-    title := "West Pakistan Hindu Women�s Rights to Agricultural Land Ordinance, 1959",
+    title := "West Pakistan Hindu Women's Rights to Agricultural Land Ordinance, 1959",
     year := 1959,
     sections := instr_922_sections,
     defs := instr_922_defs,
@@ -2849,7 +2960,7 @@ def instr_923_defs : List String :=
 def instr_923_internalRefs : List InternalRef :=
   []
 def instr_923_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1958", 947)]
+  [("body:2", "ACT-V-1958", 172)]
 def instr_923_defRefs : List (String × String × Nat) :=
   []
 def instr_923 : Instr :=
@@ -2884,15 +2995,15 @@ def instr_924_sections : List Section :=
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩]
 def instr_924_defs : List String :=
   ["backer", "betting", "book-maker", "Government", "manager", "prescribed", "race-meeting", "totalizator"]
 def instr_924_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4A", "4A", "b", 4, 1⟩, ⟨"body:7", "3", "", 2, 3⟩, ⟨"body:7", "4", "", 3, 4⟩, ⟨"body:8", "8", "1", 9, 0⟩, ⟨"body:9", "3", "", 2, 3⟩, ⟨"body:9", "4", "", 3, 4⟩, ⟨"body:9", "7", "", 8, 0⟩, ⟨"body:10", "10", "1/a", 11, 1⟩, ⟨"body:10", "10", "2", 11, 6⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4A", "4A", "b", 4, 1, "body"⟩, ⟨"body:7", "3", "", 2, 3, "body"⟩, ⟨"body:7", "4", "", 3, 4, "body"⟩, ⟨"body:8", "8", "1", 9, 0, "body"⟩, ⟨"body:9", "3", "", 2, 3, "body"⟩, ⟨"body:9", "4", "", 3, 4, "body"⟩, ⟨"body:9", "7", "", 8, 0, "body"⟩, ⟨"body:10", "10", "1/a", 11, 1, "body"⟩, ⟨"body:10", "10", "2", 11, 6, "body"⟩]
 def instr_924_externalRefs : List (String × String × Nat) :=
-  [("body:8", "ACT-XLV-1860", 652), ("body:12", "Sind Betting Tax Act, 1938", 962), ("body:12", "Punjab Horse-Race Betting Tax Act, 1950", 962), ("body:12", "Sind Betting Tax Act, 1938", 962)]
+  [("body:8", "ACT-XLV-1860", 399), ("body:12", "Sind Betting Tax Act, 1938", 962), ("body:12", "Punjab Horse-Race Betting Tax Act, 1950", 962), ("body:12", "Sind Betting Tax Act, 1938", 962)]
 def instr_924_defRefs : List (String × String × Nat) :=
   []
 def instr_924 : Instr :=
@@ -2922,7 +3033,7 @@ def instr_925_sections : List Section :=
    ⟨"body", "4", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, []⟩,
-   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, []⟩,
@@ -2932,7 +3043,7 @@ def instr_925_sections : List Section :=
 def instr_925_defs : List String :=
   ["Director", "Government", "industrial undertaking", "local area", "rules"]
 def instr_925_internalRefs : List InternalRef :=
-  [⟨"body:1", "2", "", 1, 10⟩, ⟨"body:2", "3", "", 2, 0⟩, ⟨"body:2", "12", "", 11, 0⟩, ⟨"body:2", "3", "", 2, 0⟩, ⟨"body:2", "12", "", 11, 0⟩, ⟨"body:2", "1", "3", 0, 2⟩, ⟨"body:7", "3", "", 2, 0⟩, ⟨"body:7", "4", "", 3, 2⟩, ⟨"body:7", "3", "", 2, 0⟩, ⟨"body:7", "4", "", 3, 2⟩]
+  [⟨"body:1", "2", "", 1, 10, "body"⟩, ⟨"body:2", "3", "", 2, 0, "body"⟩, ⟨"body:2", "12", "", 11, 0, "body"⟩, ⟨"body:2", "3", "", 2, 0, "body"⟩, ⟨"body:2", "12", "", 11, 0, "body"⟩, ⟨"body:2", "1", "3", 0, 2, "body"⟩, ⟨"body:7", "3", "", 2, 0, "body"⟩, ⟨"body:7", "4", "", 3, 2, "body"⟩, ⟨"body:7", "3", "", 2, 0, "body"⟩, ⟨"body:7", "4", "", 3, 2, "body"⟩]
 def instr_925_externalRefs : List (String × String × Nat) :=
   []
 def instr_925_defRefs : List (String × String × Nat) :=

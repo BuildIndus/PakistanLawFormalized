@@ -5,7 +5,7 @@
 import PkLaw.Basic
 import PkLaw.Index
 
-set_option maxRecDepth 8192
+set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
@@ -150,9 +150,9 @@ theorem instr_111_body_gaps : bodySectionGaps instr_111 = [] := by decide +kerne
 def instr_112_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:advocate", .inForce⟩, ⟨"aa", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:company", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Legal Adviser", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:registered firm", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Ordinance", .inForce⟩, ⟨"f", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "7A", .inForce, []⟩,
@@ -160,9 +160,9 @@ def instr_112_sections : List Section :=
 def instr_112_defs : List String :=
   ["advocate", "Commission", "company", "Legal Adviser", "registered firm", "Ordinance"]
 def instr_112_internalRefs : List InternalRef :=
-  [⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:6", "3", "1", 2, 0⟩, ⟨"body:7", "7", "", 6, 7⟩, ⟨"body:7", "7", "", 6, 7⟩, ⟨"body:7", "7", "1", 6, 0⟩]
+  [⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:6", "3", "1", 2, 0, "body"⟩, ⟨"body:7", "7", "", 6, 7, "body"⟩, ⟨"body:7", "7", "", 6, 7, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩]
 def instr_112_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XXXV-1973", 423), ("body:2", "Companies Ordinance, 1984", 962), ("body:2", "ACT-IX-1932", 674), ("body:2", "Companies Ordinance, 1984", 962), ("body:7", "ACT-III-2015", 800), ("body:7", "ACT-XLII-1997", 801)]
+  [("body:2", "ACT-XXXV-1973", 638), ("body:2", "Companies Ordinance, 1984", 962), ("body:2", "ACT-IX-1932", 109), ("body:2", "Companies Ordinance, 1984", 962), ("body:7", "ACT-III-2015", 69), ("body:7", "ACT-XLII-1997", 389)]
 def instr_112_defRefs : List (String × String × Nat) :=
   []
 def instr_112 : Instr :=
@@ -205,7 +205,7 @@ def instr_113_sections : List Section :=
 def instr_113_defs : List String :=
   ["assets"]
 def instr_113_internalRefs : List InternalRef :=
-  [⟨"body:3", "4", "", 3, 3⟩, ⟨"body:5", "4", "", 3, 3⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:6", "5", "", 4, 4⟩, ⟨"body:7", "4", "", 3, 3⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "1", 9, 0⟩]
+  [⟨"body:3", "4", "", 3, 3, "body"⟩, ⟨"body:5", "4", "", 3, 3, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:6", "5", "", 4, 4, "body"⟩, ⟨"body:7", "4", "", 3, 3, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩]
 def instr_113_externalRefs : List (String × String × Nat) :=
   [("body:2", "Companies Act, 1913", 962), ("body:3", "Companies Act, 1913", 962)]
 def instr_113_defRefs : List (String × String × Nat) :=

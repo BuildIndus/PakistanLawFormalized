@@ -1,11 +1,11 @@
--- shard-weight: 70939 heavy=false
+-- shard-weight: 71147 heavy=false
 -- Generated shard pk-acts-26 by tools/generate.py from src-data/parse-cache.json.
 -- Do not edit by hand.
 -- Instruments: ACT-XLIII-1973, ACT-XV-1908, ACT-VI-1898, ORD-XLII-1944, ORD-LIX-1959, ACT-VII-1882, ACT-VII-2004, ACT-IX-1975, ACT-LVIII-1975, ORD-XCVII-2002, ORD-XCVIII-2002, ACT-VII-1974, ACT-II-1947, ACT-XI-1890, ACT-XL-2016, ACT-XXVIII-1977, ACT-X-1911, ACT-XXII-1977, ACT-XXVIII-2018, ACT-XXXIV-2018, ACT-XXIX-1977, ACT-LIX-1975, ACT-III-1900, ACT-IX-1894, ACT-IV-1974, ACT-VI-2012, ORD-VI-2001, ORD-LII-2000, ACT-IX-1968, ORD-XLV-1960, ACT-XX-1941, ORD-LXXIV-2002, PO-4-1979, ACT-IV-2010, ORD-XCIII-2002, ORD-V-2002, ACT-XII-1992, ACT-XXIII-2021, ACT-X-2014, ACT-XVII-1948, ACT-XIX-1925, ORD-X-1965, ORD-XXXVIII-1962, ACT-V-1920
 import PkLaw.Basic
 import PkLaw.Index
 
-set_option maxRecDepth 8192
+set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
@@ -73,26 +73,26 @@ def instr_695_sections_0 : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩, ⟨"3/b/iii", .inForce⟩, ⟨"3/b/iv", .inForce⟩, ⟨"3/b/v", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/d/i", .inForce⟩, ⟨"3/d/ii", .inForce⟩, ⟨"3/d/iii", .inForce⟩, ⟨"3/d/iv", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩, ⟨"3/b/iii", .inForce⟩, ⟨"3/b/iv", .inForce⟩, ⟨"3/b/v", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/d/i", .inForce⟩, ⟨"3/d/ii", .inForce⟩, ⟨"3/d/iii", .inForce⟩, ⟨"3/d/iv", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, []⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
    ⟨"body", "24", .inForce, []⟩,
-   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, []⟩,
    ⟨"body", "27", .inForce, []⟩,
    ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -121,15 +121,15 @@ def instr_695_sections_0 : List Section :=
    ⟨"body", "51", .inForce, []⟩,
    ⟨"body", "52", .inForce, []⟩,
    ⟨"body", "53", .inForce, []⟩,
-   ⟨"body", "54", .inForce, []⟩,
-   ⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩]⟩]
+   ⟨"body", "54", .inForce, []⟩]
 def instr_695_sections_1 : List Section :=
-  [⟨"body", "56", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩]⟩,
+   ⟨"body", "56", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "56A", .inForce, []⟩,
-   ⟨"body", "57", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "57", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"body", "58", .inForce, []⟩,
    ⟨"body", "59", .inForce, []⟩,
-   ⟨"body", "60", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "60", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "60A", .inForce, []⟩,
    ⟨"body", "61", .inForce, []⟩,
    ⟨"body", "62", .inForce, []⟩,
@@ -151,9 +151,9 @@ def instr_695_sections : List Section :=
 def instr_695_defs : List String :=
   ["agency", "Authority", "building", "Board", "Chairman", "Deputy Commissioner", "division concerned", "goods", "high-water mark", "land", "local body", "market value", "member", "port area", "regulations", "rules", "scheme"]
 def instr_695_internalRefs : List InternalRef :=
-  [⟨"body:2", "4", "", 3, 2⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:11", "11", "2", 10, 1⟩, ⟨"body:12", "11", "", 10, 16⟩, ⟨"body:13", "11", "6", 10, 15⟩, ⟨"body:13", "13", "1", 12, 0⟩, ⟨"body:13", "13", "3", 12, 15⟩, ⟨"body:14", "13", "", 12, 30⟩, ⟨"body:19", "15", "", 14, 3⟩, ⟨"body:20", "19", "2", 18, 1⟩, ⟨"body:20", "19", "3", 18, 2⟩, ⟨"body:23", "15", "", 14, 3⟩, ⟨"body:23", "16", "", 15, 2⟩, ⟨"body:23", "17", "", 16, 0⟩, ⟨"body:23", "18", "", 17, 3⟩, ⟨"body:23", "19", "", 18, 4⟩, ⟨"body:23", "20", "", 19, 4⟩, ⟨"body:23", "21", "", 20, 2⟩, ⟨"body:23", "22", "", 21, 0⟩, ⟨"body:25", "26", "", 25, 0⟩, ⟨"body:30", "11", "", 10, 16⟩, ⟨"body:36", "35", "", 34, 8⟩, ⟨"body:37", "37", "1", 36, 0⟩, ⟨"body:38", "37", "", 36, 2⟩, ⟨"body:39", "35", "", 34, 8⟩, ⟨"body:40", "39", "", 38, 2⟩, ⟨"body:41", "42", "", 41, 5⟩, ⟨"body:41", "43", "", 42, 5⟩, ⟨"body:44", "40", "", 39, 3⟩, ⟨"body:45", "39", "1", 38, 0⟩, ⟨"body:48", "48", "2", 47, 1⟩, ⟨"body:49", "48", "", 47, 3⟩, ⟨"body:49", "48", "", 47, 3⟩, ⟨"body:57", "57", "2", 57, 0⟩, ⟨"body:60", "25", "", 24, 5⟩, ⟨"body:71", "71", "2", 72, 1⟩, ⟨"body:71", "71", "1", 72, 0⟩, ⟨"body:71", "71", "1", 72, 0⟩, ⟨"body:71B", "71B", "2", 74, 1⟩, ⟨"body:72", "72", "2/a", 76, 2⟩, ⟨"body:72", "72", "2/b", 76, 5⟩, ⟨"body:72", "72", "2/a", 76, 2⟩, ⟨"body:72", "72", "2/b", 76, 5⟩, ⟨"body:72", "72", "2/b", 76, 5⟩, ⟨"body:72", "72", "2/b", 76, 5⟩, ⟨"body:72", "72", "2/c", 76, 6⟩, ⟨"body:72", "72", "2/d", 76, 7⟩]
+  [⟨"body:2", "4", "", 3, 2, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:12", "11", "", 10, 16, "body"⟩, ⟨"body:13", "11", "6", 10, 15, "body"⟩, ⟨"body:13", "13", "1", 12, 0, "body"⟩, ⟨"body:13", "13", "3", 12, 15, "body"⟩, ⟨"body:14", "13", "", 12, 31, "body"⟩, ⟨"body:19", "15", "", 14, 3, "body"⟩, ⟨"body:20", "19", "2", 18, 1, "body"⟩, ⟨"body:20", "19", "3", 18, 2, "body"⟩, ⟨"body:23", "15", "", 14, 3, "body"⟩, ⟨"body:23", "16", "", 15, 2, "body"⟩, ⟨"body:23", "17", "", 16, 0, "body"⟩, ⟨"body:23", "18", "", 17, 3, "body"⟩, ⟨"body:23", "19", "", 18, 4, "body"⟩, ⟨"body:23", "20", "", 19, 5, "body"⟩, ⟨"body:23", "21", "", 20, 2, "body"⟩, ⟨"body:23", "22", "", 21, 0, "body"⟩, ⟨"body:25", "26", "", 25, 0, "body"⟩, ⟨"body:30", "11", "", 10, 16, "body"⟩, ⟨"body:36", "35", "", 34, 8, "body"⟩, ⟨"body:37", "37", "1", 36, 0, "body"⟩, ⟨"body:38", "37", "", 36, 2, "body"⟩, ⟨"body:39", "35", "", 34, 8, "body"⟩, ⟨"body:40", "39", "", 38, 2, "body"⟩, ⟨"body:41", "42", "", 41, 5, "body"⟩, ⟨"body:41", "43", "", 42, 5, "body"⟩, ⟨"body:44", "40", "", 39, 3, "body"⟩, ⟨"body:45", "39", "1", 38, 0, "body"⟩, ⟨"body:48", "48", "2", 47, 1, "body"⟩, ⟨"body:49", "48", "", 47, 3, "body"⟩, ⟨"body:49", "48", "", 47, 3, "body"⟩, ⟨"body:57", "57", "2", 57, 1, "body"⟩, ⟨"body:60", "25", "", 24, 6, "body"⟩, ⟨"body:71", "71", "2", 72, 1, "body"⟩, ⟨"body:71", "71", "1", 72, 0, "body"⟩, ⟨"body:71", "71", "1", 72, 0, "body"⟩, ⟨"body:71B", "71B", "2", 74, 1, "body"⟩, ⟨"body:72", "72", "2/a", 76, 2, "body"⟩, ⟨"body:72", "72", "2/b", 76, 5, "body"⟩, ⟨"body:72", "72", "2/a", 76, 2, "body"⟩, ⟨"body:72", "72", "2/b", 76, 5, "body"⟩, ⟨"body:72", "72", "2/b", 76, 5, "body"⟩, ⟨"body:72", "72", "2/b", 76, 5, "body"⟩, ⟨"body:72", "72", "2/c", 76, 6, "body"⟩, ⟨"body:72", "72", "2/d", 76, 7, "body"⟩]
 def instr_695_externalRefs : List (String × String × Nat) :=
-  [("body:13", "Companies Ordinance, 1984", 962), ("body:13", "ACT-XV-1908", 695), ("body:24", "ACT-XV-1908", 695), ("body:25", "ACT-XV-1908", 695), ("body:49", "ACT-V-1908", 108), ("body:49", "ACT-V-1898", 109), ("body:49", "ACT-V-1898", 109), ("body:49", "ACT-XLV-1860", 652), ("body:49", "ACT-XLV-1860", 652), ("body:52", "ACT-XLV-1860", 652), ("body:55", "ACT-XV-1908", 695), ("body:57", "ORD-X-1961", 87), ("body:59", "ACT-XLV-1860", 652)]
+  [("body:13", "Companies Ordinance, 1984", 962), ("body:13", "ACT-XV-1908", 414), ("body:24", "ACT-XV-1908", 414), ("body:25", "ACT-XV-1908", 414), ("body:49", "ACT-V-1908", 165), ("body:49", "ACT-V-1898", 164), ("body:49", "ACT-V-1898", 164), ("body:49", "ACT-XLV-1860", 399), ("body:49", "ACT-XLV-1860", 399), ("body:52", "ACT-XLV-1860", 399), ("body:55", "ACT-XV-1908", 414), ("body:57", "ORD-X-1961", 775), ("body:59", "ACT-XLV-1860", 399)]
 def instr_695_defRefs : List (String × String × Nat) :=
   []
 def instr_695 : Instr :=
@@ -172,7 +172,7 @@ theorem instr_695_omitted_sub : internalOmittedSubFaults instr_695 = [] := by de
 theorem instr_695_external : externalFaults statuteIndex statuteIndexTree instr_695 = [("body:13", "Companies Ordinance, 1984")] := by decide +kernel
 theorem instr_695_defrefs : defRefFaults instr_695 = [] := by decide +kernel
 theorem instr_695_dup_secs : duplicateSectionKeys instr_695 = [] := by decide +kernel
-def instr_695_dup_subs_expected_0 : List (String × String) := []
+def instr_695_dup_subs_expected_0 : List (String × String) := [("body:20", "3")]
 theorem instr_695_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_695_sections_0, [], [], [], []⟩ = instr_695_dup_subs_expected_0 := by decide +kernel
 def instr_695_dup_subs_expected_1 : List (String × String) := []
 theorem instr_695_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_695_sections_1, [], [], [], []⟩ = instr_695_dup_subs_expected_1 := by decide +kernel
@@ -186,7 +186,7 @@ def instr_696_sections_0 : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"def:Magistrate", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:pilot", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:port", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:ton", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:vessel", .inForce⟩, ⟨"8", .inForce⟩, ⟨"def:major port", .inForce⟩, ⟨"9", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/ee", .inForce⟩, ⟨"1/eee", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/jj", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/p/i", .inForce⟩, ⟨"1/p/ii", .inForce⟩, ⟨"1/p/iii", .inForce⟩, ⟨"1/p/iv", .inForce⟩, ⟨"1/p/v", .inForce⟩, ⟨"1/p/vi", .inForce⟩, ⟨"1/p/vii", .inForce⟩, ⟨"1/p/viii", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/q/i", .inForce⟩, ⟨"1/q/ii", .inForce⟩, ⟨"1/q/iii", .inForce⟩, ⟨"1/q/iv", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/ee", .inForce⟩, ⟨"1/eee", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/jj", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/p/i", .inForce⟩, ⟨"1/p/ii", .inForce⟩, ⟨"1/p/iii", .inForce⟩, ⟨"1/p/iv", .inForce⟩, ⟨"1/p/v", .inForce⟩, ⟨"1/p/vi", .inForce⟩, ⟨"1/p/vii", .inForce⟩, ⟨"1/p/viii", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/q/i", .inForce⟩, ⟨"1/q/ii", .inForce⟩, ⟨"1/q/iii", .inForce⟩, ⟨"1/q/iv", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
@@ -194,7 +194,7 @@ def instr_696_sections_0 : List Section :=
    ⟨"body", "11", .inForce, []⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩]⟩,
@@ -211,7 +211,7 @@ def instr_696_sections_0 : List Section :=
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "34", .inForce, [⟨"prov", .inForce⟩]⟩,
@@ -236,16 +236,16 @@ def instr_696_sections_0 : List Section :=
    ⟨"body", "53", .inForce, []⟩,
    ⟨"body", "54", .inForce, []⟩,
    ⟨"body", "55", .inForce, []⟩,
-   ⟨"body", "56", .inForce, [⟨"2", .inForce⟩]⟩,
-   ⟨"body", "57", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "56", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "57", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "58", .inForce, []⟩,
    ⟨"body", "59", .inForce, []⟩,
-   ⟨"body", "60", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "60", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "61", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "62", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "63", .inForce, [⟨"prov", .inForce⟩]⟩]
+   ⟨"body", "62", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩]
 def instr_696_sections_1 : List Section :=
-  [⟨"body", "64", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "63", .inForce, [⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "64", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "65", .inForce, []⟩,
    ⟨"body", "66", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "67", .inForce, []⟩,
@@ -261,9 +261,9 @@ def instr_696_sections : List Section :=
 def instr_696_defs : List String :=
   ["Magistrate", "pilot", "port", "ton", "vessel", "major port"]
 def instr_696_internalRefs : List InternalRef :=
-  [⟨"body:1", "31", "", 30, 4⟩, ⟨"body:1", "32", "", 31, 2⟩, ⟨"body:3", "17", "", 16, 7⟩, ⟨"body:4", "31", "", 30, 4⟩, ⟨"body:4", "32", "", 31, 2⟩, ⟨"body:4", "31", "", 30, 4⟩, ⟨"body:4", "32", "", 31, 2⟩, ⟨"body:4", "4", "1/a", 3, 1⟩, ⟨"body:4", "4", "1/b", 3, 2⟩, ⟨"body:4", "4", "2", 3, 4⟩, ⟨"body:4", "4", "3", 3, 5⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "1/p", 5, 19⟩, ⟨"body:8", "6", "", 5, 37⟩, ⟨"body:14", "14", "1", 13, 0⟩, ⟨"body:15", "15", "1", 14, 0⟩, ⟨"body:21", "6", "1/ee", 5, 6⟩, ⟨"body:25", "25", "1", 24, 0⟩, ⟨"body:26", "26", "1", 25, 0⟩, ⟨"body:29", "29", "1", 28, 0⟩, ⟨"body:30", "30", "1", 29, 0⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:32", "32", "1", 31, 0⟩, ⟨"body:33", "33", "2", 32, 1⟩, ⟨"body:34", "36", "", 35, 13⟩, ⟨"body:35", "35", "1", 34, 0⟩, ⟨"body:36", "14", "", 13, 4⟩, ⟨"body:37", "34", "", 33, 1⟩, ⟨"body:41", "41", "1", 40, 0⟩, ⟨"body:41", "41", "2", 40, 3⟩, ⟨"body:44", "42", "", 41, 0⟩, ⟨"body:44", "42", "", 41, 0⟩, ⟨"body:44", "59", "", 58, 0⟩, ⟨"body:45", "43", "", 42, 2⟩, ⟨"body:45", "44", "2", 43, 1⟩, ⟨"body:45", "45", "1", 44, 0⟩, ⟨"body:49", "36", "5/d", 35, 10⟩, ⟨"body:49", "49", "1", 48, 0⟩, ⟨"body:50", "36", "2", 35, 1⟩, ⟨"body:51", "51", "1", 50, 0⟩, ⟨"body:64", "10", "", 9, 3⟩, ⟨"body:64", "21", "", 20, 4⟩, ⟨"body:64", "55", "", 54, 0⟩, ⟨"body:64", "57", "", 56, 1⟩, ⟨"body:64", "21", "4", 20, 3⟩, ⟨"body:68B", "68A", "", 68, 1⟩]
+  [⟨"body:1", "31", "", 30, 5, "body"⟩, ⟨"body:1", "32", "", 31, 2, "body"⟩, ⟨"body:3", "17", "", 16, 7, "body"⟩, ⟨"body:4", "31", "", 30, 5, "body"⟩, ⟨"body:4", "32", "", 31, 2, "body"⟩, ⟨"body:4", "31", "", 30, 5, "body"⟩, ⟨"body:4", "32", "", 31, 2, "body"⟩, ⟨"body:4", "4", "1/a", 3, 1, "body"⟩, ⟨"body:4", "4", "1/b", 3, 2, "body"⟩, ⟨"body:4", "4", "2", 3, 4, "body"⟩, ⟨"body:4", "4", "3", 3, 5, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "1/p", 5, 19, "body"⟩, ⟨"body:8", "6", "", 5, 37, "body"⟩, ⟨"body:14", "14", "1", 13, 0, "body"⟩, ⟨"body:15", "15", "1", 14, 0, "body"⟩, ⟨"body:21", "6", "1/ee", 5, 6, "body"⟩, ⟨"body:25", "25", "1", 24, 0, "body"⟩, ⟨"body:26", "26", "1", 25, 0, "body"⟩, ⟨"body:29", "29", "1", 28, 0, "body"⟩, ⟨"body:30", "30", "1", 29, 0, "body"⟩, ⟨"body:31", "31", "1", 30, 0, "body"⟩, ⟨"body:31", "31", "1", 30, 0, "body"⟩, ⟨"body:32", "32", "1", 31, 0, "body"⟩, ⟨"body:33", "33", "2", 32, 1, "body"⟩, ⟨"body:34", "36", "", 35, 13, "body"⟩, ⟨"body:35", "35", "1", 34, 0, "body"⟩, ⟨"body:36", "14", "", 13, 4, "body"⟩, ⟨"body:37", "34", "", 33, 1, "body"⟩, ⟨"body:41", "41", "1", 40, 0, "body"⟩, ⟨"body:41", "41", "2", 40, 3, "body"⟩, ⟨"body:44", "42", "", 41, 0, "body"⟩, ⟨"body:44", "42", "", 41, 0, "body"⟩, ⟨"body:44", "59", "", 58, 0, "body"⟩, ⟨"body:45", "43", "", 42, 2, "body"⟩, ⟨"body:45", "44", "2", 43, 1, "body"⟩, ⟨"body:45", "45", "1", 44, 0, "body"⟩, ⟨"body:49", "36", "5/d", 35, 10, "body"⟩, ⟨"body:49", "49", "1", 48, 0, "body"⟩, ⟨"body:50", "36", "2", 35, 1, "body"⟩, ⟨"body:51", "51", "1", 50, 0, "body"⟩, ⟨"body:64", "10", "", 9, 3, "body"⟩, ⟨"body:64", "21", "", 20, 4, "body"⟩, ⟨"body:64", "55", "", 54, 0, "body"⟩, ⟨"body:64", "57", "", 56, 2, "body"⟩, ⟨"body:64", "21", "4", 20, 3, "body"⟩, ⟨"body:68B", "68A", "", 68, 1, "body"⟩]
 def instr_696_externalRefs : List (String × String × Nat) :=
-  [("body:1", "(for the Regulation of Ports and Port-dues) or to the Indian Ports Act, 1875", 962), ("body:1", "Indian Ports Act, 1889", 962), ("body:3", "ACT-V-1898", 109), ("body:6", "Indian Ports Act, 1889", 962), ("body:17", "Merchant Shipping Act, 1923", 962), ("body:41", "Registration of Ships Act, 1841", 962), ("body:41", "Registration of Ships Act, 1841", 962), ("body:43", "Merchant Shipping Act, 1894", 962), ("body:62", "Merchant Shipping Act, 1894", 962), ("body:63", "Merchant Shipping Act, 1894", 962)]
+  [("body:1", "(for the Regulation of Ports and Port-dues) or to the Indian Ports Act, 1875", 962), ("body:1", "Indian Ports Act, 1889", 962), ("body:3", "ACT-V-1898", 164), ("body:6", "Indian Ports Act, 1889", 962), ("body:17", "Merchant Shipping Act, 1923", 962), ("body:41", "Registration of Ships Act, 1841", 962), ("body:41", "Registration of Ships Act, 1841", 962), ("body:43", "Merchant Shipping Act, 1894", 962), ("body:62", "Merchant Shipping Act, 1894", 962), ("body:63", "Merchant Shipping Act, 1894", 962)]
 def instr_696_defRefs : List (String × String × Nat) :=
   []
 def instr_696 : Instr :=
@@ -294,19 +294,19 @@ def instr_697_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Director General", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:mail bag", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:mail ship", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:officer of the Post Office", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:postage", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:postage stamp", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:post office", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:postal article", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Post Master General", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Post Office", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"3/expl", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, []⟩,
-   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
@@ -317,9 +317,9 @@ def instr_697_sections_0 : List Section :=
    ⟨"body", "24A", .inForce, []⟩,
    ⟨"body", "25", .inForce, []⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/expl", .inForce⟩]⟩,
    ⟨"body", "27A", .inForce, []⟩,
-   ⟨"body", "27B", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "27B", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "27C", .inForce, []⟩,
    ⟨"body", "27D", .inForce, []⟩,
    ⟨"body", "28", .inForce, []⟩,
@@ -352,10 +352,10 @@ def instr_697_sections_0 : List Section :=
    ⟨"body", "55", .inForce, []⟩,
    ⟨"body", "56", .inForce, []⟩,
    ⟨"body", "57", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "58", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "59", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩]
+   ⟨"body", "58", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩]
 def instr_697_sections_1 : List Section :=
-  [⟨"body", "60", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
+  [⟨"body", "59", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "60", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "61", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "62", .inForce, []⟩,
    ⟨"body", "63", .inForce, []⟩,
@@ -378,9 +378,9 @@ def instr_697_sections : List Section :=
 def instr_697_defs : List String :=
   ["Director General", "mail bag", "mail ship", "officer of the Post Office", "postage", "postage stamp", "post office", "postal article", "Post Master General", "Post Office"]
 def instr_697_internalRefs : List InternalRef :=
-  [⟨"body:4", "5", "", 4, 3⟩, ⟨"body:16", "16", "", 15, 9⟩, ⟨"body:18", "18", "1", 16, 0⟩, ⟨"body:21", "21", "2/a", 19, 2⟩, ⟨"body:21", "21", "2/b", 19, 3⟩, ⟨"body:23", "20", "a", 18, 0⟩, ⟨"body:23", "21", "", 19, 8⟩, ⟨"body:23", "19", "", 17, 2⟩, ⟨"body:23", "20", "", 18, 2⟩, ⟨"body:23", "23", "1", 21, 0⟩, ⟨"body:26", "26", "1", 25, 0⟩, ⟨"body:27", "27", "2", 26, 3⟩, ⟨"body:27B", "27B", "1", 28, 0⟩, ⟨"body:27B", "27B", "1", 28, 0⟩, ⟨"body:27B", "27B", "1/a", 28, 1⟩, ⟨"body:27B", "27B", "1/b", 28, 4⟩, ⟨"body:27C", "27B", "3", 28, 6⟩, ⟨"body:27D", "27B", "", 28, 9⟩, ⟨"body:32", "30", "", 33, 2⟩, ⟨"body:35", "35", "2/e", 38, 9⟩, ⟨"body:38", "37", "3", 40, 4⟩, ⟨"body:41", "4", "", 3, 6⟩, ⟨"body:44", "43", "", 46, 5⟩, ⟨"body:58", "4", "", 3, 6⟩, ⟨"body:59", "5", "", 4, 3⟩, ⟨"body:60", "16", "3/a", 15, 3⟩, ⟨"body:60", "16", "", 15, 9⟩, ⟨"body:61", "19", "", 17, 2⟩, ⟨"body:61", "20", "", 18, 2⟩, ⟨"body:61", "19", "", 17, 2⟩, ⟨"body:61", "20", "", 18, 2⟩, ⟨"body:65", "40", "", 43, 0⟩, ⟨"body:65", "41", "", 44, 2⟩, ⟨"body:66", "4", "", 3, 6⟩, ⟨"body:72", "51", "", 54, 0⟩, ⟨"body:72", "53", "", 56, 1⟩, ⟨"body:72", "54", "a", 57, 0⟩, ⟨"body:72", "54", "b", 57, 1⟩]
+  [⟨"body:4", "5", "", 4, 3, "body"⟩, ⟨"body:16", "16", "", 15, 11, "body"⟩, ⟨"body:18", "18", "1", 16, 0, "body"⟩, ⟨"body:21", "21", "2/a", 19, 2, "body"⟩, ⟨"body:21", "21", "2/b", 19, 3, "body"⟩, ⟨"body:23", "20", "a", 18, 0, "body"⟩, ⟨"body:23", "21", "", 19, 8, "body"⟩, ⟨"body:23", "19", "", 17, 2, "body"⟩, ⟨"body:23", "20", "", 18, 2, "body"⟩, ⟨"body:23", "23", "1", 21, 0, "body"⟩, ⟨"body:26", "26", "1", 25, 0, "body"⟩, ⟨"body:27", "27", "2", 26, 3, "body"⟩, ⟨"body:27B", "27B", "1", 28, 0, "body"⟩, ⟨"body:27B", "27B", "1", 28, 0, "body"⟩, ⟨"body:27B", "27B", "1/a", 28, 2, "body"⟩, ⟨"body:27B", "27B", "1/b", 28, 5, "body"⟩, ⟨"body:27C", "27B", "3", 28, 7, "body"⟩, ⟨"body:27D", "27B", "", 28, 10, "body"⟩, ⟨"body:32", "30", "", 33, 2, "body"⟩, ⟨"body:35", "35", "2/e", 38, 9, "body"⟩, ⟨"body:38", "37", "3", 40, 4, "body"⟩, ⟨"body:41", "4", "", 3, 6, "body"⟩, ⟨"body:44", "43", "", 46, 5, "body"⟩, ⟨"body:58", "4", "", 3, 6, "body"⟩, ⟨"body:59", "5", "", 4, 3, "body"⟩, ⟨"body:60", "16", "3/a", 15, 3, "body"⟩, ⟨"body:60", "16", "", 15, 11, "body"⟩, ⟨"body:61", "19", "", 17, 2, "body"⟩, ⟨"body:61", "20", "", 18, 2, "body"⟩, ⟨"body:61", "19", "", 17, 2, "body"⟩, ⟨"body:61", "20", "", 18, 2, "body"⟩, ⟨"body:65", "40", "", 43, 0, "body"⟩, ⟨"body:65", "41", "", 44, 2, "body"⟩, ⟨"body:66", "4", "", 3, 6, "body"⟩, ⟨"body:72", "51", "", 54, 0, "body"⟩, ⟨"body:72", "53", "", 56, 1, "body"⟩, ⟨"body:72", "54", "a", 57, 0, "body"⟩, ⟨"body:72", "54", "b", 57, 1, "body"⟩]
 def instr_697_externalRefs : List (String × String × Nat) :=
-  [("body:16", "ACT-XLV-1860", 652), ("body:16", "ACT-XLV-1860", 652), ("body:24A", "ACT-IV-1969", 150), ("body:25", "ACT-IV-1969", 150), ("body:27A", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27B", "ACT-XLV-1860", 652), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27C", "ACT-V-1898", 109), ("body:27C", "ACT-V-1898", 109), ("body:57", "ACT-V-1898", 109), ("body:67", "ACT-V-1898", 109)]
+  [("body:16", "ACT-XLV-1860", 399), ("body:16", "ACT-XLV-1860", 399), ("body:24A", "ACT-IV-1969", 87), ("body:25", "ACT-IV-1969", 87), ("body:27A", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27B", "ACT-XLV-1860", 399), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:27C", "ACT-V-1898", 164), ("body:27C", "ACT-V-1898", 164), ("body:57", "ACT-V-1898", 164), ("body:67", "ACT-V-1898", 164)]
 def instr_697_defRefs : List (String × String × Nat) :=
   []
 def instr_697 : Instr :=
@@ -399,7 +399,7 @@ theorem instr_697_omitted_sub : internalOmittedSubFaults instr_697 = [] := by de
 theorem instr_697_external : externalFaults statuteIndex statuteIndexTree instr_697 = [("body:27A", "West Pakistan Press and Publications Ordinance, 1963"), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963"), ("body:27B", "West Pakistan Press and Publications Ordinance, 1963")] := by decide +kernel
 theorem instr_697_defrefs : defRefFaults instr_697 = [] := by decide +kernel
 theorem instr_697_dup_secs : duplicateSectionKeys instr_697 = [] := by decide +kernel
-def instr_697_dup_subs_expected_0 : List (String × String) := []
+def instr_697_dup_subs_expected_0 : List (String × String) := [("body:16", "1"), ("body:16", "2")]
 theorem instr_697_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_697_sections_0, [], [], [], []⟩ = instr_697_dup_subs_expected_0 := by decide +kernel
 def instr_697_dup_subs_expected_1 : List (String × String) := []
 theorem instr_697_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_697_sections_1, [], [], [], []⟩ = instr_697_dup_subs_expected_1 := by decide +kernel
@@ -411,15 +411,15 @@ def instr_698_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:minor", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:savings certificate", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:transfer", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩]⟩]
 def instr_698_defs : List String :=
   ["minor", "savings certificate", "transfer"]
 def instr_698_internalRefs : List InternalRef :=
-  [⟨"body:2", "1", "2/a", 0, 2⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:5", "1", "2/b", 0, 3⟩, ⟨"body:6", "1", "2/b", 0, 3⟩]
+  [⟨"body:2", "1", "2/a", 0, 2, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:5", "1", "2/b", 0, 3, "body"⟩, ⟨"body:6", "1", "2/b", 0, 3, "body"⟩]
 def instr_698_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-IX-1875", 439), ("body:4", "ACT-V-1873", 298)]
+  [("body:2", "ACT-IX-1875", 103), ("body:4", "ACT-V-1873", 162)]
 def instr_698_defRefs : List (String × String × Nat) :=
   []
 def instr_698 : Instr :=
@@ -455,9 +455,9 @@ def instr_699_sections : List Section :=
 def instr_699_defs : List String :=
   ["molasses", "petrol", "power alcohol"]
 def instr_699_internalRefs : List InternalRef :=
-  [⟨"body:1", "2", "", 1, 6⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:6", "3", "", 2, 2⟩, ⟨"body:6", "5", "", 4, 3⟩]
+  [⟨"body:1", "2", "", 1, 6, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:6", "3", "", 2, 2, "body"⟩, ⟨"body:6", "5", "", 4, 3, "body"⟩]
 def instr_699_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XXX-1934", 682)]
+  [("body:2", "ACT-XXX-1934", 586)]
 def instr_699_defRefs : List (String × String × Nat) :=
   []
 def instr_699 : Instr :=
@@ -486,11 +486,11 @@ def instr_700_sections : List Section :=
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .omitted⟩, ⟨"g", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
-   ⟨"body", "6", .inForce, []⟩]
+   ⟨"body", "6", .repealed, []⟩]
 def instr_700_defs : List String :=
   []
 def instr_700_internalRefs : List InternalRef :=
-  [⟨"body:4", "4", "a", 3, 0⟩, ⟨"body:4", "4", "b", 3, 1⟩, ⟨"body:4", "4", "c", 3, 2⟩]
+  [⟨"body:4", "4", "a", 3, 0, "body"⟩, ⟨"body:4", "4", "b", 3, 1, "body"⟩, ⟨"body:4", "4", "c", 3, 2, "body"⟩]
 def instr_700_externalRefs : List (String × String × Nat) :=
   []
 def instr_700_defRefs : List (String × String × Nat) :=
@@ -547,15 +547,15 @@ theorem instr_701_body_gaps : bodySectionGaps instr_701 = [] := by decide +kerne
 
 -- ACT-IX-1975: President's Pension Act, 1974
 def instr_702_sections : List Section :=
-  [⟨"body", "1", .inForce, [⟨"2", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"2", .omitted⟩, ⟨"3", .omitted⟩]⟩,
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .omitted⟩, ⟨"3", .omitted⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .omitted, []⟩]
 def instr_702_defs : List String :=
   []
 def instr_702_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩]
 def instr_702_externalRefs : List (String × String × Nat) :=
   []
 def instr_702_defRefs : List (String × String × Nat) :=
@@ -583,16 +583,16 @@ theorem instr_702_body_gaps : bodySectionGaps instr_702 = [] := by decide +kerne
 def instr_703_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:family of the President", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:furniture", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"e", .inForce⟩, ⟨"e/i", .inForce⟩, ⟨"e/ii", .inForce⟩, ⟨"e/iii", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:aircraft", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:official residence", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:year", .inForce⟩, ⟨"j", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .omitted⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, []⟩,
@@ -602,7 +602,7 @@ def instr_703_sections : List Section :=
 def instr_703_defs : List String :=
   ["family of the President", "furniture", "Government", "aircraft", "official residence", "prescribed", "year"]
 def instr_703_internalRefs : List InternalRef :=
-  [⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:11", "11", "2", 10, 1⟩, ⟨"body:11", "11", "2", 10, 1⟩, ⟨"body:14", "14", "1/c", 13, 3⟩, ⟨"body:14", "14", "1/e", 13, 5⟩]
+  [⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:14", "14", "1/c", 13, 3, "body"⟩, ⟨"body:14", "14", "1/e", 13, 5, "body"⟩]
 def instr_703_externalRefs : List (String × String × Nat) :=
   [("body:2", "the Constitution of the Islamic Republic of Pakistan", 962)]
 def instr_703_defRefs : List (String × String × Nat) :=
@@ -633,11 +633,11 @@ def instr_704_sections : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"2/iii", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"10/a", .inForce⟩, ⟨"10/b", .inForce⟩, ⟨"10/c", .inForce⟩, ⟨"11", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"10/a", .inForce⟩, ⟨"10/b", .inForce⟩, ⟨"10/c", .inForce⟩, ⟨"11", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩,
@@ -655,9 +655,9 @@ def instr_704_sections : List Section :=
 def instr_704_defs : List String :=
   ["Chairman", "Commission", "Council", "document", "editor", "Government", "journalist", "member", "newspaper", "news agency", "prescribed", "publisher", "Registrar"]
 def instr_704_internalRefs : List InternalRef :=
-  [⟨"body:2", "9", "", 8, 6⟩, ⟨"body:2", "3", "", 2, 5⟩, ⟨"body:4", "4", "5", 3, 4⟩, ⟨"body:7", "6", "", 5, 12⟩, ⟨"body:7", "6", "", 5, 12⟩, ⟨"body:7", "6", "1", 5, 0⟩, ⟨"body:7", "7", "5", 6, 4⟩, ⟨"body:7", "7", "6", 6, 5⟩, ⟨"body:7", "7", "7", 6, 6⟩, ⟨"body:10", "10", "2", 9, 2⟩, ⟨"body:10", "10", "9", 9, 9⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:20", "5", "", 4, 3⟩]
+  [⟨"body:2", "9", "", 8, 6, "body"⟩, ⟨"body:2", "3", "", 2, 5, "body"⟩, ⟨"body:4", "4", "5", 3, 4, "body"⟩, ⟨"body:7", "6", "", 5, 12, "body"⟩, ⟨"body:7", "6", "", 5, 12, "body"⟩, ⟨"body:7", "6", "1", 5, 0, "body"⟩, ⟨"body:7", "7", "5", 6, 4, "body"⟩, ⟨"body:7", "7", "6", 6, 5, "body"⟩, ⟨"body:7", "7", "7", 6, 6, "body"⟩, ⟨"body:10", "10", "2", 9, 2, "body"⟩, ⟨"body:10", "10", "9", 9, 9, "body"⟩, ⟨"body:19", "19", "1", 18, 0, "body"⟩, ⟨"body:20", "5", "", 4, 3, "body"⟩]
 def instr_704_externalRefs : List (String × String × Nat) :=
-  [("body:5", "ORD-X-1961", 87), ("body:21", "ACT-XLV-1860", 652)]
+  [("body:5", "ORD-X-1961", 775), ("body:21", "ACT-XLV-1860", 399)]
 def instr_704_defRefs : List (String × String × Nat) :=
   []
 def instr_704 : Instr :=
@@ -684,24 +684,24 @@ def instr_705_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:authenticated declaration", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:book", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:editor", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:form", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Federal Government", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:newspaper", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:news-sheet", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:paper", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:printer", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:printing press", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:Press Registrar", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:printed", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:Province", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:publisher", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:Page In-charge", .inForce⟩, ⟨"r", .inForce⟩, ⟨"def:Register", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:unauthorised newspaper", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:unauthorised news-sheet", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:unauthorised press", .inForce⟩, ⟨"w", .inForce⟩, ⟨"def:unauthorised news agency", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/prov", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"3", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"3", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, []⟩,
-   ⟨"body", "14", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, []⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, []⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "21", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
    ⟨"body", "24", .inForce, []⟩,
@@ -732,9 +732,9 @@ def instr_705_sections : List Section :=
 def instr_705_defs : List String :=
   ["authenticated declaration", "book", "editor", "form", "Federal Government", "Government", "newspaper", "news-sheet", "paper", "prescribed", "printer", "printing press", "Press Registrar", "printed", "Province", "publisher", "Page In-charge", "Register", "rules", "unauthorised newspaper", "unauthorised news-sheet", "unauthorised press", "unauthorised news agency"]
 def instr_705_internalRefs : List InternalRef :=
-  [⟨"body:2", "6", "", 5, 6⟩, ⟨"body:2", "10", "", 9, 8⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:2", "39", "", 38, 0⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:2", "40", "", 39, 11⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:2", "4", "", 3, 9⟩, ⟨"body:2", "6", "", 5, 6⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:4", "4", "3", 3, 2⟩, ⟨"body:4", "4", "2", 3, 1⟩, ⟨"body:4", "4", "3", 3, 2⟩, ⟨"body:5", "3", "", 2, 0⟩, ⟨"body:6", "6", "5", 5, 4⟩, ⟨"body:7", "6", "", 5, 6⟩, ⟨"body:8", "6", "", 5, 6⟩, ⟨"body:8", "6", "", 5, 6⟩, ⟨"body:8", "8", "1", 7, 0⟩, ⟨"body:9", "6", "", 5, 6⟩, ⟨"body:10", "6", "", 5, 6⟩, ⟨"body:10", "10", "2", 9, 2⟩, ⟨"body:10", "10", "3", 9, 1⟩, ⟨"body:10", "10", "2", 9, 2⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "2", 9, 2⟩, ⟨"body:11", "6", "", 5, 6⟩, ⟨"body:11", "10", "", 9, 8⟩, ⟨"body:11", "6", "", 5, 6⟩, ⟨"body:11", "6", "", 5, 6⟩, ⟨"body:11", "6", "", 5, 6⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:11", "11", "3", 10, 2⟩, ⟨"body:11", "11", "1", 10, 0⟩, ⟨"body:11", "11", "3", 10, 2⟩, ⟨"body:13", "10", "", 9, 8⟩, ⟨"body:13", "10", "", 9, 8⟩, ⟨"body:16", "6", "", 5, 6⟩, ⟨"body:17", "6", "", 5, 6⟩, ⟨"body:17", "14", "", 13, 1⟩, ⟨"body:18", "15", "", 14, 0⟩, ⟨"body:22", "21", "", 20, 3⟩, ⟨"body:23", "21", "", 20, 3⟩, ⟨"body:25", "3", "", 2, 0⟩, ⟨"body:26", "4", "", 3, 9⟩, ⟨"body:29", "16", "", 15, 0⟩, ⟨"body:31", "21", "", 20, 3⟩, ⟨"body:32", "24", "", 23, 0⟩, ⟨"body:33", "31", "", 30, 0⟩, ⟨"body:33", "32", "", 31, 0⟩, ⟨"body:37", "21", "", 20, 3⟩, ⟨"body:43", "6", "", 5, 6⟩]
+  [⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:2", "10", "", 9, 9, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:2", "39", "", 38, 0, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:2", "40", "", 39, 11, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:2", "4", "", 3, 9, "body"⟩, ⟨"body:2", "6", "", 5, 6, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:4", "4", "3", 3, 2, "body"⟩, ⟨"body:4", "4", "2", 3, 1, "body"⟩, ⟨"body:4", "4", "3", 3, 2, "body"⟩, ⟨"body:5", "3", "", 2, 0, "body"⟩, ⟨"body:6", "6", "5", 5, 4, "body"⟩, ⟨"body:7", "6", "", 5, 6, "body"⟩, ⟨"body:8", "6", "", 5, 6, "body"⟩, ⟨"body:8", "6", "", 5, 6, "body"⟩, ⟨"body:8", "8", "1", 7, 0, "body"⟩, ⟨"body:9", "6", "", 5, 6, "body"⟩, ⟨"body:10", "6", "", 5, 6, "body"⟩, ⟨"body:10", "10", "2", 9, 2, "body"⟩, ⟨"body:10", "10", "3", 9, 1, "body"⟩, ⟨"body:10", "10", "2", 9, 2, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "2", 9, 2, "body"⟩, ⟨"body:11", "6", "", 5, 6, "body"⟩, ⟨"body:11", "10", "", 9, 9, "body"⟩, ⟨"body:11", "6", "", 5, 6, "body"⟩, ⟨"body:11", "6", "", 5, 6, "body"⟩, ⟨"body:11", "6", "", 5, 6, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:11", "11", "3", 10, 2, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩, ⟨"body:11", "11", "3", 10, 2, "body"⟩, ⟨"body:13", "10", "", 9, 9, "body"⟩, ⟨"body:13", "10", "", 9, 9, "body"⟩, ⟨"body:16", "6", "", 5, 6, "body"⟩, ⟨"body:17", "6", "", 5, 6, "body"⟩, ⟨"body:17", "14", "", 13, 2, "body"⟩, ⟨"body:18", "15", "", 14, 0, "body"⟩, ⟨"body:22", "21", "", 20, 4, "body"⟩, ⟨"body:23", "21", "", 20, 4, "body"⟩, ⟨"body:25", "3", "", 2, 0, "body"⟩, ⟨"body:26", "4", "", 3, 9, "body"⟩, ⟨"body:29", "16", "", 15, 0, "body"⟩, ⟨"body:31", "21", "", 20, 4, "body"⟩, ⟨"body:32", "24", "", 23, 0, "body"⟩, ⟨"body:33", "31", "", 30, 0, "body"⟩, ⟨"body:33", "32", "", 31, 0, "body"⟩, ⟨"body:37", "21", "", 20, 4, "body"⟩, ⟨"body:43", "6", "", 5, 6, "body"⟩]
 def instr_705_externalRefs : List (String × String × Nat) :=
-  [("body:6", "ORD-XCVII-2002", 703), ("body:33", "ACT-V-1898", 109), ("body:33", "ACT-XLV-1860", 652), ("body:43", "ACT-V-1898", 109), ("body:45", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:45", "West Pakistan Press and Publications Ordinance, 1963", 962)]
+  [("body:6", "ORD-XCVII-2002", 782), ("body:33", "ACT-V-1898", 164), ("body:33", "ACT-XLV-1860", 399), ("body:43", "ACT-V-1898", 164), ("body:45", "West Pakistan Press and Publications Ordinance, 1963", 962), ("body:45", "West Pakistan Press and Publications Ordinance, 1963", 962)]
 def instr_705_defRefs : List (String × String × Nat) :=
   []
 def instr_705 : Instr :=
@@ -753,19 +753,19 @@ theorem instr_705_omitted_sub : internalOmittedSubFaults instr_705 = [] := by de
 theorem instr_705_external : externalFaults statuteIndex statuteIndexTree instr_705 = [("body:45", "West Pakistan Press and Publications Ordinance, 1963"), ("body:45", "West Pakistan Press and Publications Ordinance, 1963")] := by decide +kernel
 theorem instr_705_defrefs : defRefFaults instr_705 = [] := by decide +kernel
 theorem instr_705_dup_secs : duplicateSectionKeys instr_705 = [] := by decide +kernel
-theorem instr_705_dup_subs : duplicateSubPaths instr_705 = [] := by decide +kernel
+theorem instr_705_dup_subs : duplicateSubPaths instr_705 = [("body:10", "3")] := by decide +kernel
 theorem instr_705_body_gaps : bodySectionGaps instr_705 = [] := by decide +kernel
 
 -- ACT-VII-1974: Prevention of Anti-National Activities Act, 1974
 def instr_706_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"a/i", .inForce⟩, ⟨"a/ii", .inForce⟩, ⟨"a/iii", .inForce⟩, ⟨"a/iv", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:association", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:secession of a part of the territory of Pakistan from the Federation", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Tribunal", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:anti-national association", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
-   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/prov", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, []⟩,
@@ -782,9 +782,9 @@ def instr_706_sections : List Section :=
 def instr_706_defs : List String :=
   ["association", "prescribed", "secession of a part of the territory of Pakistan from the Federation", "Tribunal", "anti-national association"]
 def instr_706_internalRefs : List InternalRef :=
-  [⟨"body:2", "5", "", 4, 11⟩, ⟨"body:4", "3", "", 2, 8⟩, ⟨"body:4", "9", "", 8, 0⟩, ⟨"body:4", "3", "", 2, 8⟩, ⟨"body:4", "4", "3", 3, 2⟩, ⟨"body:5", "9", "", 8, 0⟩, ⟨"body:6", "3", "", 2, 8⟩, ⟨"body:6", "4", "", 3, 4⟩, ⟨"body:6", "3", "", 2, 8⟩, ⟨"body:6", "6", "2", 5, 1⟩, ⟨"body:7", "3", "", 2, 8⟩, ⟨"body:7", "7", "3", 6, 2⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:7", "7", "2", 6, 1⟩, ⟨"body:8", "3", "", 2, 8⟩, ⟨"body:8", "8", "4", 7, 4⟩, ⟨"body:8", "8", "4", 7, 4⟩, ⟨"body:8", "8", "3", 7, 3⟩, ⟨"body:8", "8", "4", 7, 4⟩, ⟨"body:8", "8", "3", 7, 3⟩, ⟨"body:8", "8", "4", 7, 4⟩, ⟨"body:9", "4", "3", 3, 2⟩, ⟨"body:9", "7", "4", 6, 3⟩, ⟨"body:9", "8", "8", 7, 9⟩, ⟨"body:10", "3", "", 2, 8⟩, ⟨"body:11", "7", "1", 6, 0⟩, ⟨"body:12", "8", "4", 7, 4⟩, ⟨"body:12", "8", "3", 7, 3⟩, ⟨"body:13", "3", "", 2, 8⟩, ⟨"body:15", "3", "", 2, 8⟩, ⟨"body:15", "7", "", 6, 6⟩, ⟨"body:15", "8", "", 7, 12⟩, ⟨"body:18", "7", "", 6, 6⟩, ⟨"body:18", "8", "", 7, 12⟩]
+  [⟨"body:2", "5", "", 4, 11, "body"⟩, ⟨"body:4", "3", "", 2, 8, "body"⟩, ⟨"body:4", "9", "", 8, 0, "body"⟩, ⟨"body:4", "3", "", 2, 8, "body"⟩, ⟨"body:4", "4", "3", 3, 2, "body"⟩, ⟨"body:5", "9", "", 8, 0, "body"⟩, ⟨"body:6", "3", "", 2, 8, "body"⟩, ⟨"body:6", "4", "", 3, 4, "body"⟩, ⟨"body:6", "3", "", 2, 8, "body"⟩, ⟨"body:6", "6", "2", 5, 1, "body"⟩, ⟨"body:7", "3", "", 2, 8, "body"⟩, ⟨"body:7", "7", "3", 6, 2, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "2", 6, 1, "body"⟩, ⟨"body:8", "3", "", 2, 8, "body"⟩, ⟨"body:8", "8", "4", 7, 4, "body"⟩, ⟨"body:8", "8", "4", 7, 4, "body"⟩, ⟨"body:8", "8", "3", 7, 3, "body"⟩, ⟨"body:8", "8", "4", 7, 4, "body"⟩, ⟨"body:8", "8", "3", 7, 3, "body"⟩, ⟨"body:8", "8", "4", 7, 4, "body"⟩, ⟨"body:9", "4", "3", 3, 2, "body"⟩, ⟨"body:9", "7", "4", 6, 3, "body"⟩, ⟨"body:9", "8", "8", 7, 10, "body"⟩, ⟨"body:10", "3", "", 2, 8, "body"⟩, ⟨"body:11", "7", "1", 6, 0, "body"⟩, ⟨"body:12", "8", "4", 7, 4, "body"⟩, ⟨"body:12", "8", "3", 7, 3, "body"⟩, ⟨"body:13", "3", "", 2, 8, "body"⟩, ⟨"body:15", "3", "", 2, 8, "body"⟩, ⟨"body:15", "7", "", 6, 6, "body"⟩, ⟨"body:15", "8", "", 7, 13, "body"⟩, ⟨"body:18", "7", "", 6, 6, "body"⟩, ⟨"body:18", "8", "", 7, 13, "body"⟩]
 def instr_706_externalRefs : List (String × String × Nat) :=
-  [("body:5", "ACT-V-1908", 108), ("body:5", "ACT-XLV-1860", 652), ("body:5", "ACT-XLV-1860", 652), ("body:5", "ACT-V-1898", 109), ("body:7", "ACT-V-1898", 109), ("body:9", "ACT-V-1908", 108), ("body:11", "ACT-V-1898", 109), ("body:21", "Prevention of Anti-National Activities Ordinance, 1973", 962), ("body:21", "Prevention of Anti-National Activities Ordinance, 1973", 962)]
+  [("body:5", "ACT-V-1908", 165), ("body:5", "ACT-XLV-1860", 399), ("body:5", "ACT-XLV-1860", 399), ("body:5", "ACT-V-1898", 164), ("body:7", "ACT-V-1898", 164), ("body:9", "ACT-V-1908", 165), ("body:11", "ACT-V-1898", 164), ("body:21", "Prevention of Anti-National Activities Ordinance, 1973", 962), ("body:21", "Prevention of Anti-National Activities Ordinance, 1973", 962)]
 def instr_706_defRefs : List (String × String × Nat) :=
   []
 def instr_706 : Instr :=
@@ -812,7 +812,7 @@ def instr_707_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"def:public servant", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "5B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
    ⟨"body", "5C", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "6", .omitted, []⟩,
@@ -820,9 +820,9 @@ def instr_707_sections : List Section :=
 def instr_707_defs : List String :=
   ["public servant"]
 def instr_707_internalRefs : List InternalRef :=
-  [⟨"body:5", "5", "2", 4, 7⟩, ⟨"body:5B", "5B", "1", 5, 0⟩, ⟨"body:5B", "5B", "1", 5, 0⟩, ⟨"body:5C", "5C", "1", 6, 0⟩, ⟨"body:7", "5", "2", 4, 7⟩]
+  [⟨"body:5", "5", "2", 4, 7, "body"⟩, ⟨"body:5B", "5B", "1", 5, 0, "body"⟩, ⟨"body:5B", "5B", "1", 5, 0, "body"⟩, ⟨"body:5C", "5C", "1", 6, 0, "body"⟩, ⟨"body:7", "5", "2", 4, 7, "body"⟩]
 def instr_707_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-XLV-1860", 652), ("body:3", "ACT-V-1898", 109), ("body:4", "ACT-XLV-1860", 652), ("body:4", "ACT-XLV-1860", 652), ("body:5", "ACT-XLV-1860", 652), ("body:5", "ACT-V-1898", 109), ("body:5", "ACT-XLV-1860", 652), ("body:5C", "ACT-IX-1872", 122), ("body:7", "ACT-XLV-1860", 652)]
+  [("body:2", "ACT-XLV-1860", 399), ("body:3", "ACT-XLV-1860", 399), ("body:3", "ACT-XLV-1860", 399), ("body:3", "ACT-XLV-1860", 399), ("body:3", "ACT-V-1898", 164), ("body:4", "ACT-XLV-1860", 399), ("body:4", "ACT-XLV-1860", 399), ("body:4", "ACT-XLV-1860", 399), ("body:5", "ACT-XLV-1860", 399), ("body:5", "ACT-V-1898", 164), ("body:5", "ACT-XLV-1860", 399), ("body:5C", "ACT-IX-1872", 102), ("body:7", "ACT-XLV-1860", 399), ("body:7", "ACT-XLV-1860", 399)]
 def instr_707_defRefs : List (String × String × Nat) :=
   []
 def instr_707 : Instr :=
@@ -850,13 +850,13 @@ def instr_708_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:animal", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Street", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
    ⟨"body", "3A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "5A", .inForce, []⟩,
    ⟨"body", "5B", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "6A", .inForce, []⟩,
-   ⟨"body", "6B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "6B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "6C", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "7A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -873,9 +873,9 @@ def instr_708_sections : List Section :=
 def instr_708_defs : List String :=
   ["animal", "Street"]
 def instr_708_internalRefs : List InternalRef :=
-  [⟨"body:1", "1", "2", 0, 1⟩, ⟨"body:1", "1", "2", 0, 1⟩, ⟨"body:1", "1", "3", 0, 2⟩, ⟨"body:5B", "5", "", 5, 0⟩, ⟨"body:5B", "5A", "", 6, 0⟩, ⟨"body:6A", "3A", "", 3, 2⟩, ⟨"body:6A", "6", "", 8, 0⟩, ⟨"body:6A", "4", "", 4, 3⟩, ⟨"body:6B", "15", "", 21, 10⟩, ⟨"body:6B", "15", "", 21, 10⟩, ⟨"body:7A", "5", "", 5, 0⟩, ⟨"body:12", "1", "", 0, 4⟩, ⟨"body:12", "9", "", 15, 0⟩, ⟨"body:12", "10", "", 16, 2⟩, ⟨"body:12", "6A", "", 9, 0⟩, ⟨"body:12", "7A", "", 13, 2⟩, ⟨"body:12", "8", "", 14, 2⟩, ⟨"body:12", "15", "", 21, 10⟩, ⟨"body:12", "4", "", 4, 3⟩, ⟨"body:14", "15", "", 21, 10⟩, ⟨"body:15", "4", "", 4, 3⟩, ⟨"body:15", "4", "", 4, 3⟩, ⟨"body:16", "14", "", 20, 0⟩]
+  [⟨"body:1", "1", "2", 0, 1, "body"⟩, ⟨"body:1", "1", "2", 0, 1, "body"⟩, ⟨"body:1", "1", "3", 0, 2, "body"⟩, ⟨"body:5B", "5", "", 5, 0, "body"⟩, ⟨"body:5B", "5A", "", 6, 0, "body"⟩, ⟨"body:6A", "3A", "", 3, 2, "body"⟩, ⟨"body:6A", "6", "", 8, 0, "body"⟩, ⟨"body:6A", "4", "", 4, 3, "body"⟩, ⟨"body:6B", "15", "", 21, 10, "body"⟩, ⟨"body:6B", "15", "", 21, 10, "body"⟩, ⟨"body:7A", "5", "", 5, 0, "body"⟩, ⟨"body:12", "1", "", 0, 4, "body"⟩, ⟨"body:12", "9", "", 15, 0, "body"⟩, ⟨"body:12", "10", "", 16, 2, "body"⟩, ⟨"body:12", "6A", "", 9, 0, "body"⟩, ⟨"body:12", "7A", "", 13, 2, "body"⟩, ⟨"body:12", "8", "", 14, 2, "body"⟩, ⟨"body:12", "15", "", 21, 10, "body"⟩, ⟨"body:12", "4", "", 4, 3, "body"⟩, ⟨"body:14", "15", "", 21, 10, "body"⟩, ⟨"body:15", "4", "", 4, 3, "body"⟩, ⟨"body:15", "4", "", 4, 3, "body"⟩, ⟨"body:16", "14", "", 20, 0, "body"⟩]
 def instr_708_externalRefs : List (String × String × Nat) :=
-  [("body:8", "ACT-V-1898", 109), ("body:13", "ACT-V-1898", 109), ("body:16", "ACT-XLV-1860", 652), ("body:17", "ACT-XLV-1860", 652)]
+  [("body:8", "ACT-V-1898", 164), ("body:13", "ACT-V-1898", 164), ("body:16", "ACT-XLV-1860", 399), ("body:17", "ACT-XLV-1860", 399)]
 def instr_708_defRefs : List (String × String × Nat) :=
   []
 def instr_708 : Instr :=
@@ -900,15 +900,15 @@ theorem instr_708_body_gaps : bodySectionGaps instr_708 = [] := by decide +kerne
 -- ACT-XL-2016: Prevention of Electronic Crimes Act, 2016
 def instr_709_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:act", .inForce⟩, ⟨"1/i/a", .inForce⟩, ⟨"1/i/b", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"def:access to data", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"def:access to information system", .inForce⟩, ⟨"1/iiia", .inForce⟩, ⟨"def:aspersion", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:authorization", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"def:authorized officer", .inForce⟩, ⟨"1/via", .inForce⟩, ⟨"def:complainant", .inForce⟩, ⟨"def:inquiry", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"1/viia", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"def:content data", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"def:critical infrastructure", .inForce⟩, ⟨"1/x/a", .inForce⟩, ⟨"1/x/b", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"def:critical infrastructure information system or data", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"def:damage to an information system", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"def:data", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"def:data damage", .inForce⟩, ⟨"1/xv", .inForce⟩, ⟨"def:device", .inForce⟩, ⟨"1/xv/a", .inForce⟩, ⟨"1/xv/b", .inForce⟩, ⟨"1/xv/c", .inForce⟩, ⟨"1/xv/d", .inForce⟩, ⟨"1/xvi", .inForce⟩, ⟨"def:dishonest intention", .inForce⟩, ⟨"1/xvii", .inForce⟩, ⟨"def:electronic", .inForce⟩, ⟨"1/xviii", .inForce⟩, ⟨"def:identity information", .inForce⟩, ⟨"1/xix", .inForce⟩, ⟨"def:information", .inForce⟩, ⟨"1/xx", .inForce⟩, ⟨"def:information system", .inForce⟩, ⟨"1/xxi", .inForce⟩, ⟨"def:integrity", .inForce⟩, ⟨"1/xxii", .inForce⟩, ⟨"def:interference with information system or data", .inForce⟩, ⟨"1/xxiii", .inForce⟩, ⟨"def:investigation agency", .inForce⟩, ⟨"1/xxiv", .inForce⟩, ⟨"def:minor", .inForce⟩, ⟨"1/xxv", .inForce⟩, ⟨"def:offence", .inForce⟩, ⟨"1/xxva", .inForce⟩, ⟨"def:Unlawful or offensive content", .inForce⟩, ⟨"1/xxvb", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/xxvi", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"1/xxvii", .inForce⟩, ⟨"1/xxviia", .inForce⟩, ⟨"def:sexually explicit conduct", .inForce⟩, ⟨"1/xxviia/a", .inForce⟩, ⟨"1/xxviia/b", .inForce⟩, ⟨"1/xxviia/c", .inForce⟩, ⟨"1/xxviia/d", .inForce⟩, ⟨"1/xxviii", .inForce⟩, ⟨"def:service provider", .inForce⟩, ⟨"1/xxviii/a", .inForce⟩, ⟨"1/xxviii/b", .inForce⟩, ⟨"1/xxviii/c", .inForce⟩, ⟨"1/xxviiia", .inForce⟩, ⟨"1/xxviiib", .inForce⟩, ⟨"def:social media platform", .inForce⟩, ⟨"1/xxviiib/a", .inForce⟩, ⟨"1/xxviiib/b", .inForce⟩, ⟨"1/xxix", .inForce⟩, ⟨"def:subscriber information", .inForce⟩, ⟨"1/xxx", .inForce⟩, ⟨"def:traffic data", .inForce⟩, ⟨"1/xxxa", .inForce⟩, ⟨"def:Tribunal", .inForce⟩, ⟨"1/xxxi", .inForce⟩, ⟨"def:unauthorized access", .inForce⟩, ⟨"1/xxxii", .inForce⟩, ⟨"def:unauthorized interception", .inForce⟩, ⟨"1/xxxiii", .inForce⟩, ⟨"def:unsolicited information", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"def:act", .inForce⟩, ⟨"1/i/a", .inForce⟩, ⟨"1/i/b", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"def:access to data", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"def:access to information system", .inForce⟩, ⟨"1/iiia", .inForce⟩, ⟨"def:aspersion", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"def:Authority", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"def:authorization", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"def:authorized officer", .inForce⟩, ⟨"1/via", .inForce⟩, ⟨"def:complainant", .inForce⟩, ⟨"1/vib", .inForce⟩, ⟨"def:inquiry", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"1/viia", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"def:content data", .inForce⟩, ⟨"1/ix", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"1/x", .inForce⟩, ⟨"def:critical infrastructure", .inForce⟩, ⟨"1/x/a", .inForce⟩, ⟨"1/x/b", .inForce⟩, ⟨"1/xi", .inForce⟩, ⟨"def:critical infrastructure information system or data", .inForce⟩, ⟨"1/xii", .inForce⟩, ⟨"def:damage to an information system", .inForce⟩, ⟨"1/xiii", .inForce⟩, ⟨"def:data", .inForce⟩, ⟨"1/xiv", .inForce⟩, ⟨"def:data damage", .inForce⟩, ⟨"1/xv", .inForce⟩, ⟨"def:device", .inForce⟩, ⟨"1/xv/a", .inForce⟩, ⟨"1/xv/b", .inForce⟩, ⟨"1/xv/c", .inForce⟩, ⟨"1/xv/d", .inForce⟩, ⟨"1/xvi", .inForce⟩, ⟨"def:dishonest intention", .inForce⟩, ⟨"1/xvii", .inForce⟩, ⟨"def:electronic", .inForce⟩, ⟨"1/xviii", .inForce⟩, ⟨"def:identity information", .inForce⟩, ⟨"1/xix", .inForce⟩, ⟨"def:information", .inForce⟩, ⟨"1/xx", .inForce⟩, ⟨"def:information system", .inForce⟩, ⟨"1/xxi", .inForce⟩, ⟨"def:integrity", .inForce⟩, ⟨"1/xxii", .inForce⟩, ⟨"def:interference with information system or data", .inForce⟩, ⟨"1/xxiii", .inForce⟩, ⟨"def:investigation agency", .inForce⟩, ⟨"1/xxiv", .inForce⟩, ⟨"def:minor", .inForce⟩, ⟨"1/xxv", .inForce⟩, ⟨"def:offence", .inForce⟩, ⟨"1/xxva", .inForce⟩, ⟨"def:Unlawful or offensive content", .inForce⟩, ⟨"1/xxvb", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"1/xxvb", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/xxvi", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"1/xxvii", .inForce⟩, ⟨"1/xxviia", .inForce⟩, ⟨"def:sexually explicit conduct", .inForce⟩, ⟨"1/xxviia/a", .inForce⟩, ⟨"1/xxviia/b", .inForce⟩, ⟨"1/xxviia/c", .inForce⟩, ⟨"1/xxviia/d", .inForce⟩, ⟨"1/xxviii", .inForce⟩, ⟨"def:service provider", .inForce⟩, ⟨"1/xxviii/a", .inForce⟩, ⟨"1/xxviii/b", .inForce⟩, ⟨"1/xxviii/c", .inForce⟩, ⟨"1/xxviiia", .inForce⟩, ⟨"1/xxviiib", .inForce⟩, ⟨"def:social media platform", .inForce⟩, ⟨"1/xxviiib/a", .inForce⟩, ⟨"1/xxviiib/b", .inForce⟩, ⟨"1/xxix", .inForce⟩, ⟨"def:subscriber information", .inForce⟩, ⟨"1/xxx", .inForce⟩, ⟨"def:traffic data", .inForce⟩, ⟨"1/xxxa", .inForce⟩, ⟨"def:Tribunal", .inForce⟩, ⟨"1/xxxa", .inForce⟩, ⟨"1/xxxi", .inForce⟩, ⟨"def:unauthorized access", .inForce⟩, ⟨"1/xxxii", .inForce⟩, ⟨"def:unauthorized interception", .inForce⟩, ⟨"1/xxxiii", .inForce⟩, ⟨"def:unsolicited information", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2B", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"1/n", .inForce⟩, ⟨"1/o", .inForce⟩, ⟨"1/p", .inForce⟩, ⟨"1/q", .inForce⟩, ⟨"1/r", .inForce⟩, ⟨"1/s", .inForce⟩, ⟨"1/t", .inForce⟩, ⟨"1/u", .inForce⟩, ⟨"1/v", .inForce⟩]⟩,
    ⟨"body", "2C", .inForce, []⟩,
    ⟨"body", "2D", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
-   ⟨"body", "2E", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2F", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
-   ⟨"body", "2G", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "2H", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "2E", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "2F", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/expl", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "2G", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
+   ⟨"body", "2H", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2I", .inForce, []⟩,
    ⟨"body", "2J", .inForce, []⟩,
    ⟨"body", "2K", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -920,9 +920,9 @@ def instr_709_sections_0 : List Section :=
    ⟨"body", "2Q", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2R", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2S", .inForce, []⟩,
-   ⟨"body", "2T", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "2T", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/expl", .inForce⟩, ⟨"8", .inForce⟩]⟩,
    ⟨"body", "2U", .inForce, []⟩,
-   ⟨"body", "2V", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
+   ⟨"body", "2V", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/expl", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩]⟩,
    ⟨"body", "2W", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2X", .inForce, []⟩,
    ⟨"body", "3", .inForce, []⟩,
@@ -931,66 +931,66 @@ def instr_709_sections_0 : List Section :=
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, []⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, []⟩,
-   ⟨"body", "12", .inForce, []⟩]
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩]⟩]
 def instr_709_sections_1 : List Section :=
-  [⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+  [⟨"body", "10", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, []⟩,
+   ⟨"body", "12", .inForce, []⟩,
+   ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, []⟩,
    ⟨"body", "15", .inForce, []⟩,
    ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, []⟩,
    ⟨"body", "18", .inForce, [⟨"expl", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
-   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "22A", .inForce, []⟩,
    ⟨"body", "22B", .inForce, []⟩,
    ⟨"body", "22C", .inForce, []⟩,
    ⟨"body", "23", .inForce, [⟨"expl", .inForce⟩]⟩,
-   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "24A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "26A", .inForce, []⟩,
    ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, []⟩,
-   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"9", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/prov", .inForce⟩, ⟨"9", .inForce⟩]⟩,
    ⟨"body", "30", .inForce, [⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "30A", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "30B", .inForce, [⟨"1", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/ii", .inForce⟩, ⟨"1/iii", .inForce⟩, ⟨"1/iv", .inForce⟩, ⟨"1/v", .inForce⟩, ⟨"1/vi", .inForce⟩, ⟨"1/vii", .inForce⟩, ⟨"1/viii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "30C", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "30A", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "30B", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"1/l/i", .inForce⟩, ⟨"1/l/ii", .inForce⟩, ⟨"1/l/iii", .inForce⟩, ⟨"1/l/iv", .inForce⟩, ⟨"1/l/v", .inForce⟩, ⟨"1/l/vi", .inForce⟩, ⟨"1/l/vii", .inForce⟩, ⟨"1/l/viii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "30C", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "30D", .inForce, []⟩,
-   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "36", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "37", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "38", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "39", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩]⟩,
+   ⟨"body", "38", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "39", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩]⟩,
    ⟨"body", "40", .inForce, []⟩,
    ⟨"body", "41", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩, ⟨"5/e", .inForce⟩, ⟨"5/f", .inForce⟩, ⟨"5/g", .inForce⟩, ⟨"7", .inForce⟩]⟩,
-   ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "43A", .inForce, []⟩,
    ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩]⟩,
    ⟨"body", "45A", .inForce, []⟩,
    ⟨"body", "46", .inForce, []⟩,
    ⟨"body", "47", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
-   ⟨"body", "48", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "48", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "49", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "50", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "50A", .inForce, []⟩,
-   ⟨"body", "51", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩]⟩,
-   ⟨"body", "51A", .inForce, []⟩,
-   ⟨"body", "52", .inForce, []⟩]
+   ⟨"body", "50A", .inForce, []⟩]
 def instr_709_sections_2 : List Section :=
-  [⟨"body", "53", .inForce, []⟩,
+  [⟨"body", "51", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩, ⟨"2/q", .inForce⟩]⟩,
+   ⟨"body", "51A", .inForce, []⟩,
+   ⟨"body", "52", .inForce, []⟩,
+   ⟨"body", "53", .inForce, []⟩,
    ⟨"body", "54", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "55", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩]
 def instr_709_sections : List Section :=
@@ -998,9 +998,9 @@ def instr_709_sections : List Section :=
 def instr_709_defs : List String :=
   ["act", "access to data", "access to information system", "aspersion", "Authority", "authorization", "authorized officer", "complainant", "inquiry", "Code", "content data", "Court", "critical infrastructure", "critical infrastructure information system or data", "damage to an information system", "data", "data damage", "device", "dishonest intention", "electronic", "identity information", "information", "information system", "integrity", "interference with information system or data", "investigation agency", "minor", "offence", "Unlawful or offensive content", "person", "prescribed", "rules", "sexually explicit conduct", "service provider", "social media platform", "subscriber information", "traffic data", "Tribunal", "unauthorized access", "unauthorized interception", "unsolicited information"]
 def instr_709_internalRefs : List InternalRef :=
-  [⟨"body:2", "2A", "", 2, 3⟩, ⟨"body:2", "2R", "", 19, 12⟩, ⟨"body:10", "6", "", 29, 0⟩, ⟨"body:10", "7", "", 30, 0⟩, ⟨"body:10", "8", "", 31, 0⟩, ⟨"body:10", "9", "", 32, 2⟩, ⟨"body:13", "13", "1", 36, 0⟩, ⟨"body:16", "16", "1", 39, 0⟩, ⟨"body:21", "21", "1", 44, 0⟩, ⟨"body:21", "21", "1", 44, 0⟩, ⟨"body:21", "21", "1", 44, 0⟩, ⟨"body:22", "22", "1", 45, 0⟩, ⟨"body:22B", "8", "", 31, 0⟩, ⟨"body:24", "24", "1", 50, 0⟩, ⟨"body:24", "24", "1", 50, 0⟩, ⟨"body:24", "24", "1", 50, 0⟩, ⟨"body:24A", "24A", "1", 51, 0⟩, ⟨"body:24A", "24A", "2", 51, 1⟩, ⟨"body:24A", "24A", "3", 51, 2⟩, ⟨"body:24A", "24A", "1", 51, 0⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "1", 52, 0⟩, ⟨"body:25", "25", "2", 52, 1⟩, ⟨"body:30A", "30A", "2", 59, 2⟩, ⟨"body:30B", "30B", "1", 60, 0⟩, ⟨"body:30C", "30C", "1", 61, 0⟩, ⟨"body:30C", "30C", "1", 61, 0⟩, ⟨"body:31", "31", "1", 63, 0⟩, ⟨"body:32", "32", "1", 64, 0⟩, ⟨"body:33", "10", "", 33, 3⟩, ⟨"body:34", "34", "1", 66, 0⟩, ⟨"body:36", "36", "2", 68, 6⟩, ⟨"body:36", "36", "2", 68, 6⟩, ⟨"body:36", "36", "3", 68, 7⟩, ⟨"body:37", "37", "1", 69, 0⟩, ⟨"body:37", "37", "2", 69, 1⟩, ⟨"body:37", "37", "1", 69, 0⟩, ⟨"body:39", "39", "1", 71, 0⟩, ⟨"body:39", "39", "1", 71, 0⟩, ⟨"body:39", "39", "2", 71, 2⟩, ⟨"body:43", "17", "", 40, 0⟩, ⟨"body:43", "10", "", 33, 3⟩, ⟨"body:43", "21", "", 44, 8⟩, ⟨"body:43A", "10", "", 33, 3⟩, ⟨"body:43A", "21", "", 44, 8⟩, ⟨"body:43A", "21A", "", 92, 0⟩, ⟨"body:43A", "21B", "", 92, 0⟩, ⟨"body:43A", "21C", "", 92, 0⟩, ⟨"body:43A", "21D", "", 92, 0⟩, ⟨"body:43A", "21E", "", 92, 0⟩, ⟨"body:43A", "21F", "", 92, 0⟩, ⟨"body:43A", "2", "1/viia", 1, 23⟩, ⟨"body:48", "48", "1", 82, 0⟩, ⟨"body:49", "49", "1", 83, 0⟩, ⟨"body:55", "55", "2", 91, 1⟩]
+  [⟨"body:2", "2A", "", 2, 3, "body"⟩, ⟨"body:2", "2R", "", 19, 12, "body"⟩, ⟨"body:10", "6", "", 29, 0, "body"⟩, ⟨"body:10", "7", "", 30, 0, "body"⟩, ⟨"body:10", "8", "", 31, 0, "body"⟩, ⟨"body:10", "9", "", 32, 2, "body"⟩, ⟨"body:13", "13", "1", 36, 0, "body"⟩, ⟨"body:16", "16", "1", 39, 0, "body"⟩, ⟨"body:21", "21", "1", 44, 0, "body"⟩, ⟨"body:21", "21", "1", 44, 0, "body"⟩, ⟨"body:21", "21", "1", 44, 0, "body"⟩, ⟨"body:22", "22", "1", 45, 0, "body"⟩, ⟨"body:22B", "8", "", 31, 0, "body"⟩, ⟨"body:24", "24", "1", 50, 0, "body"⟩, ⟨"body:24", "24", "1", 50, 0, "body"⟩, ⟨"body:24", "24", "1", 50, 0, "body"⟩, ⟨"body:24A", "24A", "1", 51, 0, "body"⟩, ⟨"body:24A", "24A", "2", 51, 1, "body"⟩, ⟨"body:24A", "24A", "3", 51, 2, "body"⟩, ⟨"body:24A", "24A", "1", 51, 0, "body"⟩, ⟨"body:25", "25", "1", 52, 0, "body"⟩, ⟨"body:25", "25", "1", 52, 0, "body"⟩, ⟨"body:25", "25", "2", 52, 1, "body"⟩, ⟨"body:30A", "30A", "2", 59, 2, "body"⟩, ⟨"body:30B", "30B", "1", 60, 0, "body"⟩, ⟨"body:30C", "30C", "1", 61, 0, "body"⟩, ⟨"body:30C", "30C", "1", 61, 0, "body"⟩, ⟨"body:31", "31", "1", 63, 0, "body"⟩, ⟨"body:32", "32", "1", 64, 0, "body"⟩, ⟨"body:33", "10", "", 33, 3, "body"⟩, ⟨"body:34", "34", "1", 66, 0, "body"⟩, ⟨"body:36", "36", "2", 68, 6, "body"⟩, ⟨"body:36", "36", "2", 68, 6, "body"⟩, ⟨"body:36", "36", "3", 68, 7, "body"⟩, ⟨"body:37", "37", "1", 69, 0, "body"⟩, ⟨"body:37", "37", "2", 69, 1, "body"⟩, ⟨"body:37", "37", "1", 69, 0, "body"⟩, ⟨"body:39", "39", "1", 71, 0, "body"⟩, ⟨"body:39", "39", "1", 71, 0, "body"⟩, ⟨"body:39", "39", "2", 71, 2, "body"⟩, ⟨"body:43", "17", "", 40, 0, "body"⟩, ⟨"body:43", "10", "", 33, 3, "body"⟩, ⟨"body:43", "21", "", 44, 8, "body"⟩, ⟨"body:43A", "10", "", 33, 3, "body"⟩, ⟨"body:43A", "21", "", 44, 8, "body"⟩, ⟨"body:43A", "21A", "", 92, 0, "body"⟩, ⟨"body:43A", "21B", "", 92, 0, "body"⟩, ⟨"body:43A", "21C", "", 92, 0, "body"⟩, ⟨"body:43A", "21D", "", 92, 0, "body"⟩, ⟨"body:43A", "21E", "", 92, 0, "body"⟩, ⟨"body:43A", "21F", "", 92, 0, "body"⟩, ⟨"body:43A", "2", "1/viia", 1, 24, "body"⟩, ⟨"body:48", "48", "1", 82, 0, "body"⟩, ⟨"body:49", "49", "1", 83, 0, "body"⟩, ⟨"body:55", "55", "2", 91, 1, "body"⟩]
 def instr_709_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XVII-1996", 665), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XVII-1996", 665), ("body:2", "Establishment of Telecommunication Appellate Tribunal Act, 2024", 962), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-V-1898", 109), ("body:2", "PO-X-1984", 755), ("body:2A", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:2I", "the Constitution", 962), ("body:2J", "ACT-XLV-1860", 652), ("body:2M", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:2M", "Chartered Accountants Act, 1961", 962), ("body:20", "ORD-XIII-2002", 605), ("body:28", "ACT-XLV-1860", 652), ("body:29", "PO-22-2002", 691), ("body:29", "ACT-LXXI-1973", 102), ("body:29", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:32", "ORD-LI-2002", 200), ("body:32", "ORD-LI-2002", 200), ("body:32", "ACT-XVII-1996", 665), ("body:39", "ACT-I-2013", 358), ("body:42", "the Constitution", 962), ("body:44", "Juvenile Justice System Ordinance, 2000", 962), ("body:44", "PO-X-1984", 755), ("body:48", "ACT-XVII-1996", 665), ("body:50", "ACT-XLV-1860", 652), ("body:50", "ACT-V-1898", 109), ("body:50", "PO-X-1984", 755), ("body:50", "ACT-X-2014", 732), ("body:50", "ACT-I-2013", 358), ("body:50A", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:54", "ORD-LI-2002", 200), ("body:54", "ORD-LI-2002", 200), ("body:54", "ORD-LI-2002", 200), ("body:55", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:55", "(Amendment) Act, 2025", 962)]
+  [("body:2", "ACT-V-1898", 164), ("body:2", "ACT-XVII-1996", 454), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-XVII-1996", 454), ("body:2", "Establishment of Telecommunication Appellate Tribunal Act, 2024", 962), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-V-1898", 164), ("body:2", "PO-X-1984", 961), ("body:2A", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:2I", "the Constitution", 962), ("body:2J", "ACT-XLV-1860", 399), ("body:2M", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:2M", "Chartered Accountants Act, 1961", 962), ("body:20", "ORD-XIII-2002", 798), ("body:28", "ACT-XLV-1860", 399), ("body:29", "PO-22-2002", 956), ("body:29", "ACT-LXXI-1973", 151), ("body:29", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:32", "ORD-LI-2002", 712), ("body:32", "ORD-LI-2002", 712), ("body:32", "ACT-XVII-1996", 454), ("body:39", "ACT-I-2013", 15), ("body:42", "the Constitution", 962), ("body:44", "Juvenile Justice System Ordinance, 2000", 962), ("body:44", "PO-X-1984", 961), ("body:48", "ACT-XVII-1996", 454), ("body:50", "ACT-XLV-1860", 399), ("body:50", "ACT-V-1898", 164), ("body:50", "PO-X-1984", 961), ("body:50", "ACT-X-2014", 274), ("body:50", "ACT-I-2013", 15), ("body:50A", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:54", "ORD-LI-2002", 712), ("body:54", "ORD-LI-2002", 712), ("body:54", "ORD-LI-2002", 712), ("body:55", "Prevention of Electronic Crimes (Amendment) Act, 2025", 962), ("body:55", "(Amendment) Act, 2025", 962)]
 def instr_709_defRefs : List (String × String × Nat) :=
   []
 def instr_709 : Instr :=
@@ -1019,11 +1019,11 @@ theorem instr_709_omitted_sub : internalOmittedSubFaults instr_709 = [] := by de
 theorem instr_709_external : externalFaults statuteIndex statuteIndexTree instr_709 = [("body:2", "Establishment of Telecommunication Appellate Tribunal Act, 2024"), ("body:2A", "Prevention of Electronic Crimes (Amendment) Act, 2025"), ("body:2I", "the Constitution"), ("body:2M", "the Constitution of the Islamic Republic of Pakistan"), ("body:2M", "Chartered Accountants Act, 1961"), ("body:29", "Prevention of Electronic Crimes (Amendment) Act, 2025"), ("body:42", "the Constitution"), ("body:44", "Juvenile Justice System Ordinance, 2000"), ("body:50A", "Prevention of Electronic Crimes (Amendment) Act, 2025"), ("body:55", "Prevention of Electronic Crimes (Amendment) Act, 2025"), ("body:55", "(Amendment) Act, 2025")] := by decide +kernel
 theorem instr_709_defrefs : defRefFaults instr_709 = [] := by decide +kernel
 theorem instr_709_dup_secs : duplicateSectionKeys instr_709 = [] := by decide +kernel
-def instr_709_dup_subs_expected_0 : List (String × String) := []
+def instr_709_dup_subs_expected_0 : List (String × String) := [("body:2", "1/xxvb"), ("body:2", "1/xxxa")]
 theorem instr_709_dup_subs_0 : duplicateSubPaths ⟨"", "", 0, instr_709_sections_0, [], [], [], []⟩ = instr_709_dup_subs_expected_0 := by decide +kernel
 def instr_709_dup_subs_expected_1 : List (String × String) := []
 theorem instr_709_dup_subs_1 : duplicateSubPaths ⟨"", "", 0, instr_709_sections_1, [], [], [], []⟩ = instr_709_dup_subs_expected_1 := by decide +kernel
-def instr_709_dup_subs_expected_2 : List (String × String) := []
+def instr_709_dup_subs_expected_2 : List (String × String) := [("body:51", "2/q")]
 theorem instr_709_dup_subs_2 : duplicateSubPaths ⟨"", "", 0, instr_709_sections_2, [], [], [], []⟩ = instr_709_dup_subs_expected_2 := by decide +kernel
 theorem instr_709_dup_subs : duplicateSubPaths instr_709 = instr_709_dup_subs_expected_0 ++ (instr_709_dup_subs_expected_1 ++ (instr_709_dup_subs_expected_2)) := ((splitDupSub instr_709_sections_0 (instr_709_sections_1 ++ (instr_709_sections_2))).trans (appEq instr_709_dup_subs_0 ((splitDupSub instr_709_sections_1 (instr_709_sections_2)).trans (appEq instr_709_dup_subs_1 instr_709_dup_subs_2))))
 theorem instr_709_body_gaps : bodySectionGaps instr_709 = [] := by decide +kernel
@@ -1044,7 +1044,7 @@ def instr_710_sections : List Section :=
 def instr_710_defs : List String :=
   ["common gaming-house", "gaming", "instruments of gaming", "prescribed"]
 def instr_710_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:8", "6", "", 5, 0⟩, ⟨"body:9", "8", "", 7, 5⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:8", "6", "", 5, 0, "body"⟩, ⟨"body:9", "8", "", 7, 5, "body"⟩]
 def instr_710_externalRefs : List (String × String × Nat) :=
   []
 def instr_710_defRefs : List (String × String × Nat) :=
@@ -1082,9 +1082,9 @@ def instr_711_sections : List Section :=
 def instr_711_defs : List String :=
   ["public meeting"]
 def instr_711_internalRefs : List InternalRef :=
-  [⟨"body:2", "2", "1", 1, 0⟩, ⟨"body:6", "4", "", 3, 4⟩, ⟨"body:6", "5", "", 4, 0⟩, ⟨"body:7", "4", "", 3, 4⟩]
+  [⟨"body:2", "2", "1", 1, 0, "body"⟩, ⟨"body:6", "4", "", 3, 4, "body"⟩, ⟨"body:6", "5", "", 4, 0, "body"⟩, ⟨"body:7", "4", "", 3, 4, "body"⟩]
 def instr_711_externalRefs : List (String × String × Nat) :=
-  [("body:6", "ACT-XLV-1860", 652), ("body:6", "ACT-V-1898", 109)]
+  [("body:6", "ACT-XLV-1860", 399), ("body:6", "ACT-V-1898", 164)]
 def instr_711_defRefs : List (String × String × Nat) :=
   []
 def instr_711 : Instr :=
@@ -1109,36 +1109,36 @@ theorem instr_711_body_gaps : bodySectionGaps instr_711 = [] := by decide +kerne
 -- ACT-XXII-1977: Prevention of Smuggling Act, 1977
 def instr_712_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/a/iv", .inForce⟩, ⟨"1/a/v", .inForce⟩, ⟨"1/a/vi", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:property", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:property acquired by smuggling", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"def:value", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/e/i", .inForce⟩, ⟨"1/e/ii", .inForce⟩, ⟨"1/e/iii", .inForce⟩, ⟨"1/e/iv", .inForce⟩, ⟨"1/e/v", .inForce⟩, ⟨"1/e/vi", .inForce⟩, ⟨"1/e/vii", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"def:Special Appellate Court", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"def:Special Judge", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/a/iii", .inForce⟩, ⟨"1/a/iv", .inForce⟩, ⟨"1/a/v", .inForce⟩, ⟨"1/a/vi", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:property", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:property acquired by smuggling", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"def:value", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/e/i", .inForce⟩, ⟨"1/e/ii", .inForce⟩, ⟨"1/e/iii", .inForce⟩, ⟨"1/e/iv", .inForce⟩, ⟨"1/e/v", .inForce⟩, ⟨"1/e/vi", .inForce⟩, ⟨"1/e/vii", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"def:Special Appellate Court", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"def:Special Judge", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/prov", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/expl", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"3/iii", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, []⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, []⟩,
-   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
-   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, []⟩,
    ⟨"body", "19", .inForce, []⟩,
-   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
    ⟨"body", "24", .inForce, []⟩,
-   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, []⟩,
    ⟨"body", "27", .inForce, []⟩,
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "33", .inForce, []⟩,
    ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1153,7 +1153,7 @@ def instr_712_sections : List Section :=
    ⟨"body", "43", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "46", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "46", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "47", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "48", .inForce, []⟩,
    ⟨"body", "49", .inForce, []⟩,
@@ -1163,9 +1163,9 @@ def instr_712_sections : List Section :=
 def instr_712_defs : List String :=
   ["prescribed", "property", "property acquired by smuggling", "value", "Special Appellate Court", "Special Judge"]
 def instr_712_internalRefs : List InternalRef :=
-  [⟨"body:2", "46", "", 45, 5⟩, ⟨"body:2", "44", "", 43, 2⟩, ⟨"body:2", "2", "1/a/iii", 1, 4⟩, ⟨"body:2", "2", "1/e/ii", 1, 18⟩, ⟨"body:2", "2", "1/e/iii", 1, 19⟩, ⟨"body:2", "2", "1/e/iv", 1, 20⟩, ⟨"body:2", "2", "1/e/v", 1, 21⟩, ⟨"body:2", "2", "1/e/ii", 1, 18⟩, ⟨"body:2", "2", "1/e/iii", 1, 19⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "5", 2, 4⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "6", 2, 5⟩, ⟨"body:4", "3", "1", 2, 0⟩, ⟨"body:4", "3", "5", 2, 4⟩, ⟨"body:5", "3", "", 2, 8⟩, ⟨"body:5", "3", "4", 2, 3⟩, ⟨"body:5", "5", "3", 4, 2⟩, ⟨"body:5", "5", "3", 4, 2⟩, ⟨"body:5", "5", "5", 4, 4⟩, ⟨"body:6", "5", "", 4, 10⟩, ⟨"body:9", "8", "", 7, 0⟩, ⟨"body:9", "8", "", 7, 0⟩, ⟨"body:10", "8", "", 7, 0⟩, ⟨"body:11", "10", "3", 9, 2⟩, ⟨"body:12", "10", "3", 9, 2⟩, ⟨"body:13", "10", "", 9, 7⟩, ⟨"body:14", "14", "1", 13, 0⟩, ⟨"body:16", "15", "", 14, 4⟩, ⟨"body:17", "15", "", 14, 4⟩, ⟨"body:17", "17", "1", 16, 0⟩, ⟨"body:17", "17", "1", 16, 0⟩, ⟨"body:17", "17", "3", 16, 8⟩, ⟨"body:18", "15", "", 14, 4⟩, ⟨"body:18", "17", "", 16, 10⟩, ⟨"body:19", "15", "", 14, 4⟩, ⟨"body:20", "20", "1", 19, 0⟩, ⟨"body:21", "15", "", 14, 4⟩, ⟨"body:21", "15", "", 14, 4⟩, ⟨"body:21", "21", "4", 20, 4⟩, ⟨"body:21", "21", "6", 20, 6⟩, ⟨"body:23", "20", "3", 19, 3⟩, ⟨"body:23", "22", "", 21, 0⟩, ⟨"body:23", "20", "", 19, 4⟩, ⟨"body:23", "21", "", 20, 8⟩, ⟨"body:23", "22", "", 21, 0⟩, ⟨"body:23", "17", "", 16, 10⟩, ⟨"body:26", "25", "", 24, 6⟩, ⟨"body:27", "25", "", 24, 6⟩, ⟨"body:28", "15", "", 14, 4⟩, ⟨"body:28", "17", "", 16, 10⟩, ⟨"body:29", "14", "4", 13, 4⟩, ⟨"body:29", "15", "", 14, 4⟩, ⟨"body:29", "20", "3", 19, 3⟩, ⟨"body:29", "21", "", 20, 8⟩, ⟨"body:29", "25", "2", 24, 1⟩, ⟨"body:30", "30", "1", 29, 0⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:32", "31", "", 30, 4⟩, ⟨"body:32", "31", "", 30, 4⟩, ⟨"body:32", "32", "1", 31, 0⟩, ⟨"body:32", "32", "1", 31, 0⟩, ⟨"body:32", "32", "3", 31, 2⟩, ⟨"body:33", "31", "", 30, 4⟩, ⟨"body:34", "32", "", 31, 4⟩, ⟨"body:34", "32", "", 31, 4⟩, ⟨"body:35", "31", "", 30, 4⟩, ⟨"body:35", "32", "", 31, 4⟩, ⟨"body:35", "35", "1", 34, 0⟩, ⟨"body:38", "38", "1", 37, 0⟩, ⟨"body:38", "38", "1", 37, 0⟩, ⟨"body:39", "34", "", 33, 2⟩, ⟨"body:39", "32", "", 31, 4⟩, ⟨"body:39", "39", "1", 38, 0⟩, ⟨"body:39", "39", "2", 38, 1⟩, ⟨"body:39", "39", "1", 38, 0⟩, ⟨"body:43", "31", "", 30, 4⟩, ⟨"body:43", "32", "", 31, 4⟩, ⟨"body:43", "34", "", 33, 2⟩, ⟨"body:45", "45", "1", 44, 0⟩, ⟨"body:46", "46", "1", 45, 5⟩, ⟨"body:46", "46", "1", 45, 5⟩, ⟨"body:47", "47", "1", 46, 0⟩, ⟨"body:47", "47", "2", 46, 1⟩]
+  [⟨"body:2", "46", "", 45, 6, "body"⟩, ⟨"body:2", "44", "", 43, 2, "body"⟩, ⟨"body:2", "2", "1/a/iii", 1, 4, "body"⟩, ⟨"body:2", "2", "1/e/ii", 1, 18, "body"⟩, ⟨"body:2", "2", "1/e/iii", 1, 19, "body"⟩, ⟨"body:2", "2", "1/e/iv", 1, 20, "body"⟩, ⟨"body:2", "2", "1/e/v", 1, 21, "body"⟩, ⟨"body:2", "2", "1/e/ii", 1, 18, "body"⟩, ⟨"body:2", "2", "1/e/iii", 1, 19, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "5", 2, 4, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "6", 2, 5, "body"⟩, ⟨"body:4", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "3", "5", 2, 4, "body"⟩, ⟨"body:5", "3", "", 2, 8, "body"⟩, ⟨"body:5", "3", "4", 2, 3, "body"⟩, ⟨"body:5", "5", "3", 4, 2, "body"⟩, ⟨"body:5", "5", "3", 4, 2, "body"⟩, ⟨"body:5", "5", "5", 4, 4, "body"⟩, ⟨"body:6", "5", "", 4, 10, "body"⟩, ⟨"body:9", "8", "", 7, 0, "body"⟩, ⟨"body:9", "8", "", 7, 0, "body"⟩, ⟨"body:10", "8", "", 7, 0, "body"⟩, ⟨"body:11", "10", "3", 9, 2, "body"⟩, ⟨"body:12", "10", "3", 9, 2, "body"⟩, ⟨"body:13", "10", "", 9, 7, "body"⟩, ⟨"body:14", "14", "1", 13, 0, "body"⟩, ⟨"body:16", "15", "", 14, 4, "body"⟩, ⟨"body:17", "15", "", 14, 4, "body"⟩, ⟨"body:17", "17", "1", 16, 0, "body"⟩, ⟨"body:17", "17", "1", 16, 0, "body"⟩, ⟨"body:17", "17", "3", 16, 8, "body"⟩, ⟨"body:18", "15", "", 14, 4, "body"⟩, ⟨"body:18", "17", "", 16, 10, "body"⟩, ⟨"body:19", "15", "", 14, 4, "body"⟩, ⟨"body:20", "20", "1", 19, 0, "body"⟩, ⟨"body:21", "15", "", 14, 4, "body"⟩, ⟨"body:21", "15", "", 14, 4, "body"⟩, ⟨"body:21", "21", "4", 20, 4, "body"⟩, ⟨"body:21", "21", "6", 20, 7, "body"⟩, ⟨"body:23", "20", "3", 19, 3, "body"⟩, ⟨"body:23", "22", "", 21, 0, "body"⟩, ⟨"body:23", "20", "", 19, 5, "body"⟩, ⟨"body:23", "21", "", 20, 9, "body"⟩, ⟨"body:23", "22", "", 21, 0, "body"⟩, ⟨"body:23", "17", "", 16, 10, "body"⟩, ⟨"body:26", "25", "", 24, 6, "body"⟩, ⟨"body:27", "25", "", 24, 6, "body"⟩, ⟨"body:28", "15", "", 14, 4, "body"⟩, ⟨"body:28", "17", "", 16, 10, "body"⟩, ⟨"body:29", "14", "4", 13, 5, "body"⟩, ⟨"body:29", "15", "", 14, 4, "body"⟩, ⟨"body:29", "20", "3", 19, 3, "body"⟩, ⟨"body:29", "21", "", 20, 9, "body"⟩, ⟨"body:29", "25", "2", 24, 1, "body"⟩, ⟨"body:30", "30", "1", 29, 0, "body"⟩, ⟨"body:31", "31", "1", 30, 0, "body"⟩, ⟨"body:31", "31", "1", 30, 0, "body"⟩, ⟨"body:32", "31", "", 30, 4, "body"⟩, ⟨"body:32", "31", "", 30, 4, "body"⟩, ⟨"body:32", "32", "1", 31, 0, "body"⟩, ⟨"body:32", "32", "1", 31, 0, "body"⟩, ⟨"body:32", "32", "3", 31, 2, "body"⟩, ⟨"body:33", "31", "", 30, 4, "body"⟩, ⟨"body:34", "32", "", 31, 4, "body"⟩, ⟨"body:34", "32", "", 31, 4, "body"⟩, ⟨"body:35", "31", "", 30, 4, "body"⟩, ⟨"body:35", "32", "", 31, 4, "body"⟩, ⟨"body:35", "35", "1", 34, 0, "body"⟩, ⟨"body:38", "38", "1", 37, 0, "body"⟩, ⟨"body:38", "38", "1", 37, 0, "body"⟩, ⟨"body:39", "34", "", 33, 2, "body"⟩, ⟨"body:39", "32", "", 31, 4, "body"⟩, ⟨"body:39", "39", "1", 38, 0, "body"⟩, ⟨"body:39", "39", "2", 38, 1, "body"⟩, ⟨"body:39", "39", "1", 38, 0, "body"⟩, ⟨"body:43", "31", "", 30, 4, "body"⟩, ⟨"body:43", "32", "", 31, 4, "body"⟩, ⟨"body:43", "34", "", 33, 2, "body"⟩, ⟨"body:45", "45", "1", 44, 0, "body"⟩, ⟨"body:46", "46", "1", 45, 0, "body"⟩, ⟨"body:46", "46", "1", 45, 0, "body"⟩, ⟨"body:47", "47", "1", 46, 0, "body"⟩, ⟨"body:47", "47", "2", 46, 1, "body"⟩]
 def instr_712_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-IV-1969", 150), ("body:2", "ACT-V-1898", 109), ("body:2", "ACT-IV-1969", 150), ("body:4", "ACT-V-1898", 109), ("body:4", "ACT-V-1898", 109), ("body:5", "the Constitution", 962), ("body:6", "ACT-X-1897", 287), ("body:11", "ACT-V-1898", 109), ("body:11", "ACT-V-1898", 109), ("body:11", "ACT-V-1898", 109), ("body:14", "ACT-V-1898", 109), ("body:25", "ACT-V-1898", 109), ("body:29", "ACT-IX-1908", 431), ("body:32", "Companies Act, 1913", 962), ("body:37", "ACT-V-1908", 108), ("body:38", "Income-Tax Ordinance, 1979", 962), ("body:43", "ACT-IX-1908", 431), ("body:46", "ACT-IV-1969", 150), ("body:47", "ORD-VII-1970", 80)]
+  [("body:2", "ACT-IV-1969", 87), ("body:2", "ACT-V-1898", 164), ("body:2", "ACT-IV-1969", 87), ("body:4", "ACT-V-1898", 164), ("body:4", "ACT-V-1898", 164), ("body:4", "ACT-V-1898", 164), ("body:4", "ACT-V-1898", 164), ("body:5", "the Constitution", 962), ("body:6", "ACT-X-1897", 260), ("body:11", "ACT-V-1898", 164), ("body:11", "ACT-V-1898", 164), ("body:11", "ACT-V-1898", 164), ("body:14", "ACT-V-1898", 164), ("body:25", "ACT-V-1898", 164), ("body:29", "ACT-IX-1908", 106), ("body:32", "Companies Act, 1913", 962), ("body:37", "ACT-V-1908", 165), ("body:38", "Income-Tax Ordinance, 1979", 962), ("body:43", "ACT-IX-1908", 106), ("body:46", "ACT-IV-1969", 87), ("body:47", "ORD-VII-1970", 764)]
 def instr_712_defRefs : List (String × String × Nat) :=
   []
 def instr_712 : Instr :=
@@ -1179,7 +1179,7 @@ def instr_712 : Instr :=
     defRefs := instr_712_defRefs }
 theorem instr_712_missing_sec : internalMissingSectionFaults instr_712 = [] := by decide +kernel
 theorem instr_712_omitted_sec : internalOmittedSectionFaults instr_712 = [] := by decide +kernel
-theorem instr_712_missing_sub : internalMissingSubFaults instr_712 = [("body:46", "46", "1"), ("body:46", "46", "1")] := by decide +kernel
+theorem instr_712_missing_sub : internalMissingSubFaults instr_712 = [] := by decide +kernel
 theorem instr_712_omitted_sub : internalOmittedSubFaults instr_712 = [] := by decide +kernel
 theorem instr_712_external : externalFaults statuteIndex statuteIndexTree instr_712 = [("body:5", "the Constitution"), ("body:32", "Companies Act, 1913"), ("body:38", "Income-Tax Ordinance, 1979")] := by decide +kernel
 theorem instr_712_defrefs : defRefFaults instr_712 = [] := by decide +kernel
@@ -1209,9 +1209,9 @@ def instr_713_sections : List Section :=
 def instr_713_defs : List String :=
   ["benefit", "Code", "Government", "illegal entry", "migrant", "organized criminal group", "Penal Code", "smuggling of migrants", "smuggled migrant"]
 def instr_713_internalRefs : List InternalRef :=
-  [⟨"body:1", "3", "", 2, 0⟩, ⟨"body:1", "4", "", 3, 4⟩, ⟨"body:1", "5", "", 4, 0⟩, ⟨"body:1", "6", "", 5, 3⟩, ⟨"body:1", "7", "", 6, 2⟩, ⟨"body:2", "3", "", 2, 0⟩, ⟨"body:2", "4", "", 3, 4⟩, ⟨"body:2", "5", "", 4, 0⟩, ⟨"body:2", "6", "", 5, 3⟩, ⟨"body:2", "7", "", 6, 2⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:6", "3", "", 2, 0⟩, ⟨"body:6", "4", "", 3, 4⟩, ⟨"body:6", "5", "", 4, 0⟩, ⟨"body:7", "3", "", 2, 0⟩, ⟨"body:7", "4", "", 3, 4⟩, ⟨"body:7", "5", "", 4, 0⟩, ⟨"body:7", "6", "", 5, 3⟩, ⟨"body:8", "3", "", 2, 0⟩, ⟨"body:8", "4", "", 3, 4⟩, ⟨"body:8", "5", "", 4, 0⟩, ⟨"body:8", "6", "", 5, 3⟩, ⟨"body:8", "7", "", 6, 2⟩, ⟨"body:12", "11", "", 10, 0⟩]
+  [⟨"body:1", "3", "", 2, 0, "body"⟩, ⟨"body:1", "4", "", 3, 4, "body"⟩, ⟨"body:1", "5", "", 4, 0, "body"⟩, ⟨"body:1", "6", "", 5, 3, "body"⟩, ⟨"body:1", "7", "", 6, 2, "body"⟩, ⟨"body:2", "3", "", 2, 0, "body"⟩, ⟨"body:2", "4", "", 3, 4, "body"⟩, ⟨"body:2", "5", "", 4, 0, "body"⟩, ⟨"body:2", "6", "", 5, 3, "body"⟩, ⟨"body:2", "7", "", 6, 2, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:6", "3", "", 2, 0, "body"⟩, ⟨"body:6", "4", "", 3, 4, "body"⟩, ⟨"body:6", "5", "", 4, 0, "body"⟩, ⟨"body:7", "3", "", 2, 0, "body"⟩, ⟨"body:7", "4", "", 3, 4, "body"⟩, ⟨"body:7", "5", "", 4, 0, "body"⟩, ⟨"body:7", "6", "", 5, 3, "body"⟩, ⟨"body:8", "3", "", 2, 0, "body"⟩, ⟨"body:8", "4", "", 3, 4, "body"⟩, ⟨"body:8", "5", "", 4, 0, "body"⟩, ⟨"body:8", "6", "", 5, 3, "body"⟩, ⟨"body:8", "7", "", 6, 2, "body"⟩, ⟨"body:12", "11", "", 10, 0, "body"⟩]
 def instr_713_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XXXI-1946", 279), ("body:2", "ACT-II-1951", 591), ("body:7", "ACT-XLV-1860", 652), ("body:7", "ACT-XLV-1860", 652), ("body:17", "Prevention of Smuggling of Migrants Ordinance, 2018", 962)]
+  [("body:2", "ACT-V-1898", 164), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-XXXI-1946", 598), ("body:2", "ACT-II-1951", 33), ("body:7", "ACT-XLV-1860", 399), ("body:7", "ACT-XLV-1860", 399), ("body:17", "Prevention of Smuggling of Migrants Ordinance, 2018", 962)]
 def instr_713_defRefs : List (String × String × Nat) :=
   []
 def instr_713 : Instr :=
@@ -1239,12 +1239,12 @@ def instr_714_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:child", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Penal Code", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Provincial Government", .inForce⟩, ⟨"fa", .inForce⟩, ⟨"def:sexual exploitation", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:victim", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/a/i", .inForce⟩, ⟨"3/a/ii", .inForce⟩, ⟨"3/a/iii", .inForce⟩, ⟨"3/a/iv", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/c/i", .inForce⟩, ⟨"3/c/ii", .inForce⟩, ⟨"3/c/iii", .inForce⟩, ⟨"3/c/iv", .inForce⟩, ⟨"3/c/v", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, []⟩,
@@ -1254,9 +1254,9 @@ def instr_714_sections : List Section :=
 def instr_714_defs : List String :=
   ["child", "Code", "Government", "Penal Code", "prescribed", "Provincial Government", "sexual exploitation", "victim"]
 def instr_714_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:4", "3", "", 2, 16⟩, ⟨"body:5", "3", "", 2, 16⟩, ⟨"body:5", "4", "", 3, 5⟩, ⟨"body:8", "8", "2", 7, 1⟩, ⟨"body:10", "3", "", 2, 16⟩, ⟨"body:10", "4", "", 3, 5⟩, ⟨"body:10", "5", "", 4, 2⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:4", "3", "", 2, 16, "body"⟩, ⟨"body:5", "3", "", 2, 16, "body"⟩, ⟨"body:5", "4", "", 3, 5, "body"⟩, ⟨"body:8", "8", "2", 7, 1, "body"⟩, ⟨"body:10", "3", "", 2, 16, "body"⟩, ⟨"body:10", "4", "", 3, 5, "body"⟩, ⟨"body:10", "5", "", 4, 3, "body"⟩]
 def instr_714_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1898", 109), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-XLV-1860", 652), ("body:5", "ACT-XLV-1860", 652), ("body:5", "ACT-XLV-1860", 652), ("body:16", "Prevention and Control of Human Trafficking Ordinance, 2002", 962), ("body:16", "Prevention and Control of Human Trafficking Ordinance, 2002", 962), ("body:16", "ACT-XLV-1860", 652)]
+  [("body:2", "ACT-V-1898", 164), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-XLV-1860", 399), ("body:5", "ACT-XLV-1860", 399), ("body:5", "ACT-XLV-1860", 399), ("body:16", "Prevention and Control of Human Trafficking Ordinance, 2002", 962), ("body:16", "Prevention and Control of Human Trafficking Ordinance, 2002", 962), ("body:16", "ACT-XLV-1860", 399)]
 def instr_714_defRefs : List (String × String × Nat) :=
   []
 def instr_714 : Instr :=
@@ -1287,11 +1287,11 @@ def instr_715_sections : List Section :=
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2A", .inForce⟩, ⟨"2A/a", .inForce⟩, ⟨"2A/b", .inForce⟩, ⟨"2B", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "6A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, []⟩,
@@ -1353,9 +1353,9 @@ def instr_715_sections : List Section :=
 def instr_715_defs : List String :=
   ["Controller-General", "dealer", "essential commodity", "importer", "notified order", "producer"]
 def instr_715_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:5", "3", "", 2, 12⟩, ⟨"body:6", "3", "", 2, 12⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "2A", 5, 2⟩, ⟨"body:7", "3", "", 2, 12⟩, ⟨"body:7", "6", "", 5, 7⟩, ⟨"body:7", "3", "", 2, 12⟩, ⟨"body:8", "3", "", 2, 12⟩, ⟨"body:9", "3", "", 2, 12⟩, ⟨"body:10", "3", "", 2, 12⟩, ⟨"body:14", "3", "", 2, 12⟩, ⟨"body:15", "3", "", 2, 12⟩, ⟨"body:15", "3", "", 2, 12⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:5", "3", "", 2, 12, "body"⟩, ⟨"body:6", "3", "", 2, 12, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "2A", 5, 2, "body"⟩, ⟨"body:7", "3", "", 2, 12, "body"⟩, ⟨"body:7", "6", "", 5, 7, "body"⟩, ⟨"body:7", "3", "", 2, 12, "body"⟩, ⟨"body:8", "3", "", 2, 12, "body"⟩, ⟨"body:9", "3", "", 2, 12, "body"⟩, ⟨"body:10", "3", "", 2, 12, "body"⟩, ⟨"body:14", "3", "", 2, 12, "body"⟩, ⟨"body:15", "3", "", 2, 12, "body"⟩, ⟨"body:15", "3", "", 2, 12, "body"⟩]
 def instr_715_externalRefs : List (String × String × Nat) :=
-  [("body:11", "ACT-V-1898", 109), ("body:13", "Evidence Act, 1872", 962)]
+  [("body:11", "ACT-V-1898", 164), ("body:13", "Evidence Act, 1872", 962)]
 def instr_715_defRefs : List (String × String × Nat) :=
   []
 def instr_715 : Instr :=
@@ -1384,12 +1384,12 @@ def instr_716_sections : List Section :=
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, []⟩,
    ⟨"body", "10", .inForce, []⟩,
-   ⟨"body", "11", .inForce, [⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -1400,7 +1400,7 @@ def instr_716_sections : List Section :=
 def instr_716_defs : List String :=
   ["family", "furnishings", "furniture", "Government", "aircraft", "official residence", "prescribed", "year"]
 def instr_716_internalRefs : List InternalRef :=
-  [⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:11", "11", "2", 10, 0⟩, ⟨"body:11", "11", "2", 10, 0⟩, ⟨"body:14", "14", "1/c", 13, 2⟩]
+  [⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:14", "14", "1/c", 13, 2, "body"⟩]
 def instr_716_externalRefs : List (String × String × Nat) :=
   [("body:2", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:17", "the Constitution", 962)]
 def instr_716_defRefs : List (String × String × Nat) :=
@@ -1434,7 +1434,7 @@ def instr_717_sections : List Section :=
    ⟨"body", "15", .inForce, []⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
@@ -1463,9 +1463,9 @@ def instr_717_sections : List Section :=
 def instr_717_defs : List String :=
   ["Court", "prison"]
 def instr_717_internalRefs : List InternalRef :=
-  [⟨"body:16", "15", "", 5, 0⟩, ⟨"body:17", "17", "1", 7, 0⟩, ⟨"body:30", "30", "1", 11, 0⟩, ⟨"body:30", "30", "1", 11, 0⟩, ⟨"body:35", "39", "", 19, 2⟩, ⟨"body:36", "35", "", 15, 0⟩, ⟨"body:36", "36", "1", 16, 0⟩, ⟨"body:37", "39", "", 19, 2⟩, ⟨"body:39", "39", "1", 19, 0⟩, ⟨"body:42", "44", "", 24, 3⟩, ⟨"body:42", "46", "", 26, 0⟩, ⟨"body:43", "35", "", 15, 0⟩, ⟨"body:43", "37", "", 17, 1⟩, ⟨"body:43", "39", "", 19, 2⟩, ⟨"body:43", "37", "", 17, 1⟩, ⟨"body:44", "42", "", 22, 0⟩, ⟨"body:44", "43", "", 23, 8⟩, ⟨"body:44", "36", "", 16, 6⟩, ⟨"body:46", "44", "", 24, 3⟩, ⟨"body:46", "45", "", 25, 0⟩, ⟨"body:48", "47", "", 27, 0⟩, ⟨"body:51", "51", "1", 31, 0⟩]
+  [⟨"body:16", "15", "", 5, 0, "body"⟩, ⟨"body:17", "17", "1", 7, 0, "body"⟩, ⟨"body:30", "30", "1", 11, 0, "body"⟩, ⟨"body:30", "30", "1", 11, 0, "body"⟩, ⟨"body:35", "39", "", 19, 2, "body"⟩, ⟨"body:36", "35", "", 15, 0, "body"⟩, ⟨"body:36", "36", "1", 16, 0, "body"⟩, ⟨"body:37", "39", "", 19, 2, "body"⟩, ⟨"body:39", "39", "1", 19, 0, "body"⟩, ⟨"body:42", "44", "", 24, 3, "body"⟩, ⟨"body:42", "46", "", 26, 0, "body"⟩, ⟨"body:43", "35", "", 15, 0, "body"⟩, ⟨"body:43", "37", "", 17, 1, "body"⟩, ⟨"body:43", "39", "", 19, 2, "body"⟩, ⟨"body:43", "37", "", 17, 1, "body"⟩, ⟨"body:44", "42", "", 22, 0, "body"⟩, ⟨"body:44", "43", "", 23, 8, "body"⟩, ⟨"body:44", "36", "", 16, 6, "body"⟩, ⟨"body:46", "44", "", 24, 3, "body"⟩, ⟨"body:46", "45", "", 25, 0, "body"⟩, ⟨"body:48", "47", "", 27, 0, "body"⟩, ⟨"body:51", "51", "1", 31, 0, "body"⟩]
 def instr_717_externalRefs : List (String × String × Nat) :=
-  [("body:18", "ACT-V-1898", 109), ("body:18", "Discriminatory Privileges Act, 1949", 962), ("body:30", "Lunancy Act, 1912", 962), ("body:44", "ACT-V-1908", 108), ("body:45", "ACT-V-1908", 108), ("body:50", "ACT-V-1908", 108)]
+  [("body:18", "ACT-V-1898", 164), ("body:18", "Discriminatory Privileges Act, 1949", 962), ("body:30", "Lunancy Act, 1912", 962), ("body:44", "ACT-V-1908", 165), ("body:45", "ACT-V-1908", 165), ("body:50", "ACT-V-1908", 165)]
 def instr_717_defRefs : List (String × String × Nat) :=
   []
 def instr_717 : Instr :=
@@ -1534,8 +1534,8 @@ def instr_718_sections : List Section :=
    ⟨"body", "43", .inForce, []⟩,
    ⟨"body", "44", .inForce, []⟩,
    ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"13", .inForce⟩, ⟨"14", .inForce⟩, ⟨"15", .inForce⟩, ⟨"16", .inForce⟩]⟩,
-   ⟨"body", "46", .inForce, [⟨"1", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩]⟩,
-   ⟨"body", "47", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "46", .inForce, [⟨"1", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/expl", .inForce⟩, ⟨"9", .inForce⟩, ⟨"9/prov", .inForce⟩, ⟨"10", .inForce⟩, ⟨"10/prov", .inForce⟩, ⟨"10/expl", .inForce⟩, ⟨"11", .inForce⟩, ⟨"12", .inForce⟩, ⟨"12/prov", .inForce⟩]⟩,
+   ⟨"body", "47", .inForce, [⟨"1", .inForce⟩, ⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "48", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "49", .inForce, []⟩,
    ⟨"body", "50", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -1554,9 +1554,9 @@ def instr_718_sections : List Section :=
 def instr_718_defs : List String :=
   ["prison", "criminal prisoner", "convicted criminal prisoner", "civil prisoner", "remission system", "history-ticket", "Inspector-General", "Deputy Inspector-General", "Medical Subordinate", "prohibited article"]
 def instr_718_internalRefs : List InternalRef :=
-  [⟨"body:12", "59", "", 58, 28⟩, ⟨"body:18", "12", "", 11, 5⟩, ⟨"body:44", "42", "", 41, 0⟩, ⟨"body:45", "59", "", 58, 28⟩, ⟨"body:46", "46", "9", 45, 9⟩, ⟨"body:50", "46", "2", 45, 2⟩, ⟨"body:50", "12", "", 11, 5⟩, ⟨"body:51", "12", "", 11, 5⟩, ⟨"body:52", "46", "", 45, 14⟩, ⟨"body:59", "28", "", 27, 0⟩, ⟨"body:61", "59", "", 58, 28⟩]
+  [⟨"body:12", "59", "", 58, 28, "body"⟩, ⟨"body:18", "12", "", 11, 5, "body"⟩, ⟨"body:44", "42", "", 41, 0, "body"⟩, ⟨"body:45", "59", "", 58, 28, "body"⟩, ⟨"body:46", "46", "9", 45, 10, "body"⟩, ⟨"body:50", "46", "2", 45, 2, "body"⟩, ⟨"body:50", "12", "", 11, 5, "body"⟩, ⟨"body:51", "12", "", 11, 5, "body"⟩, ⟨"body:52", "46", "", 45, 18, "body"⟩, ⟨"body:59", "28", "", 27, 0, "body"⟩, ⟨"body:61", "59", "", 58, 28, "body"⟩]
 def instr_718_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-V-1898", 109), ("body:3", "ACT-V-1898", 109), ("body:3", "ACT-III-1900", 716), ("body:23", "ACT-XLV-1860", 652), ("body:59", "ACT-XLV-1860", 652), ("body:59", "ACT-V-1898", 109)]
+  [("body:3", "ACT-V-1898", 164), ("body:3", "ACT-V-1898", 164), ("body:3", "ACT-III-1900", 50), ("body:23", "ACT-XLV-1860", 399), ("body:59", "ACT-XLV-1860", 399), ("body:59", "ACT-V-1898", 164)]
 def instr_718_defRefs : List (String × String × Nat) :=
   []
 def instr_718 : Instr :=
@@ -1575,20 +1575,20 @@ theorem instr_718_omitted_sub : internalOmittedSubFaults instr_718 = [] := by de
 theorem instr_718_external : externalFaults statuteIndex statuteIndexTree instr_718 = [] := by decide +kernel
 theorem instr_718_defrefs : defRefFaults instr_718 = [] := by decide +kernel
 theorem instr_718_dup_secs : duplicateSectionKeys instr_718 = [] := by decide +kernel
-theorem instr_718_dup_subs : duplicateSubPaths instr_718 = [] := by decide +kernel
+theorem instr_718_dup_subs : duplicateSubPaths instr_718 = [("body:47", "1"), ("body:47", "2")] := by decide +kernel
 theorem instr_718_body_gaps : bodySectionGaps instr_718 = [] := by decide +kernel
 
 -- ACT-IV-1974: Private Military Organizations (Abolition and Prohibition) Act, 1973
 def instr_719_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/expl", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
-   ⟨"body", "5", .inForce, []⟩]
+   ⟨"body", "5", .omitted, []⟩]
 def instr_719_defs : List String :=
   []
 def instr_719_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 2⟩, ⟨"body:3", "2", "", 1, 4⟩]
+  [⟨"body:2", "3", "", 2, 2, "body"⟩, ⟨"body:3", "2", "", 1, 4, "body"⟩]
 def instr_719_externalRefs : List (String × String × Nat) :=
   [("body:2", "the Constitution", 962)]
 def instr_719_defRefs : List (String × String × Nat) :=
@@ -1619,12 +1619,12 @@ def instr_720_sections : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/ba", .inForce⟩, ⟨"2/bb", .inForce⟩, ⟨"2/bc", .inForce⟩, ⟨"2/bd", .inForce⟩, ⟨"2/be", .inForce⟩, ⟨"2/bf", .inForce⟩, ⟨"2/bg", .inForce⟩, ⟨"2/bh", .inForce⟩, ⟨"2/bi", .inForce⟩, ⟨"2/bj", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/j", .inForce⟩, ⟨"2/k", .inForce⟩, ⟨"2/l", .inForce⟩, ⟨"2/m", .inForce⟩, ⟨"2/n", .inForce⟩, ⟨"2/o", .inForce⟩, ⟨"2/p", .inForce⟩, ⟨"2/q", .inForce⟩]⟩,
-   ⟨"body", "5A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5A", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5B", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .omitted⟩, ⟨"1/c", .inForce⟩, ⟨"1/ca", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"1/j", .inForce⟩, ⟨"1/k", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
@@ -1644,17 +1644,17 @@ def instr_720_sections : List Section :=
    ⟨"body", "26", .inForce, []⟩,
    ⟨"body", "27", .inForce, []⟩,
    ⟨"body", "28", .inForce, []⟩,
-   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/b/iv", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/c/iii", .inForce⟩, ⟨"1/c/iv", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "29", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/b/i", .inForce⟩, ⟨"1/b/ii", .inForce⟩, ⟨"1/b/iii", .inForce⟩, ⟨"1/b/iv", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/c/iii", .inForce⟩, ⟨"1/c/iv", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "31", .inForce, []⟩,
    ⟨"body", "32", .inForce, []⟩,
    ⟨"body", "33", .inForce, []⟩]
 def instr_720_defs : List String :=
   ["Alternative or renewable energy", "Board", "Chairman", "Fund", "institute", "Managing Director", "member", "organization", "person", "prescribed", "Prime Minister", "private power", "property", "Public Sector Power Projects", "regulations", "rules", "sponsor", "staff"]
 def instr_720_internalRefs : List InternalRef :=
-  [⟨"body:2", "14", "", 15, 12⟩, ⟨"body:2", "7", "", 8, 14⟩, ⟨"body:2", "6", "", 7, 16⟩, ⟨"body:2", "7", "", 8, 14⟩, ⟨"body:2", "24", "", 25, 0⟩, ⟨"body:2", "23", "", 24, 0⟩, ⟨"body:5", "11", "", 12, 2⟩, ⟨"body:5", "5", "2", 4, 1⟩, ⟨"body:5B", "5B", "1", 6, 0⟩, ⟨"body:7", "9", "", 10, 7⟩, ⟨"body:11", "11", "2", 12, 1⟩, ⟨"body:21", "21", "1", 22, 0⟩, ⟨"body:29", "7", "", 8, 14⟩, ⟨"body:29", "7", "", 8, 14⟩, ⟨"body:29", "29", "1/b", 30, 2⟩]
+  [⟨"body:2", "14", "", 15, 12, "body"⟩, ⟨"body:2", "7", "", 8, 14, "body"⟩, ⟨"body:2", "6", "", 7, 16, "body"⟩, ⟨"body:2", "7", "", 8, 14, "body"⟩, ⟨"body:2", "24", "", 25, 0, "body"⟩, ⟨"body:2", "23", "", 24, 0, "body"⟩, ⟨"body:5", "11", "", 12, 2, "body"⟩, ⟨"body:5", "5", "2", 4, 1, "body"⟩, ⟨"body:5B", "5B", "1", 6, 0, "body"⟩, ⟨"body:7", "9", "", 10, 8, "body"⟩, ⟨"body:11", "11", "2", 12, 1, "body"⟩, ⟨"body:21", "21", "1", 22, 0, "body"⟩, ⟨"body:29", "7", "", 8, 14, "body"⟩, ⟨"body:29", "7", "", 8, 14, "body"⟩, ⟨"body:29", "29", "1/b", 30, 2, "body"⟩]
 def instr_720_externalRefs : List (String × String × Nat) :=
-  [("body:12", "ACT-XLV-1860", 652), ("body:29", "ACT-LXXI-1973", 102), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "ACT-LXXI-1973", 102), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Private Power Infrastructure Board (Amendment) Act, 2021", 962), ("body:31", "ORD-XLIX-2001", 333), ("body:33", "Energy Development Board Act, 2010", 962)]
+  [("body:12", "ACT-XLV-1860", 399), ("body:29", "ACT-LXXI-1973", 151), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Alternative Energy Development Board Act, 2010", 962), ("body:30", "ACT-LXXI-1973", 151), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Private Power and Infrastructure Board (Amendment) Act, 2021", 962), ("body:30", "Private Power Infrastructure Board (Amendment) Act, 2021", 962), ("body:31", "ORD-XLIX-2001", 824), ("body:33", "Energy Development Board Act, 2010", 962)]
 def instr_720_defRefs : List (String × String × Nat) :=
   []
 def instr_720 : Instr :=
@@ -1683,7 +1683,7 @@ def instr_721_sections : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, []⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, []⟩,
    ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
@@ -1692,7 +1692,7 @@ def instr_721_sections : List Section :=
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/a", .inForce⟩, ⟨"5/b", .inForce⟩, ⟨"5/c", .inForce⟩, ⟨"5/d", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩, ⟨"2/g", .inForce⟩, ⟨"2/h", .inForce⟩]⟩,
@@ -1702,9 +1702,9 @@ def instr_721_sections : List Section :=
 def instr_721_defs : List String :=
   ["company", "Competent Authority", "licence", "licensee", "Licensing Officer", "private security company", "prescribed", "security guard"]
 def instr_721_internalRefs : List InternalRef :=
-  [⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "2", 5, 1⟩, ⟨"body:6", "6", "5", 5, 11⟩, ⟨"body:7", "6", "", 5, 13⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "3", 9, 10⟩, ⟨"body:11", "10", "", 9, 12⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:15", "14", "1", 13, 0⟩, ⟨"body:15", "14", "1", 13, 0⟩]
+  [⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "2", 5, 1, "body"⟩, ⟨"body:6", "6", "5", 5, 11, "body"⟩, ⟨"body:7", "6", "", 5, 13, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "3", 9, 10, "body"⟩, ⟨"body:11", "10", "", 9, 12, "body"⟩, ⟨"body:12", "12", "1", 11, 0, "body"⟩, ⟨"body:15", "14", "1", 13, 0, "body"⟩, ⟨"body:15", "14", "1", 13, 0, "body"⟩]
 def instr_721_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Companies Ordinance, 1984", 962), ("body:6", "Companies Ordinance 1984", 962), ("body:17", "ACT-V-1898", 109), ("body:21", "ACT-IV-1974", 718)]
+  [("body:2", "Companies Ordinance, 1984", 962), ("body:6", "Companies Ordinance 1984", 962), ("body:17", "ACT-V-1898", 164), ("body:21", "ACT-IV-1974", 88)]
 def instr_721_defRefs : List (String × String × Nat) :=
   []
 def instr_721 : Instr :=
@@ -1730,32 +1730,32 @@ theorem instr_721_body_gaps : bodySectionGaps instr_721 = [] := by decide +kerne
 def instr_722_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"b", .omitted⟩, ⟨"c", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Commission Account", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:member", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:privatization", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Privatisation Fund", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:privatisation proceeds", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:property", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:regulatory authority", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:Secretary", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:staff", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩, ⟨"3/b/iii", .inForce⟩, ⟨"3/b/iv", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩, ⟨"3/h", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/b/i", .inForce⟩, ⟨"3/b/ii", .inForce⟩, ⟨"3/b/iii", .inForce⟩, ⟨"3/b/iv", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"3/d", .inForce⟩, ⟨"3/e", .inForce⟩, ⟨"3/f", .inForce⟩, ⟨"3/g", .inForce⟩, ⟨"3/h", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"i", .inForce⟩, ⟨"j", .inForce⟩, ⟨"k", .inForce⟩, ⟨"l", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"o", .inForce⟩, ⟨"p", .inForce⟩, ⟨"q", .inForce⟩, ⟨"r", .inForce⟩, ⟨"s", .inForce⟩, ⟨"t", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/a", .inForce⟩, ⟨"6/b", .inForce⟩, ⟨"6/c", .inForce⟩, ⟨"6/d", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, []⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"b/i", .inForce⟩, ⟨"b/ii", .inForce⟩, ⟨"b/iii", .inForce⟩, ⟨"b/iv", .inForce⟩, ⟨"b/v", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
-   ⟨"body", "17", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, []⟩,
    ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
    ⟨"body", "24", .inForce, []⟩,
    ⟨"body", "25", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩]⟩,
    ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"7/e", .inForce⟩, ⟨"7/f", .inForce⟩, ⟨"7/g", .inForce⟩, ⟨"7/h", .inForce⟩, ⟨"7/i", .inForce⟩, ⟨"7/j", .inForce⟩, ⟨"7/k", .inForce⟩, ⟨"1/m", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩]⟩,
+   ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/a", .inForce⟩, ⟨"7/b", .inForce⟩, ⟨"7/c", .inForce⟩, ⟨"7/d", .inForce⟩, ⟨"7/e", .inForce⟩, ⟨"7/f", .inForce⟩, ⟨"7/g", .inForce⟩, ⟨"7/h", .inForce⟩, ⟨"7/i", .inForce⟩, ⟨"7/j", .inForce⟩, ⟨"7/k", .inForce⟩, ⟨"7/l", .inForce⟩, ⟨"7/m", .inForce⟩, ⟨"8", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩]⟩,
    ⟨"body", "29", .inForce, []⟩,
    ⟨"body", "30", .omitted, []⟩,
    ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
@@ -1788,9 +1788,9 @@ def instr_722_sections : List Section :=
 def instr_722_defs : List String :=
   ["Board", "Chairman", "Commission", "Commission Account", "member", "person", "prescribed", "privatization", "Privatisation Fund", "privatisation proceeds", "property", "regulations", "regulatory authority", "rules", "Secretary", "staff"]
 def instr_722_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 17⟩, ⟨"body:2", "14", "", 13, 9⟩, ⟨"body:2", "16", "", 15, 5⟩, ⟨"body:2", "41", "", 40, 2⟩, ⟨"body:2", "40", "", 39, 0⟩, ⟨"body:3", "7", "", 6, 14⟩, ⟨"body:3", "7", "", 6, 14⟩, ⟨"body:3", "7", "", 6, 14⟩, ⟨"body:3", "3", "2", 2, 1⟩, ⟨"body:3", "3", "2", 2, 1⟩, ⟨"body:3", "3", "2", 2, 1⟩, ⟨"body:3", "3", "3/b", 2, 4⟩, ⟨"body:11", "11", "2", 10, 1⟩, ⟨"body:16", "16", "1", 15, 0⟩, ⟨"body:19", "19", "2", 18, 1⟩, ⟨"body:21", "21", "1", 20, 0⟩, ⟨"body:27", "27", "1", 26, 0⟩, ⟨"body:28", "28", "1", 27, 0⟩, ⟨"body:28", "28", "7/a", 27, 11⟩, ⟨"body:28", "28", "7/b", 27, 12⟩, ⟨"body:28", "28", "7/c", 27, 13⟩, ⟨"body:28", "28", "7/d", 27, 14⟩, ⟨"body:28", "28", "7/e", 27, 15⟩, ⟨"body:28", "28", "7/f", 27, 16⟩, ⟨"body:28", "28", "7/g", 27, 17⟩, ⟨"body:28", "28", "7/h", 27, 18⟩, ⟨"body:28", "28", "7/i", 27, 19⟩, ⟨"body:28", "28", "7/j", 27, 20⟩, ⟨"body:28", "28", "7/k", 27, 21⟩, ⟨"body:31", "31", "1", 30, 0⟩, ⟨"body:35", "35", "1", 34, 0⟩, ⟨"body:37", "37", "1", 36, 0⟩]
+  [⟨"body:2", "3", "", 2, 17, "body"⟩, ⟨"body:2", "14", "", 13, 9, "body"⟩, ⟨"body:2", "16", "", 15, 5, "body"⟩, ⟨"body:2", "41", "", 40, 2, "body"⟩, ⟨"body:2", "40", "", 39, 0, "body"⟩, ⟨"body:3", "7", "", 6, 14, "body"⟩, ⟨"body:3", "7", "", 6, 14, "body"⟩, ⟨"body:3", "7", "", 6, 14, "body"⟩, ⟨"body:3", "3", "2", 2, 1, "body"⟩, ⟨"body:3", "3", "2", 2, 1, "body"⟩, ⟨"body:3", "3", "2", 2, 1, "body"⟩, ⟨"body:3", "3", "3/b", 2, 4, "body"⟩, ⟨"body:11", "11", "2", 10, 1, "body"⟩, ⟨"body:16", "16", "1", 15, 0, "body"⟩, ⟨"body:19", "19", "2", 18, 1, "body"⟩, ⟨"body:21", "21", "1", 20, 0, "body"⟩, ⟨"body:27", "27", "1", 26, 0, "body"⟩, ⟨"body:28", "28", "1", 27, 0, "body"⟩, ⟨"body:28", "28", "7/a", 27, 11, "body"⟩, ⟨"body:28", "28", "7/b", 27, 12, "body"⟩, ⟨"body:28", "28", "7/c", 27, 13, "body"⟩, ⟨"body:28", "28", "7/d", 27, 14, "body"⟩, ⟨"body:28", "28", "7/e", 27, 15, "body"⟩, ⟨"body:28", "28", "7/f", 27, 16, "body"⟩, ⟨"body:28", "28", "7/g", 27, 17, "body"⟩, ⟨"body:28", "28", "7/h", 27, 18, "body"⟩, ⟨"body:28", "28", "7/i", 27, 19, "body"⟩, ⟨"body:28", "28", "7/j", 27, 20, "body"⟩, ⟨"body:28", "28", "7/k", 27, 21, "body"⟩, ⟨"body:31", "31", "1", 30, 0, "body"⟩, ⟨"body:35", "35", "1", 34, 0, "body"⟩, ⟨"body:37", "37", "1", 36, 0, "body"⟩]
 def instr_722_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Pakistan Telecommunication (Re-Organisation) Act, 1996", 962), ("body:2", "ACT-XL-1997", 772), ("body:2", "ORD-I-2000", 544), ("body:3", "ACT-LXXI-1973", 102), ("body:3", "ACT-LXXI-1973", 102), ("body:10", "ACT-LXXI-1973", 102), ("body:12", "ACT-XLV-1860", 652), ("body:18", "ACT-II-1882", 882), ("body:28", "ACT-V-1908", 108), ("body:28", "ACT-V-1898", 109), ("body:31", "Privatization Commission (Amendment) Act, 2023", 962)]
+  [("body:2", "ACT-XVII-1996", 454), ("body:2", "ACT-XL-1997", 381), ("body:2", "ORD-I-2000", 673), ("body:3", "ACT-LXXI-1973", 151), ("body:3", "ACT-LXXI-1973", 151), ("body:10", "ACT-LXXI-1973", 151), ("body:12", "ACT-XLV-1860", 399), ("body:18", "ACT-II-1882", 23), ("body:28", "ACT-V-1908", 165), ("body:28", "ACT-V-1898", 164), ("body:31", "Privatization Commission (Amendment) Act, 2023", 962)]
 def instr_722_defRefs : List (String × String × Nat) :=
   []
 def instr_722 : Instr :=
@@ -1806,7 +1806,7 @@ theorem instr_722_missing_sec : internalMissingSectionFaults instr_722 = [] := b
 theorem instr_722_omitted_sec : internalOmittedSectionFaults instr_722 = [] := by decide +kernel
 theorem instr_722_missing_sub : internalMissingSubFaults instr_722 = [] := by decide +kernel
 theorem instr_722_omitted_sub : internalOmittedSubFaults instr_722 = [] := by decide +kernel
-theorem instr_722_external : externalFaults statuteIndex statuteIndexTree instr_722 = [("body:2", "Pakistan Telecommunication (Re-Organisation) Act, 1996"), ("body:31", "Privatization Commission (Amendment) Act, 2023")] := by decide +kernel
+theorem instr_722_external : externalFaults statuteIndex statuteIndexTree instr_722 = [("body:31", "Privatization Commission (Amendment) Act, 2023")] := by decide +kernel
 theorem instr_722_defrefs : defRefFaults instr_722 = [] := by decide +kernel
 theorem instr_722_dup_secs : duplicateSectionKeys instr_722 = [] := by decide +kernel
 def instr_722_dup_subs_expected_0 : List (String × String) := []
@@ -1853,13 +1853,13 @@ def instr_724_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Court", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Officer-in-charge", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:probation officer", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:probation order", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Probation Department", .inForce⟩, ⟨"g", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .omitted⟩, ⟨"1/d", .omitted⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, []⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩]⟩,
@@ -1869,9 +1869,9 @@ def instr_724_sections : List Section :=
 def instr_724_defs : List String :=
   ["Code", "Court", "Officer-in-charge", "probation officer", "probation order", "Probation Department"]
 def instr_724_internalRefs : List InternalRef :=
-  [⟨"body:2", "12", "", 11, 3⟩, ⟨"body:2", "5", "", 4, 6⟩, ⟨"body:3", "4", "", 3, 6⟩, ⟨"body:3", "5", "", 4, 6⟩, ⟨"body:6", "4", "", 3, 6⟩, ⟨"body:6", "5", "", 4, 6⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:7", "5", "", 4, 6⟩, ⟨"body:7", "5", "2", 4, 4⟩, ⟨"body:7", "6", "", 5, 4⟩, ⟨"body:7", "7", "1", 6, 0⟩, ⟨"body:7", "7", "3/b", 6, 4⟩, ⟨"body:8", "4", "", 3, 6⟩, ⟨"body:8", "5", "", 4, 6⟩, ⟨"body:10", "5", "", 4, 6⟩, ⟨"body:11", "4", "", 3, 6⟩, ⟨"body:11", "5", "", 4, 6⟩, ⟨"body:12", "12", "1", 11, 0⟩, ⟨"body:13", "5", "", 4, 6⟩]
+  [⟨"body:2", "12", "", 11, 3, "body"⟩, ⟨"body:2", "5", "", 4, 6, "body"⟩, ⟨"body:3", "4", "", 3, 6, "body"⟩, ⟨"body:3", "5", "", 4, 6, "body"⟩, ⟨"body:6", "4", "", 3, 6, "body"⟩, ⟨"body:6", "5", "", 4, 6, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:7", "5", "", 4, 6, "body"⟩, ⟨"body:7", "5", "2", 4, 4, "body"⟩, ⟨"body:7", "6", "", 5, 4, "body"⟩, ⟨"body:7", "7", "1", 6, 0, "body"⟩, ⟨"body:7", "7", "3/b", 6, 4, "body"⟩, ⟨"body:8", "4", "", 3, 6, "body"⟩, ⟨"body:8", "5", "", 4, 6, "body"⟩, ⟨"body:10", "5", "", 4, 6, "body"⟩, ⟨"body:11", "4", "", 3, 6, "body"⟩, ⟨"body:11", "5", "", 4, 6, "body"⟩, ⟨"body:12", "12", "1", 11, 0, "body"⟩, ⟨"body:13", "5", "", 4, 6, "body"⟩]
 def instr_724_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1898", 109), ("body:5", "ACT-XLV-1860", 652), ("body:17", "ACT-VIII-1897", 766), ("body:17", "Punjab Borstal Act, 1926", 962), ("body:17", "Punjab Children Ordinance, 1983", 962), ("body:17", "Punjab Youthful Offenders Ordinance, 1983", 962), ("body:17", "Sind Children Act, 1955", 962)]
+  [("body:2", "ACT-V-1898", 164), ("body:5", "ACT-XLV-1860", 399), ("body:17", "ACT-VIII-1897", 242), ("body:17", "Punjab Borstal Act, 1926", 962), ("body:17", "Punjab Children Ordinance, 1983", 962), ("body:17", "Punjab Youthful Offenders Ordinance, 1983", 962), ("body:17", "Sind Children Act, 1955", 962)]
 def instr_724_defRefs : List (String × String × Nat) :=
   []
 def instr_724 : Instr :=
@@ -1901,7 +1901,7 @@ def instr_725_sections : List Section :=
 def instr_725_defs : List String :=
   []
 def instr_725_internalRefs : List InternalRef :=
-  [⟨"body:2", "2", "1", 1, 0⟩]
+  [⟨"body:2", "2", "1", 1, 0, "body"⟩]
 def instr_725_externalRefs : List (String × String × Nat) :=
   [("body:3", "Federal Laws (Revision and Declaration) Ordinance, 1981", 962)]
 def instr_725_defRefs : List (String × String × Nat) :=
@@ -1947,9 +1947,9 @@ def instr_726_sections : List Section :=
 def instr_726_defs : List String :=
   ["advertisement", "authorized officer", "place of public work or use", "promotion", "public service vehicle", "rule", "smoking"]
 def instr_726_internalRefs : List InternalRef :=
-  [⟨"body:2", "4", "", 3, 2⟩, ⟨"body:2", "3", "", 2, 0⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:11", "5", "", 4, 0⟩, ⟨"body:11", "6", "", 5, 0⟩, ⟨"body:11", "10", "", 9, 0⟩, ⟨"body:11", "7", "", 6, 0⟩, ⟨"body:11", "8", "", 7, 0⟩, ⟨"body:11", "9", "", 8, 0⟩]
+  [⟨"body:2", "4", "", 3, 2, "body"⟩, ⟨"body:2", "3", "", 2, 0, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:11", "5", "", 4, 0, "body"⟩, ⟨"body:11", "6", "", 5, 0, "body"⟩, ⟨"body:11", "10", "", 9, 0, "body"⟩, ⟨"body:11", "7", "", 6, 0, "body"⟩, ⟨"body:11", "8", "", 7, 0, "body"⟩, ⟨"body:11", "9", "", 8, 0, "body"⟩]
 def instr_726_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ORD-XIX-1965", 738), ("body:4", "ACT-XLV-1860", 652), ("body:6", "ORD-XIX-1965", 738), ("body:13", "ACT-V-1898", 109), ("body:14", "ACT-V-1898", 109)]
+  [("body:2", "ORD-XIX-1965", 807), ("body:4", "ACT-XLV-1860", 399), ("body:6", "ORD-XIX-1965", 807), ("body:13", "ACT-V-1898", 164), ("body:14", "ACT-V-1898", 164)]
 def instr_726_defRefs : List (String × String × Nat) :=
   []
 def instr_726 : Instr :=
@@ -1984,11 +1984,11 @@ def instr_727_sections : List Section :=
    ⟨"body", "9", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩]⟩,
-   ⟨"body", "12", .inForce, [⟨"2", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, []⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
@@ -1999,7 +1999,7 @@ def instr_727_sections : List Section :=
    ⟨"body", "24", .inForce, []⟩,
    ⟨"body", "25", .inForce, []⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "27", .inForce, [⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, []⟩,
    ⟨"body", "29", .inForce, []⟩,
    ⟨"body", "30", .inForce, [⟨"prov", .inForce⟩]⟩,
@@ -2015,9 +2015,9 @@ def instr_727_sections : List Section :=
 def instr_727_defs : List String :=
   ["adult", "authorised medical officer", "bottling", "buying", "Collector", "had", "intoxicant", "intoxicating liquor", "manufacture", "place", "Prohibition Officer", "public place", "rectification", "selling", "ta'zir", "transport"]
 def instr_727_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "2", 2, 5⟩, ⟨"body:12", "12", "1", 11, 1⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:19", "19", "2", 18, 3⟩]
+  [⟨"body:3", "3", "2", 2, 5, "body"⟩, ⟨"body:12", "12", "1", 11, 0, "body"⟩, ⟨"body:19", "19", "1", 18, 0, "body"⟩, ⟨"body:19", "19", "2", 18, 3, "body"⟩]
 def instr_727_externalRefs : List (String × String × Nat) :=
-  [("body:8", "ACT-V-1898", 109), ("body:10", "ACT-V-1898", 109), ("body:26", "ACT-XLV-1860", 652), ("body:26", "ACT-XLV-1860", 652), ("body:27", "ACT-V-1898", 109), ("body:27", "ACT-V-1898", 109), ("body:33", "Prohibition Act, 1977", 962), ("body:33", "Balochistan Prohibition Ordinance, 1978", 962), ("body:33", "North-West Frontier Province Prohibition Ordinance, 1978", 962), ("body:33", "Punjab Prohibition Ordinance, 1978", 962), ("body:33", "Sind Prohibition Ordinance, 1978", 962), ("sch1:4", "Dangerous Drugs Act, 1930", 962)]
+  [("body:8", "ACT-V-1898", 164), ("body:10", "ACT-V-1898", 164), ("body:26", "ACT-XLV-1860", 399), ("body:26", "ACT-XLV-1860", 399), ("body:27", "ACT-V-1898", 164), ("body:27", "ACT-V-1898", 164), ("body:33", "Prohibition Act, 1977", 962), ("body:33", "Balochistan Prohibition Ordinance, 1978", 962), ("body:33", "North-West Frontier Province Prohibition Ordinance, 1978", 962), ("body:33", "Punjab Prohibition Ordinance, 1978", 962), ("body:33", "Sind Prohibition Ordinance, 1978", 962), ("sch1:4", "Dangerous Drugs Act, 1930", 962)]
 def instr_727_defRefs : List (String × String × Nat) :=
   []
 def instr_727 : Instr :=
@@ -2031,12 +2031,12 @@ def instr_727 : Instr :=
     defRefs := instr_727_defRefs }
 theorem instr_727_missing_sec : internalMissingSectionFaults instr_727 = [] := by decide +kernel
 theorem instr_727_omitted_sec : internalOmittedSectionFaults instr_727 = [] := by decide +kernel
-theorem instr_727_missing_sub : internalMissingSubFaults instr_727 = [("body:12", "12", "1")] := by decide +kernel
+theorem instr_727_missing_sub : internalMissingSubFaults instr_727 = [] := by decide +kernel
 theorem instr_727_omitted_sub : internalOmittedSubFaults instr_727 = [] := by decide +kernel
 theorem instr_727_external : externalFaults statuteIndex statuteIndexTree instr_727 = [("body:33", "Prohibition Act, 1977"), ("body:33", "Balochistan Prohibition Ordinance, 1978"), ("body:33", "North-West Frontier Province Prohibition Ordinance, 1978"), ("body:33", "Punjab Prohibition Ordinance, 1978"), ("body:33", "Sind Prohibition Ordinance, 1978"), ("sch1:4", "Dangerous Drugs Act, 1930")] := by decide +kernel
 theorem instr_727_defrefs : defRefFaults instr_727 = [] := by decide +kernel
 theorem instr_727_dup_secs : duplicateSectionKeys instr_727 = [] := by decide +kernel
-theorem instr_727_dup_subs : duplicateSubPaths instr_727 = [] := by decide +kernel
+theorem instr_727_dup_subs : duplicateSubPaths instr_727 = [("body:16", "1/a"), ("body:16", "1/b")] := by decide +kernel
 theorem instr_727_body_gaps : bodySectionGaps instr_727 = [] := by decide +kernel
 
 -- ACT-IV-2010: Protection Against Harassment of Women at the Work Place Act, 2010
@@ -2057,9 +2057,9 @@ def instr_728_sections : List Section :=
 def instr_728_defs : List String :=
   ["accused", "CBA", "Code", "Competent Authority", "complainant", "employee", "harassment", "Inquiry Committee", "management", "Ombudsperson", "organization", "workplace"]
 def instr_728_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "1", 2, 0⟩, ⟨"body:2", "7", "", 6, 2⟩, ⟨"body:4", "4", "4", 3, 12⟩, ⟨"body:5", "4", "4", 3, 12⟩, ⟨"body:6", "7", "", 6, 2⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "2", 5, 1⟩, ⟨"body:6", "6", "3", 5, 2⟩, ⟨"body:9", "8", "5", 7, 4⟩, ⟨"body:10", "4", "4", 3, 12⟩, ⟨"body:11", "3", "", 2, 4⟩, ⟨"body:11", "4", "", 3, 29⟩]
+  [⟨"body:2", "3", "1", 2, 0, "body"⟩, ⟨"body:2", "7", "", 6, 2, "body"⟩, ⟨"body:4", "4", "4", 3, 12, "body"⟩, ⟨"body:5", "4", "4", 3, 12, "body"⟩, ⟨"body:6", "7", "", 6, 2, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "2", 5, 1, "body"⟩, ⟨"body:6", "6", "3", 5, 2, "body"⟩, ⟨"body:9", "8", "5", 7, 4, "body"⟩, ⟨"body:10", "4", "4", 3, 12, "body"⟩, ⟨"body:11", "3", "", 2, 4, "body"⟩, ⟨"body:11", "4", "", 3, 29, "body"⟩]
 def instr_728_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Industrial Relations Act, 2008", 962), ("body:2", "ACT-XIX-2017", 113), ("body:10", "ACT-V-1908", 108)]
+  [("body:2", "Industrial Relations Act, 2008", 962), ("body:2", "ACT-XIX-2017", 374), ("body:10", "ACT-V-1908", 165)]
 def instr_728_defRefs : List (String × String × Nat) :=
   []
 def instr_728 : Instr :=
@@ -2085,12 +2085,12 @@ theorem instr_728_body_gaps : bodySectionGaps instr_728 = [] := by decide +kerne
 def instr_729_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:infant", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:advertising", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Board", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:container", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:designated product", .inForce⟩, ⟨"f/i", .inForce⟩, ⟨"f/ii", .inForce⟩, ⟨"f/iii", .inForce⟩, ⟨"f/iv", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:complementary food", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:infant-formula", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:feeding bottle", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:nipple shield", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:pacifier", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:follow-up formula", .inForce⟩, ⟨"m", .inForce⟩, ⟨"def:distributor", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:health care facility", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:health professional", .inForce⟩, ⟨"p", .inForce⟩, ⟨"def:health worker", .inForce⟩, ⟨"q", .inForce⟩, ⟨"def:Inspector", .inForce⟩, ⟨"r", .inForce⟩, ⟨"def:label", .inForce⟩, ⟨"s", .inForce⟩, ⟨"def:manufacturer", .inForce⟩, ⟨"t", .inForce⟩, ⟨"def:market", .inForce⟩, ⟨"u", .inForce⟩, ⟨"def:person", .inForce⟩, ⟨"v", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"def:promotion", .inForce⟩, ⟨"x", .inForce⟩, ⟨"def:Provincial Committee", .inForce⟩, ⟨"y", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"z", .inForce⟩, ⟨"def:sample", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
-   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
-   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"4/f", .inForce⟩, ⟨"4/g", .inForce⟩]⟩,
+   ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"7/prov", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"4/d", .inForce⟩, ⟨"4/e", .inForce⟩, ⟨"4/f", .inForce⟩, ⟨"4/g", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
@@ -2107,9 +2107,9 @@ def instr_729_sections : List Section :=
 def instr_729_defs : List String :=
   ["infant", "advertising", "Board", "container", "designated product", "complementary food", "infant-formula", "feeding bottle", "nipple shield", "pacifier", "follow-up formula", "distributor", "health care facility", "health professional", "health worker", "Inspector", "label", "manufacturer", "market", "person", "prescribed", "promotion", "Provincial Committee", "rules", "sample"]
 def instr_729_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 6⟩, ⟨"body:2", "12", "", 11, 2⟩, ⟨"body:2", "3", "", 2, 6⟩, ⟨"body:3", "3", "5", 2, 5⟩, ⟨"body:4", "4", "d", 3, 3⟩, ⟨"body:7", "8", "", 7, 12⟩, ⟨"body:8", "8", "4/b", 7, 6⟩, ⟨"body:10", "9", "", 8, 3⟩, ⟨"body:15", "13", "", 12, 3⟩, ⟨"body:17", "8", "1/1", 7, 12⟩, ⟨"body:17", "8", "1/3", 7, 12⟩, ⟨"body:17", "11", "", 10, 5⟩]
+  [⟨"body:2", "3", "", 2, 7, "body"⟩, ⟨"body:2", "12", "", 11, 2, "body"⟩, ⟨"body:2", "3", "", 2, 7, "body"⟩, ⟨"body:3", "3", "5", 2, 6, "body"⟩, ⟨"body:4", "4", "d", 3, 3, "body"⟩, ⟨"body:7", "8", "", 7, 12, "body"⟩, ⟨"body:8", "8", "4/b", 7, 6, "body"⟩, ⟨"body:10", "9", "", 8, 3, "body"⟩, ⟨"body:15", "13", "", 12, 3, "body"⟩, ⟨"body:17", "8", "1", 7, 0, "body"⟩, ⟨"body:17", "11", "", 10, 5, "body"⟩]
 def instr_729_externalRefs : List (String × String × Nat) :=
-  [("body:14", "ACT-IX-1908", 431), ("body:14", "ACT-IX-1908", 431), ("body:16", "Medical and Dental Council Ordinance, 1962", 962)]
+  [("body:14", "ACT-IX-1908", 106), ("body:14", "ACT-IX-1908", 106), ("body:16", "Medical and Dental Council Ordinance, 1962", 962)]
 def instr_729_defRefs : List (String × String × Nat) :=
   []
 def instr_729 : Instr :=
@@ -2123,7 +2123,7 @@ def instr_729 : Instr :=
     defRefs := instr_729_defRefs }
 theorem instr_729_missing_sec : internalMissingSectionFaults instr_729 = [] := by decide +kernel
 theorem instr_729_omitted_sec : internalOmittedSectionFaults instr_729 = [] := by decide +kernel
-theorem instr_729_missing_sub : internalMissingSubFaults instr_729 = [("body:17", "8", "1/1"), ("body:17", "8", "1/3")] := by decide +kernel
+theorem instr_729_missing_sub : internalMissingSubFaults instr_729 = [] := by decide +kernel
 theorem instr_729_omitted_sub : internalOmittedSubFaults instr_729 = [] := by decide +kernel
 theorem instr_729_external : externalFaults statuteIndex statuteIndexTree instr_729 = [("body:16", "Medical and Dental Council Ordinance, 1962")] := by decide +kernel
 theorem instr_729_defrefs : defRefFaults instr_729 = [] := by decide +kernel
@@ -2135,7 +2135,7 @@ theorem instr_729_body_gaps : bodySectionGaps instr_729 = [] := by decide +kerne
 def instr_730_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Commission", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:Property", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
@@ -2143,9 +2143,9 @@ def instr_730_sections : List Section :=
 def instr_730_defs : List String :=
   ["Commission", "Property"]
 def instr_730_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:5", "3", "", 2, 3⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:5", "3", "", 2, 3, "body"⟩]
 def instr_730_externalRefs : List (String × String × Nat) :=
-  [("body:4", "ACT-XIII-1975", 224)]
+  [("body:4", "ACT-XIII-1975", 325)]
 def instr_730_defRefs : List (String × String × Nat) :=
   []
 def instr_730 : Instr :=
@@ -2173,7 +2173,7 @@ def instr_731_sections : List Section :=
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:economic reforms", .inForce⟩, ⟨"c", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, []⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/f", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, []⟩,
    ⟨"body", "7", .inForce, []⟩,
    ⟨"body", "8", .inForce, []⟩,
@@ -2185,9 +2185,9 @@ def instr_731_sections : List Section :=
 def instr_731_defs : List String :=
   ["Government", "economic reforms"]
 def instr_731_internalRefs : List InternalRef :=
-  [⟨"body:4", "4", "1", 3, 0⟩]
+  [⟨"body:4", "4", "1", 3, 0, "body"⟩]
 def instr_731_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-VII-1947", 276), ("body:3", "ACT-IV-1969", 150), ("body:3", "Income Tax Ordinance, 1979", 962), ("body:4", "Foreign Exchange Regulations Act, 1947", 962), ("sch1:1", "Income Tax Ordinance, 1979", 962), ("sch1:2", "ACT-IV-1969", 150)]
+  [("body:3", "ACT-VII-1947", 222), ("body:3", "ACT-IV-1969", 87), ("body:3", "Income Tax Ordinance, 1979", 962), ("body:4", "ACT-VII-1947", 222), ("sch1:1", "Income Tax Ordinance, 1979", 962), ("sch1:2", "ACT-IV-1969", 87)]
 def instr_731_defRefs : List (String × String × Nat) :=
   []
 def instr_731 : Instr :=
@@ -2203,7 +2203,7 @@ theorem instr_731_missing_sec : internalMissingSectionFaults instr_731 = [] := b
 theorem instr_731_omitted_sec : internalOmittedSectionFaults instr_731 = [] := by decide +kernel
 theorem instr_731_missing_sub : internalMissingSubFaults instr_731 = [] := by decide +kernel
 theorem instr_731_omitted_sub : internalOmittedSubFaults instr_731 = [] := by decide +kernel
-theorem instr_731_external : externalFaults statuteIndex statuteIndexTree instr_731 = [("body:3", "Income Tax Ordinance, 1979"), ("body:4", "Foreign Exchange Regulations Act, 1947"), ("sch1:1", "Income Tax Ordinance, 1979")] := by decide +kernel
+theorem instr_731_external : externalFaults statuteIndex statuteIndexTree instr_731 = [("body:3", "Income Tax Ordinance, 1979"), ("sch1:1", "Income Tax Ordinance, 1979")] := by decide +kernel
 theorem instr_731_defrefs : defRefFaults instr_731 = [] := by decide +kernel
 theorem instr_731_dup_secs : duplicateSectionKeys instr_731 = [] := by decide +kernel
 theorem instr_731_dup_subs : duplicateSubPaths instr_731 = [] := by decide +kernel
@@ -2220,17 +2220,17 @@ def instr_732_sections : List Section :=
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"2/iii", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/i", .inForce⟩, ⟨"2/ii", .inForce⟩, ⟨"2/iii", .inForce⟩, ⟨"2/iv", .inForce⟩, ⟨"2/v", .inForce⟩, ⟨"2/vi", .inForce⟩, ⟨"2/vii", .inForce⟩, ⟨"2/viii", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "15", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "16", .inForce, [⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "16", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/a/i", .inForce⟩, ⟨"1/a/ii", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, [⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, []⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
@@ -2246,9 +2246,9 @@ def instr_732_sections : List Section :=
 def instr_732_defs : List String :=
   ["Act", "Authority", "Commission", "Compensation", "Constitution", "Federal Ombudsman", "Government", "Harassment", "Intimidation", "Journalist", "Media professional", "Media owner", "Non-journalist", "Sources", "Schedule", "Torture"]
 def instr_732_internalRefs : List InternalRef :=
-  [⟨"body:2", "12", "", 11, 13⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:5", "5", "2", 4, 1⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:6", "6", "2", 5, 1⟩, ⟨"body:7", "7", "2", 6, 1⟩, ⟨"body:8", "2", "1/h", 1, 15⟩, ⟨"body:8", "8", "2", 7, 1⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:11", "11", "1", 10, 0⟩]
+  [⟨"body:2", "12", "", 11, 13, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:5", "5", "2", 4, 1, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:6", "6", "2", 5, 1, "body"⟩, ⟨"body:7", "7", "2", 6, 1, "body"⟩, ⟨"body:8", "2", "1/h", 1, 15, "body"⟩, ⟨"body:8", "8", "2", 7, 1, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:11", "11", "1", 10, 0, "body"⟩]
 def instr_732_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XVI-2020", 421), ("body:2", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:2", "Harassment Against Women at Workplace Act, 2012", 962), ("body:2", "ACT-XLV-1860", 652), ("body:2", "ACT-V-1898", 109), ("body:3", "the Constitution", 962), ("body:20", "ACT-V-1908", 108), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-V-1898", 109), ("body:20", "ACT-V-1898", 109), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652), ("body:20", "ACT-XLV-1860", 652)]
+  [("body:2", "ACT-XVI-2020", 441), ("body:2", "the Constitution of the Islamic Republic of Pakistan", 962), ("body:2", "Harassment Against Women at Workplace Act, 2012", 962), ("body:2", "ACT-XLV-1860", 399), ("body:2", "ACT-V-1898", 164), ("body:3", "the Constitution", 962), ("body:20", "ACT-V-1908", 165), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-V-1898", 164), ("body:20", "ACT-V-1898", 164), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399), ("body:20", "ACT-XLV-1860", 399)]
 def instr_732_defRefs : List (String × String × Nat) :=
   []
 def instr_732 : Instr :=
@@ -2272,38 +2272,38 @@ theorem instr_732_body_gaps : bodySectionGaps instr_732 = [] := by decide +kerne
 
 -- ACT-X-2014: Protection of Pakistan Act, 2014
 def instr_733_sections : List Section :=
-  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:armed forces", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:civil armed forces", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:enemy alien", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:militant", .inForce⟩, ⟨"e/i", .inForce⟩, ⟨"e/ii", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Police", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Preparing to commit a scheduled offence", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:Prosecuting agency", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Prosecutor General", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Schedule", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Scheduled offence", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Special Court", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:Special Judicial Magistrate", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2/a/i", .inForce⟩, ⟨"2/a/ii", .inForce⟩, ⟨"2/a/iii", .inForce⟩, ⟨"2/a/iv", .inForce⟩, ⟨"2/a/v", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+  [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:armed forces", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:civil armed forces", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:Code", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:enemy alien", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:militant", .inForce⟩, ⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"e", .inForce⟩, ⟨"e/i", .inForce⟩, ⟨"e/ii", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Police", .inForce⟩, ⟨"h", .inForce⟩, ⟨"def:Preparing to commit a scheduled offence", .inForce⟩, ⟨"i", .inForce⟩, ⟨"def:Prosecuting agency", .inForce⟩, ⟨"j", .inForce⟩, ⟨"def:Prosecutor General", .inForce⟩, ⟨"k", .inForce⟩, ⟨"def:Schedule", .inForce⟩, ⟨"l", .inForce⟩, ⟨"def:Scheduled offence", .inForce⟩, ⟨"m", .inForce⟩, ⟨"n", .inForce⟩, ⟨"def:Special Court", .inForce⟩, ⟨"o", .inForce⟩, ⟨"def:Special Judicial Magistrate", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/expl", .inForce⟩, ⟨"2/a/i", .inForce⟩, ⟨"2/a/ii", .inForce⟩, ⟨"2/a/iii", .inForce⟩, ⟨"2/a/iv", .inForce⟩, ⟨"2/a/v", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, []⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/prov", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/expl", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, []⟩,
    ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/expl", .inForce⟩]⟩,
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, []⟩,
-   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, []⟩,
    ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, []⟩,
-   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, []⟩]
 def instr_733_defs : List String :=
   ["armed forces", "civil armed forces", "Code", "enemy alien", "Government", "militant", "Police", "Preparing to commit a scheduled offence", "Prosecuting agency", "Prosecutor General", "Schedule", "Scheduled offence", "Special Court", "Special Judicial Magistrate"]
 def instr_733_internalRefs : List InternalRef :=
-  [⟨"body:2", "12", "", 11, 3⟩, ⟨"body:2", "8", "", 7, 7⟩, ⟨"body:2", "8", "", 7, 7⟩, ⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "2", 2, 1⟩, ⟨"body:5", "3", "2/b", 2, 10⟩, ⟨"body:5", "3", "2/c", 2, 11⟩, ⟨"body:5", "2", "d", 1, 6⟩, ⟨"body:5", "15", "", 14, 3⟩, ⟨"body:6", "5", "5", 4, 5⟩, ⟨"body:6", "9", "2", 8, 1⟩, ⟨"body:25", "25", "1", 24, 0⟩]
+  [⟨"body:2", "12", "", 11, 3, "body"⟩, ⟨"body:2", "8", "", 7, 7, "body"⟩, ⟨"body:2", "8", "", 7, 7, "body"⟩, ⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "2", 2, 1, "body"⟩, ⟨"body:5", "3", "2/b", 2, 10, "body"⟩, ⟨"body:5", "3", "2/c", 2, 11, "body"⟩, ⟨"body:5", "2", "d", 1, 6, "body"⟩, ⟨"body:5", "15", "", 14, 3, "body"⟩, ⟨"body:6", "5", "5", 4, 6, "body"⟩, ⟨"body:6", "9", "2", 8, 2, "body"⟩, ⟨"body:25", "25", "1", 24, 0, "body"⟩]
 def instr_733_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1898", 109), ("body:2", "ACT-II-1951", 591), ("body:2", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "Protection of Pakistan (Amendment) Ordinance, 2014", 962), ("body:7", "PO-X-1984", 755), ("body:9", "the Constitution", 962), ("body:14", "ACT-V-1898", 109), ("body:16", "ACT-XLV-1860", 652)]
+  [("body:2", "ACT-V-1898", 164), ("body:2", "ACT-II-1951", 33), ("body:2", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "the Constitution", 962), ("body:6", "Protection of Pakistan (Amendment) Ordinance, 2014", 962), ("body:7", "PO-X-1984", 961), ("body:9", "the Constitution", 962), ("body:14", "ACT-V-1898", 164), ("body:16", "ACT-XLV-1860", 399)]
 def instr_733_defRefs : List (String × String × Nat) :=
   []
 def instr_733 : Instr :=
@@ -2322,14 +2322,14 @@ theorem instr_733_omitted_sub : internalOmittedSubFaults instr_733 = [] := by de
 theorem instr_733_external : externalFaults statuteIndex statuteIndexTree instr_733 = [("body:2", "the Constitution"), ("body:6", "the Constitution"), ("body:6", "the Constitution"), ("body:6", "the Constitution"), ("body:6", "Protection of Pakistan (Amendment) Ordinance, 2014"), ("body:9", "the Constitution")] := by decide +kernel
 theorem instr_733_defrefs : defRefFaults instr_733 = [] := by decide +kernel
 theorem instr_733_dup_secs : duplicateSectionKeys instr_733 = [] := by decide +kernel
-theorem instr_733_dup_subs : duplicateSubPaths instr_733 = [] := by decide +kernel
+theorem instr_733_dup_subs : duplicateSubPaths instr_733 = [("body:2", "a"), ("body:2", "b"), ("body:2", "a"), ("body:2", "b"), ("body:2", "c"), ("body:2", "d"), ("body:2", "e")] := by decide +kernel
 theorem instr_733_body_gaps : bodySectionGaps instr_733 = [] := by decide +kernel
 
 -- ACT-XVII-1948: Protection of Ports (Special Measures) Act, 1948
 def instr_734_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:port", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:protected area", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, []⟩,
    ⟨"body", "6", .inForce, []⟩,
@@ -2339,9 +2339,9 @@ def instr_734_sections : List Section :=
 def instr_734_defs : List String :=
   ["port", "protected area"]
 def instr_734_internalRefs : List InternalRef :=
-  [⟨"body:3", "3", "1", 2, 0⟩, ⟨"body:3", "3", "2", 2, 1⟩, ⟨"body:5", "4", "", 3, 5⟩]
+  [⟨"body:3", "3", "1", 2, 0, "body"⟩, ⟨"body:3", "3", "2", 2, 1, "body"⟩, ⟨"body:5", "4", "", 3, 5, "body"⟩]
 def instr_734_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-XV-1908", 695)]
+  [("body:2", "ACT-XV-1908", 414)]
 def instr_734_defRefs : List (String × String × Nat) :=
   []
 def instr_734 : Instr :=
@@ -2368,11 +2368,11 @@ def instr_735_sections : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"a", .inForce⟩, ⟨"def:compulsory deposit", .inForce⟩, ⟨"b", .inForce⟩, ⟨"def:contribution", .inForce⟩, ⟨"def:contributory Provident Fund", .inForce⟩, ⟨"c", .inForce⟩, ⟨"def:dependant", .inForce⟩, ⟨"d", .inForce⟩, ⟨"def:Government Provident Fund", .inForce⟩, ⟨"e", .inForce⟩, ⟨"def:Provident Fund", .inForce⟩, ⟨"f", .inForce⟩, ⟨"def:Railway administration", .inForce⟩, ⟨"f/i", .inForce⟩, ⟨"f/ii", .inForce⟩, ⟨"g", .inForce⟩, ⟨"def:Railway Provident Fund", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/c/i", .inForce⟩, ⟨"1/c/ii", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, []⟩,
-   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "8", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/expl", .inForce⟩]⟩,
    ⟨"body", "9", .omitted, []⟩,
    ⟨"body", "10", .repealed, []⟩,
    ⟨"sch1", "1", .inForce, []⟩,
@@ -2418,9 +2418,9 @@ def instr_735_sections : List Section :=
 def instr_735_defs : List String :=
   ["compulsory deposit", "contribution", "contributory Provident Fund", "dependant", "Government Provident Fund", "Provident Fund", "Railway administration", "Railway Provident Fund"]
 def instr_735_internalRefs : List InternalRef :=
-  [⟨"body:4", "3", "", 2, 2⟩, ⟨"body:4", "4", "1/a", 3, 1⟩, ⟨"body:4", "4", "1/a", 3, 1⟩, ⟨"body:4", "4", "1/b", 3, 2⟩, ⟨"body:4", "4", "1/a", 3, 1⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:8", "6", "", 5, 2⟩]
+  [⟨"body:4", "3", "", 2, 2, "body"⟩, ⟨"body:4", "4", "1/a", 3, 1, "body"⟩, ⟨"body:4", "4", "1/a", 3, 1, "body"⟩, ⟨"body:4", "4", "1/b", 3, 2, "body"⟩, ⟨"body:4", "4", "1/a", 3, 1, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:8", "6", "", 5, 2, "body"⟩]
 def instr_735_externalRefs : List (String × String × Nat) :=
-  [("body:3", "ACT-V-1920", 737), ("body:4", "ACT-XXXIX-1925", 838), ("body:5", "ACT-XXXIX-1925", 838), ("body:5", "Provident Funds (Amendment) Act, 1946", 962), ("body:8", "ACT-IX-1914", 436), ("body:8", "the Constitution", 962), ("body:8", "ACT-XXI-1860", 819)]
+  [("body:3", "ACT-V-1920", 169), ("body:4", "ACT-XXXIX-1925", 630), ("body:5", "ACT-XXXIX-1925", 630), ("body:5", "Provident Funds (Amendment) Act, 1946", 962), ("body:8", "ACT-IX-1914", 108), ("body:8", "the Constitution", 962), ("body:8", "ACT-XXI-1860", 494)]
 def instr_735_defRefs : List (String × String × Nat) :=
   []
 def instr_735 : Instr :=
@@ -2439,23 +2439,23 @@ theorem instr_735_omitted_sub : internalOmittedSubFaults instr_735 = [] := by de
 theorem instr_735_external : externalFaults statuteIndex statuteIndexTree instr_735 = [("body:5", "Provident Funds (Amendment) Act, 1946"), ("body:8", "the Constitution")] := by decide +kernel
 theorem instr_735_defrefs : defRefFaults instr_735 = [] := by decide +kernel
 theorem instr_735_dup_secs : duplicateSectionKeys instr_735 = [] := by decide +kernel
-theorem instr_735_dup_subs : duplicateSubPaths instr_735 = [] := by decide +kernel
+theorem instr_735_dup_subs : duplicateSubPaths instr_735 = [("body:4", "1/c/i"), ("body:4", "1/c/ii")] := by decide +kernel
 theorem instr_735_body_gaps : bodySectionGaps instr_735 = [] := by decide +kernel
 
 -- ORD-X-1965: Provincial Employees' Social Security Ordinance, 1965
 def instr_736_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:appointed day", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Commissioner", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:confinement", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:contribution", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:dependent", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:disablement", .inForce⟩, ⟨"def:domestic servant", .inForce⟩, ⟨"8", .inForce⟩, ⟨"def:employee", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"8/d", .inForce⟩, ⟨"8/e", .omitted⟩, ⟨"8/f", .inForce⟩, ⟨"9", .inForce⟩, ⟨"def:employer", .inForce⟩, ⟨"10", .inForce⟩, ⟨"def:employment injury", .inForce⟩, ⟨"11", .inForce⟩, ⟨"def:establishment", .inForce⟩, ⟨"12", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"13", .inForce⟩, ⟨"def:Governing Body", .inForce⟩, ⟨"14", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"15", .inForce⟩, ⟨"def:industry", .inForce⟩, ⟨"16", .inForce⟩, ⟨"def:Institution", .inForce⟩, ⟨"17", .inForce⟩, ⟨"def:Medical Advisor", .inForce⟩, ⟨"18", .inForce⟩, ⟨"def:medical board", .inForce⟩, ⟨"19", .inForce⟩, ⟨"def:medical practitioner", .inForce⟩, ⟨"20", .inForce⟩, ⟨"def:Member", .inForce⟩, ⟨"21", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"22", .inForce⟩, ⟨"def:registered Trade Union", .inForce⟩, ⟨"23", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"24", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"25", .inForce⟩, ⟨"def:secured person", .inForce⟩, ⟨"25A", .inForce⟩, ⟨"def:Self-Assessment Scheme", .inForce⟩, ⟨"26", .inForce⟩, ⟨"def:sickness", .inForce⟩, ⟨"27", .inForce⟩, ⟨"def:Social Security Area", .inForce⟩, ⟨"28", .inForce⟩, ⟨"def:Social Security Court", .inForce⟩, ⟨"29", .inForce⟩, ⟨"30", .inForce⟩, ⟨"def:wages", .inForce⟩, ⟨"30/a", .inForce⟩, ⟨"30/b", .inForce⟩, ⟨"30/c", .inForce⟩, ⟨"30/d", .inForce⟩, ⟨"31", .inForce⟩, ⟨"def:week", .inForce⟩]⟩,
+   ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"def:appointed day", .inForce⟩, ⟨"2", .inForce⟩, ⟨"def:Chairman", .inForce⟩, ⟨"3", .inForce⟩, ⟨"def:Commissioner", .inForce⟩, ⟨"4", .inForce⟩, ⟨"def:confinement", .inForce⟩, ⟨"5", .inForce⟩, ⟨"def:contribution", .inForce⟩, ⟨"6", .inForce⟩, ⟨"def:dependent", .inForce⟩, ⟨"6/prov", .inForce⟩, ⟨"7", .inForce⟩, ⟨"def:disablement", .inForce⟩, ⟨"def:domestic servant", .inForce⟩, ⟨"8", .inForce⟩, ⟨"def:employee", .inForce⟩, ⟨"8/a", .inForce⟩, ⟨"8/b", .inForce⟩, ⟨"8/c", .inForce⟩, ⟨"8/d", .inForce⟩, ⟨"8/e", .omitted⟩, ⟨"8/f", .inForce⟩, ⟨"8/prov", .inForce⟩, ⟨"9", .inForce⟩, ⟨"def:employer", .inForce⟩, ⟨"10", .inForce⟩, ⟨"def:employment injury", .inForce⟩, ⟨"11", .inForce⟩, ⟨"def:establishment", .inForce⟩, ⟨"12", .inForce⟩, ⟨"def:Fund", .inForce⟩, ⟨"13", .inForce⟩, ⟨"def:Governing Body", .inForce⟩, ⟨"14", .inForce⟩, ⟨"def:Government", .inForce⟩, ⟨"15", .inForce⟩, ⟨"def:industry", .inForce⟩, ⟨"16", .inForce⟩, ⟨"def:Institution", .inForce⟩, ⟨"17", .inForce⟩, ⟨"def:Medical Advisor", .inForce⟩, ⟨"18", .inForce⟩, ⟨"def:medical board", .inForce⟩, ⟨"19", .inForce⟩, ⟨"def:medical practitioner", .inForce⟩, ⟨"20", .inForce⟩, ⟨"def:Member", .inForce⟩, ⟨"21", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"22", .inForce⟩, ⟨"def:registered Trade Union", .inForce⟩, ⟨"23", .inForce⟩, ⟨"def:regulations", .inForce⟩, ⟨"24", .inForce⟩, ⟨"def:rules", .inForce⟩, ⟨"25", .inForce⟩, ⟨"def:secured person", .inForce⟩, ⟨"25A", .inForce⟩, ⟨"def:Self-Assessment Scheme", .inForce⟩, ⟨"26", .inForce⟩, ⟨"def:sickness", .inForce⟩, ⟨"27", .inForce⟩, ⟨"def:Social Security Area", .inForce⟩, ⟨"28", .inForce⟩, ⟨"def:Social Security Court", .inForce⟩, ⟨"29", .inForce⟩, ⟨"30", .inForce⟩, ⟨"def:wages", .inForce⟩, ⟨"30/a", .inForce⟩, ⟨"30/b", .inForce⟩, ⟨"30/c", .inForce⟩, ⟨"30/d", .inForce⟩, ⟨"31", .inForce⟩, ⟨"def:week", .inForce⟩]⟩,
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, []⟩,
-   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "10", .inForce, []⟩,
    ⟨"body", "11", .inForce, []⟩,
-   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"1/g", .inForce⟩, ⟨"1/h", .inForce⟩, ⟨"1/i", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, []⟩,
    ⟨"body", "14", .inForce, []⟩,
    ⟨"body", "15", .inForce, []⟩,
@@ -2463,11 +2463,11 @@ def instr_736_sections_0 : List Section :=
    ⟨"body", "17", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "18", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "19", .inForce, []⟩,
-   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .omitted⟩, ⟨"3", .inForce⟩, ⟨"4", .omitted⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩,
+   ⟨"body", "20", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .omitted⟩, ⟨"3", .inForce⟩, ⟨"4", .omitted⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩]⟩,
    ⟨"body", "20A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "21", .inForce, []⟩,
    ⟨"body", "22", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
-   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "24", .inForce, []⟩,
    ⟨"body", "25", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, []⟩,
@@ -2475,22 +2475,22 @@ def instr_736_sections_0 : List Section :=
    ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "29", .inForce, []⟩,
    ⟨"body", "30", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"6/prov", .inForce⟩]⟩,
    ⟨"body", "32", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "34", .inForce, [⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
+   ⟨"body", "35", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩]⟩,
    ⟨"body", "36", .inForce, []⟩,
-   ⟨"body", "37", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "37", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "38", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "38A", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "39", .inForce, []⟩,
-   ⟨"body", "40", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "40", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "41", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/c/i", .inForce⟩, ⟨"3/c/ii", .inForce⟩]⟩,
-   ⟨"body", "43", .inForce, []⟩]
+   ⟨"body", "42", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/a", .inForce⟩, ⟨"3/b", .inForce⟩, ⟨"3/c", .inForce⟩, ⟨"3/c/i", .inForce⟩, ⟨"3/c/ii", .inForce⟩, ⟨"3/prov", .inForce⟩]⟩]
 def instr_736_sections_1 : List Section :=
-  [⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .omitted⟩, ⟨"2", .inForce⟩]⟩,
+  [⟨"body", "43", .inForce, []⟩,
+   ⟨"body", "44", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .omitted⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "45", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .omitted⟩]⟩,
    ⟨"body", "46", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "47", .inForce, []⟩,
@@ -2498,7 +2498,7 @@ def instr_736_sections_1 : List Section :=
    ⟨"body", "49", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "50", .inForce, []⟩,
    ⟨"body", "51", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "52", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "52", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "53", .inForce, []⟩,
    ⟨"body", "54", .inForce, []⟩,
    ⟨"body", "54A", .inForce, []⟩,
@@ -2536,9 +2536,9 @@ def instr_736_sections : List Section :=
 def instr_736_defs : List String :=
   ["appointed day", "Chairman", "Commissioner", "confinement", "contribution", "dependent", "disablement", "domestic servant", "employee", "employer", "employment injury", "establishment", "Fund", "Governing Body", "Government", "industry", "Institution", "Medical Advisor", "medical board", "medical practitioner", "Member", "prescribed", "registered Trade Union", "regulations", "rules", "secured person", "Self-Assessment Scheme", "sickness", "Social Security Area", "Social Security Court", "wages", "week"]
 def instr_736_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 3⟩, ⟨"body:2", "3", "", 2, 3⟩, ⟨"body:2", "15", "", 14, 0⟩, ⟨"body:2", "17", "", 16, 2⟩, ⟨"body:2", "60", "", 63, 5⟩, ⟨"body:5", "5", "1/c", 4, 3⟩, ⟨"body:5", "5", "1/d", 4, 4⟩, ⟨"body:5", "5", "1", 4, 0⟩, ⟨"body:9", "5", "", 4, 9⟩, ⟨"body:9", "9", "1", 8, 0⟩, ⟨"body:22", "21", "", 21, 0⟩, ⟨"body:22", "20A", "", 20, 3⟩, ⟨"body:22", "22", "1", 22, 0⟩, ⟨"body:22", "22", "1", 22, 0⟩, ⟨"body:23", "20", "1", 19, 0⟩, ⟨"body:23", "23", "1", 23, 0⟩, ⟨"body:29", "28", "4", 28, 3⟩, ⟨"body:31", "28", "4", 28, 3⟩, ⟨"body:31", "70", "", 73, 4⟩, ⟨"body:31", "70", "3", 73, 2⟩, ⟨"body:31", "31", "1/b", 31, 2⟩, ⟨"body:31", "31", "5", 31, 7⟩, ⟨"body:38", "36", "", 36, 0⟩, ⟨"body:42", "42", "1", 43, 0⟩, ⟨"body:44", "45", "", 46, 7⟩, ⟨"body:51", "35", "", 35, 5⟩, ⟨"body:51", "36", "", 36, 0⟩, ⟨"body:51", "39", "", 40, 0⟩, ⟨"body:54A", "35", "", 35, 5⟩, ⟨"body:54A", "36", "", 36, 0⟩, ⟨"body:54A", "37", "", 37, 3⟩, ⟨"body:54A", "39", "", 40, 0⟩, ⟨"body:54A", "40", "", 41, 3⟩, ⟨"body:54A", "41", "", 42, 2⟩, ⟨"body:54A", "42", "", 43, 11⟩, ⟨"body:54A", "43", "", 44, 0⟩, ⟨"body:55A", "45", "", 46, 7⟩, ⟨"body:56", "17", "", 16, 2⟩, ⟨"body:58", "57", "", 60, 6⟩, ⟨"body:59", "57", "", 60, 6⟩, ⟨"body:59", "58", "", 61, 1⟩, ⟨"body:61", "57", "", 60, 6⟩, ⟨"body:61", "58", "", 61, 1⟩, ⟨"body:61", "61", "2", 64, 1⟩, ⟨"body:61", "61", "2", 64, 1⟩, ⟨"body:66", "23", "", 23, 3⟩, ⟨"body:66", "70", "", 73, 4⟩, ⟨"body:70", "1", "3", 0, 2⟩, ⟨"body:70", "26", "", 26, 0⟩, ⟨"body:70", "20", "", 19, 10⟩, ⟨"body:70", "70", "1", 73, 0⟩, ⟨"body:71", "2", "8/f", 1, 23⟩, ⟨"body:71", "2", "8/f", 1, 23⟩, ⟨"body:72", "72", "1", 75, 0⟩, ⟨"body:76", "76", "1", 79, 0⟩, ⟨"body:79", "23", "", 23, 3⟩, ⟨"body:79", "26", "", 26, 0⟩, ⟨"body:80", "17", "", 16, 2⟩, ⟨"body:80", "35", "", 35, 5⟩, ⟨"body:80", "36", "", 36, 0⟩, ⟨"body:80", "39", "", 40, 0⟩, ⟨"body:80", "22", "", 22, 8⟩]
+  [⟨"body:2", "3", "", 2, 3, "body"⟩, ⟨"body:2", "3", "", 2, 3, "body"⟩, ⟨"body:2", "15", "", 14, 0, "body"⟩, ⟨"body:2", "17", "", 16, 2, "body"⟩, ⟨"body:2", "60", "", 63, 5, "body"⟩, ⟨"body:5", "5", "1/c", 4, 3, "body"⟩, ⟨"body:5", "5", "1/d", 4, 4, "body"⟩, ⟨"body:5", "5", "1", 4, 0, "body"⟩, ⟨"body:9", "5", "", 4, 9, "body"⟩, ⟨"body:9", "9", "1", 8, 0, "body"⟩, ⟨"body:22", "21", "", 21, 0, "body"⟩, ⟨"body:22", "20A", "", 20, 3, "body"⟩, ⟨"body:22", "22", "1", 22, 0, "body"⟩, ⟨"body:22", "22", "1", 22, 0, "body"⟩, ⟨"body:23", "20", "1", 19, 0, "body"⟩, ⟨"body:23", "23", "1", 23, 0, "body"⟩, ⟨"body:29", "28", "4", 28, 3, "body"⟩, ⟨"body:31", "28", "4", 28, 3, "body"⟩, ⟨"body:31", "70", "", 73, 4, "body"⟩, ⟨"body:31", "70", "3", 73, 2, "body"⟩, ⟨"body:31", "31", "1/b", 31, 2, "body"⟩, ⟨"body:31", "31", "5", 31, 7, "body"⟩, ⟨"body:38", "36", "", 36, 0, "body"⟩, ⟨"body:42", "42", "1", 43, 0, "body"⟩, ⟨"body:44", "45", "", 46, 7, "body"⟩, ⟨"body:51", "35", "", 35, 5, "body"⟩, ⟨"body:51", "36", "", 36, 0, "body"⟩, ⟨"body:51", "39", "", 40, 0, "body"⟩, ⟨"body:54A", "35", "", 35, 5, "body"⟩, ⟨"body:54A", "36", "", 36, 0, "body"⟩, ⟨"body:54A", "37", "", 37, 3, "body"⟩, ⟨"body:54A", "39", "", 40, 0, "body"⟩, ⟨"body:54A", "40", "", 41, 3, "body"⟩, ⟨"body:54A", "41", "", 42, 2, "body"⟩, ⟨"body:54A", "42", "", 43, 12, "body"⟩, ⟨"body:54A", "43", "", 44, 0, "body"⟩, ⟨"body:55A", "45", "", 46, 7, "body"⟩, ⟨"body:56", "17", "", 16, 2, "body"⟩, ⟨"body:58", "57", "", 60, 6, "body"⟩, ⟨"body:59", "57", "", 60, 6, "body"⟩, ⟨"body:59", "58", "", 61, 1, "body"⟩, ⟨"body:61", "57", "", 60, 6, "body"⟩, ⟨"body:61", "58", "", 61, 1, "body"⟩, ⟨"body:61", "61", "2", 64, 1, "body"⟩, ⟨"body:61", "61", "2", 64, 1, "body"⟩, ⟨"body:66", "23", "", 23, 3, "body"⟩, ⟨"body:66", "70", "", 73, 4, "body"⟩, ⟨"body:70", "1", "3", 0, 2, "body"⟩, ⟨"body:70", "26", "", 26, 0, "body"⟩, ⟨"body:70", "20", "", 19, 10, "body"⟩, ⟨"body:70", "70", "1", 73, 0, "body"⟩, ⟨"body:71", "2", "8/f", 1, 23, "body"⟩, ⟨"body:71", "2", "8/f", 1, 23, "body"⟩, ⟨"body:72", "72", "1", 75, 0, "body"⟩, ⟨"body:76", "76", "1", 79, 0, "body"⟩, ⟨"body:79", "23", "", 23, 3, "body"⟩, ⟨"body:79", "26", "", 26, 0, "body"⟩, ⟨"body:80", "17", "", 16, 2, "body"⟩, ⟨"body:80", "35", "", 35, 5, "body"⟩, ⟨"body:80", "36", "", 36, 0, "body"⟩, ⟨"body:80", "39", "", 40, 0, "body"⟩, ⟨"body:80", "22", "", 22, 8, "body"⟩]
 def instr_736_externalRefs : List (String × String × Nat) :=
-  [("body:2", "Trade Unions Act, 1926", 962), ("body:2", "Industrial Disputes Ordinance, 1959", 962), ("body:2", "ORD-XXXIX-1961", 472), ("body:50", "ACT-II-1899", 829), ("body:62", "ACT-V-1898", 109), ("body:64", "ACT-IX-1908", 431), ("body:64", "ACT-IX-1908", 431), ("body:75", "ACT-XLV-1860", 652), ("body:81", "ACT-VIII-1923", 958), ("body:81", "ACT-XXIV-1938", 206), ("body:81", "ACT-XIX-1941", 470), ("body:81", "ORD-XXXII-1958", 928), ("body:82", "ORD-XXII-1962", 205)]
+  [("body:2", "Trade Unions Act, 1926", 962), ("body:2", "Industrial Disputes Ordinance, 1959", 962), ("body:2", "ORD-XXXIX-1961", 927), ("body:50", "ACT-II-1899", 26), ("body:62", "ACT-V-1898", 164), ("body:64", "ACT-IX-1908", 106), ("body:64", "ACT-IX-1908", 106), ("body:75", "ACT-XLV-1860", 399), ("body:81", "ACT-VIII-1923", 244), ("body:81", "ACT-XXIV-1938", 533), ("body:81", "ACT-XIX-1941", 363), ("body:81", "ORD-XXXII-1958", 914), ("body:82", "ORD-XXII-1962", 866)]
 def instr_736_defRefs : List (String × String × Nat) :=
   []
 def instr_736 : Instr :=
@@ -2571,17 +2571,17 @@ def instr_737_sections : List Section :=
    ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "6", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"2/prov", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "7", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "8", .inForce, [⟨"prov", .inForce⟩]⟩,
    ⟨"body", "9", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
+   ⟨"body", "10", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/expl", .inForce⟩]⟩,
    ⟨"body", "11", .inForce, []⟩,
-   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
+   ⟨"body", "12", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩]⟩,
    ⟨"body", "13", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "13A", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "14", .inForce, []⟩,
-   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"expl", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩]⟩,
+   ⟨"body", "15", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/expl", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/a", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"5", .inForce⟩, ⟨"5/prov", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩, ⟨"8", .inForce⟩, ⟨"9", .inForce⟩, ⟨"9/prov", .inForce⟩, ⟨"10", .inForce⟩, ⟨"11", .inForce⟩, ⟨"11/prov", .inForce⟩]⟩,
    ⟨"body", "15A", .omitted, []⟩,
    ⟨"body", "15B", .inForce, []⟩,
    ⟨"body", "15C", .omitted, []⟩,
@@ -2620,9 +2620,9 @@ def instr_737_sections : List Section :=
 def instr_737_defs : List String :=
   ["Board", "Chairman", "Corporation", "Director", "Government", "Minerals", "prescribed", "regulations", "rules"]
 def instr_737_internalRefs : List InternalRef :=
-  [⟨"body:2", "3", "", 2, 4⟩, ⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:5", "6", "", 5, 9⟩, ⟨"body:6", "15", "5", 15, 10⟩, ⟨"body:6", "9", "", 8, 12⟩, ⟨"body:6", "6", "3", 5, 8⟩, ⟨"body:6", "6", "2/a", 5, 2⟩, ⟨"body:6", "6", "2/c", 5, 4⟩, ⟨"body:6", "6", "1", 5, 0⟩, ⟨"body:7", "5", "1", 4, 0⟩, ⟨"body:8", "6", "", 5, 9⟩, ⟨"body:8", "7", "", 6, 2⟩, ⟨"body:10", "10", "1", 9, 0⟩, ⟨"body:10", "10", "3", 9, 2⟩, ⟨"body:10", "10", "4", 9, 4⟩, ⟨"body:10", "10", "2", 9, 1⟩, ⟨"body:10", "10", "3", 9, 2⟩, ⟨"body:13", "13", "2", 12, 1⟩, ⟨"body:13A", "13A", "1", 13, 0⟩, ⟨"body:15", "15", "2/a", 15, 2⟩, ⟨"body:15", "15", "1", 15, 0⟩, ⟨"body:15", "15", "2", 15, 1⟩, ⟨"body:15", "15", "1", 15, 0⟩, ⟨"body:15", "15", "2/a", 15, 2⟩, ⟨"body:15", "15", "2/b", 15, 3⟩, ⟨"body:15", "15", "3", 15, 6⟩, ⟨"body:15", "15", "9", 15, 15⟩, ⟨"body:15", "15", "9", 15, 15⟩, ⟨"body:15E", "15", "", 15, 18⟩, ⟨"body:17", "17", "1", 26, 0⟩, ⟨"body:19", "5", "2", 4, 1⟩, ⟨"body:19", "19", "3", 28, 2⟩, ⟨"body:19", "19", "3", 28, 2⟩, ⟨"body:20", "20", "1", 29, 0⟩, ⟨"body:21A", "18", "", 27, 0⟩, ⟨"body:21A", "19", "", 28, 6⟩, ⟨"body:21A", "21A", "1", 31, 0⟩, ⟨"body:24", "15", "11", 15, 17⟩]
+  [⟨"body:2", "3", "", 2, 4, "body"⟩, ⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:5", "6", "", 5, 9, "body"⟩, ⟨"body:6", "15", "5", 15, 10, "body"⟩, ⟨"body:6", "9", "", 8, 12, "body"⟩, ⟨"body:6", "6", "3", 5, 8, "body"⟩, ⟨"body:6", "6", "2/a", 5, 2, "body"⟩, ⟨"body:6", "6", "2/c", 5, 4, "body"⟩, ⟨"body:6", "6", "1", 5, 0, "body"⟩, ⟨"body:7", "5", "1", 4, 0, "body"⟩, ⟨"body:8", "6", "", 5, 9, "body"⟩, ⟨"body:8", "7", "", 6, 2, "body"⟩, ⟨"body:10", "10", "1", 9, 0, "body"⟩, ⟨"body:10", "10", "3", 9, 2, "body"⟩, ⟨"body:10", "10", "4", 9, 4, "body"⟩, ⟨"body:10", "10", "2", 9, 1, "body"⟩, ⟨"body:10", "10", "3", 9, 2, "body"⟩, ⟨"body:13", "13", "2", 12, 1, "body"⟩, ⟨"body:13A", "13A", "1", 13, 0, "body"⟩, ⟨"body:15", "15", "2/a", 15, 2, "body"⟩, ⟨"body:15", "15", "1", 15, 0, "body"⟩, ⟨"body:15", "15", "2", 15, 1, "body"⟩, ⟨"body:15", "15", "1", 15, 0, "body"⟩, ⟨"body:15", "15", "2/a", 15, 2, "body"⟩, ⟨"body:15", "15", "2/b", 15, 3, "body"⟩, ⟨"body:15", "15", "3", 15, 6, "body"⟩, ⟨"body:15", "15", "9", 15, 15, "body"⟩, ⟨"body:15", "15", "9", 15, 15, "body"⟩, ⟨"body:15E", "15", "", 15, 20, "body"⟩, ⟨"body:17", "17", "1", 26, 0, "body"⟩, ⟨"body:19", "5", "2", 4, 1, "body"⟩, ⟨"body:19", "19", "3", 28, 2, "body"⟩, ⟨"body:19", "19", "3", 28, 2, "body"⟩, ⟨"body:20", "20", "1", 29, 0, "body"⟩, ⟨"body:21A", "18", "", 27, 0, "body"⟩, ⟨"body:21A", "19", "", 28, 6, "body"⟩, ⟨"body:21A", "21A", "1", 31, 0, "body"⟩, ⟨"body:24", "15", "11", 15, 18, "body"⟩]
 def instr_737_externalRefs : List (String × String × Nat) :=
-  [("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:15", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:15", "Companies Act, 1913", 962), ("body:15", "Companies Act, 1913", 962), ("body:15I", "Books Evidence Act, 1891", 962), ("body:17", "ACT-II-1882", 882), ("body:19", "Chartered Accountants Ordinance, 1961", 962), ("body:22", "ACT-XLV-1860", 652)]
+  [("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:15", "Industrial Corporations (Dissolution) Ordinance, 1962", 962), ("body:15", "Companies Act, 1913", 962), ("body:15", "Companies Act, 1913", 962), ("body:15I", "Books Evidence Act, 1891", 962), ("body:17", "ACT-II-1882", 23), ("body:19", "ORD-X-1961", 775), ("body:22", "ACT-XLV-1860", 399)]
 def instr_737_defRefs : List (String × String × Nat) :=
   []
 def instr_737 : Instr :=
@@ -2638,7 +2638,7 @@ theorem instr_737_missing_sec : internalMissingSectionFaults instr_737 = [] := b
 theorem instr_737_omitted_sec : internalOmittedSectionFaults instr_737 = [] := by decide +kernel
 theorem instr_737_missing_sub : internalMissingSubFaults instr_737 = [] := by decide +kernel
 theorem instr_737_omitted_sub : internalOmittedSubFaults instr_737 = [] := by decide +kernel
-theorem instr_737_external : externalFaults statuteIndex statuteIndexTree instr_737 = [("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:15", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:15", "Companies Act, 1913"), ("body:15", "Companies Act, 1913"), ("body:15I", "Books Evidence Act, 1891"), ("body:19", "Chartered Accountants Ordinance, 1961")] := by decide +kernel
+theorem instr_737_external : externalFaults statuteIndex statuteIndexTree instr_737 = [("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:10", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:15", "Industrial Corporations (Dissolution) Ordinance, 1962"), ("body:15", "Companies Act, 1913"), ("body:15", "Companies Act, 1913"), ("body:15I", "Books Evidence Act, 1891")] := by decide +kernel
 theorem instr_737_defrefs : defRefFaults instr_737 = [] := by decide +kernel
 theorem instr_737_dup_secs : duplicateSectionKeys instr_737 = [] := by decide +kernel
 theorem instr_737_dup_subs : duplicateSubPaths instr_737 = [] := by decide +kernel
@@ -2648,7 +2648,7 @@ theorem instr_737_body_gaps : bodySectionGaps instr_737 = [] := by decide +kerne
 def instr_738_sections_0 : List Section :=
   [⟨"body", "1", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "2", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"def:creditor", .inForce⟩, ⟨"def:debt", .inForce⟩, ⟨"def:debtor", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"def:District Court", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"def:prescribed", .inForce⟩, ⟨"1/d", .inForce⟩, ⟨"def:property", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"def:secured creditor", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"def:transfer of property", .inForce⟩, ⟨"2", .inForce⟩]⟩,
-   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
+   ⟨"body", "3", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "4", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "5", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "6", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"d/i", .inForce⟩, ⟨"d/ii", .inForce⟩, ⟨"d/iii", .inForce⟩, ⟨"e", .inForce⟩, ⟨"f", .inForce⟩, ⟨"g", .inForce⟩, ⟨"h", .inForce⟩, ⟨"expl", .inForce⟩]⟩,
@@ -2664,21 +2664,21 @@ def instr_738_sections_0 : List Section :=
    ⟨"body", "16", .inForce, []⟩,
    ⟨"body", "17", .inForce, []⟩,
    ⟨"body", "18", .inForce, []⟩,
-   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "19", .inForce, [⟨"1", .inForce⟩, ⟨"1/l", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "20", .inForce, []⟩,
-   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩]⟩,
+   ⟨"body", "21", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"3/i", .inForce⟩, ⟨"3/ii", .inForce⟩]⟩,
    ⟨"body", "22", .inForce, []⟩,
    ⟨"body", "23", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
-   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "24", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "25", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "26", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "27", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "28", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩, ⟨"5", .inForce⟩, ⟨"6", .inForce⟩, ⟨"7", .inForce⟩]⟩,
    ⟨"body", "29", .inForce, []⟩,
    ⟨"body", "30", .inForce, []⟩,
-   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "31", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "32", .inForce, []⟩,
-   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
+   ⟨"body", "33", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "34", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "35", .inForce, []⟩,
    ⟨"body", "36", .inForce, []⟩,
@@ -2703,7 +2703,7 @@ def instr_738_sections_0 : List Section :=
    ⟨"body", "54", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "54A", .inForce, []⟩,
    ⟨"body", "55", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩, ⟨"c", .inForce⟩, ⟨"d", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "56", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"5", .inForce⟩]⟩,
+   ⟨"body", "56", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩, ⟨"3/prov", .inForce⟩, ⟨"4", .inForce⟩, ⟨"4/b", .inForce⟩, ⟨"4/c", .inForce⟩, ⟨"5", .inForce⟩]⟩,
    ⟨"body", "57", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "58", .inForce, []⟩]
 def instr_738_sections_1 : List Section :=
@@ -2725,17 +2725,20 @@ def instr_738_sections_1 : List Section :=
    ⟨"body", "72", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "73", .inForce, [⟨"1", .inForce⟩, ⟨"1/a", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/c", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "74", .inForce, [⟨"i", .inForce⟩, ⟨"ii", .inForce⟩, ⟨"iii", .inForce⟩, ⟨"iv", .inForce⟩, ⟨"v", .inForce⟩, ⟨"vi", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
-   ⟨"body", "75", .inForce, [⟨"1", .inForce⟩, ⟨"prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
+   ⟨"body", "75", .inForce, [⟨"1", .inForce⟩, ⟨"1/prov", .inForce⟩, ⟨"2", .inForce⟩, ⟨"3", .inForce⟩, ⟨"4", .inForce⟩]⟩,
    ⟨"body", "76", .inForce, []⟩,
    ⟨"body", "77", .inForce, []⟩,
-   ⟨"body", "78", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"prov", .inForce⟩]⟩,
+   ⟨"body", "78", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/prov", .inForce⟩]⟩,
    ⟨"body", "79", .inForce, [⟨"1", .inForce⟩, ⟨"2", .inForce⟩, ⟨"2/a", .inForce⟩, ⟨"2/b", .inForce⟩, ⟨"2/c", .inForce⟩, ⟨"2/d", .inForce⟩, ⟨"2/e", .inForce⟩, ⟨"3", .inForce⟩]⟩,
    ⟨"body", "80", .inForce, [⟨"1", .inForce⟩, ⟨"1/b", .inForce⟩, ⟨"1/e", .inForce⟩, ⟨"1/f", .inForce⟩, ⟨"2", .inForce⟩]⟩,
    ⟨"body", "81", .inForce, []⟩,
    ⟨"body", "82", .inForce, [⟨"a", .inForce⟩, ⟨"b", .inForce⟩]⟩,
    ⟨"body", "83", .inForce, [⟨"2", .inForce⟩]⟩,
    ⟨"sch1", "27", .inForce, []⟩,
+   ⟨"sch2", "26", .inForce, []⟩,
    ⟨"sch2", "28", .inForce, []⟩,
+   ⟨"sch2", "34", .inForce, []⟩,
+   ⟨"sch2", "39", .inForce, []⟩,
    ⟨"sch2", "42", .inForce, []⟩,
    ⟨"sch2", "66", .inForce, []⟩]
 def instr_738_sections : List Section :=
@@ -2743,9 +2746,9 @@ def instr_738_sections : List Section :=
 def instr_738_defs : List String :=
   ["creditor", "debt", "debtor", "District Court", "prescribed", "property", "secured creditor", "transfer of property"]
 def instr_738_internalRefs : List InternalRef :=
-  [⟨"body:4", "4", "1", 3, 0⟩, ⟨"body:13", "13", "1/b", 12, 2⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:19", "19", "1", 18, 0⟩, ⟨"body:21", "21", "2", 20, 1⟩, ⟨"body:21", "21", "3", 20, 2⟩, ⟨"body:26", "25", "1", 24, 0⟩, ⟨"body:28", "28", "2", 27, 1⟩, ⟨"body:28", "28", "2", 27, 1⟩, ⟨"body:34", "34", "1", 33, 0⟩, ⟨"body:35", "10", "2", 9, 4⟩, ⟨"body:39", "37", "", 36, 2⟩, ⟨"body:42", "41", "", 41, 5⟩, ⟨"body:43", "37", "", 36, 2⟩, ⟨"body:43", "43", "1", 43, 0⟩, ⟨"body:44", "44", "1", 44, 0⟩, ⟨"body:54A", "53", "", 53, 0⟩, ⟨"body:54A", "54", "", 54, 2⟩, ⟨"body:56", "20", "", 19, 0⟩, ⟨"body:57", "56", "2/b", 57, 3⟩, ⟨"body:61", "61", "1", 63, 0⟩, ⟨"body:61", "61", "1", 63, 0⟩, ⟨"body:62", "62", "1", 64, 0⟩, ⟨"body:69", "22", "", 21, 0⟩, ⟨"body:70", "69", "", 72, 8⟩, ⟨"body:71", "69", "", 72, 8⟩, ⟨"body:72", "72", "1", 75, 0⟩, ⟨"body:73", "35", "", 34, 0⟩, ⟨"body:74", "33", "", 32, 4⟩, ⟨"body:75", "4", "", 3, 3⟩, ⟨"body:78", "28", "2", 27, 1⟩, ⟨"body:80", "68", "", 71, 1⟩]
+  [⟨"body:4", "4", "1", 3, 0, "body"⟩, ⟨"body:13", "13", "1/b", 12, 2, "body"⟩, ⟨"body:19", "19", "1", 18, 0, "body"⟩, ⟨"body:19", "19", "1", 18, 0, "body"⟩, ⟨"body:21", "21", "2", 20, 1, "body"⟩, ⟨"body:21", "21", "3", 20, 2, "body"⟩, ⟨"body:26", "25", "1", 24, 0, "body"⟩, ⟨"body:28", "28", "2", 27, 1, "body"⟩, ⟨"body:28", "28", "2", 27, 1, "body"⟩, ⟨"body:34", "34", "1", 33, 0, "body"⟩, ⟨"body:35", "10", "2", 9, 4, "body"⟩, ⟨"body:39", "37", "", 36, 2, "body"⟩, ⟨"body:42", "41", "", 41, 5, "body"⟩, ⟨"body:43", "37", "", 36, 2, "body"⟩, ⟨"body:43", "43", "1", 43, 0, "body"⟩, ⟨"body:44", "44", "1", 44, 0, "body"⟩, ⟨"body:54A", "53", "", 53, 0, "body"⟩, ⟨"body:54A", "54", "", 54, 2, "body"⟩, ⟨"body:56", "20", "", 19, 0, "body"⟩, ⟨"body:57", "56", "2/b", 57, 3, "body"⟩, ⟨"body:61", "61", "1", 63, 0, "body"⟩, ⟨"body:61", "61", "1", 63, 0, "body"⟩, ⟨"body:62", "62", "1", 64, 0, "body"⟩, ⟨"body:69", "22", "", 21, 0, "body"⟩, ⟨"body:70", "69", "", 72, 8, "body"⟩, ⟨"body:71", "69", "", 72, 8, "body"⟩, ⟨"body:72", "72", "1", 75, 0, "body"⟩, ⟨"body:73", "35", "", 34, 0, "body"⟩, ⟨"body:74", "33", "", 32, 4, "body"⟩, ⟨"body:75", "4", "", 3, 3, "body"⟩, ⟨"body:78", "28", "2", 27, 1, "body"⟩, ⟨"body:80", "68", "", 71, 1, "body"⟩]
 def instr_738_externalRefs : List (String × String × Nat) :=
-  [("body:2", "ACT-V-1908", 108), ("body:12", "ACT-V-1908", 108), ("body:13", "ACT-V-1908", 108), ("body:18", "ACT-V-1908", 108), ("body:20", "ACT-V-1908", 108), ("body:21", "ACT-V-1908", 108), ("body:28", "ACT-V-1908", 108), ("body:60", "ACT-V-1908", 108), ("body:70", "ACT-V-1898", 109), ("body:75", "ACT-V-1908", 108), ("body:78", "ACT-IX-1908", 431), ("body:78", "ACT-IX-1908", 431), ("body:82", "ACT-XVII-1879", 165), ("body:83", "Code of Civil Procedure, 1877", 962), ("body:83", "ACT-V-1908", 108)]
+  [("body:2", "ACT-V-1908", 165), ("body:12", "ACT-V-1908", 165), ("body:13", "ACT-V-1908", 165), ("body:18", "ACT-V-1908", 165), ("body:20", "ACT-V-1908", 165), ("body:21", "ACT-V-1908", 165), ("body:28", "ACT-V-1908", 165), ("body:60", "ACT-V-1908", 165), ("body:70", "ACT-V-1898", 164), ("body:75", "ACT-V-1908", 165), ("body:78", "ACT-IX-1908", 106), ("body:78", "ACT-IX-1908", 106), ("body:82", "ACT-XVII-1879", 446), ("body:83", "Code of Civil Procedure, 1877", 962), ("body:83", "ACT-V-1908", 165)]
 def instr_738_defRefs : List (String × String × Nat) :=
   []
 def instr_738 : Instr :=

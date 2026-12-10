@@ -1,9 +1,10 @@
 {
  "statutes": 962,
  "byExtractionStatus": {
-  "native_text": 956,
+  "native_text": 955,
   "scanned_or_empty": 2,
-  "upstream_404": 4
+  "upstream_404": 4,
+  "upstream_wrong_pdf": 1
  },
  "byActType": {
   "Act": 656,
@@ -14,65 +15,65 @@
   "unknown": 2
  },
  "sections": {
-  "total": 38747,
-  "active": 37595,
-  "omitted": 1152
+  "total": 38962,
+  "active": 37758,
+  "omitted": 1204
  },
- "subdivisions": 132521,
- "defs": 9161,
- "internalRefs": 21956,
+ "subdivisions": 138659,
+ "defs": 9167,
+ "internalRefs": 21944,
  "externalRefs": {
-  "total": 7598,
-  "resolved": 5029,
-  "unresolved": 2569,
+  "total": 7680,
+  "resolved": 5149,
+  "unresolved": 2531,
   "resolvedFlagButNotInIndex": 0
  },
  "defRefs": 41,
  "kernelFaults": {
-  "missingSections": 13,
-  "omittedSections": 48,
-  "missingSubs": 311,
+  "missingSections": 15,
+  "omittedSections": 53,
+  "missingSubs": 163,
   "omittedSubs": 18,
-  "crossMissingSections": 17,
-  "crossOmittedSections": 28,
-  "crossMissingSubs": 25,
+  "crossMissingSections": 6,
+  "crossOmittedSections": 38,
+  "crossMissingSubs": 11,
   "crossOmittedSubs": 0,
   "constMissingArticles": 0,
   "constOmittedArticles": 7,
   "constMissingSubs": 6,
   "constOmittedSubs": 0,
-  "external": 2569,
+  "external": 2531,
   "defRefs": 0,
-  "duplicateSections": 3081,
-  "duplicateSubs": 0,
-  "bodySectionGaps": 301,
-  "wordsCertsProved": 386,
-  "wordsCertsSuspect": 286,
-  "internal": 13,
-  "omittedRefs": 48
+  "duplicateSections": 2581,
+  "duplicateSubs": 3006,
+  "bodySectionGaps": 283,
+  "wordsCertsProved": 350,
+  "wordsCertsSuspect": 133,
+  "internal": 15,
+  "omittedRefs": 53
  },
  "certificateAudit": {
-  "total_candidates": 673,
-  "kernel_proved_absent": 128,
-  "kernel_proved_absent_in_window": 258,
-  "text_contains_desig_parser_suspect": 286,
-  "no_text": 1,
+  "total_candidates": 483,
+  "kernel_proved_absent": 107,
+  "kernel_proved_absent_in_window": 243,
+  "text_contains_desig_parser_suspect": 133,
+  "no_text": 0,
   "quote_too_long_skipped": 0,
-  "cert_shards": 4
+  "cert_shards": 3
  },
  "executableChecks": {
-  "duplicates": 858,
-  "crossStatuteSectionFaults": 45,
+  "duplicates": 835,
+  "crossStatuteSectionFaults": 44,
   "crossStatuteSectionBreakdown": {
-   "checked": 1570,
-   "missing_section": 17,
-   "omitted_section": 28
+   "checked": 1654,
+   "missing_section": 6,
+   "omitted_section": 38
   },
   "constitutionChecked": 180,
   "contentsAudited": 938,
-  "contentsExactMatches": 827,
-  "contentsChecksumMatchRate": 0.8817,
-  "contentsMeanRecall": 0.9972
+  "contentsExactMatches": 831,
+  "contentsChecksumMatchRate": 0.8859,
+  "contentsMeanRecall": 0.9976
  },
- "shards": 47
+ "shards": 46
 }

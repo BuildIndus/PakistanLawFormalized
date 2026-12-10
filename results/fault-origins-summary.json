@@ -1,31 +1,36 @@
 {
-  "total_faults_examined": 473,
+  "total_faults_examined": 317,
   "by_fault_file": {
-    "faults-internal.csv": 13,
-    "faults-omitted.csv": 48,
-    "faults-subdivisions.csv": 329,
-    "faults-cross-section.csv": 83
+    "faults-internal.csv": 15,
+    "faults-omitted.csv": 53,
+    "faults-subdivisions.csv": 181,
+    "faults-cross-section.csv": 68
   },
   "traced": {
-    "count": 66,
-    "percentage": 13.95
+    "count": 100,
+    "percentage": 31.55
   },
   "untraced": {
-    "count": 407,
-    "percentage": 86.05
+    "count": 217,
+    "percentage": 68.45
+  },
+  "by_origin_role": {
+    "target_omitted_or_repealed": 58,
+    "enclosing_citing_section_amended": 42,
+    "untraced": 217
   },
   "by_match_strength": {
-    "exact_inline_heading": 17,
-    "exact_footnote_label": 19,
-    "exact_page_superscript_anchor": 30,
-    "untraced": 407
+    "exact_inline_heading": 38,
+    "exact_footnote_label": 22,
+    "exact_page_superscript_anchor": 40,
+    "untraced": 217
   },
   "by_action": {
-    "": 407,
-    "inserted": 32,
-    "omitted": 10,
-    "repealed": 8,
-    "substituted": 16
+    "": 217,
+    "inserted": 23,
+    "omitted": 42,
+    "repealed": 16,
+    "substituted": 19
   },
   "top_amending_instruments": [
     {
@@ -34,18 +39,26 @@
     },
     {
       "amending_instrument": "Offence of Zina (Enforcement of Hudood) Ordinance, 1979 (VII of 1979)",
-      "count": 7
+      "count": 10
     },
     {
       "amending_instrument": "Act No. XXXVII of 2023",
       "count": 6
     },
     {
+      "amending_instrument": "Constitution (Twenty-Seventh Amdt.) Act, 2025 (32 of 2025)",
+      "count": 6
+    },
+    {
+      "amending_instrument": "Act. XXXVII of 2023",
+      "count": 5
+    },
+    {
       "amending_instrument": "Finance Act, 2018",
       "count": 5
     },
     {
-      "amending_instrument": "Act No. XXXI of 2024",
+      "amending_instrument": "Code of Civil Procedure (Amdt.) Ordinance, 1980 (X of 1980)",
       "count": 4
     },
     {
@@ -53,20 +66,12 @@
       "count": 4
     },
     {
-      "amending_instrument": "Ordinance 11 of 2001",
-      "count": 4
-    },
-    {
       "amending_instrument": "Act No. X of 1997",
       "count": 3
     },
     {
-      "amending_instrument": "Finance Act, 2007",
+      "amending_instrument": "Act XXXIV of 2018",
       "count": 3
-    },
-    {
-      "amending_instrument": "Act XI of 2022",
-      "count": 2
     }
   ]
 }

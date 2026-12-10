@@ -1,1 +1,3007 @@
 source_code,source_title,ctx_label,target_sub
+ORD-CVII-2002,"Air University Ordinance, 2002",body:2,h
+ACT-XVII-2026,"Akhuwat Institute Kasur Act, 2026",body:2,x
+ACT-XXXIX-1974,"Allama Iqbal Open University Act, 1974",body:35,b
+ACT-IX-2022,"Allied Health Professionals Council Act, 2022",body:12,1
+ACT-IX-2022,"Allied Health Professionals Council Act, 2022",body:24,1
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,a
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,b
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,c
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,d
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,e
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,a
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,b
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,c
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,a
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,b
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:2,c
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:7,1/f
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:11D,1
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:11E,1
+ACT-XXVII-1997,"Anti Terrorism Act (ATA),1997",body:19,5
+ACT-XIV-2015,"Anti-Dumping Duties Act, 2015",body:2,d/i
+ACT-XIV-2015,"Anti-Dumping Duties Act, 2015",body:2,d/ii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,i
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,ii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,ii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,iii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,iv
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,v
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,vi
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,vii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,viii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,ix
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,x
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,xi
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:2,xii
+ACT-VII-2010,"Anti-Money Laundering (AML) Act, 2010",body:7,2
+ACT-XXI-2024,"Apostille Act, 2024",body:8,a
+ACT-XXI-2024,"Apostille Act, 2024",body:8,b
+ACT-XXI-2024,"Apostille Act, 2024",body:8,a
+ACT-XXI-2024,"Apostille Act, 2024",body:8,b
+ACT-XXI-2024,"Apostille Act, 2024",body:8,a
+ACT-XXI-2024,"Apostille Act, 2024",body:8,b
+ACT-XXI-2024,"Apostille Act, 2024",body:8,c
+ACT-XXI-2024,"Apostille Act, 2024",body:8,d
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,3
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,3
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,4
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1/a
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1/b
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,3
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,4
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,5
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,3
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:36,3
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,1
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,2
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,2/a
+ACT-IX-2011,"Arbitration (International Investment Disputes) Act, 2011",sch1:14,2/b
+ACT-V-2019,"Assets Declaration Act, 2019",body:3,a
+ACT-V-2019,"Assets Declaration Act, 2019",body:3,b
+ACT-V-2019,"Assets Declaration Act, 2019",body:5,a
+ACT-V-2019,"Assets Declaration Act, 2019",body:5,b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:5,a
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:5,b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:11,1/a
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:11,1/b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:14,5/b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:27,4/i
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:27,4/ii
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:42G,2/i/i
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:42G,2/i/ii
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:42I,1/e
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:58,5/b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:58,5/b
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:58,5/c
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",body:58,4
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:4,i
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:4,i
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:4,ii
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:4,ii
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:6,i
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:6,ii
+ORD-LVII-1962,"Banking Companies Ordinance, 1962",sch3:10,e
+ACT-VIII-1873,"Canal and Drainage Act,1873",body:8,b
+ACT-VIII-1873,"Canal and Drainage Act,1873",body:32,a
+ACT-VI-1923,"Cantonments (House-Accommodation) Act, 1923",body:2,1/b
+ACT-II-1924,"Cantonments Act, 1924",body:19P,6/b/ii
+ACT-II-1924,"Cantonments Act, 1924",body:109,a
+ACT-II-1924,"Cantonments Act, 1924",body:109,b
+ACT-II-1924,"Cantonments Act, 1924",body:185,1
+ACT-II-1924,"Cantonments Act, 1924",body:185,2
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ACT-II-1924,"Cantonments Act, 1924",sch4:partB,a
+ORD-XXIII-1960,"Capital Development Authority Ordinance (CDA), 1960",body:28,1/ii
+ACT-IV-2012,"Carriage by Air Act, 2012",sch5:21,2
+ACT-IV-2012,"Carriage by Air Act, 2012",sch5:21,2/a
+ACT-IV-2012,"Carriage by Air Act, 2012",sch5:21,2/b
+ACT-XXXI-1952,"Civil Defence Act, 1952",body:6,2
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",body:20,a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",body:20,b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",body:51,a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",body:51,b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",body:51,c
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch1:orderXXXIV/7,1/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch1:orderXXXIV/7,1/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch1:orderXLV/7,1
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/a
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch3:19,3/b
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch6:2,i
+ACT-V-1908,"Code of Civil Procedure (CPC) , 1908 (Under Review)",sch6:2,ii
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:98,2/a
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:98,2/b
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:98,2/c
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:195,4
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:195,5
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:200,1/b
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:260,1/a
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:260,1/b
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:260,1/c
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:471,2
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",body:565,5
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,d/ii
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,d/iii
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,d/iv
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,d/v
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,d/vi
+ACT-V-1898,"Code of Criminal Procedure (CrPC), 1898 (Under Review)",sch2:295C,2/b
+ACT-XIX-2017,"Companies Act, 2017",body:2,1/7/a
+ACT-XIX-2017,"Companies Act, 2017",body:2,1/7/b
+ACT-XIX-2017,"Companies Act, 2017",body:88,3/a
+ACT-XIX-2017,"Companies Act, 2017",body:88,3/b
+ACT-XIX-2017,"Companies Act, 2017",body:200,6
+ACT-XIX-2017,"Companies Act, 2017",body:208,1/a
+ACT-XIX-2017,"Companies Act, 2017",body:208,1/b
+ACT-XIX-2017,"Companies Act, 2017",body:208,1/c
+ACT-XIX-2017,"Companies Act, 2017",body:301,a
+ACT-XIX-2017,"Companies Act, 2017",body:301,b
+ACT-XIX-2017,"Companies Act, 2017",body:301,c
+ACT-XIX-2017,"Companies Act, 2017",body:405,1/o
+ACT-XIX-2017,"Companies Act, 2017",sch3:3,i
+ACT-XIX-2017,"Companies Act, 2017",sch3:3,ii
+ACT-XIX-2017,"Companies Act, 2017",sch3:3,iii
+ACT-XIX-2017,"Companies Act, 2017",sch4:partIII/35,v
+ACT-XIX-2010,"Competition Act, 2010",body:34,3
+ACT-XI-2018,"COMSATS University Islamabad Act, 2018",body:2,vi
+ACT-XI-2018,"COMSATS University Islamabad Act, 2018",body:2,xviii
+ACT-XI-2018,"COMSATS University Islamabad Act, 2018",body:4,xix
+ORD-XLIV-1961,"Conciliation Courts Ordinance, 1961",body:2,c
+ORD-XLIV-1961,"Conciliation Courts Ordinance, 1961",body:2,f
+ORD-XLIV-1961,"Conciliation Courts Ordinance, 1961",body:4,2
+ORD-XLIV-1961,"Conciliation Courts Ordinance, 1961",body:8,2/a
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:2,oa/iii
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:2,v
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:9,2
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:9,2
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:9,3
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:46,3/i
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:46,3/ii
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:46,5/i
+ACT-XXV-1997,"Control of Narcotic Substances Act (CNSA), 1997",body:46,5/ii
+ACT-LII-1976,"Cooperative Farming Act, 1976",body:11,1/a
+ACT-LII-1976,"Cooperative Farming Act, 1976",body:11,1/b
+ORD-XXXIV-1962,"Copyright Ordinance, 1962",body:57,1/i/ii
+ORD-XXXIV-1962,"Copyright Ordinance, 1962",body:57,1/x/ii
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",body:2,a
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",body:2,b
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",body:2,c
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",body:2,a
+ORD-L-2000,"Corporate Industrial Restructuring Corporation Ordinance, 2000",body:2,b
+ACT-XVII-2017,"Costs of Litigation Act, 2017",body:2,1
+ACT-XVII-2017,"Costs of Litigation Act, 2017",body:2,1
+ACT-XVII-2017,"Costs of Litigation Act, 2017",body:2,2
+ACT-XIII-2015,"Countervailing Duties Act, 2015",body:2,i/ii
+ACT-XIII-2015,"Countervailing Duties Act, 2015",body:2,i/i
+ACT-XIII-2015,"Countervailing Duties Act, 2015",body:2,i/i
+ACT-XIII-2015,"Countervailing Duties Act, 2015",body:2,i/ii
+ACT-XIII-2015,"Countervailing Duties Act, 2015",body:15,4
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,a
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,b
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,c
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,d
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,e
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,a
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,b
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,c
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,d
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,a
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,b
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,c
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,d
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,e
+ACT-VII-1870,"Court-Fees Act, 1870",body:7,f
+ACT-XI-2015,"Credit Bureaus Act, 2015",body:2,1/a
+ACT-XI-2015,"Credit Bureaus Act, 2015",body:2,1/b
+ACT-XI-2015,"Credit Bureaus Act, 2015",body:2,1/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:25,15/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:25,15/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:25,15/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:25,15/d
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:32A,1/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:42,2/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:42,2/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:82,1/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:82,1/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:82,1/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:135,4
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/v
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/v
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/v
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/vi
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/v
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iv
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/d
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/e
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/d
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/e
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/c
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/a
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,1/ii/b
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,2/b/i
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,2/b/ii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,2/b/iii
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:156,2
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:185C,1
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:185C,2
+ACT-IV-1969,"Customs Act, 1969 (Same as on the official website of FBR dated 30-06-2025)",body:202,3/a
+ACT-VI-2026,"Daanish Schools Authority Act, 2026",body:3,1
+ACT-XII-2013,"Defence Housing Authority Islamabad Act, 2013",body:4,1/c
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:4,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,6
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,7
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,8
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5/a
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5/b
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5/c
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5/d
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,6
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,7
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,8
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,9
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,10
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,3
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,4
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,5
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,6
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,1
+ACT-I-2025,"Digital Nation Pakistan Act, 2025",body:18,2
+ACT-XXXI-1976,"Drugs Act, 1976",body:3,8/iii
+ACT-V-1882,"Easements Act, 1882",body:7,a
+ACT-V-1882,"Easements Act, 1882",body:7,b
+ACT-V-1882,"Easements Act, 1882",body:13,a
+ACT-V-1882,"Easements Act, 1882",body:13,b
+ACT-V-1882,"Easements Act, 1882",body:13,c
+ACT-V-1882,"Easements Act, 1882",body:13,d
+ACT-V-1882,"Easements Act, 1882",body:13,e
+ACT-V-1882,"Easements Act, 1882",body:13,f
+ACT-V-1882,"Easements Act, 1882",body:38,a
+ACT-V-1882,"Easements Act, 1882",body:38,b
+ACT-XXXIII-2017,"Elections Act, 2017",sch1:7,hours
+ACT-XXXIII-2017,"Elections Act, 2017",sch1:7,date
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/c
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/c
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/d
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/e
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,2
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,3
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,4
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,2
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/a
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/b
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/c
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1/d
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,2
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,3
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,4
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,1
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,2
+ACT-IX-1910,"Electricity Act, 1910",sch1:1,3
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,4
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,4/a
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,4/b
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,5
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,5/a
+ACT-I-1974,"Employees Cost of Living (Relief) Act, 1974",body:3,5/b
+ACT-XIV-1976,"Employees' Old-Age Benefits Act, 1976",body:47,c
+ORD-XXII-1962,"Employees' Social Insurance Ordinance, 1962",body:79,1
+ORD-XXII-1962,"Employees' Social Insurance Ordinance, 1962",body:79,2
+ORD-XXII-1962,"Employees' Social Insurance Ordinance, 1962",body:80,1
+ORD-XXII-1962,"Employees' Social Insurance Ordinance, 1962",body:80,2
+ACT-XXVIII-2024,"Establishment of Special Court (Overseas Pakistanis Property) Act, 2024",body:2,c
+ACT-XXVIII-2024,"Establishment of Special Court (Overseas Pakistanis Property) Act, 2024",body:6,2/c
+ORD-XXXV-2000,"Establishment of the Office of Federal Tax Ombudsman Ordinance, 2000",body:22,1
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch1:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch1:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch1:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch2:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.4,2/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.4,2/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.5,i
+PK-UNDATED-ESTACODE,Estacode,ch2:2.5,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.5,i
+PK-UNDATED-ESTACODE,Estacode,ch2:2.5,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.9,2/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.9,2/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,i
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,iii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,i
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.11,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/c
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/d
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.12,iii/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,1
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/c
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,1
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,1
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,1
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,1
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/c
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/d
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/a
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/b
+PK-UNDATED-ESTACODE,Estacode,ch2:2.13,2/c
+PK-UNDATED-ESTACODE,Estacode,ch2:2.15,i
+PK-UNDATED-ESTACODE,Estacode,ch2:2.15,ii
+PK-UNDATED-ESTACODE,Estacode,ch2:2.15,iii
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,3
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,3
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,4
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,5
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,1
+PK-UNDATED-ESTACODE,Estacode,ch2:3.1,2
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,1
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,2
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,1
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,2
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,1
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,2
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,3
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,1
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,2
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,1
+PK-UNDATED-ESTACODE,Estacode,ch2:4.10,2
+PK-UNDATED-ESTACODE,Estacode,ch3:1.1,i
+PK-UNDATED-ESTACODE,Estacode,ch3:1.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,v
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,vii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,viii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,i
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,v
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,i
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,v
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:2.2,vii
+PK-UNDATED-ESTACODE,Estacode,ch3:2.3,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,6
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,6
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,6
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,6
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,7
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,6
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,7
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,8
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,9
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,5
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/a
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/b
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/c
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/d
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/e
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3/f
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,4
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,3
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,1
+PK-UNDATED-ESTACODE,Estacode,ch3:4.11,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,6
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,7
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,8
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,6
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,7
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,8
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,9
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,10
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,11
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,12
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,13
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,14
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,15
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,16
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,17
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,18
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,19
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,20
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,21
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/iii/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/iii/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.1,4/ii/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,6
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,6
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,7
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.2,3/iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,vi
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch3:6.4,v
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,6
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,3
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,4
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,5
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,1
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,2
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/f
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/g
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/a
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/b
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/c
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/d
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e/i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,05/e/i
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,50/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,50/iii
+PK-UNDATED-ESTACODE,Estacode,ch3:6.5,50/iv
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,3
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch3:7.1,2/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,3
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,2
+PK-UNDATED-ESTACODE,Estacode,ch3:7.2,1
+PK-UNDATED-ESTACODE,Estacode,ch3:7.3,a
+PK-UNDATED-ESTACODE,Estacode,ch3:7.3,b
+PK-UNDATED-ESTACODE,Estacode,ch3:7.3,c
+PK-UNDATED-ESTACODE,Estacode,ch3:7.3,d
+PK-UNDATED-ESTACODE,Estacode,ch3:7.3,e
+PK-UNDATED-ESTACODE,Estacode,ch3:8.2,b
+PK-UNDATED-ESTACODE,Estacode,ch3:8.2,a
+PK-UNDATED-ESTACODE,Estacode,ch3:8.2,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,c
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,c
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.1,b
+PK-UNDATED-ESTACODE,Estacode,ch3:9.2,a
+PK-UNDATED-ESTACODE,Estacode,ch3:9.2,b
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,5
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,4
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,7/i
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,7/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.2,4
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,3
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:1.4,3
+PK-UNDATED-ESTACODE,Estacode,ch4:2.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:2.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/i
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:2.3,1
+PK-UNDATED-ESTACODE,Estacode,ch4:2.5,1
+PK-UNDATED-ESTACODE,Estacode,ch4:2.5,2
+PK-UNDATED-ESTACODE,Estacode,ch4:2.5,1
+PK-UNDATED-ESTACODE,Estacode,ch4:2.5,2
+PK-UNDATED-ESTACODE,Estacode,ch4:2.5,3
+PK-UNDATED-ESTACODE,Estacode,ch4:4.6,a
+PK-UNDATED-ESTACODE,Estacode,ch4:4.6,b
+PK-UNDATED-ESTACODE,Estacode,ch4:5.1,i
+PK-UNDATED-ESTACODE,Estacode,ch4:5.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:5.1,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,v
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,vi
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,v
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,vi
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,vii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,viii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,v
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,i
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:8.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:10.1,i
+PK-UNDATED-ESTACODE,Estacode,ch4:10.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:10.1,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:10.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:10.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,c/i
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,c/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,a
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/i
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/i
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iv
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/v
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/i
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iv
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/i
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/ii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/iv
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/v
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/vi
+PK-UNDATED-ESTACODE,Estacode,ch4:11.3,b/vii
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,3
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,4
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,5
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,6
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,1
+PK-UNDATED-ESTACODE,Estacode,ch4:11.4,2
+PK-UNDATED-ESTACODE,Estacode,ch4:12.3,d
+PK-UNDATED-ESTACODE,Estacode,ch4:12.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch4:12.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch4:12.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch4:12.4,v
+PK-UNDATED-ESTACODE,Estacode,ch4:13.2,optional
+PK-UNDATED-ESTACODE,Estacode,ch4:13.6,optional
+PK-UNDATED-ESTACODE,Estacode,ch4:13.13,i/a
+PK-UNDATED-ESTACODE,Estacode,ch4:13.13,i/b
+PK-UNDATED-ESTACODE,Estacode,ch4:13.13,i/c
+PK-UNDATED-ESTACODE,Estacode,ch4:16.2,a
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2/c
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5
+PK-UNDATED-ESTACODE,Estacode,ch5:1,6
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5
+PK-UNDATED-ESTACODE,Estacode,ch5:1,6
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5
+PK-UNDATED-ESTACODE,Estacode,ch5:1,6
+PK-UNDATED-ESTACODE,Estacode,ch5:1,7
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,1
+PK-UNDATED-ESTACODE,Estacode,ch5:1,2
+PK-UNDATED-ESTACODE,Estacode,ch5:1,3
+PK-UNDATED-ESTACODE,Estacode,ch5:1,4
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5/iii/a
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5/iii/b
+PK-UNDATED-ESTACODE,Estacode,ch5:1,5/iii/c
+PK-UNDATED-ESTACODE,Estacode,ch5:2,ii
+PK-UNDATED-ESTACODE,Estacode,ch5:2,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch5:2,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch5:2,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch5:2,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch5:4.1,i
+PK-UNDATED-ESTACODE,Estacode,ch5:4.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch5:4.1,iii
+PK-UNDATED-ESTACODE,Estacode,ch5:4.1,iv
+PK-UNDATED-ESTACODE,Estacode,ch5:4.1,v
+PK-UNDATED-ESTACODE,Estacode,ch6:1.3,i
+PK-UNDATED-ESTACODE,Estacode,ch6:1.3,ii
+PK-UNDATED-ESTACODE,Estacode,ch6:1.3,iii
+PK-UNDATED-ESTACODE,Estacode,ch6:1.3,iv
+PK-UNDATED-ESTACODE,Estacode,ch6:1.3,v
+PK-UNDATED-ESTACODE,Estacode,ch6:1.6,a
+PK-UNDATED-ESTACODE,Estacode,ch6:1.6,b
+PK-UNDATED-ESTACODE,Estacode,ch6:2.2,i
+PK-UNDATED-ESTACODE,Estacode,ch6:2.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch6:2.3,i
+PK-UNDATED-ESTACODE,Estacode,ch6:2.3,ii
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,3/a
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,3/b
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,3
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,1
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,2
+PK-UNDATED-ESTACODE,Estacode,ch6:7.1,3
+PK-UNDATED-ESTACODE,Estacode,ch6:8.10,i
+PK-UNDATED-ESTACODE,Estacode,ch6:8.10,ii
+PK-UNDATED-ESTACODE,Estacode,ch6:8.12,a
+PK-UNDATED-ESTACODE,Estacode,ch6:8.12,b
+PK-UNDATED-ESTACODE,Estacode,ch6:8.12,a
+PK-UNDATED-ESTACODE,Estacode,ch6:8.12,b
+PK-UNDATED-ESTACODE,Estacode,ch6:18.1,5
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/a
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/b
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/c
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/d
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/e
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1/f
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,3
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,3
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,3
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,4
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,1
+PK-UNDATED-ESTACODE,Estacode,ch6:22.3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,3/a
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,3/b
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,3/a
+PK-UNDATED-ESTACODE,Estacode,ch7:1.3,3/b
+PK-UNDATED-ESTACODE,Estacode,ch7:1.4,ii/a
+PK-UNDATED-ESTACODE,Estacode,ch7:1.4,ii/b
+PK-UNDATED-ESTACODE,Estacode,ch7:1.4,ii/c
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,a
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,b
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,c
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,d
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,e
+PK-UNDATED-ESTACODE,Estacode,ch7:2.2,f
+PK-UNDATED-ESTACODE,Estacode,ch7:2.3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:2.3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:2.3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:2.3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,4
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,4
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,4
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/e
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/f
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/e
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/f
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a/i
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a/ii
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a/iii
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/e
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/f
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2
+PK-UNDATED-ESTACODE,Estacode,ch7:3,2/i
+PK-UNDATED-ESTACODE,Estacode,ch7:3,3
+PK-UNDATED-ESTACODE,Estacode,ch7:3,4
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/a
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/b
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/c
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/d
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/e
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/f
+PK-UNDATED-ESTACODE,Estacode,ch7:3,5/g
+PK-UNDATED-ESTACODE,Estacode,ch7:3,1
+PK-UNDATED-ESTACODE,Estacode,ch7:5,i
+PK-UNDATED-ESTACODE,Estacode,ch7:5,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:6.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.9,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.9,iii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.9,iv
+PK-UNDATED-ESTACODE,Estacode,ch7:7.9,v
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,i
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/a
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/b
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/c
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/d
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/e
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/f
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/g
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/a
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/b
+PK-UNDATED-ESTACODE,Estacode,ch7:7.10,iii/c
+PK-UNDATED-ESTACODE,Estacode,ch7:7.16,a
+PK-UNDATED-ESTACODE,Estacode,ch7:7.16,b
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,b
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,a
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,a
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,b
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,c
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,d
+PK-UNDATED-ESTACODE,Estacode,ch7:9.5,e
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,3
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,3
+PK-UNDATED-ESTACODE,Estacode,ch7:10,4
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,3
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,2
+PK-UNDATED-ESTACODE,Estacode,ch7:10,3
+PK-UNDATED-ESTACODE,Estacode,ch7:10,4
+PK-UNDATED-ESTACODE,Estacode,ch7:10,5
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:10,1
+PK-UNDATED-ESTACODE,Estacode,ch7:11.2,i
+PK-UNDATED-ESTACODE,Estacode,ch7:11.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch7:11.2,iii
+PK-UNDATED-ESTACODE,Estacode,ch7:11.2,iv
+PK-UNDATED-ESTACODE,Estacode,ch7:11.2,v
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,5
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,6
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,7
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,7/a
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,7/b
+PK-UNDATED-ESTACODE,Estacode,ch8:1.1,7/c
+PK-UNDATED-ESTACODE,Estacode,ch8:1.5,10
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c/i
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:4.4,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/a
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/b
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/c
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/d
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/a
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/b
+PK-UNDATED-ESTACODE,Estacode,ch8:19.1,3/c
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/c
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/d
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/d
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,5
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,5
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,6
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,7
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:20.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:20.2,i
+PK-UNDATED-ESTACODE,Estacode,ch8:20.2,i
+PK-UNDATED-ESTACODE,Estacode,ch8:20.2,ii
+PK-UNDATED-ESTACODE,Estacode,ch8:27.1,i
+PK-UNDATED-ESTACODE,Estacode,ch8:27.1,ii
+PK-UNDATED-ESTACODE,Estacode,ch8:27.1,iii
+PK-UNDATED-ESTACODE,Estacode,ch8:28.8,a
+PK-UNDATED-ESTACODE,Estacode,ch8:28.8,b
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2/a
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,2/b
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,3
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,4
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,5
+PK-UNDATED-ESTACODE,Estacode,ch8:33.1,1
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/iii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/iv
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/v
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a/iii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/f
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/f
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/g
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/h
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/f
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/aa
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/f
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/g
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/h
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/f
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/g
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/i
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b/ii
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/c
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/d
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/e
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/a
+PK-UNDATED-ESTACODE,Estacode,ch8:34,4/b
+PK-UNDATED-ESTACODE,Estacode,ch8:34,1
+PK-UNDATED-ESTACODE,Estacode,ch8:35.3,a
+PK-UNDATED-ESTACODE,Estacode,ch9:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch9:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/i
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/i
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/i
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch9:3.8,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch9:5.4,i
+PK-UNDATED-ESTACODE,Estacode,ch9:5.4,ii
+PK-UNDATED-ESTACODE,Estacode,ch9:5.4,iii
+PK-UNDATED-ESTACODE,Estacode,ch9:5.4,iv
+PK-UNDATED-ESTACODE,Estacode,ch9:5.4,v
+PK-UNDATED-ESTACODE,Estacode,ch9:6.1,1
+PK-UNDATED-ESTACODE,Estacode,ch9:6.1,2
+PK-UNDATED-ESTACODE,Estacode,ch9:6.7,1/i
+PK-UNDATED-ESTACODE,Estacode,ch9:6.7,1/ii
+PK-UNDATED-ESTACODE,Estacode,ch9:6.7,1/i
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/a
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/b
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/c
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/d
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/e
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2/f
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1/a
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1/b
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1/c
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1/d
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1/e
+PK-UNDATED-ESTACODE,Estacode,ch9:11,1
+PK-UNDATED-ESTACODE,Estacode,ch9:11,2
+PK-UNDATED-ESTACODE,Estacode,ch9:11,3
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/c
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1/d
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,4
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:1.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,3
+PK-UNDATED-ESTACODE,Estacode,ch10:4,3/a
+PK-UNDATED-ESTACODE,Estacode,ch10:4,3/b
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/a
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/b
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/c
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/a
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/b
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,3
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/a
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/b
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/c
+PK-UNDATED-ESTACODE,Estacode,ch10:4,3
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,1
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/a
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/b
+PK-UNDATED-ESTACODE,Estacode,ch10:4,2/c
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,4
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1/a
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1/b
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,4
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,4
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,3
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,1
+PK-UNDATED-ESTACODE,Estacode,ch10:5.1,2
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+PK-UNDATED-ESTACODE,Estacode,ch10:6.3,s
+ACT-IV-1884,"Explosives Act, 1884",body:6A,1/a/i
+ACT-IV-1884,"Explosives Act, 1884",body:6A,1/a/ii
+ACT-XXV-1934,"Factories Act, 1934",body:26,1/d/i
+ACT-XXV-1934,"Factories Act, 1934",body:26,1/d/ii
+ACT-XXV-1934,"Factories Act, 1934",body:33G,a
+ACT-XXV-1934,"Factories Act, 1934",body:33G,b
+ACT-II-1969,"Federal Employees Benevolent Fund and Group Insurance Act,1969",body:2,4/d
+ACT-II-1969,"Federal Employees Benevolent Fund and Group Insurance Act,1969",body:2,4/a
+ACT-II-1969,"Federal Employees Benevolent Fund and Group Insurance Act,1969",body:2,4/b
+ACT-II-1969,"Federal Employees Benevolent Fund and Group Insurance Act,1969",body:2,4/c
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",body:14,4
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",body:42C,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:2,b
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:2,c
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:2,a
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:59,i
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:59,ii
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:59,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:59,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,3
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4/a
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4/a
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4/b
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4/c
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,3
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,3
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,3
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,4
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch1:1,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch3:2,1
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch3:2,2
+PK-2005-FEDERAL-EXCISE-ACT-2005-SAME-AS-ON-THE-OFFICIAL-WEBSITE-OF-FBR-DATED-30-06-2026,"Federal Excise Act, 2005 (Same as on the official website of FBR dated 30-06-2026)",sch3:2,3
+ACT-LXV-2023,"Federal Prosecution Service, Act, 2023",body:8,2
+ACT-LXV-2023,"Federal Prosecution Service, Act, 2023",body:8,3
+ORD-XLV-1977,"Federal Public Service Commission Ordinance (FPSC), 1977",body:7,1
+ORD-XLV-1977,"Federal Public Service Commission Ordinance (FPSC), 1977",body:7,2
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",body:4,xvi
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",body:10,3
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",body:10,4
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",body:17,1/a
+ORD-CXX-2002,"Federal Universities Ordinance, 2002",body:22,2/e
+ACT-IV-2024,"Federal Ziauddin University Act, 2024",body:23,2/a
+ACT-IV-2024,"Federal Ziauddin University Act, 2024",body:23,2/b
+ACT-IV-2024,"Federal Ziauddin University Act, 2024",body:23,2/c
+ACT-IV-2024,"Federal Ziauddin University Act, 2024",body:23,2/d
+ORD-XXV-2001,"Finance Ordinance, 2001",body:2,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:2,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:3,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:3,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,5
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,8/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,8/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,8/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,4
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,5
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,7
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,7/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,8
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,3/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,3/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:4,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/d
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/d
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/e
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a/i
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a/i
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a/ii
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/d
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,4/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5AA/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5AA/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5AA/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,21/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,21/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,22/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,22/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/a/iii
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/a/i
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,1/c
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,6
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,3
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,5
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,6
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,9
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,13/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,13/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,9
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,9/h
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/i/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/i/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/i/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/i/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/i/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/ii
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/a
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/b
+ORD-XXV-2001,"Finance Ordinance, 2001",body:7,2/a
+ACT-XXXI-2016,"Financial Institutions (Secured Transactions) Act, 2016",body:55,1
+ACT-XXXI-2016,"Financial Institutions (Secured Transactions) Act, 2016",body:55,2
+ACT-XXXI-2016,"Financial Institutions (Secured Transactions) Act, 2016",body:55,3
+ACT-VI-2005,"Fiscal Responsibility and Debt Limitation Act, 2005",body:1,1
+ACT-XVI-1927,"Forest Act, 1927",body:32,c
+ORD-LXXXVIII-2002,"Foundation University Ordinance, 2002",body:16,1/a
+ORD-LXXXVIII-2002,"Foundation University Ordinance, 2002",body:16,1/b
+ORD-LXXXVIII-2002,"Foundation University Ordinance, 2002",body:16,1/c
+ORD-LXXXVIII-2002,"Foundation University Ordinance, 2002",sch1:8,4
+ACT-XIV-2016,"Futures Market Act, 2016",body:7,1/xviii
+ACT-X-1897,"General Clauses Act, 1897",body:3,55A/iv/a
+ACT-X-1897,"General Clauses Act, 1897",body:3,55A/iv/b
+ACT-XVIII-2020,"Geographical Indications (Registration and Protection) Act, 2020",body:2,1/xxix
+ACT-VIII-1890,"Guardians and Wards Act, 1890",body:39,a
+ACT-VIII-1890,"Guardians and Wards Act, 1890",body:39,b
+ORD-LXXVII-2002,"Gwadar Port Authority Ordinance, 2002",body:20,3
+ACT-XVII-2024,"Hajj and Umrah (Regulation) Act, 2024",body:3,1
+ACT-VII-2017,"Hindu Marriage Act, 2017",body:11,2/i
+ACT-VII-2017,"Hindu Marriage Act, 2017",body:11,2/ii
+ACT-XXXI-2021,"Hyderabad Institute for Technology and Management Sciences Act, 2021",body:14,3/e
+ACT-LXV-1973,"Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973",body:2,d
+ACT-LXV-1973,"Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973",body:5,1/a
+ACT-LXV-1973,"Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973",body:5,1/b
+ACT-XVIII-2021,"Ibadat International University, Islamabad Act, 2021",body:20,2
+ACT-XVIII-2021,"Ibadat International University, Islamabad Act, 2021",body:33,b
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii/a
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii/b
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii/a
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii/b
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:3,1/ii/c
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:11,a
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:60,1/i
+ORD-XLII-2001,"ICT (Tax on Services) Ordinance, 2001 (Same as on the official website of FBR dated 30-06-2025)",body:60,1/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,29C/a/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,29C/a/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,30C/c
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,35
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,41/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,41/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,41/c
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,54/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:2,66/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:15,6
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:15,7
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b/iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b/iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:21,b/v
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:61,2/b/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:61,2/b/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:68,1
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:68,2
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:68,5
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:100D,3/b/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:100D,3/b/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:106,2/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:106,2/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:106A,6/b/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:106A,6/b/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:111,1/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:111,1/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:113,1/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:113,1/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:114,6/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:114,6/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:147,6A/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:147,6A/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:148,9/c
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:153,2
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:153,7/iv/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:153,7/iv/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:169,4
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:171A,4
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:171A,5
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:175B,2
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:182,1
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:203C,8
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:216,3/g
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:230D,2
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:236C,3
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:236C,4
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",body:236K,3
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partI/139,a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/11A,xviii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/11A,xix
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,v
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,vi
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,vii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,v
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,vi
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,v
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,vi
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,vii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,viii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ix
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,x
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xi
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xiv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xvi
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,xvii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,v
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch2:partIV/91,ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:1,c/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:1,c/ii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:1,c/iii
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:1,c/iv
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:9,xxxx
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:6C,6A/i
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch7:7E,1
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch10:1,1
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch11:9,1/a
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch11:9,1/b
+ORD-XLIX-2001,"Income Tax Ordinance, 2001 (Same as on the official website of FBR dated 31-06-2026)",sch14:4,1
+ACT-XII-1963,"Indecent Advertisements prohibition Act, 1963",body:1,1
+ORD-VI-1968,"Industrial and Commercial Employment (Standing Orders) Ordinance, 1968",body:7,3
+ORD-XXXVII-1981,"Inspection Agencies (Registration and Regulation) Ordinance, 1981",body:2,a
+ORD-XXXVII-1981,"Inspection Agencies (Registration and Regulation) Ordinance, 1981",body:2,b
+ORD-XXXVII-1981,"Inspection Agencies (Registration and Regulation) Ordinance, 1981",body:2,c
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:2,vii
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:2,xvii
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:4,xxvii
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:12,5/e
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:17,1/b/vii
+ACT-XXXI-2018,"Institute For Art and Culture Act, 2018",body:19,2/n/ii
+ACT-XXIX-2018,"Institute Of Science And Technology Bahawalpur Act, 2018",body:17,3/a
+ACT-XXIX-2018,"Institute Of Science And Technology Bahawalpur Act, 2018",sch1:1,1/e
+ACT-XI-2010,"Institute of Space Technology Act, 2010",body:4,xxi
+ACT-XIV-2022,"International Institute of Science, Arts and Technology Act, 2022",body:31,1/h
+ACT-XLIII-1950,"International Monetary Fund (IMF) and Bank Act , 1950",body:2,3/c
+ACT-I-2013,"Investigation for fair Trial Act, 2013",body:3,a
+ACT-I-2013,"Investigation for fair Trial Act, 2013",body:3,b
+ORD-IV-1966,"Investment Corporation of Pakistan Ordinance, 1966",body:23,17
+ORD-CXVIII-2002,"Islamabad Capital Territory Agricultural Produce Markets Ordinance, 2002",body:2,k
+ACT-XXI-2018,"Islamabad Capital Territory Child Protection Act, 2018",body:2,1/l
+ACT-XXIII-2018,"Islamabad Healthcare Regulation Act, 2018 (Act No_ XXIII of 2018)",body:12,2
+ACT-XVI-2024,"Islamabad Nature Conservation and Wildlife Management Act, 2024",body:6,1
+ACT-I-2021,"Islamabad Real Estate (Regulation and Development) Act, 2020.",body:2,1/a
+ACT-I-2021,"Islamabad Real Estate (Regulation and Development) Act, 2020.",body:2,1/b
+ORD-IV-2001,"Islamabad Rent Restriction Ordinance, 2001",body:17,2/i
+ORD-IV-2001,"Islamabad Rent Restriction Ordinance, 2001",body:17,2/ii
+ACT-XXVII-2023,"Kalam Bibi International Women Institute Bannu Act, 2023",body:9,e
+ACT-XXVII-2023,"Kalam Bibi International Women Institute Bannu Act, 2023",body:26,1/e
+ACT-VI-1886-2,"Karachi Port Trust Act, 1886",body:37,a
+ACT-VI-1886-2,"Karachi Port Trust Act, 1886",body:37,b
+ACT-VI-1886-2,"Karachi Port Trust Act, 1886",body:37,c
+ACT-VI-1886-2,"Karachi Port Trust Act, 1886",body:37,d
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/a
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/a
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/a
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/a/ii
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b/i
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b/ii
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:2,4/b/ii
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:4,a
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:4,b
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:10,2/ii
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:10,2/i
+ACT-VIII-1953,"Karachi Rent Restriction Act, 1953",body:10,2/ii
+ACT-XXXIX-2025,"King Hamad University of Nursing and Associated Medical Sciences Act, 2025",body:4,2/xvii
+ACT-XXXIX-2025,"King Hamad University of Nursing and Associated Medical Sciences Act, 2025",body:25,6
+ACT-XXXIX-2025,"King Hamad University of Nursing and Associated Medical Sciences Act, 2025",sch1:9,1/h
+ACT-XXXIX-2025,"King Hamad University of Nursing and Associated Medical Sciences Act, 2025",sch1:10,1/b
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,1
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,2
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,1
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,2
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,3
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:6,4
+ORD-XII-1972,"Law Reforms Ordinance, 1972",sch1:144,4
+ACT-XXXV-1973,"Legal Practitioners and Bar Councils Act, 1973",body:7,a
+ACT-XXXV-1973,"Legal Practitioners and Bar Councils Act, 1973",body:7,b
+ACT-XVIII-1965,"Limitation (Emergency and War Conditions) Act, 1965",body:2,a
+ACT-XVIII-1965,"Limitation (Emergency and War Conditions) Act, 1965",body:2,b
+ACT-XV-2017,"Limited Liability Partnership Act, 2017",body:2,1/a
+ACT-XV-2017,"Limited Liability Partnership Act, 2017",body:2,1/b
+ACT-XV-2017,"Limited Liability Partnership Act, 2017",body:2,1/c
+ACT-X-1994,"Maritime Security Agency, Act, 1994",body:2,1/f
+ACT-XXVII-1974,"Members of Parliament (Salaries and Allowances) Act, 1974",body:10,2A
+ORD-VIII-2001,"Mental Health Ordinance, 2001",body:54,1
+ORD-VIII-2001,"Mental Health Ordinance, 2001",body:54,2
+ACT-IV-1889,"Merchandise Marks Act, 1889",body:7,b
+ACT-IV-1889,"Merchandise Marks Act, 1889",body:7,c
+ORD-LV-2001,"Microfinance Institutions Ordinance, 2001",body:1,2
+ORD-LV-2001,"Microfinance Institutions Ordinance, 2001",body:18,1
+ACT-IV-1939,"Motor Vehicles Act, 1939",body:95,1/a
+ACT-IV-1939,"Motor Vehicles Act, 1939",body:95,1/b
+ACT-IV-1939,"Motor Vehicles Act, 1939",body:96,2/a
+ACT-IV-1939,"Motor Vehicles Act, 1939",body:96,2/b
+ACT-IV-1939,"Motor Vehicles Act, 1939",body:96,2/c
+ACT-IV-2026,"National Agri-trade and Food Safety Authority Act, 2026",body:21,i
+ACT-XVIII-1976,"National and Provincial Assemblies (Elections to Reserved Seats) Act, 1976",body:2,i
+ACT-XVIII-1976,"National and Provincial Assemblies (Elections to Reserved Seats) Act, 1976",body:2,ii
+ACT-VII-2018,"National Assembly Secretariat Employees Act, 2018",body:2,1/a
+ACT-VII-2018,"National Assembly Secretariat Employees Act, 2018",body:2,1/b
+ORD-XIX-1949,"National Bank of Pakistan (NBP) Ordinance, 1949",body:32,2/ii
+ACT-XIX-1972,"National Book Foundation Act, 1972",body:4,1
+ACT-XIX-1972,"National Book Foundation Act, 1972",body:4,2
+ACT-XIX-1972,"National Book Foundation Act, 1972",body:4,3
+ACT-XXXII-2017,"National Commission on the Rights of Child Act, 2017",body:8,1/a
+ACT-XXXII-2017,"National Commission on the Rights of Child Act, 2017",body:8,1/b
+ACT-XXXII-2017,"National Commission on the Rights of Child Act, 2017",body:8,1/c
+ORD-VIII-2000,"National Database and Registration Authority Ordinance (NADRA), 2000",body:28,a
+ORD-VIII-2000,"National Database and Registration Authority Ordinance (NADRA), 2000",body:28,b
+ACT-XIII-2011,"National Defense University Act (NDU) , 2011",body:4,xxi
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1/i
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1/ii
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1/iii
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1/iv
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,2
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,3
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,4
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,1
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,2
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,3
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,4
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,5
+ORD-XX-2002,"National Education Foundation Ordinance, 2002",body:7,6
+ACT-XI-1991,"National Highway Authority (NHA) Act, 1991",body:5,1
+ACT-XI-1991,"National Highway Authority (NHA) Act, 1991",body:7,1
+ORD-XL-2000,"National Highways Safety Ordinance, 2000",body:2,1/ii
+ORD-XL-2000,"National Highways Safety Ordinance, 2000",body:2,1/iii
+ORD-XL-2000,"National Highways Safety Ordinance, 2000",body:2,1/iv
+ORD-XL-2000,"National Highways Safety Ordinance, 2000",body:2,1/v
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:5,1
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:16,2A/a
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:16,2A/b
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:16,2A/c
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:16,2A/d
+ACT-XIII-2021,"National Institute of Health (Re-organization) Act, 2021.",body:16,2A/e
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/e
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/f
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/g
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,5
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,5
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/e
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/f
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/g
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/h
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,4/e
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/a
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/b
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/c
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/d
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/e
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/f
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,1/g
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,2
+ACT-VI-2025,"National Institute of Technology Act, 2025",body:48,3
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:2,xviii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/i
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/ii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/iii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/iv
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/v
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/vi
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/vii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/i
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/ii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/iii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/i
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/ii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/i
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/ii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/iii
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/iv
+ACT-XIX-2022,"National Metrology Institute of Pakistan Act, 2022",body:4,1/v
+ACT-XII-2015,"National Tariff Commission Act, 2015",body:20,1
+ORD-CXXIV-2002,"National Textile University Ordinance, 2002",body:4,2
+ACT-XVII-2015,"National University of Medical Sciences Act, 2015",body:10,3
+ACT-XVII-2015,"National University of Medical Sciences Act, 2015",body:17,4
+ACT-XVII-2015,"National University of Medical Sciences Act, 2015",body:17,5
+ACT-XVII-2015,"National University of Medical Sciences Act, 2015",body:17,6
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,1
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,2
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,3
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,4
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,5
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,6
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:12,7
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:18,4
+ACT-XV-2023,"National University of Pakistan Act, 2023",body:28,1/l
+ACT-VI-2018,"National University of Technology Act, 2018",body:4,2/xxviii
+ORD-I-2000,"Natural Gas Regulatory Authority Ordinance, 2000",body:1,1
+ORD-I-2000,"Natural Gas Regulatory Authority Ordinance, 2000",body:2,xxvi
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/a
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/b
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/c
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/d
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/e
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/f
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/g
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/h
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/i
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/j
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/k
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/l
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/m
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/n
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/o
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/p
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/q
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/r
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/s
+ACT-V-2020,"Naya Pakistan Housing and Development Authority Act (NPHDA), 2020",body:5,1/t
+ACT-XXVI-1881,"Negotiable Instruments Act, 1881",body:50,2/a
+ACT-XXVI-1881,"Negotiable Instruments Act, 1881",body:50,2/b
+ORD-I-1983,"Net work Analyser Study Centre (Transfer to WAPD) Ordinance, 1983",body:4,1
+ACT-XXI-2026,"Nippon Institute of Advanced Sciences Act, 2026",body:7,c
+ACT-XXI-2026,"Nippon Institute of Advanced Sciences Act, 2026",body:20,2
+ACT-XXI-2026,"Nippon Institute of Advanced Sciences Act, 2026",body:24,1/c
+ACT-XXI-2026,"Nippon Institute of Advanced Sciences Act, 2026",body:31,1/c
+ORD-LVIII-2000,"Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000",body:2,1/a
+ORD-LVIII-2000,"Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000",body:2,1/b
+ORD-LVIII-2000,"Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000",body:2,1/c
+ACT-XIII-1915,"North-West Frontier Constabulary Act, 1915",body:17,1
+ACT-XIII-1915,"North-West Frontier Constabulary Act, 1915",body:17,2
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:23,1/a
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:23,1/b
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:23,1/c
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:23,1/d
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:44,2/a
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:44,2/b
+ORD-XVII-2002,"Oil and Gas Regulatory Authority (OGRA) Ordinance , 2002",body:44,2/c
+ACT-XVI-2021,"PAF Air War College Institute Act, 2021",body:18,2/m
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",body:4,i
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",body:4,ii
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",body:73,a
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",body:73,b
+ACT-VI-1953,"Pakistan Air Force (PAF) Act, 1953",body:137,4
+ACT-XLV-2023,"Pakistan Airports Authority Act, 2023",body:67,2/e
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:3,1/b/iii
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:13,a
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:13,b
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:14,a
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:14,b
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:16,a
+ORD-XX-1965,"Pakistan Arms Ordinance, 1965",body:16,b
+ACT-XXXIX-1952,"Pakistan Army Act, 1952",body:65,2/g
+ACT-XXXII-1973,"Pakistan Broadcasting Corporation Act, 1973",body:4,1
+ACT-XXXII-1973,"Pakistan Broadcasting Corporation Act, 1973",body:9,2
+ACT-XXXII-1973,"Pakistan Broadcasting Corporation Act, 1973",body:9,3
+ACT-XXXII-1973,"Pakistan Broadcasting Corporation Act, 1973",body:9,2
+ACT-II-1951,"Pakistan Citizenship Act, 1951",body:16,3
+ACT-XLIX-2023,"Pakistan Civil Aviation Act, 2023",body:66,3
+ORD-IX-1983,"Pakistan Council of Architects and Town Planners Ordinance, 1983",body:22,2
+ORD-IX-1983,"Pakistan Council of Architects and Town Planners Ordinance, 1983",body:22,3
+ORD-IX-1983,"Pakistan Council of Architects and Town Planners Ordinance, 1983",body:22,4
+ACT-XI-2023,"Pakistan Global Institute Act, 2023",body:2,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,f
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,g
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,h
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,i
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,f
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,g
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,h
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,i
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,f
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:5,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,c
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,d
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,e
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:12,f
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:13,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:13,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:13,a
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:13,b
+ACT-VIII-2016,"Pakistan Halal Authority Act, 2016",sch1:13,c
+ACT-VIII-2010,"Pakistan Institute of Development Economics Act, 2010",body:18,2/o
+ACT-XXII-2023,"Pakistan Institute of Research and Registration of Quality Assurance Act, 2023",body:30,1/l
+ORD-XL-2001,"Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001",body:10,1
+ORD-XL-2001,"Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001",body:10,2
+ORD-XL-2001,"Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001",body:10,3
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:161,1/a
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:161,1/b
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:281,3
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:359,2/e
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,a
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,b
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,c
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,a
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,b
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,a
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,b
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,c
+ORD-LII-2001,"Pakistan Merchant Shipping Ordinance, 2001",body:552,d
+ORD-XX-1979,"Pakistan National Shipping Corporation (PNSC) Ordinance, 1979",body:14,1
+ORD-III-2001,"Pakistan Nuclear Regulatory Authority Ordinance, 2001",body:16,2/a
+ORD-III-2001,"Pakistan Nuclear Regulatory Authority Ordinance, 2001",body:16,2/b
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:4,1
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,1
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,2
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,9/iii/a
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,9/iii/b
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,9/iii/c
+ACT-XXXVII-2026,"Pakistan Nursing and Midwifery Council Act, 2026",body:53,9/iii/d
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:108,a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:108,b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:182,a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:182,b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:182,a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:182,b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:182,c
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:403,a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:403,b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:403,c
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,1
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,1/a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,1/b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,2
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,2/a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,2/b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:462H,2/c
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:464,a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:464,b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:464,c
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:464,d
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:464,e
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/b
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/c
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/a
+ACT-XLV-1860,"Pakistan Penal Code (PPC),1860 (Under Review)",body:499,2/b
+ORD-CXXVI-2002,"Pakistan Postal Services Management Board Ordinance, 2002",body:3,1
+ACT-III-2021,"Pakistan Single Window Act, 2021.",body:13,1
+ACT-III-2021,"Pakistan Single Window Act, 2021.",body:13,1
+ACT-III-2021,"Pakistan Single Window Act, 2021.",body:13,2
+ACT-III-2021,"Pakistan Single Window Act, 2021.",body:13,3
+ACT-VI-1996,"Pakistan Standards and Quality Control Authority Act, 1996",body:8,xvii
+ORD-I-1968,"Pakistan Tobacco Board Ordinance, 1968",body:1,1
+ACT-IV-2007-3,"Payment Systems and Electronic Fund Transfers Act, 2007",body:43,ii
+ACT-XXV-2023,"Pir Roshaan Institute of Progressive Sciences and Technologies, Miranshah Act, 2023",body:21,3/vi
+ACT-XXV-2023,"Pir Roshaan Institute of Progressive Sciences and Technologies, Miranshah Act, 2023",sch1:3,1/l
+PO-22-2002,"Police Order, 2002",body:165,c
+ACT-XLIII-1973,"Port Qasim Authority (PQA) Act, 1973",body:20,3
+ACT-VI-1898,"Post Office Act, 1898",body:16,1
+ACT-VI-1898,"Post Office Act, 1898",body:16,2
+ORD-XCVIII-2002,"Press Newspapers, News Agencies and Books Registration Ordinance, 2002",body:10,3
+ACT-XL-2016,"Prevention of Electronic Crimes Act, 2016",body:2,1/xxvb
+ACT-XL-2016,"Prevention of Electronic Crimes Act, 2016",body:2,1/xxxa
+ACT-XL-2016,"Prevention of Electronic Crimes Act, 2016",body:51,2/q
+ACT-IX-1894,"Prisons Act, 1894",body:47,1
+ACT-IX-1894,"Prisons Act, 1894",body:47,2
+PO-4-1979,"Prohibition (Enforcement of Hadd) Order, 1979",body:16,1/a
+PO-4-1979,"Prohibition (Enforcement of Hadd) Order, 1979",body:16,1/b
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,a
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,b
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,a
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,b
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,c
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,d
+ACT-X-2014,"Protection of Pakistan Act, 2014",body:2,e
+ACT-XIX-1925,"Provident Funds Act, 1925",body:4,1/c/i
+ACT-XIX-1925,"Provident Funds Act, 1925",body:4,1/c/ii
+ORD-XIX-1965,"Provincial Motor Vehicles Ordinance, 1965",body:45,1/b/i
+ORD-XIX-1965,"Provincial Motor Vehicles Ordinance, 1965",body:45,1/b/ii
+ORD-XIX-1965,"Provincial Motor Vehicles Ordinance, 1965",body:117,a
+ORD-XIX-1965,"Provincial Motor Vehicles Ordinance, 1965",body:117,b
+ACT-XXXVI-2017,"Public Interest Disclosures Act, 2017",body:2,c
+ACT-VIII-2017,"Public Private Partnership Authority Act, 2017.",body:2,a
+ACT-VIII-2017,"Public Private Partnership Authority Act, 2017.",body:2,b
+ACT-VIII-2017,"Public Private Partnership Authority Act, 2017.",body:2,c
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:6,1
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:6,2
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,1
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,2
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,3
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,4
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,5
+ORD-XXII-2002,"Public Procurement Regulatory Authority Ordinance (PPRA), 2002",body:7,6
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:2,1/a
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:2,1/b
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:2,1/c
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:2,1/d
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:2,1/e
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:43,a
+PO-X-1984,"Qanun-e-Shahadat Order, 1984 (QSO)",body:43,b
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",sch1:6,1
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",sch1:6,2
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",sch1:6,3
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",sch1:6,4
+ACT-XXVIII-1973,"Quaid-e-Azam University Act, 1973",sch1:6,5
+ORD-XCII-2002,"Railway Regulatory Authority Ordinance, 2002",body:5,3
+ACT-XVI-1908,"Registration Act, 1908",body:50,1
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/i
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/ii
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/iii
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/iv
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/v
+ACT-XXXIV-2017,"Right of Access to Information Act, 2017",body:16,1/i/vi
+ORD-XXVIII-1961,"Road Transport Workers Ordinance, 1961",body:11,a
+ORD-XXVIII-1961,"Road Transport Workers Ordinance, 1961",body:11,b
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:2,22
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:2,35/a
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:2,35/b
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:2,35/c
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:25,9
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1/ii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1/ii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1/iii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:33,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",body:37A,8/b
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch5:12,xi
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:100,i
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:100,ii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:100,iii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:100,iv
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:145,vii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:145,iii
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:185,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch6:146,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch7:5,1
+ACT-VII-1990,"Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)",sch12:1,1
+ACT-III-2015,"Securities Act, 2015",body:2,lii/a
+ACT-III-2015,"Securities Act, 2015",body:2,lii/b
+ACT-III-2015,"Securities Act, 2015",body:2,lii/c
+ACT-III-2015,"Securities Act, 2015",body:2,lii/d
+ACT-III-2015,"Securities Act, 2015",body:2,ii
+ACT-III-2015,"Securities Act, 2015",body:108,d/i
+ACT-III-2015,"Securities Act, 2015",body:108,d/ii
+ACT-III-2015,"Securities Act, 2015",body:159,5/a
+ACT-III-2015,"Securities Act, 2015",body:159,5/b
+ACT-III-2015,"Securities Act, 2015",body:169,2
+ACT-XLII-1997,"Securities and Exchange Commission of Pakistan Act, 1997",body:16,9
+ACT-XLII-1997,"Securities and Exchange Commission of Pakistan Act, 1997",body:31,2
+ACT-XLII-1997,"Securities and Exchange Commission of Pakistan Act, 1997",body:35,7
+ACT-XXIX-1976,"Seed Act, 1976",body:2,i
+ACT-XXIX-1976,"Seed Act, 1976",body:2,ii
+ACT-XXIX-1976,"Seed Act, 1976",body:2,iii
+ACT-XXIX-1976,"Seed Act, 1976",body:2,iv
+ACT-XXIX-1976,"Seed Act, 1976",body:2,v
+ACT-XXIX-1976,"Seed Act, 1976",body:2,vi
+ACT-XXIX-1976,"Seed Act, 1976",body:2,vii
+ACT-XXIX-1976,"Seed Act, 1976",body:2,viii
+ACT-XXIX-1976,"Seed Act, 1976",body:2,ix
+ACT-XXIX-1976,"Seed Act, 1976",body:2,x
+ACT-XXIX-1976,"Seed Act, 1976",body:2,xi
+ACT-XV-2013,"Shaheed Zulfiqar Ali Bhutto Medical University, Islamabad, Act, 2013",body:21,1/l
+ACT-VII-2012,"Shifa Tameer-e-Millat University Act, 2012",body:16,1
+ACT-VII-2012,"Shifa Tameer-e-Millat University Act, 2012",body:16,1
+ACT-VII-1925,"Sind Co-operative Societies Act, 1925",body:54A,1/a
+ACT-VII-1925,"Sind Co-operative Societies Act, 1925",body:54A,1/b
+ACT-VII-1925,"Sind Co-operative Societies Act, 1925",body:54A,1/b/i
+ACT-VII-1925,"Sind Co-operative Societies Act, 1925",body:54A,1/b/ii
+ACT-X-1876,"Sindh Revenue Jurisdiction Act, 1876",body:4,a
+ACT-X-1876,"Sindh Revenue Jurisdiction Act, 1876",body:4,2
+ACT-X-1876,"Sindh Revenue Jurisdiction Act, 1876",body:4,3
+ACT-XXXII-2018,Sir Syed-CASE (Center for Advanced Studies in Engineering) lnstitute of Technology Islamabad Act 2018,body:17,1/f
+ACT-VI-2013,"South Asian Strategic Stability Institute University Islamabad Act, 2013",body:20,3
+ACT-VI-2013,"South Asian Strategic Stability Institute University Islamabad Act, 2013",body:26,1
+ACT-XX-2012,"Special Economic Zones Act, 2012",body:16,1
+ACT-XVII-2021,"Special Technology Zones Authority Act, 2021",body:9,1/c
+ACT-XVII-2021,"Special Technology Zones Authority Act, 2021",body:16,1
+ACT-XVII-2021,"Special Technology Zones Authority Act, 2021",body:16,2
+ACT-I-1877,"Specific Relief Act, 1877",body:11,a
+ACT-I-1877,"Specific Relief Act, 1877",body:21,c
+ACT-I-1877,"Specific Relief Act, 1877",body:22,d
+ACT-I-1877,"Specific Relief Act, 1877",body:23,e
+ACT-I-1877,"Specific Relief Act, 1877",body:25,a
+ACT-I-1877,"Specific Relief Act, 1877",body:25,b
+ACT-I-1877,"Specific Relief Act, 1877",body:25,c
+ACT-I-1877,"Specific Relief Act, 1877",body:26,a
+ACT-I-1877,"Specific Relief Act, 1877",body:26,b
+ACT-I-1877,"Specific Relief Act, 1877",body:26,c
+ACT-I-1877,"Specific Relief Act, 1877",body:26,d
+ACT-I-1877,"Specific Relief Act, 1877",body:26,e
+ACT-I-1877,"Specific Relief Act, 1877",body:54,a
+ACT-I-1877,"Specific Relief Act, 1877",body:54,b
+ACT-I-1877,"Specific Relief Act, 1877",body:54,c
+ACT-I-1877,"Specific Relief Act, 1877",body:54,d
+ACT-I-1877,"Specific Relief Act, 1877",body:54,e
+ACT-I-1877,"Specific Relief Act, 1877",body:56,a
+ACT-I-1877,"Specific Relief Act, 1877",body:56,b
+ACT-I-1877,"Specific Relief Act, 1877",body:56,c
+ACT-II-1899,"Stamp Act, 1899",body:29,a
+ACT-II-1899,"Stamp Act, 1899",body:49,1
+ACT-II-1899,"Stamp Act, 1899",body:49,2
+ACT-II-1899,"Stamp Act, 1899",body:49,3
+ACT-II-1899,"Stamp Act, 1899",body:76A,b
+ACT-II-1899,"Stamp Act, 1899",sch1:5,a
+ACT-II-1899,"Stamp Act, 1899",sch1:5,b
+ACT-II-1899,"Stamp Act, 1899",sch1:8,a
+ACT-II-1899,"Stamp Act, 1899",sch1:8,b
+ACT-II-1899,"Stamp Act, 1899",sch1:24,a
+ACT-II-1899,"Stamp Act, 1899",sch1:24,b
+ACT-II-1899,"Stamp Act, 1899",sch1:32,a
+ACT-II-1899,"Stamp Act, 1899",sch1:47,1
+ACT-II-1899,"Stamp Act, 1899",sch1:47,1/i
+ACT-II-1899,"Stamp Act, 1899",sch1:47,1/ii
+ACT-II-1899,"Stamp Act, 1899",sch1:47,2
+ACT-II-1899,"Stamp Act, 1899",sch1:53,1/a
+ACT-II-1899,"Stamp Act, 1899",sch1:53,1/b
+ACT-II-1899,"Stamp Act, 1899",sch1:53,1/c
+ACT-II-1899,"Stamp Act, 1899",sch1:57,a
+ACT-II-1899,"Stamp Act, 1899",sch1:57,b
+ACT-II-1899,"Stamp Act, 1899",sch1:62,1/c
+ACT-VII-2023,"State-owned Enterprises (Governance and Operations) Act, 2023",body:13,2/d/v
+ORD-XXXIX-1962,"Tea Plantations Labour Ordinance, 1962",body:38,a
+ORD-XXXIX-1962,"Tea Plantations Labour Ordinance, 1962",body:38,b
+ACT-XIII-2024,"The International Islamic Institute for Peace (IIIP) Act, 2024",body:19,c
+ACT-XIII-2024,"The International Islamic Institute for Peace (IIIP) Act, 2024",body:28,1/c
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,ii
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,ii
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,iii
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,xlvi/a
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,xlvi/b
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,xlvi/c
+ORD-XIX-2001,"Trade Marks Ordinance, 2001",body:2,ii
+ACT-IV-1882,"Transfer of Property Act, 1882",body:69,1/a
+ACT-IV-1882,"Transfer of Property Act, 1882",body:69,1/b
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:4,1
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:4,2
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:4,3
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:11,a
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:11,b
+ACT-VI-2010,"Transplantation of Human Organs and Tissue Act, 2010",body:11,c
+ACT-II-1882,"Trust Act, 1882",body:11,a
+ACT-II-1882,"Trust Act, 1882",body:11,b
+ACT-II-1882,"Trust Act, 1882",body:23,b
+ACT-II-1882,"Trust Act, 1882",body:23,a
+ACT-II-1882,"Trust Act, 1882",body:23,b
+ACT-II-1882,"Trust Act, 1882",body:23,c
+ACT-II-1882,"Trust Act, 1882",body:23,d
+ACT-II-1882,"Trust Act, 1882",body:23,e
+ACT-II-1882,"Trust Act, 1882",body:23,f
+ACT-XXXV-2021,"University of Islamabad Act, 2021",body:4,xxxi
+ACT-X-1918,"Usurious Loans Act, 1918",body:3,1/b/i
+ACT-X-1918,"Usurious Loans Act, 1918",body:3,1/b/ii
+ORD-XXXII-1971,"War Risks Insurance Ordinance, 1971",body:2,a
+ORD-XXXII-1971,"War Risks Insurance Ordinance, 1971",body:2,b
+ACT-XVII-1967,"West Pakistan Land-Revenue Act, 1967",body:44,2
+ACT-XVII-1967,"West Pakistan Land-Revenue Act, 1967",body:161,1
+ACT-XVII-1967,"West Pakistan Land-Revenue Act, 1967",body:184,3/a
+ORD-XXXI-1960,"West Pakistan Maintenance of Public Order Ordinance, 1960",body:5,5
+ORD-XXXII-1958,"West Pakistan Maternity Benefit Ordinance, 1958",body:2,1
+ACT-XXXII-1958,"West Pakistan Motor Vehicles Taxation Act, 1958",sch1:3,1
+ACT-XXXII-1958,"West Pakistan Motor Vehicles Taxation Act, 1958",sch1:3,1
+ACT-XXXII-1958,"West Pakistan Motor Vehicles Taxation Act, 1958",sch1:3,1
+ORD-XV-1960,"West Pakistan Relief of Indebtedness Ordinance, 1960",body:2,c/i
+ORD-XV-1960,"West Pakistan Relief of Indebtedness Ordinance, 1960",body:2,c/ii
+ORD-XV-1960,"West Pakistan Relief of Indebtedness Ordinance, 1960",body:2,c/iii
+ACT-V-1958,"West Pakistan Urban Immovable Property Tax Act, 1958",body:23,2/e
+ORD-XVIII-1959,"West Pakistan Usurious Loans Ordinance, 1959",body:4,1/b/i
+ORD-XVIII-1959,"West Pakistan Usurious Loans Ordinance, 1959",body:4,1/b/ii
+ORD-XXIX-1985,"Women's University Ordinance, 1985",body:10,3
+ORD-XXIX-1985,"Women's University Ordinance, 1985",body:10,3
+ORD-XXXVI-1971,"Workers' Welfare Fund Ordinance, 1971",body:2,ha/i
+ACT-VIII-1923,"Workmen's Compensation Act, 1923",body:4,1/i
+ACT-VII-1903,"Works of Defence Act, 1903",body:2,v
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",body:2,xxiii/a
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",body:2,xxiii/b
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",body:18,1/a
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",body:18,1/b
+ORD-XVIII-1980,"Zakat and Ushr Ordinance, 1980",body:18,1/c

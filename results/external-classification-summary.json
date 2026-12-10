@@ -1,36 +1,52 @@
 {
   "unit": "Pakistan Code external fault classification (executable check, not a proof)",
   "fault_rows_reconciled": true,
-  "fault_rows_total": 2569,
+  "fault_rows_total": 2531,
   "active_statutes": 962,
   "by_class": {
-    "constitutionRef": 300,
+    "constitutionRef": 306,
     "federalActByName": 0,
-    "repealedOrReplacedFederal": 518,
+    "repealedOrReplacedFederal": 649,
     "financeOrAppropriationAct": 25,
-    "provincialOrRegionalStatute": 327,
-    "subordinateOrGazette": 133,
-    "internationalOrForeign": 5,
-    "notInIndex": 1245,
-    "unclassified": 16
+    "provincialOrRegionalStatute": 323,
+    "subordinateOrGazette": 95,
+    "internationalOrForeign": 13,
+    "notInIndex": 1062,
+    "unclassified": 58
   },
   "by_rule": {
-    "dated-named-enactment": 1245,
-    "verified-repeal": 518,
-    "regional-title-marker": 327,
-    "constitutional-title": 300,
-    "subordinate-title-or-gazette": 133,
+    "dated-named-enactment": 1062,
+    "verified-repeal": 529,
+    "regional-title-marker": 323,
+    "constitutional-title": 306,
+    "repealed-index-title": 120,
+    "subordinate-title-or-gazette": 95,
+    "conflicting-citation-years": 30,
+    "no-conclusive-rule": 28,
     "sessional-fiscal-title": 25,
-    "no-conclusive-rule": 15,
-    "foreign-jurisdiction": 3,
-    "treaty-or-international-title": 2,
-    "ambiguous-active-title": 1
+    "foreign-jurisdiction": 13
   },
   "unclassified_remainder": {
-    "before": 2569,
-    "after": 16
+    "before": 2531,
+    "after": 58
   },
   "unclassified_top_texts": [
+    [
+      "Code of Civil Procedure",
+      11
+    ],
+    [
+      "Code of Criminal Procedure, 1898",
+      3
+    ],
+    [
+      "Pakistan Penal Code",
+      3
+    ],
+    [
+      "Pakistan Refugees Rehabilitation Finance Corporation Ordinance, 1959",
+      3
+    ],
     [
       "Code of Criminal Procedure, 1908",
       2
@@ -48,7 +64,43 @@
       2
     ],
     [
-      "ICT Rights of Persons with Disability Act, 2020",
+      "Merchant Shipping Act, 1973",
+      1
+    ],
+    [
+      "Evidence Act, 1872",
+      1
+    ],
+    [
+      "Legal Practitioners Act, 1873",
+      1
+    ],
+    [
+      "Legal Practitioners and Bar Councils Act, 1973",
+      1
+    ],
+    [
+      "Trusts Act, 1882",
+      1
+    ],
+    [
+      "Sales Tax Act, 1990",
+      1
+    ],
+    [
+      "Pakistan Insurance Corporation Act, 1957",
+      1
+    ],
+    [
+      "Provident Fund Act, 1925",
+      1
+    ],
+    [
+      "Provident Funds Act, 1925",
+      1
+    ],
+    [
+      "Federal Capital Local Government Ordinance, 1979",
       1
     ],
     [
@@ -56,27 +108,7 @@
       1
     ],
     [
-      "(English) Companies Acts, 1862",
-      1
-    ],
-    [
-      "Code of Criminal Procedure, 1998",
-      1
-    ],
-    [
-      "Code of Criminal Procedure, 1882",
-      1
-    ],
-    [
-      "Code of Civil Procedure, 1877",
-      1
-    ],
-    [
-      "Constitution or The Pakistan Penal Code 1860",
-      1
-    ],
-    [
-      "Bombay Land-Revenue Code, 1879",
+      "Land Acquisition Act, 1894",
       1
     ]
   ],
@@ -85,21 +117,21 @@
     "available": true,
     "entries": 86
   },
-  "curated_repeal_entries": 29,
+  "curated_repeal_entries": 32,
   "curated_active_title_conflicts": [],
   "sample": {
     "seed": 20260401,
     "file": "external-sample.csv",
-    "size": 190,
+    "size": 195,
     "by_class": {
       "constitutionRef": 19,
       "federalActByName": 0,
-      "repealedOrReplacedFederal": 32,
+      "repealedOrReplacedFederal": 41,
       "financeOrAppropriationAct": 12,
       "provincialOrRegionalStatute": 20,
       "subordinateOrGazette": 12,
-      "internationalOrForeign": 5,
-      "notInIndex": 78,
+      "internationalOrForeign": 12,
+      "notInIndex": 67,
       "unclassified": 12
     },
     "frozen": false,
