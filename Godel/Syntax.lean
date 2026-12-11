@@ -115,10 +115,24 @@ def SenateBand.minSeats : SenateBand → Nat
 def SenateBand.rank : SenateBand → Nat
   | .none => 0 | .half => 1 | .twoThirds => 2 | .all => 3
 
+inductive BodyChoice where
+  | na | senate | eitherHouse | jointSitting | jcp | specialCommittee | provincialAssembly
+  deriving DecidableEq, Repr, Inhabited
+
+inductive TimeUnit where
+  | hours | days | months | years
+  deriving DecidableEq, Repr, Inhabited
+
 inductive Provision where
   /-- A duty, exception or institutional rule that does not itself grant a power. -/
   | procedure (rule : String)
   | seatCount (actor : Actor) (seats : Nat)
+  | voteRule (power : Power) (body : BodyChoice) (quota : Quota)
+  | requisitionRule (body : BodyChoice) (quota : Quota) (summonDays : Nat) (prorogueBy : Actor)
+  | deadlineRule (power : Power) (actor : Actor) (amount : Nat) (unit : TimeUnit) (deemedOnExpiry : Bool)
+  | windowRule (power : Power) (minDays maxDays : Nat)
+  | sessionQuota (body : BodyChoice) (minSessionsPerYear maxGapDays minWorkingDays : Nat)
+  | ousterRule (power : Power) (barredCourt : Actor) (savesPending : Bool)
   | amendRoute (naQuota senateQuota : Quota) (assent : Actor)
       (provTrigger : EntrenchmentKind) (provQuota : Quota)
   | amendOuster (forbidsJudicialReview noLimitation : Bool)
