@@ -1,28 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
   <title id="title">Lean Pakistani Law</title>
-  <desc id="desc">Pakistani federal law, formally checked in Lean 4. The crescent and star sit inside the construction lines of a pointed arch.</desc>
+  <desc id="desc">Pakistan's 962 federal statutes and 1973 Constitution (27th Amendment), formally verified in Lean 4 with 21,319 axiom-free proofs and a 72-scenario constitutional model.</desc>
 
   <rect width="1280" height="640" fill="#01411C"/>
+  <rect x="752" y="0" width="528" height="640" fill="#073219"/>
+  <line x1="752" y1="0" x2="752" y2="640" stroke="#62946E" stroke-opacity=".35" stroke-width="1"/>
   <!-- A slim hoist line gives the flag reference without suggesting this is an official publication. -->
-  <rect width="20" height="640" fill="#f7fcf7"/>
+  <rect width="20" height="640" fill="#F7FCF7"/>
+
+  <g font-family="Georgia, 'Liberation Serif', serif">
+    <text x="78" y="96" fill="#EAB95B" font-family="'Liberation Sans', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.4">PAKISTAN FEDERAL STATUTES &amp; 1973 CONSTITUTION</text>
+    <text x="76" y="174" fill="#F7FCF7" font-size="70" font-weight="700" letter-spacing="-1.0">Lean Pakistani Law</text>
+    <text x="78" y="218" fill="#CBE2D2" font-family="'Liberation Sans', Arial, sans-serif" font-size="22">Formally verified in core Lean 4 — zero sorry, zero custom axioms</text>
+  </g>
+
+  <line x1="78" y1="254" x2="156" y2="254" stroke="#EAB95B" stroke-width="3"/>
+  <line x1="156" y1="254" x2="704" y2="254" stroke="#62946E" stroke-opacity=".45" stroke-width="1"/>
+
+  <g>
+    <text x="78" y="330" fill="#F7FCF7" font-family="Georgia, 'Liberation Serif', serif" font-size="52" font-weight="700">962</text>
+    <text x="78" y="360" fill="#EAB95B" font-family="'Liberation Sans', Arial, sans-serif" font-size="16" font-weight="700">Federal Statutes</text>
+    <text x="78" y="384" fill="#B5D4BF" font-family="'Liberation Sans', Arial, sans-serif" font-size="15">38,962 sections · 138,659 subdivisions</text>
+
+    <text x="410" y="330" fill="#F7FCF7" font-family="Georgia, 'Liberation Serif', serif" font-size="52" font-weight="700">29,845</text>
+    <text x="410" y="360" fill="#EAB95B" font-family="'Liberation Sans', Arial, sans-serif" font-size="16" font-weight="700">Cross-References Checked</text>
+    <text x="410" y="384" fill="#B5D4BF" font-family="'Liberation Sans', Arial, sans-serif" font-size="15">Internal, cross-statute &amp; Constitution</text>
+
+    <line x1="78" y1="414" x2="704" y2="414" stroke="#62946E" stroke-opacity=".32" stroke-width="1"/>
+    <line x1="386" y1="278" x2="386" y2="546" stroke="#62946E" stroke-opacity=".32" stroke-width="1"/>
+
+    <text x="78" y="482" fill="#F7FCF7" font-family="Georgia, 'Liberation Serif', serif" font-size="52" font-weight="700">21,319</text>
+    <text x="78" y="512" fill="#EAB95B" font-family="'Liberation Sans', Arial, sans-serif" font-size="16" font-weight="700">Axiom-Free Proofs</text>
+    <text x="78" y="536" fill="#B5D4BF" font-family="'Liberation Sans', Arial, sans-serif" font-size="15">Kernel-checked across 46 corpus shards</text>
+
+    <text x="410" y="482" fill="#F7FCF7" font-family="Georgia, 'Liberation Serif', serif" font-size="52" font-weight="700">1973</text>
+    <text x="410" y="512" fill="#EAB95B" font-family="'Liberation Sans', Arial, sans-serif" font-size="16" font-weight="700">Constitution (27th Amdt)</text>
+    <text x="410" y="536" fill="#B5D4BF" font-family="'Liberation Sans', Arial, sans-serif" font-size="15">72-scenario state-machine loophole model</text>
+  </g>
+
+  <line x1="78" y1="572" x2="704" y2="572" stroke="#62946E" stroke-opacity=".35" stroke-width="1"/>
+  <text x="78" y="600" fill="#9BC3A8" font-family="'Liberation Sans', Arial, sans-serif" font-size="14">Core Lean 4.23.0 (no Mathlib)  ·  Primary-source verified against na.gov.pk &amp; pakistancode.gov.pk</text>
 
   <!-- An architectural elevation: document rules and a symmetrical pointed arch. -->
   <g aria-hidden="true">
-    <rect x="777" y="72" width="431" height="496" fill="#0c4b28" stroke="#62946e" stroke-opacity=".5"/>
-    <path d="M825 72V568M881 72V568M937 72V568M993 72V568M1049 72V568M1105 72V568M1161 72V568
-             M777 124H1208M777 180H1208M777 236H1208M777 292H1208M777 348H1208
-             M777 404H1208M777 460H1208M777 516H1208"
-          fill="none" stroke="#b8d8c3" stroke-opacity=".12"/>
-    <path d="M825 516V296C825 215 900 156 993 111C1086 156 1161 215 1161 296V516Z
-             M849 516V300C849 232 915 180 993 137C1071 180 1137 232 1137 300V516"
-          fill="none" stroke="#b8d8c3" stroke-opacity=".37"/>
-    <path d="M825 500h336M825 516h336" fill="none" stroke="#b8d8c3" stroke-opacity=".28"/>
-    <path d="M768 72h18m-9-9v18m422-9h18m-9-9v18
-             M768 568h18m-9-9v18m422-9h18m-9-9v18"
-          fill="none" stroke="#b8d8c3" stroke-opacity=".6"/>
+    <rect x="812" y="68" width="408" height="474" fill="#0B4826" stroke="#62946E" stroke-opacity=".55" stroke-width="1.2"/>
+    <path d="M858 68V542M910 68V542M962 68V542M1016 68V542M1070 68V542M1122 68V542M1174 68V542
+             M812 120H1220M812 172H1220M812 224H1220M812 276H1220M812 328H1220
+             M812 380H1220M812 432H1220M812 484H1220"
+          fill="none" stroke="#B8D8C3" stroke-opacity=".12"/>
+    <path d="M858 492V284C858 206 929 149 1016 106C1103 149 1174 206 1174 284V492Z
+             M880 492V288C880 223 942 172 1016 131C1090 172 1152 223 1152 288V492"
+          fill="none" stroke="#B8D8C3" stroke-opacity=".42" stroke-width="1.5"/>
+    <polygon points="1016,96 1024,106 1016,116 1008,106" fill="#EAB95B"/>
+    <path d="M858 478h316M858 492h316" fill="none" stroke="#EAB95B" stroke-opacity=".45" stroke-width="1.2"/>
+    <path d="M803 68h18m-9-9v18m408-9h18m-9-9v18
+             M803 542h18m-9-9v18m408-9h18m-9-9v18"
+          fill="none" stroke="#EAB95B" stroke-opacity=".75" stroke-width="1.4"/>
 
     <!-- Identical geometry to flag.svg, in the banner palette. -->
-    <g fill="#78b68a" transform="translate(993 324) scale(.65) translate(-554 -304)">
+    <g fill="#8AC59B" transform="translate(1016 312) scale(.62) translate(-554 -304)">
       <path d="M507.555689 128.590774
                A180 180 0 1 0 726.285346 374.661639
                A165 165 0 1 1 507.555689 128.590774Z"/>
@@ -31,9 +67,8 @@
                        592.478912,226.166267 632.415279,208.690650 628.135996,165.308646
                        657.097311,197.890126"/>
     </g>
-  </g>
 
-  <text fill="#f7fcf7" font-family="Georgia, 'Liberation Serif', serif" font-size="94" letter-spacing="-1.5"><tspan x="94" y="268">Lean</tspan><tspan x="94" y="364">Pakistani Law</tspan></text>
-  <path d="M99 400h49" stroke="#78b68a" stroke-width="2"/>
-  <text x="98" y="446" fill="#e2efe6" font-family="Arial, 'Liberation Sans', sans-serif" font-size="25">Pakistani federal law, formally checked in Lean 4</text>
+    <text x="1016" y="523" text-anchor="middle" fill="#CBE2D2" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" letter-spacing="1.6">PkLaw/   ·   Gen/   ·   Godel/</text>
+    <text x="1016" y="592" text-anchor="middle" fill="#88B497" font-family="'Liberation Sans', Arial, sans-serif" font-size="13" letter-spacing="1.2">OPEN PUBLIC VERIFICATION ARCHIVE</text>
+  </g>
 </svg>
