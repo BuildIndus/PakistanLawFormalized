@@ -123,9 +123,54 @@ inductive TimeUnit where
   | hours | days | months | years
   deriving DecidableEq, Repr, Inhabited
 
+inductive EntrenchEffect where
+  | substantiveTextNoAmendVeto
+  | criminalizesSubversion
+  | barsJudicialValidation
+  | voidsInconsistentLaw
+  | forbidsAbridgingLaw
+  | requiresStatutoryConformity
+  | shieldsHighCourtInEmergency
+  | requiresProvincialTwoThirds
+  deriving DecidableEq, Repr, Inhabited
+
+inductive GuardCondition where
+  | constitutionallyEmpoweredDiscretion
+  | noPendingOrPassedNoConfidence
+  | noAlternativeMajorityAfterNoConf
+  | neitherHouseInSession
+  | notDuringBudgetGrants
+  | warAggressionOrInternalDisturbance
+  | provincialAssemblyResolutionRequired
+  | excludesProvincialAssemblyAndHighCourt
+  | liftsArts15To19And24UntilEmergencyEnds
+  | suspendsCourtEnforcementOfSpecifiedRights
+  | byActSubjectToPartXI
+  | underFederalDirectionsSubjectToLaw
+  deriving DecidableEq, Repr, Inhabited
+
+inductive OfficeRole where
+  | chiefJustice | firstFccChief | firstFccBatch | fccJudge
+  | caretakerCabinet | serviceChiefs
+  deriving DecidableEq, Repr, Inhabited
+
+inductive JurisdictionScope where
+  | interGovernmentalOriginalExclusive
+  | publicImportanceFundamentalRights
+  | highCourtConstitutionalAppeal
+  | writWhereNoAdequateRemedy
+  | constitutionExcludedFromLawDef
+  deriving DecidableEq, Repr, Inhabited
+
+inductive PrecedentExempt where
+  | none | exceptFcc
+  deriving DecidableEq, Repr, Inhabited
+
+inductive RankScope where
+  | threeFiveStarRanks | exPresident
+  deriving DecidableEq, Repr, Inhabited
+
 inductive Provision where
-  /-- A duty, exception or institutional rule that does not itself grant a power. -/
-  | procedure (rule : String)
   | seatCount (actor : Actor) (seats : Nat)
   | voteRule (power : Power) (body : BodyChoice) (quota : Quota)
   | requisitionRule (body : BodyChoice) (quota : Quota) (summonDays : Nat) (prorogueBy : Actor)
@@ -136,13 +181,24 @@ inductive Provision where
   | amendRoute (naQuota senateQuota : Quota) (assent : Actor)
       (provTrigger : EntrenchmentKind) (provQuota : Quota)
   | amendOuster (forbidsJudicialReview noLimitation : Bool)
-  | entrench (kind : EntrenchmentKind) (summary : String)
-  | powerRule (power : Power) (actor : Actor) (condition : String)
+  | entrench (kind : EntrenchmentKind) (effect : EntrenchEffect)
+  | guardRule (power : Power) (actor : Actor) (cond : GuardCondition)
+  | layingRule (power : Power) (moneyTarget nonMoneyTarget : BodyChoice) (eitherHouseCanDisapprove : Bool)
+  | appointmentRule (role : OfficeRole) (selector consultOrForward appointer : Actor)
+      (topSeniorityPool : Nat) (oneTimeTransitional : Bool)
+  | transitionalSunset (power : Power) (selfOmitting : Bool)
+  | dissolutionSubstitution (body : BodyChoice) (fromHouse toHouse : BodyChoice) (seats : Nat)
+  | oversightRule (power : Power) (actor : Actor) (grantsSummaryRemoval : Bool)
+  | nominationRight (power : Power) (body : BodyChoice) (anyMemberMayPropose : Bool)
+  | jurisdictionRule (court : Actor) (scope : JurisdictionScope) (requiresApplication : Bool)
+  | precedentRule (sourceCourt : Actor) (bindsAllOtherCourts : Bool) (exempt : PrecedentExempt)
+  | rankPrivilegeRule (power : Power) (scope : RankScope) (forLife liftsOnPublicOffice : Bool)
   | jcpComposition (total majority requisition judicial execTreasurySpeaker barOpp : Nat)
   | specialCommitteeRule (totalNormal twoThirdsNormal totalDissolved twoThirdsDissolved : Nat)
   | timeLimit (power : Power) (days : Nat) (maxExtensions : Option Nat)
   | immunity (actor : Actor) (lifetimeCriminal impeachmentOnly : Bool)
   | antiDefection (actor : Actor) (bindsAmendments bindsNoConf : Bool)
+  | defectionProcedure (declarer : Actor) (requiresShowCause autoAnnulsVote : Bool)
   deriving DecidableEq, Repr, Inhabited
 
 structure Clause where

@@ -737,4 +737,340 @@ theorem art232_dissolved_doubles_provisional_window :
     | _, _ => False := by
   rw [clause_232_7_typed, clause_232_8_typed]; decide
 
+/-! ## 6. Binding Precedent Hierarchy (`Art. 189(1)–(2)`, 27th Amendment) -/
+
+def art189_text : ConstitutionalText :=
+  { article := "Article 189(1)–(2)"
+    pdfFile := naConstitutionPdf
+    pdfPage := 128
+    verbatim := "Any decision of the Federal Constitutional Court shall, to the extent that it decides a question of law or is based upon or enunciates a principle of law, be binding on all other courts in Pakistan including the Supreme Court. (2) Any decision of the Supreme Court shall, to the extent that it decides a question of law or is based upon or enunciates a principle of law, be binding on all other courts in Pakistan except the Federal Constitutional Court." }
+
+def precedentOf (id : String) : Option (Actor × Bool × PrecedentExempt) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .precedentRule src bindsAll exempt => some (src, bindsAll, exempt)
+    | _ => none
+  | none => none
+
+theorem clause_189_1_typed :
+    precedentOf "189.1" = some (.fcc, true, .none) := by decide +kernel
+
+theorem clause_189_2_typed :
+    precedentOf "189.2" = some (.supremeCourt, true, .exceptFcc) := by decide +kernel
+
+/-- Whether a legal principle decided by `src` binds `dst` under Art. 189(1)–(2),
+derived directly from clauses `"189.1"` and `"189.2"` in `pakistan2025Clauses`. -/
+def courtBinds (src dst : Actor) : Bool :=
+  if src == dst then
+    false
+  else
+    let check (id : String) : Bool :=
+      match precedentOf id with
+      | some (s, true, .none)      => s == src
+      | some (s, true, .exceptFcc) => s == src && dst != .fcc
+      | _ => false
+    check "189.1" || check "189.2"
+
+theorem fcc_binds_supremeCourt_and_highCourts :
+    courtBinds .fcc .supremeCourt = true ∧
+    courtBinds .fcc .highCourt = true ∧
+    courtBinds .fcc .shariatCourt = true := by
+  decide +kernel
+
+theorem supremeCourt_binds_highCourts_but_not_fcc :
+    courtBinds .supremeCourt .highCourt = true ∧
+    courtBinds .supremeCourt .shariatCourt = true ∧
+    courtBinds .supremeCourt .fcc = false := by
+  decide +kernel
+
+theorem art189_precedent_asymmetry :
+    courtBinds .fcc .supremeCourt = true ∧
+    courtBinds .supremeCourt .fcc = false := by
+  decide +kernel
+
+/-! ## 7. Immunity & Five-Star Rank Scope (`Arts. 243(7)–(9), 248(2)–(3)`) -/
+
+def art243_7_to_9_text : ConstitutionalText :=
+  { article := "Article 243(7)–(9)"
+    pdfFile := naConstitutionPdf
+    pdfPage := 177
+    verbatim := "(7) Where the Federal Government promotes a member of the Armed Forces to the rank of Field Marshal, Marshal of the Air Force or Admiral of the Fleet, such officer shall retain the rank, privileges and remain in uniform for life. (8) Field Marshal, Marshal of the Air Force and Admiral of the Fleet, being national heroes, shall not be removed from office except on the ground or charges and in the manner provided under Article 47. (9) The provisions of Article 248, as applicable to the President, shall mutatis mutandis apply to Field Marshal, Marshal of the Air Force and Admiral of the Fleet." }
+
+def art248_2_to_3_text : ConstitutionalText :=
+  { article := "Article 248(2)–(3)"
+    pdfFile := naConstitutionPdf
+    pdfPage := 180
+    verbatim := "(2) No criminal proceedings whatsoever shall be initiated or continued against the President for his life and for a Governor during his term of office in any court. (3) No process for arrest or imprisonment of the President for his life and for a Governor during his term of office, shall be issued from any court: Provided that the provisions of clauses (2) and (3) shall not apply during the period the President holds a public office after he ceases to be the President." }
+
+def rankPrivilegeOf (id : String) : Option (Power × RankScope × Bool × Bool) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .rankPrivilegeRule p sc life lifts => some (p, sc, life, lifts)
+    | _ => none
+  | none => none
+
+def immunityOf (id : String) : Option (Actor × Bool × Bool) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .immunity a life impOnly => some (a, life, impOnly)
+    | _ => none
+  | none => none
+
+theorem clause_243_9_typed :
+    rankPrivilegeOf "243.9" = some (.controlArmedForces, .threeFiveStarRanks, true, true) := by
+  decide +kernel
+
+theorem clause_248_2_typed :
+    immunityOf "248.2" = some (.president, true, false) := by decide +kernel
+
+theorem clause_248_exception_typed :
+    rankPrivilegeOf "248.exception" = some (.controlArmedForces, .exPresident, true, true) := by
+  decide +kernel
+
+inductive OfficeHolder where
+  | sittingPresident
+  | exPresident (holdingPublicOffice : Bool)
+  | fiveStarRank (holdingOtherPublicOffice : Bool)
+  | ordinaryArmedForcesOfficer
+  deriving DecidableEq, Repr
+
+/-- Criminal-proceedings immunity derived directly from `248.2`, `248.exception`, and `243.9`. -/
+def hasCriminalImmunity (h : OfficeHolder) : Bool :=
+  match immunityOf "248.2", rankPrivilegeOf "248.exception", rankPrivilegeOf "243.9" with
+  | some (.president, true, _), some (_, .exPresident, _, liftsEx), some (_, .threeFiveStarRanks, life5, lifts5) =>
+    match h with
+    | .sittingPresident => true
+    | .exPresident holdingPub => !(liftsEx && holdingPub)
+    | .fiveStarRank holdingPub => life5 && !(lifts5 && holdingPub)
+    | .ordinaryArmedForcesOfficer => false
+  | _, _, _ => false
+
+theorem art248_ex_president_immunity_lifts_on_public_office :
+    hasCriminalImmunity .sittingPresident = true ∧
+    hasCriminalImmunity (.exPresident false) = true ∧
+    hasCriminalImmunity (.exPresident true) = false := by
+  decide +kernel
+
+theorem art243_9_five_star_vs_ordinary_officer :
+    hasCriminalImmunity (.fiveStarRank false) = true ∧
+    hasCriminalImmunity (.fiveStarRank true) = false ∧
+    hasCriminalImmunity .ordinaryArmedForcesOfficer = false := by
+  decide +kernel
+
+/-! ## 8. Ordinance Laying, Disapproval & Single-Extension Cap (`Art. 89(2)`) -/
+
+def timeLimitOf (id : String) : Option (Nat × Option Nat) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .timeLimit _ days maxExt => some (days, maxExt)
+    | _ => none
+  | none => none
+
+def layingOf (id : String) : Option (BodyChoice × BodyChoice × Bool) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .layingRule _ m nm dis => some (m, nm, dis)
+    | _ => none
+  | none => none
+
+theorem clause_89_2_a_i_typed :
+    timeLimitOf "89.2.a.i" = some (120, some 1) := by decide +kernel
+
+theorem clause_89_2_a_ii_typed :
+    timeLimitOf "89.2.a.ii" = some (120, some 1) := by decide +kernel
+
+theorem clause_89_laying_typed :
+    layingOf "89.laying" = some (.na, .eitherHouse, true) := by decide +kernel
+
+def ordPeriodDays : Nat :=
+  match timeLimitOf "89.2.a.i" with
+  | some (d, _) => d
+  | none => 0
+
+def ordMaxExtensions : Nat :=
+  match timeLimitOf "89.2.a.i" with
+  | some (_, some m) => m
+  | _ => 0
+
+theorem ordPeriodDays_eq : ordPeriodDays = 120 := by decide +kernel
+theorem ordMaxExtensions_eq : ordMaxExtensions = 1 := by decide +kernel
+
+structure OrdState where
+  isArt73Money : Bool
+  active       : Bool
+  extensions   : Nat
+  totalDays    : Nat
+  deriving DecidableEq, Repr
+
+inductive OrdAction where
+  | extendByNA
+  | extendBySenate
+  | disapproveByNA
+  | disapproveBySenate
+  | expire
+  deriving DecidableEq, Repr
+
+def ordStep (s : OrdState) (a : OrdAction) : Option OrdState :=
+  if !s.active then
+    none
+  else
+    match a with
+    | .extendByNA =>
+      if s.extensions < ordMaxExtensions then
+        some { s with extensions := s.extensions + 1, totalDays := s.totalDays + ordPeriodDays }
+      else
+        none
+    | .extendBySenate =>
+      if !s.isArt73Money then
+        if s.extensions < ordMaxExtensions then
+          some { s with extensions := s.extensions + 1, totalDays := s.totalDays + ordPeriodDays }
+        else
+          none
+      else
+        none
+    | .disapproveByNA =>
+      some { s with active := false }
+    | .disapproveBySenate =>
+      if !s.isArt73Money then
+        some { s with active := false }
+      else
+        none
+    | .expire =>
+      some { s with active := false }
+
+inductive OrdReach : OrdState → OrdState → Prop where
+  | refl (s : OrdState) : OrdReach s s
+  | step {s1 s2 s3 : OrdState} {a : OrdAction} :
+      ordStep s1 a = some s2 → OrdReach s2 s3 → OrdReach s1 s3
+
+/-- **Art. 89(2) Hard 240-Day Cap:** Across EVERY sequence of parliamentary actions
+from a newly promulgated Ordinance (`120` days, `0` extensions), its cumulative
+statutory lifespan can NEVER exceed `240` days (`120` initial + at most `1` extension). -/
+theorem ordinance_lifespan_bounded_240 (isMoney : Bool) {t : OrdState}
+    (h : OrdReach ⟨isMoney, true, 0, ordPeriodDays⟩ t) :
+    t.extensions ≤ 1 ∧ t.totalDays ≤ 240 := by
+  have hinv : ∀ s1 s2, OrdReach s1 s2 →
+      (s1.extensions ≤ 1 ∧ s1.totalDays ≤ (s1.extensions + 1) * 120) →
+      (s2.extensions ≤ 1 ∧ s2.totalDays ≤ (s2.extensions + 1) * 120) := by
+    intro s1 s2 hreach
+    induction hreach with
+    | refl _ => exact fun hp => hp
+    | @step x y z a hs _ ih =>
+      intro ⟨hext, hdays⟩
+      apply ih
+      rcases x with ⟨isM, act, ext, days⟩
+      dsimp only [ordStep] at hs hext hdays ⊢
+      cases act
+      · exact Option.noConfusion hs
+      · cases a with
+        | extendByNA =>
+          rw [ordMaxExtensions_eq, ordPeriodDays_eq] at hs
+          by_cases hlt : ext < 1
+          · rw [if_pos hlt] at hs; cases hs
+            have hx0 : ext = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hlt)
+            rw [hx0] at hdays ⊢
+            dsimp only
+            exact ⟨Nat.le_refl 1, Nat.le_trans (Nat.add_le_add_right hdays 120) (by decide)⟩
+          · rw [if_neg hlt] at hs; exact Option.noConfusion hs
+        | extendBySenate =>
+          rw [ordMaxExtensions_eq, ordPeriodDays_eq] at hs
+          cases isM
+          · by_cases hlt : ext < 1
+            · rw [if_pos hlt] at hs; cases hs
+              have hx0 : ext = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hlt)
+              rw [hx0] at hdays ⊢
+              dsimp only
+              exact ⟨Nat.le_refl 1, Nat.le_trans (Nat.add_le_add_right hdays 120) (by decide)⟩
+            · rw [if_neg hlt] at hs; exact Option.noConfusion hs
+          · exact Option.noConfusion hs
+        | disapproveByNA =>
+          cases hs; exact ⟨hext, hdays⟩
+        | disapproveBySenate =>
+          cases isM
+          · cases hs; exact ⟨hext, hdays⟩
+          · exact Option.noConfusion hs
+        | expire =>
+          cases hs; exact ⟨hext, hdays⟩
+  have hbase : (0 : Nat) ≤ 1 ∧ ordPeriodDays ≤ (0 + 1) * 120 := by
+    rw [ordPeriodDays_eq]; decide
+  obtain ⟨h1, h2⟩ := hinv _ _ h hbase
+  refine ⟨h1, Nat.le_trans h2 ?_⟩
+  exact Nat.mul_le_mul_right 120 (Nat.add_le_add_right h1 1)
+
+theorem nonMoney_ordinance_repealable_by_senate :
+    ordStep ⟨false, true, 0, ordPeriodDays⟩ .disapproveBySenate =
+      some ⟨false, false, 0, ordPeriodDays⟩ := by
+  decide +kernel
+
+theorem money_ordinance_cannot_be_disapproved_by_senate :
+    ordStep ⟨true, true, 0, ordPeriodDays⟩ .disapproveBySenate = none := by
+  decide +kernel
+
+/-! ## 9. JCP Dissolution Preservation (`Art. 175A(2)(vii) Proviso`) & Defection (`Art. 63A(1)(b)`) -/
+
+def art175A_2_vii_prov_text : ConstitutionalText :=
+  { article := "Article 175A(2)(vii) Proviso"
+    pdfFile := naConstitutionPdf
+    pdfPage := 114
+    verbatim := "Provided that during the time when the National Assembly stands dissolved, the remaining two members, for the purpose of this paragraph, shall be nominated from the Senate in the manner as aforesaid, for such period;" }
+
+def art63A_1_b_text : ConstitutionalText :=
+  { article := "Article 63A(1)(b)"
+    pdfFile := naConstitutionPdf
+    pdfPage := 60
+    verbatim := "votes or abstains from voting in the House contrary to any direction issued by the Parliamentary Party to which he belongs, in relation to– (i) election of the Prime Minister or the Chief Minister; or (ii) a vote of confidence or a vote of no-confidence; or (iii) a Money Bill or a Constitution (Amendment) Bill; he may be declared in writing by the Party Head to have defected from the political party" }
+
+def jcpTotalMajOf (id : String) : Option (Nat × Nat) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .jcpComposition tot maj _ _ _ _ => some (tot, maj)
+    | _ => none
+  | none => none
+
+def dissolutionSubOf (id : String) : Option (BodyChoice × BodyChoice × BodyChoice × Nat) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .dissolutionSubstitution b fh th k => some (b, fh, th, k)
+    | _ => none
+  | none => none
+
+def defectionProcOf (id : String) : Option (Actor × Bool × Bool) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .defectionProcedure d sc aa => some (d, sc, aa)
+    | _ => none
+  | none => none
+
+theorem clause_175A_2_typed : jcpTotalMajOf "175A.2" = some (13, 7) := by decide +kernel
+theorem clause_175A_2_vii_prov_typed :
+    dissolutionSubOf "175A.2.vii.prov" = some (.jcp, .na, .senate, 2) := by decide +kernel
+theorem clause_63A_1_b_typed :
+    defectionProcOf "63A.1.b" = some (.partyHead, true, false) := by decide +kernel
+
+/-- Substituting 2 NA members with 2 Senate members under `175A.2.vii.prov` leaves
+the 13-member JCP roster size and 7-vote majority invariant. -/
+theorem jcp_dissolution_preserves_roster_13 :
+    match jcpTotalMajOf "175A.2", dissolutionSubOf "175A.2.vii.prov" with
+    | some (tot, maj), some (.jcp, .na, .senate, k) =>
+      tot = 13 ∧ maj = 7 ∧ k = 2 ∧ tot - k + k = tot ∧ majority.minVotes (tot - k + k) = maj
+    | _, _ => False := by
+  rw [clause_175A_2_typed, clause_175A_2_vii_prov_typed]; decide
+
+/-- Under `63A.1.b`, defection permits a Party Head declaration after show-cause
+opportunity rather than automatic annulment of the vote. -/
+theorem art63A_1_b_no_auto_annul :
+    match defectionProcOf "63A.1.b" with
+    | some (.partyHead, showCause, autoAnnul) =>
+      showCause = true ∧ autoAnnul = false
+    | _ => False := by
+  rw [clause_63A_1_b_typed]; decide
+
 end Godel
