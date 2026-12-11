@@ -33,3 +33,16 @@ import Statutes.EnergyAndHealth
 import Statutes.CivilRemediesAndAML
 import Statutes.ProtectionAndRights
 import Statutes.CoopsInsolvencyAndADR
+import Statutes.TransportAndSafety
+import Statutes.SpecialPropertyAndCommerce
+import Statutes.UtilitiesAndResources
+import Statutes.StatutoryBoards
+import Statutes.FederalUniversitiesA
+import Statutes.FederalUniversitiesB
+import Statutes.FederalUniversitiesC
+import Statutes.FederalUniversitiesD
+import Statutes.JusticeAndModernRights
+import Statutes.CorporateAndInvestment
+import Statutes.IslamabadCapitalTerritory
+import Statutes.SecurityAndNonProliferation
+import Statutes.MilitaryAndDefence
