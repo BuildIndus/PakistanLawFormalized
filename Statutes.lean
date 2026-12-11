@@ -46,3 +46,11 @@ import Statutes.CorporateAndInvestment
 import Statutes.IslamabadCapitalTerritory
 import Statutes.SecurityAndNonProliferation
 import Statutes.MilitaryAndDefence
+import Statutes.StatutoryBoardsB
+import Statutes.StatutoryBoardsC
+import Statutes.StatutoryBoardsD
+import Statutes.TradeProfessionsAndScience
+import Statutes.HighwaysPortsAndPostal
+import Statutes.LocalGovAndLand
+import Statutes.CapitalMarketsAndSecuredFinance
+import Statutes.SocialSecurityAndHealth
