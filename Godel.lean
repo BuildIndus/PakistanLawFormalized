@@ -6,3 +6,5 @@ import Godel.Search
 import Godel.Loophole
 import Godel.Robust
 import Godel.Procedures
+import Godel.Provincial
+import Godel.FederalFinanceAndBills
