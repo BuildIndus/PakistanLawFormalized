@@ -2128,8 +2128,6 @@ def uahPenalty : UahOffenceClass → PenaltyBand
     { minImprisonMonths := 0, maxImprisonMonths := none
       minFineRupees := 0, maxFineRupees := some 1000, fineAllowed := true, conjunctive := false }
   | .unlawfulTitleOrDoctorDesc =>
-    -- s. 39(3): mandatory 1–5 years imprisonment AND mandatory positive fine (0 < fine ≤ 20,000),
-    -- enforced by `conjunctive := true` + `fineAllowed := true` in `sentenceWithinBand`.
     { minImprisonMonths := 12, maxImprisonMonths := some 60
       minFineRupees := 0, maxFineRupees := some 20000, fineAllowed := true, conjunctive := true }
 

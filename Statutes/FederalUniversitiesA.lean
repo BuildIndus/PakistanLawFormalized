@@ -1439,7 +1439,6 @@ theorem roundUp_quorum_is_least (num den total k : Nat)
       change (d + 1) * floorDiv (num * total + (d + 1) - 1) (d + 1) ≤ _ at hs
       have hk' : floorDiv (num * total + (d + 1) - 1) (d + 1) = k + 1 := hk.symm
       rw [hk', Nat.mul_succ] at hs
-      -- hs : (d+1)*k + (d+1) ≤ num*total + (d+1) - 1 = num*total + d
       have he : num * total + (d + 1) - 1 = num * total + d := rfl
       rw [he] at hs
       exact Nat.lt_of_succ_le (z_le_of_add_le_add_right (c := d) (by

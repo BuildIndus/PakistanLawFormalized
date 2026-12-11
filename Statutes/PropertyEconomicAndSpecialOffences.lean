@@ -1035,7 +1035,6 @@ theorem dbg_s9_penalty_provisos_and_excess_floor :
     dbgS9SentenceLawful false true 15000 7 .simple 15000 true = false ∧
     dbgS9SentenceLawful false true 15000 0 .simple 14999 true = false ∧
     dbgS9SentenceLawful false true 15000 0 .simple 15000 false = false ∧
-    -- s. 6 / s. 8 offences with no forfeitable gift do not require gift forfeiture
     dbgS9SentenceLawful false false 1000 0 .simple 1000 false = true ∧
     dbgS9SentenceLawful true true 15000 1 .simple 15000 true = false ∧
     dbgS9SentenceLawful true true 15000 0 .simple 15000 true = true := by
@@ -2105,16 +2104,12 @@ theorem ca_s4_s5_s6_s7_s8_liability_matrix :
     caHigherRiskRateEntitled true 150 true false = false ∧
     caHigherRiskRateEntitled true 100 true true = false ∧
     caS5TotalRecoverableRs 500 25 = 525 ∧
-    -- s. 8 (1921): undeclared Scheduled > Rs. 100 STILL liable for criminal act, shielded for negligence!
     caCarrierLiable true 500 false false false .criminalActOfCarrierOrAgent = true ∧
     caCarrierLiable true 500 false false false .negligenceOfCarrierOrAgent = false ∧
-    -- Declared Scheduled > Rs. 100: liable for negligence and ordinary loss (even for LAA tramroad — s. 7 is non-Scheduled only!)
     caCarrierLiable true 500 true false false .negligenceOfCarrierOrAgent = true ∧
     caCarrierLiable true 500 true true false .otherWithoutFault = true ∧
-    -- Non-Scheduled: signed special contract bars non-fault liability but NOT negligence or crime!
     caCarrierLiable false 500 false false true .otherWithoutFault = false ∧
     caCarrierLiable false 500 false false true .negligenceOfCarrierOrAgent = true ∧
-    -- LAA tramroad (s. 7, railways rep. by Railways Act 1890 s. 72): non-Scheduled liable only for negligence or criminal act
     caCarrierLiable false 500 false true false .otherWithoutFault = false ∧
     caCarrierLiable false 500 false true false .negligenceOfCarrierOrAgent = true := by
   decide +kernel

@@ -2800,7 +2800,6 @@ inductive CdePresumptionForce where
 Documents Evidence Act, 1939: **23 items** in Part I (Items 1–21, 23–24; Item 22 omitted by
 Order 4 of 1949) and **21 items** in Part II (Items 1–21). -/
 inductive CdeScheduledDoc where
-  -- Part I (SHALL presume): 23 operative items (slot 22 omitted)
   | p1_01_lloydsRegister
   | p1_02_lloydsDailyShippingIndex
   | p1_03_lloydsLoadingList
@@ -2825,7 +2824,6 @@ inductive CdeScheduledDoc where
   -- Item 22 omitted by Adaptation of Central Acts & Ordinances Order, 1949 (Order No. 4 of 1949)
   | p1_23_registrarCertifiedMemoOrArticles
   | p1_24_billOfExchangeDishonourNotarialProtest
-  -- Part II (MAY presume): 21 operative items
   | p2_01_cargoCoalHatchSurveyReport
   | p2_02_foreignShipOfficialAndWirelessLog
   | p2_03_dockOrPortWarehouseCertChallanWarrant

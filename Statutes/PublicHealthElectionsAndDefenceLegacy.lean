@@ -2397,17 +2397,13 @@ West Pakistan successor:
    uncertified inoculated person entering on any day `d < 40` after inoculation is unlawful,
    whereas the 1958 regime restricts no such entry. -/
 theorem vaccination_1880_vs_1958_cross_statute_comparison :
-    -- (1) First-offence vs. repeat-offence penalty inversion
     (sentenceWithinBand vac1880S22bcOrderOrRuleBand 3 .simple 100 = false ∧
      sentenceWithinBand wpVac1958PenaltyBand 3 .simple 100 = true) ∧
     (sentenceWithinBand wpVac1958PenaltyBand 6 .simple 1000 = false ∧
      sentenceWithinBand vac1880S22dRepeatOrderBand 6 .simple 1000 = true) ∧
-    -- (2) Gender asymmetry at age 10 years (120 months) in 1880 Act
     (vac1880CompulsoryChildVaccination true 120 1 .boy = true ∧
      vac1880CompulsoryChildVaccination true 120 1 .girl = false) ∧
-    -- (3) Exact universal agreement on 3-failure insusceptibility
     (∀ n : Nat, vac1880InsusceptibilityEligible n = wpVac1958InsusceptibilityEligible n) ∧
-    -- (4) Universal rejection of rigorous imprisonment across all four bands of both statutes
     (∀ t f : Nat,
       sentenceWithinBand vac1880S22aInoculationBand t .rigorous f = false ∨ t = 0) ∧
     (∀ t f : Nat,
@@ -2416,7 +2412,6 @@ theorem vaccination_1880_vs_1958_cross_statute_comparison :
       sentenceWithinBand vac1880S22dRepeatOrderBand t .rigorous f = false ∨ t = 0) ∧
     (∀ t f : Nat,
       sentenceWithinBand wpVac1958PenaltyBand t .rigorous f = false ∨ t = 0) ∧
-    -- (5) Repeal gap: 1880 s. 6 40-day quarantine vs. no 1958 counterpart
     (wpVac1958Repeals1880Act = true ∧
      (∀ i d : Nat, d < 40 → vac1880InoculatedEntryLawful i (i + d) false = false) ∧
      (∀ i e : Nat, ∀ c : Bool, wpVac1958InoculatedEntryLawful i e c = true) ∧
@@ -2766,11 +2761,9 @@ appointed by the Provincial Government). For each, a filing one day past the str
 time (and a Reserved Seats petition so filed fails the s. 16(1) gate). -/
 theorem corpus_special_limitation_clocks_overlay (t : Nat)
     {f excl carry : Nat} {closed : Bool} :
-    -- Court appeal (High Court): Limitation Act s. 29(2) overlay applies
     (naval1923ForfeitureAppealTimely t f = true →
       withinSpecialLimitationWindow t f 3 excl closed carry = true) ∧
     (f < t → withinSpecialLimitationWindow t f 3 excl closed carry = false) ∧
-    -- Non-court clocks: strict limits, no s. 29(2) extension
     rs1976PetitionTimely t (t + 46) false 0 = false ∧
     rs1976PetitionSurvivesCommissionerGate (rs1976PetitionTimely t (t + 46) false 0) true true =
       false ∧

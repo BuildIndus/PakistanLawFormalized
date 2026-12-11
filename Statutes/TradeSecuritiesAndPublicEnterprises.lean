@@ -1930,7 +1930,6 @@ theorem tea59_expansion_fine_monotonicity (a₁ a₂ y₁ y₂ : Nat) (ha : a₁
   · show 1000 * a₁ * 0 = 0
     rw [Nat.mul_zero]
   · intro hpos hlt
-    -- `1000 * a₁ * y₁ + 1000 * y₁ = 1000 * (a₁ + 1) * y₁ ≤ 1000 * a₂ * y₁`
     have hstep : 1000 * (a₁ + 1) * y₁ ≤ 1000 * a₂ * y₁ :=
       z_mul_le_mul_right y₁ (z_mul_le_mul_left 1000 hlt)
     have hexp : 1000 * (a₁ + 1) * y₁ = 1000 * a₁ * y₁ + 1000 * y₁ := by
