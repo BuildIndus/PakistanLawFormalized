@@ -54,3 +54,10 @@ import Statutes.HighwaysPortsAndPostal
 import Statutes.LocalGovAndLand
 import Statutes.CapitalMarketsAndSecuredFinance
 import Statutes.SocialSecurityAndHealth
+import Statutes.CriminalJusticeAndCourts
+import Statutes.SurveillanceEnergyIPAndPublicOrder
+import Statutes.SpecialRightsHealthAndClimate
+import Statutes.LegacyCivilAndAgri
+import Statutes.PropertyEconomicAndSpecialOffences
+import Statutes.BankingTreasuryAndPublicDebt
+import Statutes.ModernActs1992To2004
