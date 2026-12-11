@@ -2,10 +2,10 @@ import Statutes.Source
 
 /-! # Elections Act, 2017 (Act XXXIII of 2017)
 Formalization of exact numerical thresholds, tie-breaking rules, calendars, and
-campaign-spending ceilings from the official Pakistan Code PDF (amended through Act XV of 2024):
+campaign-spending ceilings from the official Pakistan Code PDF (amended through Act XX of 2024):
 1. Section 9(1) Explanation — Women voter turnout `< 10%` presumption for voiding a poll
 2. Section 95(5), (7) — Mandatory recount thresholds (`min(5%, 8000/4000)` or `excluded ≥ margin`)
-3. Section 97(1)–(2), (5)–(6) — Equality of votes (2-way split-term by lot vs. ≥3-way 60-day re-poll)
+3. Section 97(1)–(2), (6) — Equality of votes (2-way split-term by lot vs. ≥3-way 60-day re-poll)
 4. Section 107(2) — Senate election calendar minimum stage schedule
 5. Section 132(3)–(4) — Election expense ceilings and voucher threshold
 
@@ -151,7 +151,7 @@ theorem s95_excluded_ballots_override (a : AssemblyKind) (totalPolled margin exc
 
 def sec97EqualityText : StatutoryText :=
   { act := "Elections Act, 2017 (XXXIII of 2017)"
-    citation := "Section 97(1)–(2), (6)"
+    citation := "Section 97(1)–(2)"
     pdfFile := electionsPdf
     pdfPage := 58
     verbatim := "97. Equality of votes.— (1) Where, after consolidation of the Results of the Count, there is equality of votes between two contesting candidates, the Returning Officer shall declare both the candidates as returned and each one of them shall be entitled to represent his constituency in the respective Assembly for half of its term of office. (2) The Returning Officer shall draw a lot in respect of the returned candidates referred to in subsection (1) to determine as to who shall serve as Member of the Assembly for the first half of its term of office and the name of the candidate, whose name is drawn in the lot, shall be notified as such in the official Gazette by the Commission." }

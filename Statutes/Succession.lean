@@ -4,12 +4,15 @@ import Statutes.Source
 Formalization of Section 4 (Succession, amended through Act XXVIII of 2021) using
 exact rational arithmetic (`Frac`, zero Mathlib, zero floating-point rounding):
 1. Section 4(1) — Per-stirpes representation of orphaned grandchildren of a predeceased son/daughter
+   (applying the standard 2:1 Islamic-law internal split inside the predeceased child's branch)
 2. Section 4(2)–(3) — Ahl-e-Teshih widow share (`1/4` without child, `1/8` with child, equal split)
 3. Section 4(6) — Fiqah-e-Jafri husband share (`1/2` without child, `1/4` with child)
-4. Proportional *Awl* (abatement) normalization preserving exact estate conservation (`= 1`)
+4. Classical Sunni proportional *Awl* (abatement) normalization helper preserving exact estate conservation (`= 1`)
 
-Every formalized rule sits beside its verbatim `StatutoryText` from the official
-Pakistan Code PDF (`src-data/pdfs/`). All theorems are kernel-checked with zero axioms. -/
+Every statutory MFLO rule in Sections 1–2 sits beside its verbatim `StatutoryText` from
+the official Pakistan Code PDF (`src-data/pdfs/`); Section 3 is a general rational-arithmetic
+conservation theorem for classical *Awl* abatement (not enacted in MFLO text). All
+hand-written theorems are kernel-checked with zero axioms. -/
 
 namespace Statutes.Succession
 
@@ -213,8 +216,9 @@ private theorem Frac.sum_append (xs ys : List Frac) :
 
 /-- **Section 4(1) Exact Per-Stirpes Conservation Theorem:**
 For ANY hypothetical share `parentShare` of a predeceased son or daughter and ANY
-non-empty set of living grandchildren (`nSons` grandsons, `nDaughters` granddaughters),
-the exact rational sum of their per-stirpes shares equals `parentShare`. -/
+non-empty set of living grandchildren (`nSons` grandsons, `nDaughters` granddaughters)
+divided under the 2:1 Islamic-law branch split, the exact rational sum of their
+per-stirpes shares equals `parentShare` (as mandated by s. 4(1)). -/
 theorem mflo_s4_1_per_stirpes_conservation (s : Frac) (nS nD : Nat)
     (hpos : 0 < branchUnits nS nD) :
     Frac.eq (Frac.sum (mfloBranchShares s nS nD hpos)) s := by

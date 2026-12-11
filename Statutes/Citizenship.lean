@@ -148,8 +148,8 @@ theorem s5_descent_gender_symmetric (d : DescentFacts) (s1 s2 : Sex) :
     citizenByDescent { d with parentSex := s1 } =
     citizenByDescent { d with parentSex := s2 } := rfl
 
-/-- If the Pakistani parent is a citizen by descent only, neither consular registration
-nor Pakistan Government service leaves the child without s. 5 descent citizenship. -/
+/-- If the Pakistani parent is a citizen by descent only, lacking both consular registration
+and Pakistan Government service leaves the child without s. 5 descent citizenship. -/
 theorem s5_second_gen_descent_requires_condition (d : DescentFacts)
     (hdesc : d.parentBasis = .byDescentOnly)
     (hnoReg : d.bornOutsideAndConsulRegistered = false)
@@ -307,9 +307,9 @@ def minorLosesCitizenshipOnParentRenunciation (parentSex : Sex) (childResidesInP
   | .female => false
 
 /-- Under the proviso to Section 14A(2)(a), a child whose citizenship ceased abroad may
-resume citizenship by declaration within one year of completing age 21 (`21 ≤ age ≤ 22`). -/
-def canResumeUnder14A2a (yearsAfter21 : Nat) : Bool :=
-  decide (yearsAfter21 ≤ 1)
+resume citizenship by declaration within one year (12 months) of completing age 21. -/
+def canResumeUnder14A2a (monthsAfter21 : Nat) : Bool :=
+  decide (monthsAfter21 ≤ 12)
 
 /-- **Section 14A(2) Double Asymmetry (Sex & Residence):**
 1. When a father renounces under s. 14A(1), his minor child abroad loses citizenship,

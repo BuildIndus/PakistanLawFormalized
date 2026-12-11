@@ -317,8 +317,29 @@ def salariedTaxX100 (income : Nat) : Nat :=
 def salariedTax (income : Nat) : Nat :=
   salariedTaxX100 income / 100
 
+/-- Pension tax under the First Schedule, Part I, Division I(2) Proviso (rate schedule only;
+under s. 12(2A) as inserted by Finance Act 2025, an individual aged 70+ is exempt from tax
+on pension income and an individual continuing to work for the former employer or its
+associate is taxed under the ordinary Div I(1)/(2) tables instead). -/
 def pensionTaxX100 (pension : Nat) : Nat :=
   if pension ≤ 10000000 then 0 else (pension - 10000000) * 5
+
+/-- Full Section 12(2A) + Division I(2) Proviso pension tax (whole rupees):
+exempt when `age ≥ 70`; applies the Div I(2) pension proviso table when `age < 70` and
+not continuing to work for the former employer or its associate. -/
+def pensionTaxWithSec12_2A (age : Nat) (continuesForFormerEmployer : Bool)
+    (usesSalariedTable isProfAOP : Bool) (pension : Nat) : Nat :=
+  if 70 ≤ age then
+    0
+  else if continuesForFormerEmployer then
+    if usesSalariedTable then salariedTax pension else nonSalariedTax isProfAOP pension
+  else
+    pensionTaxX100 pension / 100
+
+theorem pension_exempt_at_age_70 (c s p : Bool) (pension : Nat) (age : Nat) (h : 70 ≤ age) :
+    pensionTaxWithSec12_2A age c s p pension = 0 := by
+  dsimp only [pensionTaxWithSec12_2A]
+  rw [if_pos h]
 
 def pensionTax (pension : Nat) : Nat :=
   pensionTaxX100 pension / 100
@@ -642,59 +663,72 @@ def sec4ABSurchargeText : StatutoryText :=
 
 /-- Surcharge under Section 4AB: 10% of the ENTIRE Division I tax (not merely the
 tax on income exceeding Rs. 10,000,000) whenever `income > 10,000,000` and the
-taxpayer is non-salaried. -/
-def surcharge4AB (isSalaried isProfAOP : Bool) (income : Nat) : Nat :=
-  if isSalaried then
+taxpayer does NOT derive income chargeable under the head "Salary" (`hasSalaryIncome = false`).
+Note: Division I(2) uses a `> 75%` salary test (`usesSalariedTable`), whereas the s. 4AB
+proviso literally exempts any individual deriving income under the head "Salary" (`hasSalaryIncome`). -/
+def surcharge4AB (hasSalaryIncome usesSalariedTable isProfAOP : Bool) (income : Nat) : Nat :=
+  if hasSalaryIncome then
     0
   else if income ≤ 10000000 then
     0
   else
-    nonSalariedTax isProfAOP income * 10 / 100
+    (if usesSalariedTable then salariedTax income else nonSalariedTax isProfAOP income) * 10 / 100
 
-def totalPersonalTax (isSalaried isProfAOP : Bool) (income : Nat) : Nat :=
-  (if isSalaried then salariedTax income else nonSalariedTax isProfAOP income) +
-  surcharge4AB isSalaried isProfAOP income
+def totalPersonalTax (hasSalaryIncome usesSalariedTable isProfAOP : Bool) (income : Nat) : Nat :=
+  (if usesSalariedTable then salariedTax income else nonSalariedTax isProfAOP income) +
+  surcharge4AB hasSalaryIncome usesSalariedTable isProfAOP income
 
-def netAfterPersonalTax (isSalaried isProfAOP : Bool) (income : Nat) : Nat :=
-  income - totalPersonalTax isSalaried isProfAOP income
+def netAfterPersonalTax (hasSalaryIncome usesSalariedTable isProfAOP : Bool) (income : Nat) : Nat :=
+  income - totalPersonalTax hasSalaryIncome usesSalariedTable isProfAOP income
 
-/-- **Section 4AB Cliff Theorem (Non-Salaried):** Earning Rs. 1 more above Rs. 10,000,000
-triggers the 10% surcharge on the ENTIRE Rs. 3,590,000 base tax, jumping total tax by
-Rs. 359,000 and **reducing after-tax net income by Rs. 358,999**
+/-- **Section 4AB Cliff Theorem (Non-Salaried, no Salary head income):** Earning Rs. 1 more
+above Rs. 10,000,000 triggers the 10% surcharge on the ENTIRE Rs. 3,590,000 base tax, jumping
+total tax by Rs. 359,000 and **reducing after-tax net income by Rs. 358,999**
 (from Rs. 6,410,000 down to Rs. 6,051,001). -/
 theorem surcharge4AB_cliff_at_10M :
-    totalPersonalTax false false 10000000 = 3590000 ∧
-    totalPersonalTax false false 10000001 = 3949000 ∧
-    netAfterPersonalTax false false 10000000 = 6410000 ∧
-    netAfterPersonalTax false false 10000001 = 6051001 ∧
-    netAfterPersonalTax false false 10000000 - netAfterPersonalTax false false 10000001 = 358999 := by
+    totalPersonalTax false false false 10000000 = 3590000 ∧
+    totalPersonalTax false false false 10000001 = 3949000 ∧
+    netAfterPersonalTax false false false 10000000 = 6410000 ∧
+    netAfterPersonalTax false false false 10000001 = 6051001 ∧
+    netAfterPersonalTax false false false 10000000 - netAfterPersonalTax false false false 10000001 = 358999 := by
   decide +kernel
 
 /-- **Section 4AB Cliff Theorem (Professional AOP):** Earning Rs. 1 more above Rs. 10,000,000
 reduces a professional AOP's after-tax net income by Rs. 336,999. -/
 theorem surcharge4AB_cliff_profAOP_at_10M :
-    netAfterPersonalTax false true 10000000 = 6630000 ∧
-    netAfterPersonalTax false true 10000001 = 6293001 ∧
-    netAfterPersonalTax false true 10000000 - netAfterPersonalTax false true 10000001 = 336999 := by
+    netAfterPersonalTax false false true 10000000 = 6630000 ∧
+    netAfterPersonalTax false false true 10000001 = 6293001 ∧
+    netAfterPersonalTax false false true 10000000 - netAfterPersonalTax false false true 10000001 = 336999 := by
+  decide +kernel
+
+/-- **Mixed-Income Literal Reading (Div I(1) table + s. 4AB Salary proviso):**
+An individual with 60% salary (`≤ 75%`) uses the Div I(1) non-salaried table yet is
+literally exempt from the s. 4AB surcharge under the proviso. -/
+theorem mixed_salary_no_4AB_surcharge :
+    isSalariedTaxpayer 6000000 10000001 = false ∧
+    totalPersonalTax true false false 10000001 = 3590000 := by
   decide +kernel
 
 /-- Non-salaried after-tax net income is provably NOT monotone in gross income. -/
 theorem nonSalaried_net_not_monotone :
-    ¬ (∀ x y : Nat, x ≤ y → netAfterPersonalTax false false x ≤ netAfterPersonalTax false false y) := by
+    ¬ (∀ x y : Nat, x ≤ y →
+        netAfterPersonalTax false false false x ≤ netAfterPersonalTax false false false y) := by
   intro hmono
-  have hle : netAfterPersonalTax false false 10000000 ≤ netAfterPersonalTax false false 10000001 :=
+  have hle : netAfterPersonalTax false false false 10000000 ≤
+      netAfterPersonalTax false false false 10000001 :=
     hmono 10000000 10000001 (by decide)
-  have hgt : netAfterPersonalTax false false 10000001 < netAfterPersonalTax false false 10000000 := by
+  have hgt : netAfterPersonalTax false false false 10000001 <
+      netAfterPersonalTax false false false 10000000 := by
     decide +kernel
   exact Nat.not_lt_of_ge hle hgt
 
-/-- Salaried individuals are completely exempt from Section 4AB surcharge (Finance Act, 2026). -/
-theorem salaried_exempt_from_4AB (p : Bool) (x : Nat) :
-    surcharge4AB true p x = 0 := rfl
+/-- Any individual deriving income under the head "Salary" is exempt from Section 4AB surcharge. -/
+theorem salaried_exempt_from_4AB (u p : Bool) (x : Nat) :
+    surcharge4AB true u p x = 0 := rfl
 
 theorem salaried_no_cliff_at_10M :
-    netAfterPersonalTax true false 10000000 = 7526000 ∧
-    netAfterPersonalTax true false 10000001 = 7526001 := by
+    netAfterPersonalTax true true false 10000000 = 7526000 ∧
+    netAfterPersonalTax true true false 10000001 = 7526001 := by
   decide +kernel
 
 /-! ## 4. First Schedule, Part I, Division IIB (Section 4C) — Super Tax Cliffs -/
@@ -713,8 +747,11 @@ inductive SuperTaxCategory where
   | other
   deriving DecidableEq, Repr
 
-/-- Section 4C Super Tax (Finance Act, 2026 Division IIB): levied as a flat percentage
-of **total** income (not merely the excess above the threshold). -/
+/-- Section 4C Super Tax (Finance Act, 2026 Division IIB, ongoing regime): levied as a flat
+percentage of **total** income (not merely the excess above the threshold).
+Note: For `fifthSchedulePartI`, row 2 expressly subjects the 10% rate to the petroleum-agreement
+aggregate limit in Rule 4 of Part I of the Fifth Schedule; the non-monotonicity theorem below
+is therefore stated for the three uncapped categories (`banking`, `fertilizer`, `other`). -/
 def superTax4C (cat : SuperTaxCategory) (income : Nat) : Nat :=
   match cat with
   | .banking | .fifthSchedulePartI | .fertilizer =>
@@ -725,7 +762,7 @@ def superTax4C (cat : SuperTaxCategory) (income : Nat) : Nat :=
 def netAfterSuperTax (cat : SuperTaxCategory) (income : Nat) : Nat :=
   income - superTax4C cat income
 
-/-- **Section 4C Cliff Theorem (Banking / Fifth Schedule / Fertilizer):**
+/-- **Section 4C Cliff Theorem (Banking / Fertilizer):**
 Because Division IIB levies `10% of the income` (not the excess), earning Rs. 1 above
 Rs. 150,000,000 jumps Super Tax from Rs. 0 to Rs. 15,000,000, crashing net income by
 **Rs. 14,999,999**. -/
@@ -749,14 +786,14 @@ theorem superTax4C_cliff_500M :
     netAfterSuperTax .other 500000000 - netAfterSuperTax .other 500000001 = 39999999 := by
   decide +kernel
 
-theorem superTax4C_net_not_monotone (cat : SuperTaxCategory) :
+theorem superTax4C_net_not_monotone (cat : SuperTaxCategory) (huncapped : cat ≠ .fifthSchedulePartI) :
     ¬ (∀ x y : Nat, x ≤ y → netAfterSuperTax cat x ≤ netAfterSuperTax cat y) := by
   intro hmono
   cases cat with
   | banking =>
     exact Nat.not_lt_of_ge (hmono 150000000 150000001 (by decide)) (by decide +kernel)
   | fifthSchedulePartI =>
-    exact Nat.not_lt_of_ge (hmono 150000000 150000001 (by decide)) (by decide +kernel)
+    exact absurd rfl huncapped
   | fertilizer =>
     exact Nat.not_lt_of_ge (hmono 150000000 150000001 (by decide)) (by decide +kernel)
   | other =>

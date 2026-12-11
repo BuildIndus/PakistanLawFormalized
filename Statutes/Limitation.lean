@@ -3,8 +3,8 @@ import Statutes.Source
 /-! # Limitation Act, 1908 (Act IX of 1908)
 Formalization of the core statutory limitation rules from the official Pakistan Code PDF:
 1. Section 3 & Section 4 — Mandatory dismissal after expiry & court-closed extension
-2. Section 6, Section 7 & Section 8 — Legal disability, joint plaintiffs, pre-emption exclusion,
-   and the 3-year post-cessation cap (with all 4 official statutory Illustrations verified)
+2. Section 6(1), Section 7 & Section 8 — Legal disability, joint plaintiffs, pre-emption exclusion,
+   and the 3-year post-cessation cap (with 4 official statutory Illustrations verified: 6(a), 8(a)–(c))
 3. Section 9 — Continuous running of time & debtor-administrator suspension proviso
 4. Section 10 — Express trustees never barred by any length of time
 5. Section 19 & Section 20 — Written acknowledgment / part-payment reset (and non-revival after expiry)
@@ -69,13 +69,16 @@ structure DisabilityCase where
   cessationOrDeathYear : Nat
   deriving DecidableEq, Repr
 
-/-- Closed-form statutory deadline (in years) combining Sections 6, 7, and 8:
+/-- Closed-form statutory deadline (in years) combining Sections 6(1)/(3) (single disability
+or non-disabled legal representative), 7, and 8:
 - Pre-emption suits (`s. 8`) and joint claims where a co-plaintiff can give discharge
   without concurrence (`s. 7`) get only the ordinary deadline `accrual + prescribed`.
 - Otherwise, a plaintiff under legal disability at accrual gets
   `max (accrual + prescribed) (cessation + min prescribed 3)`:
   disability can NEVER shorten the ordinary period, nor extend it beyond `min(prescribed, 3)`
-  years after cessation or death. -/
+  years after cessation or death. (Successive disabilities under s. 6(2) and a disabled
+  legal representative under s. 6(4) shift the effective cessation year to when the later
+  disability ceases.) -/
 def disabilityDeadlineYears (c : DisabilityCase) : Nat :=
   let ordinary := c.accrualYear + c.prescribedYears
   match c.category with
@@ -117,7 +120,8 @@ theorem s8_illustration_b :
   decide +kernel
 
 /-- **Official Illustration 8(c):** Right to sue as landlord (`12 years`) accrues to an
-idiot who dies `3 years` after accrual → `9 years` remain under ordinary law (`deadline = 12`). -/
+idiot who dies `3 years` after accrual → `9 years` remain under ordinary law (`deadline = 12`),
+assuming the representative is not himself under disability under s. 6(4). -/
 theorem s8_illustration_c :
     disabilityDeadlineYears
       { category := .ordinary, accrualYear := 0, prescribedYears := 12,
@@ -217,11 +221,15 @@ def sec10ExpressTrustText : StatutoryText :=
     pdfPage := 7
     verbatim := "Notwithstanding anything hereinbefore contained, no suit against a person in whom property has become vested in trust for any specific purpose, or against his legal representatives or assigns (not being assigns for valuable consideration), for the purpose of following in his or their hands such property or the proceeds thereof, or for an account of such property or proceeds shall be barred by any length of time." }
 
-/-- Effective deadline (in days) incorporating Section 9's proviso (debtor granted letters
-of administration to creditor's estate suspends time for `debtorAdminDays`, while subsequent
-disability does NOT stop time). -/
-def deadlineWithSec9 (baseDeadlineDays debtorAdminDays : Nat) (isDebtSuit : Bool) : Nat :=
-  if isDebtSuit then baseDeadlineDays + debtorAdminDays else baseDeadlineDays
+/-- Effective deadline (in days) incorporating Section 9's proviso: if letters of
+administration to the creditor's estate are granted to the debtor BEFORE expiry
+(`adminStartDay ≤ baseDeadlineDays`), running of time is suspended for `debtorAdminDays`;
+post-expiry administration does not revive an already-barred debt. -/
+def deadlineWithSec9 (baseDeadlineDays adminStartDay debtorAdminDays : Nat) (isDebtSuit : Bool) : Nat :=
+  if isDebtSuit && decide (adminStartDay ≤ baseDeadlineDays) then
+    baseDeadlineDays + debtorAdminDays
+  else
+    baseDeadlineDays
 
 /-- Whether a suit filed on `filingDay` is timely under Sections 3, 4, and 10
 (note: under s. 3, dismissal is mandatory after expiry even when `limitationPleaded = false`). -/

@@ -12,7 +12,8 @@ structure StatutoryText where
 /-! ### Constructive zero-axiom `Nat` arithmetic lemmas
 Several Lean 4.23 `Init` lemmas (`Nat.mul_assoc`, `Nat.add_mul`, `Nat.div_le_div_right`,
 `Nat.le_max_left`, etc.) internally invoke `simp` and therefore depend on `propext`.
-These elementary inductive proofs keep every theorem in `Statutes.*` strictly axiom-free. -/
+These elementary inductive proofs keep every hand-written theorem in `Statutes.*`
+strictly axiom-free. -/
 
 theorem z_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
   rw [Nat.mul_comm, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]
