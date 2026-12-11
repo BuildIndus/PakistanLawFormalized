@@ -4,3 +4,13 @@ import Statutes.Citizenship
 import Statutes.Limitation
 import Statutes.Succession
 import Statutes.Elections
+import Statutes.LegalAge
+import Statutes.Companies
+import Statutes.LabourAndZakat
+import Statutes.NegotiableAndRTI
+import Statutes.NonMuslimSuccession
+import Statutes.SalesTax
+import Statutes.CriminalProcedure
+import Statutes.IntellectualProperty
+import Statutes.PropertyAndFamily
+import Statutes.Regulatory
