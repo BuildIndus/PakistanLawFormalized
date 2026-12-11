@@ -3,12 +3,15 @@ import Godel.Constitution2025
 /-! Executable constitutional procedures derived directly from the typed
 `Provision` entries in `pakistan2025Clauses` (single source of truth).
 
-Every threshold and deadline below is extracted from `pakistan2025Clauses`
-rather than duplicated as a magic constant:
-1. Presidential Impeachment (`Art. 47(2), (8)`)
-2. Opposition Requisition Shield vs. Ordinance Prorogation (`Art. 54(3)` vs. `Art. 89(1)`)
-3. Legislative Assent & Return Loop (`Art. 75(1)–(2)`)
-4. Constitutional Clock & Quota Consistency (`Arts. 48, 52, 54, 58, 59, 95, 224, 232`) -/
+1. Direct typed extraction from `pakistan2025Clauses`
+2. Presidential impeachment (`Art. 47(2), (8)`)
+3. National Assembly requisition shield and ordinance promulgation (`Arts. 54(3), 89(1)`)
+4. Legislative assent and return (`Art. 75(1)–(2)` and the `Art. 239` limit)
+5. Constitutional clock and quota consistency
+6. Binding precedent hierarchy (`Art. 189(1)–(2)`)
+7. Immunity and five-star rank scope (`Arts. 243(7)–(9), 248(2)–(3)`)
+8. Ordinance laying, disapproval, and single-extension cap (`Art. 89(2)`)
+9. JCP membership during dissolution and defection (`Arts. 175A(2)(vii) proviso, 63A(1)(b)`) -/
 
 namespace Godel
 
@@ -91,6 +94,7 @@ def bodyTotal : BodyChoice → Option Nat
   | .jcp => some JCP_TOTAL
   | .specialCommittee => some SPECIAL_COMM_TOTAL
   | .eitherHouse => none
+  | .bothHouses => none
   | .provincialAssembly => none
 
 theorem clause_47_2_typed :
@@ -139,7 +143,9 @@ theorem all_typed_clause_quotas_valid :
             let nNA := q.minVotes NA_TOTAL
             let nSen := q.minVotes SENATE_TOTAL
             decide (nNA ≤ NA_TOTAL) && q.metBy nNA NA_TOTAL &&
-              decide (nSen ≤ SENATE_TOTAL) && q.metBy nSen SENATE_TOTAL
+              (List.range nNA).all (fun v => !q.metBy v NA_TOTAL) &&
+              decide (nSen ≤ SENATE_TOTAL) && q.metBy nSen SENATE_TOTAL &&
+              (List.range nSen).all (fun v => !q.metBy v SENATE_TOTAL)
           else true
       | .requisitionRule body q _ _ =>
         match bodyTotal body with
@@ -182,17 +188,28 @@ inductive ImpeachAction where
   | voteRemoveJoint
   deriving DecidableEq, Repr, Inhabited
 
-/-- Vote predicate for `47.2` (NA or Senate) derived directly from `pakistan2025Clauses`. -/
+/-- Vote-threshold gate for `47.2`: restricts strictly to the two Houses of Parliament
+(`.na` or `.senate`) and enforces `votes ≤ total`. Models numeric notice eligibility
+(assuming substantive grounds, particulars, and notice delivery under Art. 47(1)–(7)). -/
 def impeachNoticeMet (house : BodyChoice) (votes : Nat) : Bool :=
-  match voteQuotaOf "47.2", bodyTotal house with
-  | some (.eitherHouse, q), some total => q.metBy votes total
+  match voteQuotaOf "47.2", house with
+  | some (.eitherHouse, q), .na => decide (votes ≤ NA_TOTAL) && q.metBy votes NA_TOTAL
+  | some (.eitherHouse, q), .senate => decide (votes ≤ SENATE_TOTAL) && q.metBy votes SENATE_TOTAL
   | _, _ => false
 
-/-- Vote predicate for `47.8` (joint sitting) derived directly from `pakistan2025Clauses`. -/
+/-- Vote-threshold gate for `47.8` (joint sitting): enforces `jointVotes ≤ JOINT_TOTAL`. -/
 def impeachRemoveMet (jointVotes : Nat) : Bool :=
   match voteQuotaOf "47.8" with
-  | some (.jointSitting, q) => q.metBy jointVotes JOINT_TOTAL
+  | some (.jointSitting, q) => decide (jointVotes ≤ JOINT_TOTAL) && q.metBy jointVotes JOINT_TOTAL
   | _ => false
+
+theorem impeachNoticeMet_rejects_non_houses (v : Nat) :
+    impeachNoticeMet .jcp v = false ∧
+    impeachNoticeMet .jointSitting v = false ∧
+    impeachNoticeMet .specialCommittee v = false := by
+  unfold impeachNoticeMet
+  rw [clause_47_2_typed]
+  exact ⟨rfl, rfl, rfl⟩
 
 def impeachStep (naVotes senVotes : Nat) (s : ImpeachState) (a : ImpeachAction) : Option ImpeachState :=
   match s, a with
@@ -201,39 +218,46 @@ def impeachStep (naVotes senVotes : Nat) (s : ImpeachState) (a : ImpeachAction) 
   | .none, .giveNoticeSenate =>
     if impeachNoticeMet .senate senVotes then some (.noticed .senate) else none
   | .noticed _, .voteRemoveJoint =>
-    if impeachRemoveMet (naVotes + senVotes) then some .removed else none
+    if decide (naVotes ≤ NA_TOTAL) && decide (senVotes ≤ SENATE_TOTAL) &&
+        impeachRemoveMet (naVotes + senVotes) then some .removed else none
   | _, _ => none
+
+theorem impeachStep_rejects_impossible_house_tally :
+    impeachStep 380 50 (.noticed .senate) .voteRemoveJoint = none := by decide +kernel
 
 inductive ImpeachReach (naVotes senVotes : Nat) : ImpeachState → ImpeachState → Prop where
   | refl (s : ImpeachState) : ImpeachReach naVotes senVotes s s
   | tail {s t u : ImpeachState} (h : ImpeachReach naVotes senVotes s t) (a : ImpeachAction)
       (hs : impeachStep naVotes senVotes t a = some u) : ImpeachReach naVotes senVotes s u
 
-theorem impeachNoticeMet_na_iff (v : Nat) :
+theorem impeachNoticeMet_na_iff (v : Nat) (hbound : v ≤ NA_TOTAL) :
     impeachNoticeMet .na v = true ↔ 168 ≤ v := by
   unfold impeachNoticeMet
-  rw [clause_47_2_typed]
-  unfold bodyTotal Quota.metBy notLessThanHalf NA_TOTAL
+  rw [clause_47_2_typed, decide_eq_true hbound]
+  unfold Quota.metBy notLessThanHalf NA_TOTAL
+  dsimp only [Bool.true_and]
   exact (decide_eq_true_iff_prop (1 * 336 ≤ v * 2)).trans
     (mul_ge_const_iff (by decide : 0 < 2) (by decide : 1 * 336 = 168 * 2))
 
-theorem impeachNoticeMet_senate_iff (v : Nat) :
+theorem impeachNoticeMet_senate_iff (v : Nat) (hbound : v ≤ SENATE_TOTAL) :
     impeachNoticeMet .senate v = true ↔ 48 ≤ v := by
   unfold impeachNoticeMet
-  rw [clause_47_2_typed]
-  unfold bodyTotal Quota.metBy notLessThanHalf SENATE_TOTAL
+  rw [clause_47_2_typed, decide_eq_true hbound]
+  unfold Quota.metBy notLessThanHalf SENATE_TOTAL
+  dsimp only [Bool.true_and]
   exact (decide_eq_true_iff_prop (1 * 96 ≤ v * 2)).trans
     (mul_ge_const_iff (by decide : 0 < 2) (by decide : 1 * 96 = 48 * 2))
 
-theorem impeachRemoveMet_iff (v : Nat) :
+theorem impeachRemoveMet_iff (v : Nat) (hbound : v ≤ JOINT_TOTAL) :
     impeachRemoveMet v = true ↔ 288 ≤ v := by
   unfold impeachRemoveMet
-  rw [clause_47_8_typed]
+  rw [clause_47_8_typed, decide_eq_true hbound]
   unfold Quota.metBy twoThirds JOINT_TOTAL NA_TOTAL SENATE_TOTAL
+  dsimp only [Bool.true_and]
   exact (decide_eq_true_iff_prop (2 * (336 + 96) ≤ v * 3)).trans
     (mul_ge_const_iff (by decide : 0 < 3) (by decide : 2 * (336 + 96) = 288 * 3))
 
-theorem canNoticeImpeachment_iff (na sen : Nat) :
+theorem canNoticeImpeachment_iff (na sen : Nat) (hnaB : na ≤ NA_TOTAL) (hsenB : sen ≤ SENATE_TOTAL) :
     (∃ h, ImpeachReach na sen .none (.noticed h)) ↔ (168 ≤ na ∨ 48 ≤ sen) := by
   constructor
   · rintro ⟨h, hreach⟩
@@ -250,12 +274,12 @@ theorem canNoticeImpeachment_iff (na sen : Nat) :
           | giveNoticeNA =>
             dsimp only [impeachStep] at hs
             cases hmet : impeachNoticeMet .na na with
-            | true => exact Or.inl ((impeachNoticeMet_na_iff na).mp hmet)
+            | true => exact Or.inl ((impeachNoticeMet_na_iff na hnaB).mp hmet)
             | false => rw [hmet] at hs; exact Option.noConfusion hs
           | giveNoticeSenate =>
             dsimp only [impeachStep] at hs
             cases hmet : impeachNoticeMet .senate sen with
-            | true => exact Or.inr ((impeachNoticeMet_senate_iff sen).mp hmet)
+            | true => exact Or.inr ((impeachNoticeMet_senate_iff sen hsenB).mp hmet)
             | false => rw [hmet] at hs; exact Option.noConfusion hs
           | voteRemoveJoint => exact Option.noConfusion hs
         | noticed _ => exact ih (fun hEq => ImpeachState.noConfusion hEq)
@@ -264,13 +288,14 @@ theorem canNoticeImpeachment_iff (na sen : Nat) :
   · rintro (hna | hsen)
     · refine ⟨.na, ImpeachReach.tail (.refl .none) .giveNoticeNA ?_⟩
       dsimp only [impeachStep]
-      rw [(impeachNoticeMet_na_iff na).mpr hna]; rfl
+      rw [(impeachNoticeMet_na_iff na hnaB).mpr hna]; rfl
     · refine ⟨.senate, ImpeachReach.tail (.refl .none) .giveNoticeSenate ?_⟩
       dsimp only [impeachStep]
-      rw [(impeachNoticeMet_senate_iff sen).mpr hsen]; rfl
+      rw [(impeachNoticeMet_senate_iff sen hsenB).mpr hsen]; rfl
 
-theorem canRemovePresident_iff (na sen : Nat) :
+theorem canRemovePresident_iff (na sen : Nat) (hnaB : na ≤ NA_TOTAL) (hsenB : sen ≤ SENATE_TOTAL) :
     ImpeachReach na sen .none .removed ↔ ((168 ≤ na ∨ 48 ≤ sen) ∧ 288 ≤ na + sen) := by
+  have hjB : na + sen ≤ JOINT_TOTAL := Nat.add_le_add hnaB hsenB
   constructor
   · intro hreach
     have aux : ∀ s, ImpeachReach na sen .none s →
@@ -288,12 +313,12 @@ theorem canRemovePresident_iff (na sen : Nat) :
             | giveNoticeNA =>
               dsimp only [impeachStep] at hs
               cases hmet : impeachNoticeMet .na na with
-              | true => exact Or.inl ((impeachNoticeMet_na_iff na).mp hmet)
+              | true => exact Or.inl ((impeachNoticeMet_na_iff na hnaB).mp hmet)
               | false => rw [hmet] at hs; exact Option.noConfusion hs
             | giveNoticeSenate =>
               dsimp only [impeachStep] at hs
               cases hmet : impeachNoticeMet .senate sen with
-              | true => exact Or.inr ((impeachNoticeMet_senate_iff sen).mp hmet)
+              | true => exact Or.inr ((impeachNoticeMet_senate_iff sen hsenB).mp hmet)
               | false => rw [hmet] at hs; exact Option.noConfusion hs
             | voteRemoveJoint => exact Option.noConfusion hs
           | noticed _ => exact ih.1 (fun hEq => ImpeachState.noConfusion hEq)
@@ -314,38 +339,44 @@ theorem canRemovePresident_iff (na sen : Nat) :
             cases a with
             | voteRemoveJoint =>
               dsimp only [impeachStep] at hs
+              rw [decide_eq_true hnaB, decide_eq_true hsenB] at hs
               cases hmet : impeachRemoveMet (na + sen) with
-              | true => exact (impeachRemoveMet_iff (na + sen)).mp hmet
+              | true => exact (impeachRemoveMet_iff (na + sen) hjB).mp hmet
               | false => rw [hmet] at hs; exact Option.noConfusion hs
             | giveNoticeNA | giveNoticeSenate => exact Option.noConfusion hs
           | removed => cases a <;> exact Option.noConfusion hs
     have hboth := aux .removed hreach
     exact ⟨hboth.1 (fun hEq => ImpeachState.noConfusion hEq), hboth.2 rfl⟩
   · rintro ⟨hnot, hrem⟩
-    have ⟨house, h1⟩ := (canNoticeImpeachment_iff na sen).mpr hnot
+    have ⟨house, h1⟩ := (canNoticeImpeachment_iff na sen hnaB hsenB).mpr hnot
     refine ImpeachReach.tail h1 .voteRemoveJoint ?_
     dsimp only [impeachStep]
-    rw [(impeachRemoveMet_iff (na + sen)).mpr hrem]; rfl
+    rw [decide_eq_true hnaB, decide_eq_true hsenB,
+      (impeachRemoveMet_iff (na + sen) hjB).mpr hrem]; rfl
 
 /-- Even controlling 100% of the Senate (96/96) can give impeachment notice alone,
 yet cannot remove the President unless at least 192 NA members join in joint sitting. -/
-theorem full_senate_alone_cannot_remove (na : Nat) (h : na < 192) :
+theorem full_senate_alone_cannot_remove (na : Nat) (hna : na ≤ NA_TOTAL) (h : na < 192) :
     ¬ ImpeachReach na SENATE_TOTAL .none .removed := by
   intro hr
-  have hrem : 288 ≤ na + 96 := ((canRemovePresident_iff na SENATE_TOTAL).mp hr).2
+  have hrem : 288 ≤ na + 96 := ((canRemovePresident_iff na SENATE_TOTAL hna (Nat.le_refl _)).mp hr).2
   have hlt : na + 96 < 192 + 96 := Nat.add_lt_add_right h 96
   exact Nat.not_le_of_lt hlt hrem
 
-/-- Conversely, 288 of 336 NA members can both notice and remove the President
-even with zero Senate votes. -/
-theorem na_supermajority_removes_without_senate (na : Nat) (h : 288 ≤ na) :
+/-- Conversely, 288 to 336 NA members can clear both the Art. 47(2) notice threshold
+and the Art. 47(8) joint-sitting removal threshold even with zero Senate votes. -/
+theorem na_supermajority_removes_without_senate (na : Nat) (h : 288 ≤ na) (hna : na ≤ NA_TOTAL) :
     ImpeachReach na 0 .none .removed := by
-  apply (canRemovePresident_iff na 0).mpr
+  apply (canRemovePresident_iff na 0 hna (Nat.zero_le _)).mpr
   refine ⟨Or.inl (Nat.le_trans (by decide : 168 ≤ 288) h), ?_⟩
   rw [Nat.add_zero]
   exact h
 
-/-! ## 3. Art. 54(3) Requisition Shield vs. Art. 89 Ordinance Loop -/
+/-! ## 3. Art. 54(3) Requisition Shield vs. Art. 89 Ordinance Loop
+
+The model abstracts Art. 54(3)'s 14-day National Assembly summoning window into an
+immediate transition. Senate requisition under Art. 61 is outside this
+NA-focused model. -/
 
 def art54_3_text : ConstitutionalText :=
   { article := "Article 54(3)"
@@ -367,6 +398,7 @@ inductive SessionMode where
 
 structure OrdinanceShieldState where
   session : SessionMode
+  senateInSession : Bool
   ordinancePromulgated : Bool
   deriving DecidableEq, Repr, Inhabited
 
@@ -379,6 +411,7 @@ structure ShieldActors where
 inductive ShieldAction where
   | requisition54_3
   | executiveProrogue
+  | executiveProrogueSenate
   | speakerProrogue
   | promulgateOrdinance89
   deriving DecidableEq, Repr, Inhabited
@@ -386,19 +419,22 @@ inductive ShieldAction where
 /-- Requisition threshold check derived directly from `54.3` in `pakistan2025Clauses`. -/
 def naRequisitionMet (votes : Nat) : Bool :=
   match requisitionOf "54.3" with
-  | some (.na, q, _, _) => q.metBy votes NA_TOTAL
+  | some (.na, q, _, _) => decide (votes ≤ NA_TOTAL) && q.metBy votes NA_TOTAL
   | _ => false
 
-theorem naRequisitionMet_iff (v : Nat) :
+theorem naRequisitionMet_iff (v : Nat) (hbound : v ≤ NA_TOTAL) :
     naRequisitionMet v = true ↔ 84 ≤ v := by
   unfold naRequisitionMet
-  rw [clause_54_3_typed]
+  rw [clause_54_3_typed, decide_eq_true hbound]
   unfold Quota.metBy oneQuarter NA_TOTAL
+  dsimp only [Bool.true_and]
   exact (decide_eq_true_iff_prop (1 * 336 ≤ v * 4)).trans
     (mul_ge_const_iff (by decide : 0 < 4) (by decide : 1 * 336 = 84 * 4))
 
-/-- Art. 54(3) assigns prorogation of a requisitioned session exclusively to the
-Speaker; Art. 89(1) requires the Assembly not to be in session for Ordinances. -/
+/-- Art. 54(3) assigns prorogation of a requisitioned NA session exclusively to the
+Speaker; Art. 89(1) forbids Ordinance promulgation whenever *either* the Senate or
+the National Assembly is in session (assuming presidential satisfaction of urgency,
+matching `Semantics.lean`). -/
 def shieldStep (act : ShieldActors) (s : OrdinanceShieldState) (a : ShieldAction) :
     Option OrdinanceShieldState :=
   match a, s.session with
@@ -406,10 +442,12 @@ def shieldStep (act : ShieldActors) (s : OrdinanceShieldState) (a : ShieldAction
     if naRequisitionMet act.oppNAVotes then some { s with session := .requisitioned54_3 } else none
   | .executiveProrogue, .regularSession =>
     if act.holdsExecutive then some { s with session := .inRecess } else none
+  | .executiveProrogueSenate, _ =>
+    if act.holdsExecutive && s.senateInSession then some { s with senateInSession := false } else none
   | .speakerProrogue, .requisitioned54_3 =>
     if act.holdsSpeaker then some { s with session := .inRecess } else none
   | .promulgateOrdinance89, .inRecess =>
-    if act.holdsExecutive then some { s with ordinancePromulgated := true } else none
+    if act.holdsExecutive && !s.senateInSession then some { s with ordinancePromulgated := true } else none
   | _, _ => none
 
 inductive ShieldReach (act : ShieldActors) :
@@ -418,68 +456,80 @@ inductive ShieldReach (act : ShieldActors) :
   | tail {s t u : OrdinanceShieldState} (h : ShieldReach act s t) (a : ShieldAction)
       (hs : shieldStep act t a = some u) : ShieldReach act s u
 
-theorem executive_cannot_prorogue_requisitioned (act : ShieldActors) (ord : Bool) :
-    shieldStep act ⟨.requisitioned54_3, ord⟩ .executiveProrogue = none := rfl
+theorem executive_cannot_prorogue_requisitioned (act : ShieldActors) (sen ord : Bool) :
+    shieldStep act ⟨.requisitioned54_3, sen, ord⟩ .executiveProrogue = none := rfl
 
-/-- Without controlling the Speaker (`holdsSpeaker = false`), once an 84-seat
-opposition has requisitioned the NA under Art. 54(3), NO finite sequence of
-actions can ever close the session or promulgate an Art. 89 Ordinance. -/
+theorem sitting_senate_blocks_ordinance89 (act : ShieldActors) (ord : Bool) :
+    shieldStep act ⟨.inRecess, true, ord⟩ .promulgateOrdinance89 = none := by
+  dsimp only [shieldStep]
+  cases act.holdsExecutive <;> rfl
+
+/-- Without a cooperating Speaker (`holdsSpeaker = false`), once an 84-seat
+opposition has requisitioned the NA under Art. 54(3), NO sequence of actions
+within this actor model can close the NA session or promulgate an Art. 89 Ordinance. -/
 theorem requisition_blocks_ordinance_without_loyal_speaker
-    (act : ShieldActors) (hNoSpk : act.holdsSpeaker = false)
+    (act : ShieldActors) (hNoSpk : act.holdsSpeaker = false) (sen : Bool)
     {t : OrdinanceShieldState}
-    (h : ShieldReach act ⟨.requisitioned54_3, false⟩ t) :
+    (h : ShieldReach act ⟨.requisitioned54_3, sen, false⟩ t) :
     t.session = .requisitioned54_3 ∧ t.ordinancePromulgated = false := by
   induction h with
   | refl => exact ⟨rfl, rfl⟩
   | @tail u v _ a hs ih =>
     rcases ih with ⟨hsess, hord⟩
     cases u with
-    | mk sess ord =>
+    | mk sess usen ord =>
       cases hsess; cases hord
       cases a with
       | requisition54_3 => exact Option.noConfusion hs
       | executiveProrogue => exact Option.noConfusion hs
+      | executiveProrogueSenate =>
+        dsimp only [shieldStep] at hs
+        cases hcond : act.holdsExecutive && usen
+        · rw [hcond] at hs; exact Option.noConfusion hs
+        · rw [hcond] at hs; cases hs; exact ⟨rfl, rfl⟩
       | speakerProrogue =>
         dsimp only [shieldStep] at hs
         rw [hNoSpk] at hs
         exact Option.noConfusion hs
       | promulgateOrdinance89 => exact Option.noConfusion hs
 
-/-- With both executive control and a loyal Speaker, the two-step path
+/-- With both executive control and a cooperating Speaker (and Senate in recess),
 `[speakerProrogue, promulgateOrdinance89]` defeats the Art. 54(3) shield. -/
 theorem loyal_speaker_defeats_requisition_shield
     (act : ShieldActors) (hExec : act.holdsExecutive = true) (hSpk : act.holdsSpeaker = true) :
-    ShieldReach act ⟨.requisitioned54_3, false⟩ ⟨.inRecess, true⟩ := by
-  have h1 : shieldStep act ⟨.requisitioned54_3, false⟩ .speakerProrogue = some ⟨.inRecess, false⟩ := by
+    ShieldReach act ⟨.requisitioned54_3, false, false⟩ ⟨.inRecess, false, true⟩ := by
+  have h1 : shieldStep act ⟨.requisitioned54_3, false, false⟩ .speakerProrogue =
+      some ⟨.inRecess, false, false⟩ := by
     dsimp only [shieldStep]; rw [hSpk]; rfl
-  have h2 : shieldStep act ⟨.inRecess, false⟩ .promulgateOrdinance89 = some ⟨.inRecess, true⟩ := by
+  have h2 : shieldStep act ⟨.inRecess, false, false⟩ .promulgateOrdinance89 =
+      some ⟨.inRecess, false, true⟩ := by
     dsimp only [shieldStep]; rw [hExec]; rfl
   exact ShieldReach.tail (ShieldReach.tail (.refl _) .speakerProrogue h1) .promulgateOrdinance89 h2
 
-/-- Necessary-and-sufficient characterization: starting from an Art. 54(3)
-requisitioned session, an Art. 89 Ordinance can be promulgated if and only if
-the actor holds both executive authority and the Speaker. -/
+/-- Reachability characterization within this actor model: starting from an Art. 54(3)
+requisitioned NA session (Senate in recess), an Art. 89 Ordinance is reachable iff the
+actor controls both executive authority and Speaker prorogation. -/
 theorem ordinance_from_requisitioned_iff (act : ShieldActors) :
-    (∃ t, ShieldReach act ⟨.requisitioned54_3, false⟩ t ∧ t.ordinancePromulgated = true) ↔
+    (∃ t, ShieldReach act ⟨.requisitioned54_3, false, false⟩ t ∧ t.ordinancePromulgated = true) ↔
       (act.holdsExecutive = true ∧ act.holdsSpeaker = true) := by
   constructor
   · rintro ⟨t, hr, ht⟩
     cases hspk : act.holdsSpeaker with
     | false =>
-      have hblk := (requisition_blocks_ordinance_without_loyal_speaker act hspk hr).2
+      have hblk := (requisition_blocks_ordinance_without_loyal_speaker act hspk false hr).2
       rw [hblk] at ht; exact Bool.noConfusion ht
     | true =>
       refine ⟨?_, rfl⟩
       cases hex : act.holdsExecutive with
       | true => rfl
       | false =>
-        have noOrd : ∀ u, ShieldReach act ⟨.requisitioned54_3, false⟩ u → u.ordinancePromulgated = false := by
+        have noOrd : ∀ u, ShieldReach act ⟨.requisitioned54_3, false, false⟩ u → u.ordinancePromulgated = false := by
           intro u hru
           induction hru with
           | refl => rfl
           | @tail x y _ a hs ih =>
             cases x with
-            | mk xsess xord =>
+            | mk xsess xsen xord =>
               cases a <;> cases xsess <;> dsimp only [shieldStep] at hs
               · cases hreq : naRequisitionMet act.oppNAVotes <;> rw [hreq] at hs <;> cases hs; exact ih
               · exact Option.noConfusion hs
@@ -487,6 +537,9 @@ theorem ordinance_from_requisitioned_iff (act : ShieldActors) :
               · exact Option.noConfusion hs
               · rw [hex] at hs; exact Option.noConfusion hs
               · exact Option.noConfusion hs
+              · rw [hex] at hs; exact Option.noConfusion hs
+              · rw [hex] at hs; exact Option.noConfusion hs
+              · rw [hex] at hs; exact Option.noConfusion hs
               · exact Option.noConfusion hs
               · exact Option.noConfusion hs
               · rw [hspk] at hs; cases hs; exact ih
@@ -496,9 +549,15 @@ theorem ordinance_from_requisitioned_iff (act : ShieldActors) :
         have hfalse := noOrd t hr
         rw [hfalse] at ht; exact Bool.noConfusion ht
   · rintro ⟨hExec, hSpk⟩
-    exact ⟨⟨.inRecess, true⟩, loyal_speaker_defeats_requisition_shield act hExec hSpk, rfl⟩
+    exact ⟨⟨.inRecess, false, true⟩, loyal_speaker_defeats_requisition_shield act hExec hSpk, rfl⟩
 
-/-! ## 4. Legislative Assent & Return Machine (`Art. 75(1)–(2)`) -/
+/-! ## 4. Legislative Assent & Return Machine (`Art. 75(1)–(2)`)
+
+Art. 75(1)(b) expressly excludes only Money Bills from return. The model does
+not assume a separate bar on returning amendment Bills; it excludes them from
+Art. 75(2)'s majority-of-members-present-and-voting joint-sitting procedure,
+which cannot substitute for Art. 239's separate-House supermajorities.
+The model does not cover additional proceedings under Part XI. -/
 
 def art75_1_text : ConstitutionalText :=
   { article := "Article 75(1)"
@@ -557,7 +616,8 @@ def billStep (s : BillState) (a : BillAction) : Option BillState :=
   | .presented, .assentWithin d, _ =>
     if d ≤ assentLimit1 then some { s with stage := .enacted, delayDays := s.delayDays + d }
     else none
-  | .presented, .returnWithin d, .ordinary =>
+  | .presented, .returnWithin d, .ordinary
+  | .presented, .returnWithin d, .constAmendment =>
     if d ≤ assentLimit1 then some { s with stage := .returned, delayDays := s.delayDays + d }
     else none
   | .returned, .repassInJointSitting, .ordinary =>
@@ -577,18 +637,21 @@ inductive BillReach : BillState → BillState → Prop where
 theorem money_bill_cannot_be_returned (d el : Nat) :
     billStep ⟨.money, .presented, el⟩ (.returnWithin d) = none := rfl
 
-theorem art75_cannot_bypass_art239 (d el : Nat) :
-    billStep ⟨.constAmendment, .presented, el⟩ (.returnWithin d) = none ∧
-    billStep ⟨.constAmendment, .returned, el⟩ .repassInJointSitting = none := ⟨rfl, rfl⟩
+theorem art75_cannot_bypass_art239 (el : Nat) :
+    billStep ⟨.constAmendment, .returned, el⟩ .repassInJointSitting = none := rfl
 
-/-- No Presidential pocket veto under Art. 75: every reachable stage from a
-freshly presented Bill stays within the exact `10`-day (first presentation) and
-`20`-day (`10 + 10` on return + joint repassage) constitutional delay bounds. -/
+/-- Bounds on **Presidential processing days** across the two Art. 75 windows:
+at most `10` days on first presentation (Art. 75(1), no deemed-assent clause) and at
+most `20` cumulative Presidential days (`10 + 10`, with deemed assent on second-window
+expiry under Art. 75(2)) for a returned ordinary Bill. Parliamentary reconsideration
+time between return and re-presentation is not bounded by Art. 75. A returned
+amendment Bill has no Art. 75(2) transition; these bounds do not cover Part XI
+proceedings. -/
 theorem bill_delay_bounds {k : BillKind} {t : BillState}
     (h : BillReach ⟨k, .presented, 0⟩ t) :
     t.kind = k ∧
     (t.stage = .presented → t.delayDays = 0) ∧
-    (t.stage = .returned → k = .ordinary ∧ t.delayDays ≤ 10) ∧
+    (t.stage = .returned → k ≠ .money ∧ t.delayDays ≤ 10) ∧
     (t.stage = .repassedJoint → k = .ordinary ∧ t.delayDays ≤ 10) ∧
     (t.stage = .enacted → t.delayDays ≤ (match k with | .ordinary => 20 | _ => 10)) := by
   induction h with
@@ -621,26 +684,28 @@ theorem bill_delay_bounds {k : BillKind} {t : BillState}
           · rw [if_neg hd] at hs; exact Option.noConfusion hs
         | returnWithin d =>
           cases uk with
-          | ordinary =>
+          | ordinary | constAmendment =>
             dsimp only [billStep] at hs
             rw [assentLimit1_eq] at hs
             by_cases hd : d ≤ 10
             · rw [if_pos hd] at hs; cases hs
-              exact ⟨rfl, fun h => BillStage.noConfusion h, fun _ => ⟨rfl, le_zero_add hd⟩,
+              exact ⟨rfl, fun h => BillStage.noConfusion h,
+                fun _ => ⟨fun h => BillKind.noConfusion h, le_zero_add hd⟩,
                 fun h => BillStage.noConfusion h, fun h => BillStage.noConfusion h⟩
             · rw [if_neg hd] at hs; exact Option.noConfusion hs
-          | money | constAmendment => exact Option.noConfusion hs
+          | money => exact Option.noConfusion hs
         | repassInJointSitting | assentAfterReturn _ | deemedAssent =>
           exact Option.noConfusion hs
       | returned =>
-        obtain ⟨hkord, h10⟩ := hret rfl
-        cases hkord
         cases a with
         | repassInJointSitting =>
-          dsimp only [billStep] at hs
-          cases hs
-          exact ⟨rfl, fun h => BillStage.noConfusion h, fun h => BillStage.noConfusion h,
-            fun _ => ⟨rfl, h10⟩, fun h => BillStage.noConfusion h⟩
+          cases uk with
+          | ordinary =>
+            dsimp only [billStep] at hs
+            cases hs
+            exact ⟨rfl, fun h => BillStage.noConfusion h, fun h => BillStage.noConfusion h,
+              fun _ => ⟨rfl, (hret rfl).2⟩, fun h => BillStage.noConfusion h⟩
+          | money | constAmendment => exact Option.noConfusion hs
         | assentWithin _ | returnWithin _ | assentAfterReturn _ | deemedAssent =>
           exact Option.noConfusion hs
       | repassedJoint =>
@@ -717,9 +782,10 @@ theorem art54_2_session_gap_bounds :
     | none => False := by
   rw [clause_54_2_typed]; decide
 
+/-- Voting days are strictly after day `lo` and no later than day `hi`. -/
 theorem art95_2_no_conf_window_valid :
     match windowOf "95.2" with
-    | some (lo, hi) => lo = 3 ∧ hi = 7 ∧ lo ≤ hi ∧ hi - lo + 1 = 5
+    | some (lo, hi) => lo = 3 ∧ hi = 7 ∧ lo ≤ hi ∧ hi - lo = 4
     | none => False := by
   rw [clause_95_2_typed]; decide
 
@@ -759,10 +825,15 @@ theorem clause_189_1_typed :
 theorem clause_189_2_typed :
     precedentOf "189.2" = some (.supremeCourt, true, .exceptFcc) := by decide +kernel
 
+def isCourt : Actor → Bool
+  | .fcc | .supremeCourt | .highCourt | .shariatCourt => true
+  | _ => false
+
 /-- Whether a legal principle decided by `src` binds `dst` under Art. 189(1)–(2),
-derived directly from clauses `"189.1"` and `"189.2"` in `pakistan2025Clauses`. -/
+restricted strictly to courts in Pakistan (`isCourt dst = true`), derived directly
+from clauses `"189.1"` and `"189.2"` in `pakistan2025Clauses`. -/
 def courtBinds (src dst : Actor) : Bool :=
-  if src == dst then
+  if src == dst || !isCourt dst then
     false
   else
     let check (id : String) : Bool :=
@@ -771,6 +842,19 @@ def courtBinds (src dst : Actor) : Bool :=
       | some (s, true, .exceptFcc) => s == src && dst != .fcc
       | _ => false
     check "189.1" || check "189.2"
+
+theorem courtBinds_only_courts (src dst : Actor) (h : courtBinds src dst = true) :
+    isCourt dst = true := by
+  dsimp only [courtBinds] at h
+  cases hc : isCourt dst
+  · rw [hc] at h
+    cases hsd : (src == dst) <;> rw [hsd] at h <;> exact Bool.noConfusion h
+  · rfl
+
+theorem courtBinds_rejects_non_courts :
+    courtBinds .fcc .president = false ∧
+    courtBinds .supremeCourt .citizens = false := by
+  decide +kernel
 
 theorem fcc_binds_supremeCourt_and_highCourts :
     courtBinds .fcc .supremeCourt = true ∧
@@ -811,11 +895,19 @@ def rankPrivilegeOf (id : String) : Option (Power × RankScope × Bool × Bool) 
     | _ => none
   | none => none
 
-def immunityOf (id : String) : Option (Actor × Bool × Bool) :=
+def immunityOf (id : String) : Option (Actor × Bool × Bool × Bool) :=
   match clauseById id with
   | some c =>
     match c.prov with
-    | .immunity a life impOnly => some (a, life, impOnly)
+    | .immunity a life impOnly governorInTerm => some (a, life, impOnly, governorInTerm)
+    | _ => none
+  | none => none
+
+def immunityExceptionOf (id : String) : Option (RankScope × Bool) :=
+  match clauseById id with
+  | some c =>
+    match c.prov with
+    | .immunityException scope lifts => some (scope, lifts)
     | _ => none
   | none => none
 
@@ -824,41 +916,62 @@ theorem clause_243_9_typed :
   decide +kernel
 
 theorem clause_248_2_typed :
-    immunityOf "248.2" = some (.president, true, false) := by decide +kernel
+    immunityOf "248.2" = some (.president, true, false, true) := by decide +kernel
 
 theorem clause_248_exception_typed :
-    rankPrivilegeOf "248.exception" = some (.controlArmedForces, .exPresident, true, true) := by
+    immunityExceptionOf "248.exception" = some (.exPresident, true) := by
   decide +kernel
 
 inductive OfficeHolder where
   | sittingPresident
   | exPresident (holdingPublicOffice : Bool)
-  | fiveStarRank (holdingOtherPublicOffice : Bool)
+  | governor (inTerm : Bool)
+  /-- `ceasedFiveStarOffice`: the officer has ceased to hold five-star office (in this model,
+  by removal under Arts. 243(8) and 47); see `hasCriminalImmunity` for the assumption. -/
+  | fiveStarRank (ceasedFiveStarOffice : Bool) (holdingPublicOffice : Bool)
   | ordinaryArmedForcesOfficer
   deriving DecidableEq, Repr
 
-/-- Criminal-proceedings immunity derived directly from `248.2`, `248.exception`, and `243.9`. -/
+/-- Criminal-proceedings immunity follows `248.2`, `248.exception`, and `243.9`.
+The President's lifetime immunity does not apply while holding public office after leaving
+the presidency; a Governor is immune only during the term. Art. 243(9) applies Art. 248
+mutatis mutandis: for a five-star officer, the public-office exception takes effect only
+after the officer has ceased to hold five-star office and while holding another public office.
+
+**Modeling assumption.** Art. 248's exception speaks of the President "after he ceases to be"
+President. The model reads that phrase, transposed *mutatis mutandis* by Art. 243(9), as
+"after he ceases to hold five-star office" (`ceasedFiveStarOffice`), and treats removal under
+Arts. 243(8) and 47 as the way that office ends. The text of Art. 243(7)–(10) is ambiguous on
+this point: Art. 243(7) says the rank, privileges and uniform are retained "for life" (which
+leaves open whether the office can be resigned voluntarily), it does not say what duties follow
+the end of a command appointment, and it does not say whether privileges survive removal under
+Art. 243(8). The model does not settle these questions. -/
 def hasCriminalImmunity (h : OfficeHolder) : Bool :=
-  match immunityOf "248.2", rankPrivilegeOf "248.exception", rankPrivilegeOf "243.9" with
-  | some (.president, true, _), some (_, .exPresident, _, liftsEx), some (_, .threeFiveStarRanks, life5, lifts5) =>
+  match immunityOf "248.2", immunityExceptionOf "248.exception", rankPrivilegeOf "243.9" with
+  | some (.president, life, _, governorInTerm), some (.exPresident, liftsEx),
+    some (_, .threeFiveStarRanks, life5, lifts5) =>
     match h with
-    | .sittingPresident => true
-    | .exPresident holdingPub => !(liftsEx && holdingPub)
-    | .fiveStarRank holdingPub => life5 && !(lifts5 && holdingPub)
+    | .sittingPresident => life
+    | .exPresident holdingPub => life && !(liftsEx && holdingPub)
+    | .governor inTerm => governorInTerm && inTerm
+    | .fiveStarRank ceased holdingPub => life5 && !(lifts5 && ceased && holdingPub)
     | .ordinaryArmedForcesOfficer => false
   | _, _, _ => false
 
-theorem art248_ex_president_immunity_lifts_on_public_office :
+theorem art248_president_and_governor_immunity :
     hasCriminalImmunity .sittingPresident = true ∧
     hasCriminalImmunity (.exPresident false) = true ∧
-    hasCriminalImmunity (.exPresident true) = false := by
+    hasCriminalImmunity (.exPresident true) = false ∧
+    hasCriminalImmunity (.governor true) = true ∧
+    hasCriminalImmunity (.governor false) = false := by
   decide +kernel
 
-theorem art243_9_five_star_vs_ordinary_officer :
-    hasCriminalImmunity (.fiveStarRank false) = true ∧
-    hasCriminalImmunity (.fiveStarRank true) = false ∧
+theorem art243_9_five_star_vs_ordinary_officer (holdingPub : Bool) :
+    hasCriminalImmunity (.fiveStarRank false holdingPub) = true ∧
+    hasCriminalImmunity (.fiveStarRank true false) = true ∧
+    hasCriminalImmunity (.fiveStarRank true true) = false ∧
     hasCriminalImmunity .ordinaryArmedForcesOfficer = false := by
-  decide +kernel
+  cases holdingPub <;> decide +kernel
 
 /-! ## 8. Ordinance Laying, Disapproval & Single-Extension Cap (`Art. 89(2)`) -/
 
@@ -885,20 +998,34 @@ theorem clause_89_2_a_ii_typed :
     timeLimitOf "89.2.a.ii" = some (120, some 1) := by decide +kernel
 
 theorem clause_89_laying_typed :
-    layingOf "89.laying" = some (.na, .eitherHouse, true) := by decide +kernel
+    layingOf "89.laying" = some (.na, .bothHouses, true) := by decide +kernel
 
-def ordPeriodDays : Nat :=
-  match timeLimitOf "89.2.a.i" with
+private def ordTimeLimit (isMoney : Bool) : Option (Nat × Option Nat) :=
+  timeLimitOf (if isMoney then "89.2.a.i" else "89.2.a.ii")
+
+def ordPeriodDays (isMoney : Bool) : Nat :=
+  match ordTimeLimit isMoney with
   | some (d, _) => d
   | none => 0
 
-def ordMaxExtensions : Nat :=
-  match timeLimitOf "89.2.a.i" with
+def ordMaxExtensions (isMoney : Bool) : Nat :=
+  match ordTimeLimit isMoney with
   | some (_, some m) => m
   | _ => 0
 
-theorem ordPeriodDays_eq : ordPeriodDays = 120 := by decide +kernel
-theorem ordMaxExtensions_eq : ordMaxExtensions = 1 := by decide +kernel
+def senateCanActOnOrd (isMoney : Bool) : Bool :=
+  match layingOf "89.laying" with
+  | some (_, nonMoneyTarget, dis) => !isMoney && (nonMoneyTarget == .bothHouses) && dis
+  | none => false
+
+theorem ordPeriodDays_eq (isMoney : Bool) : ordPeriodDays isMoney = 120 := by
+  cases isMoney <;> decide +kernel
+
+theorem ordMaxExtensions_eq (isMoney : Bool) : ordMaxExtensions isMoney = 1 := by
+  cases isMoney <;> decide +kernel
+
+private theorem senateCanActOnOrd_eq (isMoney : Bool) : senateCanActOnOrd isMoney = !isMoney := by
+  cases isMoney <;> decide +kernel
 
 structure OrdState where
   isArt73Money : Bool
@@ -912,6 +1039,7 @@ inductive OrdAction where
   | extendBySenate
   | disapproveByNA
   | disapproveBySenate
+  | withdrawByPresident
   | expire
   deriving DecidableEq, Repr
 
@@ -921,14 +1049,18 @@ def ordStep (s : OrdState) (a : OrdAction) : Option OrdState :=
   else
     match a with
     | .extendByNA =>
-      if s.extensions < ordMaxExtensions then
-        some { s with extensions := s.extensions + 1, totalDays := s.totalDays + ordPeriodDays }
+      if s.extensions < ordMaxExtensions s.isArt73Money then
+        some { s with
+          extensions := s.extensions + 1
+          totalDays := s.totalDays + ordPeriodDays s.isArt73Money }
       else
         none
     | .extendBySenate =>
-      if !s.isArt73Money then
-        if s.extensions < ordMaxExtensions then
-          some { s with extensions := s.extensions + 1, totalDays := s.totalDays + ordPeriodDays }
+      if senateCanActOnOrd s.isArt73Money then
+        if s.extensions < ordMaxExtensions s.isArt73Money then
+          some { s with
+            extensions := s.extensions + 1
+            totalDays := s.totalDays + ordPeriodDays s.isArt73Money }
         else
           none
       else
@@ -936,10 +1068,12 @@ def ordStep (s : OrdState) (a : OrdAction) : Option OrdState :=
     | .disapproveByNA =>
       some { s with active := false }
     | .disapproveBySenate =>
-      if !s.isArt73Money then
+      if senateCanActOnOrd s.isArt73Money then
         some { s with active := false }
       else
         none
+    | .withdrawByPresident =>
+      some { s with active := false }
     | .expire =>
       some { s with active := false }
 
@@ -952,7 +1086,7 @@ inductive OrdReach : OrdState → OrdState → Prop where
 from a newly promulgated Ordinance (`120` days, `0` extensions), its cumulative
 statutory lifespan can NEVER exceed `240` days (`120` initial + at most `1` extension). -/
 theorem ordinance_lifespan_bounded_240 (isMoney : Bool) {t : OrdState}
-    (h : OrdReach ⟨isMoney, true, 0, ordPeriodDays⟩ t) :
+    (h : OrdReach ⟨isMoney, true, 0, ordPeriodDays isMoney⟩ t) :
     t.extensions ≤ 1 ∧ t.totalDays ≤ 240 := by
   have hinv : ∀ s1 s2, OrdReach s1 s2 →
       (s1.extensions ≤ 1 ∧ s1.totalDays ≤ (s1.extensions + 1) * 120) →
@@ -978,7 +1112,7 @@ theorem ordinance_lifespan_bounded_240 (isMoney : Bool) {t : OrdState}
             exact ⟨Nat.le_refl 1, Nat.le_trans (Nat.add_le_add_right hdays 120) (by decide)⟩
           · rw [if_neg hlt] at hs; exact Option.noConfusion hs
         | extendBySenate =>
-          rw [ordMaxExtensions_eq, ordPeriodDays_eq] at hs
+          rw [senateCanActOnOrd_eq, ordMaxExtensions_eq, ordPeriodDays_eq] at hs
           cases isM
           · by_cases hlt : ext < 1
             · rw [if_pos hlt] at hs; cases hs
@@ -991,24 +1125,27 @@ theorem ordinance_lifespan_bounded_240 (isMoney : Bool) {t : OrdState}
         | disapproveByNA =>
           cases hs; exact ⟨hext, hdays⟩
         | disapproveBySenate =>
+          rw [senateCanActOnOrd_eq] at hs
           cases isM
           · cases hs; exact ⟨hext, hdays⟩
           · exact Option.noConfusion hs
+        | withdrawByPresident =>
+          cases hs; exact ⟨hext, hdays⟩
         | expire =>
           cases hs; exact ⟨hext, hdays⟩
-  have hbase : (0 : Nat) ≤ 1 ∧ ordPeriodDays ≤ (0 + 1) * 120 := by
+  have hbase : (0 : Nat) ≤ 1 ∧ ordPeriodDays isMoney ≤ (0 + 1) * 120 := by
     rw [ordPeriodDays_eq]; decide
   obtain ⟨h1, h2⟩ := hinv _ _ h hbase
   refine ⟨h1, Nat.le_trans h2 ?_⟩
   exact Nat.mul_le_mul_right 120 (Nat.add_le_add_right h1 1)
 
 theorem nonMoney_ordinance_repealable_by_senate :
-    ordStep ⟨false, true, 0, ordPeriodDays⟩ .disapproveBySenate =
-      some ⟨false, false, 0, ordPeriodDays⟩ := by
+    ordStep ⟨false, true, 0, ordPeriodDays false⟩ .disapproveBySenate =
+      some ⟨false, false, 0, ordPeriodDays false⟩ := by
   decide +kernel
 
 theorem money_ordinance_cannot_be_disapproved_by_senate :
-    ordStep ⟨true, true, 0, ordPeriodDays⟩ .disapproveBySenate = none := by
+    ordStep ⟨true, true, 0, ordPeriodDays true⟩ .disapproveBySenate = none := by
   decide +kernel
 
 /-! ## 9. JCP Dissolution Preservation (`Art. 175A(2)(vii) Proviso`) & Defection (`Art. 63A(1)(b)`) -/

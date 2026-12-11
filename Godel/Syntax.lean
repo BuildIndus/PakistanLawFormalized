@@ -116,7 +116,11 @@ def SenateBand.rank : SenateBand → Nat
   | .none => 0 | .half => 1 | .twoThirds => 2 | .all => 3
 
 inductive BodyChoice where
-  | na | senate | eitherHouse | jointSitting | jcp | specialCommittee | provincialAssembly
+  | na | senate | eitherHouse | bothHouses | jointSitting | jcp | specialCommittee | provincialAssembly
+  deriving DecidableEq, Repr, Inhabited
+
+inductive CourtScope where
+  | anyCourt | highCourtArt199
   deriving DecidableEq, Repr, Inhabited
 
 inductive TimeUnit where
@@ -177,13 +181,20 @@ inductive Provision where
   | deadlineRule (power : Power) (actor : Actor) (amount : Nat) (unit : TimeUnit) (deemedOnExpiry : Bool)
   | windowRule (power : Power) (minDays maxDays : Nat)
   | sessionQuota (body : BodyChoice) (minSessionsPerYear maxGapDays minWorkingDays : Nat)
-  | ousterRule (power : Power) (barredCourt : Actor) (savesPending : Bool)
+  | ousterRule (power : Power) (scope : CourtScope) (savesPending : Bool)
+  | amendMethod (separateHousesRequired : Bool)
   | amendRoute (naQuota senateQuota : Quota) (assent : Actor)
       (provTrigger : EntrenchmentKind) (provQuota : Quota)
   | amendOuster (forbidsJudicialReview noLimitation : Bool)
   | entrench (kind : EntrenchmentKind) (effect : EntrenchEffect)
   | guardRule (power : Power) (actor : Actor) (cond : GuardCondition)
+  | adviceWindowRule (actor : Actor) (reconsiderDays postReconsiderDays : Nat)
+  | discretionRule (actor : Actor) (oustsJudicialQuestioning : Bool)
   | layingRule (power : Power) (moneyTarget nonMoneyTarget : BodyChoice) (eitherHouseCanDisapprove : Bool)
+  | approvalLayingRule (power : Power) (target : BodyChoice) (separateHouses : Bool)
+  | stateEmergencyExemption (liftsArts15To19And24 lapsesOnRevocation : Bool)
+  | termExtensionRule (maxYears maxMonthsPostEmergency : Nat)
+  | caretakerRule (requiresOppConsultation hasArt224AFallback caretakerAdvisesCabinet : Bool)
   | appointmentRule (role : OfficeRole) (selector consultOrForward appointer : Actor)
       (topSeniorityPool : Nat) (oneTimeTransitional : Bool)
   | transitionalSunset (power : Power) (selfOmitting : Bool)
@@ -196,7 +207,8 @@ inductive Provision where
   | jcpComposition (total majority requisition judicial execTreasurySpeaker barOpp : Nat)
   | specialCommitteeRule (totalNormal twoThirdsNormal totalDissolved twoThirdsDissolved : Nat)
   | timeLimit (power : Power) (days : Nat) (maxExtensions : Option Nat)
-  | immunity (actor : Actor) (lifetimeCriminal impeachmentOnly : Bool)
+  | immunity (actor : Actor) (lifetimeCriminal impeachmentOnly governorInTerm : Bool)
+  | immunityException (scope : RankScope) (liftsOnPublicOffice : Bool)
   | antiDefection (actor : Actor) (bindsAmendments bindsNoConf : Bool)
   | defectionProcedure (declarer : Actor) (requiresShowCause autoAnnulsVote : Bool)
   deriving DecidableEq, Repr, Inhabited
